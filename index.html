@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modeler 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Modeler 3D – darmowy program do projektowania brył, otworów, gwintów i obudów dla elektroniki do druku 3D. Działa w przeglądarce, bez instalacji i bez konta.">
+<meta property="og:title" content="Modeler 3D – projektowanie do druku 3D w przeglądarce">
+<meta property="og:description" content="Bryły, otwory, gwinty, wkładki i obudowy dla elektroniki. Za darmo do użytku niekomercyjnego.">
+<meta property="og:image" content="media/plakat.jpg">
+<style>
+/* Układ: arkusz milimetrowy jak stół w programie. Wąska kolumna tekstu, szerokie kadry, jedna interaktywna porównywarka dzień/noc. */
+:root{
+  --bg:#f3f6f4;          /* jasny stół */
+  --paper:#ffffff;
+  --ink:#16202b;
+  --muted:#556270;
+  --line:#d5dfd9;
+  --grid:rgba(46,160,96,.10);   /* delikatna zielona siatka dnia */
+  --grid-major:rgba(46,160,96,.18);
+  --accent:#2563d9;      /* niebieski bryły */
+  --accent-ink:#ffffff;
+  --hole:#d83a2e;        /* czerwony = otwór / oś X */
+  --neon:#1f9d55;
+  --chip:#e8efeb;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1116; --paper:#131a21; --ink:#e6edf2; --muted:#93a3b1; --line:#24313c;
+    --grid:rgba(57,255,140,.07); --grid-major:rgba(57,255,140,.16);
+    --accent:#4d8bff; --accent-ink:#06101f; --hole:#ff5a4c; --neon:#39ff8c; --chip:#1a242d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1116; --paper:#131a21; --ink:#e6edf2; --muted:#93a3b1; --line:#24313c;
+  --grid:rgba(57,255,140,.07); --grid-major:rgba(57,255,140,.16);
+  --accent:#4d8bff; --accent-ink:#06101f; --hole:#ff5a4c; --neon:#39ff8c; --chip:#1a242d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 var(--font-body);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,10px 10px,10px 10px;
+  background-attachment:fixed;
+}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* nagłówek */
+.top{padding-block:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--font-display);color:var(--ink);text-decoration:none}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--accent);box-shadow:inset -5px -5px 0 rgba(0,0,0,.18)}
+.brand b{color:var(--accent)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:40px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.ver{display:inline-flex;gap:8px;align-items:center;font:500 13px/1 var(--font-mono);color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+.ver i{width:8px;height:8px;border-radius:50%;background:var(--neon);display:inline-block}
+h1{font:800 clamp(38px,6vw,64px)/1.02 var(--font-display);letter-spacing:-.02em;margin:18px 0 14px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:34ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:var(--radius);font:600 16px/1 var(--font-body);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn-alt:hover{border-color:var(--accent)}
+.btn small{font:500 13px/1 var(--font-mono);opacity:.75}
+.facts{display:flex;gap:8px 18px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.facts li::before{content:"✓ ";color:var(--neon);font-weight:700}
+
+/* porównywarka dzień / noc */
+.compare{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 18px 50px -24px rgba(10,30,40,.45);aspect-ratio:1500/900;max-width:100%}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .night{clip-path:inset(0 0 0 var(--cut,50%))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--neon);box-shadow:0 0 12px var(--neon);pointer-events:none}
+.compare .bar::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:700 11px/1 var(--font-mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:7px 8px;border-radius:999px;white-space:nowrap}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:10px;font:600 12px/1 var(--font-mono);padding:6px 9px;border-radius:6px;pointer-events:none}
+.tag.d{left:10px;background:#fff;color:#16202b}
+.tag.n{right:10px;background:#0c1116;color:#39ff8c}
+.cap{font-size:13px;color:var(--muted);margin:10px 2px 0}
+
+/* sekcje */
+section{padding-block:56px}
+.eyebrow{font:600 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h2{font:750 clamp(28px,3.6vw,40px)/1.1 var(--font-display);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font:700 19px/1.25 var(--font-display);margin:0 0 6px}
+.intro{max-width:62ch;color:var(--muted);margin:0 0 30px;font-size:17px}
+
+.film{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0c1116;box-shadow:0 18px 50px -24px rgba(10,30,40,.45)}
+.film video{width:100%;height:auto;aspect-ratio:16/9}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chapters button{font:500 13px/1 var(--font-body);padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chapters button:hover{border-color:var(--accent)}
+.chapters .mono{color:var(--muted);margin-right:6px}
+
+/* funkcje: zdjęcie + opis naprzemiennie */
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:26px;border-top:1px dashed var(--line)}
+.feat:first-of-type{border-top:0}
+.feat:nth-of-type(even) figure{order:2}
+.feat figure{margin:0}
+.feat img{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.feat p{margin:0 0 12px;color:var(--muted)}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.spec li{font:500 13px/1 var(--font-mono);background:var(--chip);color:var(--ink);padding:7px 9px;border-radius:6px}
+kbd{font:600 13px/1 var(--font-mono);padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--paper);color:var(--ink)}
+
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:34px}
+.more div{background:var(--paper);padding:18px 18px 16px;min-width:0}
+.more p{margin:0;color:var(--muted);font-size:15px}
+
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;margin:26px 0 0;padding:0;list-style:none;font-size:15px}
+.keys li{display:flex;gap:10px;align-items:baseline}
+
+/* pobieranie */
+.dl{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
+.files{margin:0;padding:0;list-style:none;font:14px/1.5 var(--font-mono)}
+.files li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.files li span:last-child{color:var(--muted);white-space:nowrap}
+.steps{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.steps li{margin:4px 0}
+
+/* licencja, kontakt */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0}
+.cc{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.cc span{font:700 13px/1 var(--font-mono);padding:7px 9px;border-radius:6px;background:var(--chip)}
+.cc span.no{background:var(--hole);color:#fff}
+.box ul{padding-left:20px;margin:10px 0 0;color:var(--muted)}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.mail code{font:600 16px/1 var(--font-mono);background:var(--chip);padding:10px 12px;border-radius:8px;user-select:all;word-break:break-all}
+.mail button{font:600 14px/1 var(--font-body);padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+
+footer{padding-block:34px 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero,.feat,.dl,.cols{grid-template-columns:minmax(0,1fr)}
+  .feat:nth-of-type(even) figure{order:0}
+  .more{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-block:20px 10px;gap:28px}
+  section{padding-block:40px}
+  .dl{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#"><span class="logo" aria-hidden="true"></span>Modeler <b>3D</b></a>
+  <nav class="nav" aria-label="Sekcje strony">
+    <a href="#film">Film</a>
+    <a href="#funkcje">Funkcje</a>
+    <a href="#pobierz">Pobierz</a>
+    <a href="#licencja">Licencja</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX05.73 · listopad 2026</span>
+    <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
+    <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX05_73.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
+    </div>
+    <ul class="facts">
+      <li>bez instalacji</li>
+      <li>bez konta</li>
+      <li>działa też offline</li>
+      <li>za darmo</li>
+    </ul>
+  </div>
+  <div>
+    <div class="compare" id="cmp" style="--cut:50%">
+      <img src="media/071_dzien.jpg" alt="Modeler 3D w trybie dziennym: jasny stół z delikatną zieloną siatką, niebieski prostopadłościan i zielony walec" width="1280" height="768">
+      <img class="night" src="media/071_noc.jpg" alt="Ten sam projekt w trybie nocnym: ciemny stół z neonowo zieloną siatką" width="1280" height="768">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="tag d">DZIEŃ</span><span class="tag n">NOC</span>
+      <input id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Przesuń, aby porównać tryb dzienny i nocny">
+    </div>
+    <p class="cap">Przesuń suwak: ten sam projekt w trybie dziennym i nocnym.</p>
+  </div>
+</div>
+
+<section id="film">
+  <div class="wrap">
+    <p class="eyebrow">Film · 54 s</p>
+    <h2>Zobacz, jak to działa</h2>
+    <p class="intro">Od pustego stołu do pliku STL: prostopadłościan 60 × 40 × 20 mm, otwór z gwintem M10, przekrój, wkładki M3 w narożnikach i eksport.</p>
+    <div class="film">
+      <video id="vid" controls muted playsinline preload="metadata" poster="media/plakat.jpg">
+        <source src="media/film.mp4" type="video/mp4">
+        Twoja przeglądarka nie odtwarza filmu. <a href="media/film.mp4">Pobierz film MP4</a>.
+      </video>
+    </div>
+    <div class="chapters" aria-label="Rozdziały filmu">
+      <button type="button" data-t="3"><span class="mono">0:03</span>Bryły i wymiary</button>
+      <button type="button" data-t="9"><span class="mono">0:09</span>Wyszukiwarka Ctrl+K</button>
+      <button type="button" data-t="12"><span class="mono">0:12</span>Gwint</button>
+      <button type="button" data-t="18"><span class="mono">0:18</span>Przekrój</button>
+      <button type="button" data-t="27"><span class="mono">0:27</span>Wkładki</button>
+      <button type="button" data-t="36"><span class="mono">0:36</span>Tryb nocny</button>
+      <button type="button" data-t="45"><span class="mono">0:45</span>Eksport</button>
+    </div>
+  </div>
+</section>
+
+<section id="funkcje">
+  <div class="wrap">
+    <p class="eyebrow">Funkcje</p>
+    <h2>Wszystko, czego potrzeba do obudowy</h2>
+    <p class="intro">Program powstał do projektowania obudów dla własnej elektroniki, więc ma narzędzia, których zwykle brakuje w prostych edytorach: gwinty, wkładki i gotowe płytki.</p>
+
+    <article class="feat">
+      <figure><img src="media/kadr_bryly.jpg" alt="Prostopadłościan z wymiarami 60 na 40 milimetrów na siatce" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>Bryły i otwory</h3>
+        <p>Klikasz kształt w bibliotece, wpisujesz wymiary i gotowe. Każdą bryłę możesz zamienić w otwór, a <kbd>Ctrl</kbd>+<kbd>G</kbd> wycina go z reszty. Bez skomplikowanych operacji.</p>
+        <ul class="spec"><li>60 × 40 × 20 mm</li><li>siatka 0,5–10 mm</li><li>kąt co 15°</li></ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <figure><img src="media/kadr_gwint.jpg" alt="Okno Gwint w otworze z ustawieniami średnicy, skoku i długości" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>Gwint metryczny w otworze</h3>
+        <p>Klikasz otwór, wybierasz rozmiar i program wycina prawdziwy gwint z luzem pod druk. Długość i kierunek ustawiasz sam, a przekrój pokazuje, jak wygląda w środku.</p>
+        <ul class="spec"><li>M2 … M22</li><li>skok np. 1,5 mm</li><li>luz pod druk 0,2 mm</li></ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <figure><img src="media/v7_pokrywa_wkladki.jpg" alt="Pokrywa obudowy z czterema otworami pod wkładki gwintowane w narożnikach" loading="lazy" width="1280" height="811"></figure>
+      <div>
+        <h3>Otwory pod wkładki gwintowane</h3>
+        <p>Wybierasz wkładkę, klikasz miejsca, a program robi otwory o właściwej średnicy i głębokości, z fazą przy wlocie. Pilnuje też, ile materiału zostaje pod dnem.</p>
+        <ul class="spec"><li>M2 · M2,5 · M3 · M4</li><li>M3: ø4 × 6,7 mm</li><li>faza 0,5 mm</li></ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <figure><img src="media/kadr_szukaj.jpg" alt="Wyszukiwarka narzędzi otwarta skrótem Ctrl+K z wpisanym słowem gwint" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>Wyszukiwarka <kbd>Ctrl</kbd>+<kbd>K</kbd></h3>
+        <p>Nie musisz pamiętać, gdzie jest narzędzie. Wpisujesz po polsku, na przykład „gwint”, „przekrój” albo „wkładki”, i wciskasz Enter.</p>
+        <ul class="spec"><li>po polsku</li><li>cała lista narzędzi</li></ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <figure><img src="media/kadr_noc.jpg" alt="Tryb nocny: ciemny stół z neonową zieloną siatką" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>Tryb dzienny i nocny</h3>
+        <p>W dzień jasny stół z delikatną zieloną siatką. Wieczorem ciemny stół z neonową siatką, który nie męczy oczu. Przełączasz jednym przyciskiem.</p>
+        <ul class="spec"><li>dzień</li><li>noc z neonową siatką</li></ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <figure><img src="media/kadr_eksport.jpg" alt="Gotowy model przed eksportem do pliku" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>Eksport STL prosto do drukarki</h3>
+        <p>Gotowy model zapisujesz jako STL albo 3MF i otwierasz w swoim slicerze. Projekt zapisuje się też jako plik, do którego możesz wrócić później.</p>
+        <ul class="spec"><li>STL</li><li>3MF</li><li>zapis projektu <kbd>Ctrl</kbd>+<kbd>S</kbd></li></ul>
+      </div>
+    </article>
+
+    <div class="more">
+      <div><h3>Przekrój</h3><p>Zajrzyj do środka bryły i sprawdź gwint albo grubość ścianki.</p></div>
+      <div><h3>Elektronika i płytki</h3><p>Gotowe moduły, płytki, gniazda i akumulatory LiPo do wstawienia w projekt.</p></div>
+      <div><h3>Pokrywa jednym kliknięciem</h3><p>Nakładana, wpuszczana na śruby albo na zatrzask.</p></div>
+      <div><h3>Wczytywanie STL</h3><p>Otwórz gotowy model i dopasuj do niego obudowę.</p></div>
+      <div><h3>Naprawa siatki</h3><p>Łata dziury w modelach, żeby slicer ich nie odrzucił.</p></div>
+      <div><h3>Autozapis</h3><p>Praca zapisuje się sama w przeglądarce, więc nic nie ginie.</p></div>
+    </div>
+
+    <ul class="keys" aria-label="Najważniejsze skróty">
+      <li><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span> szukaj narzędzia</li>
+      <li><span><kbd>Ctrl</kbd>+<kbd>G</kbd></span> grupuj i wytnij otwory</li>
+      <li><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> cofnij</li>
+      <li><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span> powiel</li>
+      <li><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span> zapisz projekt</li>
+      <li><span><kbd>F1</kbd></span> wszystkie skróty</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pobierz">
+  <div class="wrap">
+    <p class="eyebrow">Pobierz</p>
+    <h2>Uruchom online albo pobierz na dysk</h2>
+    <div class="dl">
+      <div>
+        <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX05_73.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
+        </div>
+        <ol class="steps">
+          <li>Rozpakuj ZIP do dowolnego folderu.</li>
+          <li>Otwórz <span class="mono">Modeler3D.html</span> dwuklikiem.</li>
+          <li>Najlepiej działa w aktualnej przeglądarce na komputerze z myszą.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="eyebrow">W paczce</p>
+        <ul class="files">
+          <li><span>Modeler3D.html</span><span>1,8 MB</span></li>
+          <li><span>biblioteka/modele.js</span><span>756 KB</span></li>
+          <li><span>biblioteka/manifold-wasm.js</span><span>707 KB</span></li>
+          <li><span>LICENSE</span><span>20 KB</span></li>
+          <li><span>LICENCJE_BIBLIOTEK.txt</span><span>21 KB</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="licencja">
+  <div class="wrap cols">
+    <div class="box">
+      <p class="eyebrow">Licencja</p>
+      <h2>Za darmo, bez użytku komercyjnego</h2>
+      <div class="cc"><span>CC</span><span>BY</span><span class="no">NC</span><span>SA</span><span>4.0</span></div>
+      <p style="margin:0;color:var(--muted)">Modeler 3D jest udostępniony na licencji <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a>.</p>
+      <ul>
+        <li>Możesz używać, kopiować i zmieniać program.</li>
+        <li>Podaj autora: © 2026 Piotr.</li>
+        <li>Nie wolno na nim zarabiać ani go sprzedawać.</li>
+        <li>Przeróbki udostępniaj na tej samej licencji.</li>
+      </ul>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Wbudowane biblioteki open source mają własne licencje (MIT, Apache 2.0 i inne). Pełna treść: <a href="program/LICENSE" target="_blank" rel="noopener">LICENSE</a> i <a href="program/LICENCJE_BIBLIOTEK.txt" target="_blank" rel="noopener">LICENCJE_BIBLIOTEK.txt</a>.</p>
+    </div>
+    <div class="box" id="kontakt">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Napisz do autora</h2>
+      <p style="margin:0;color:var(--muted)">Chcesz zgłosić błąd, podsunąć pomysł na nowe narzędzie albo pokazać swój projekt? Napisz, to pomaga rozwijać program.</p>
+      <div class="mail">
+        <code id="addr">amletka1@gmail.com</code>
+        <button type="button" id="copy">Kopiuj adres</button>
+      </div>
+      <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX05.73) i, jeśli możesz, dołącz plik projektu.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Piotr · Modeler 3D · CC BY-NC-SA 4.0</span>
+    <span>Do użytku niekomercyjnego</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cmp=document.getElementById('cmp'), r=document.getElementById('cmpRange');
+  if(cmp&&r){r.addEventListener('input',function(){cmp.style.setProperty('--cut',r.value+'%')});}
+  var v=document.getElementById('vid');
+  document.querySelectorAll('.chapters button').forEach(function(b){
+    b.addEventListener('click',function(){ if(!v) return; v.currentTime=+b.dataset.t; var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+  });
+  var c=document.getElementById('copy'), a=document.getElementById('addr'), o=document.getElementById('copied');
+  if(c){c.addEventListener('click',function(){
+    function sel(){var s=window.getSelection(),rg=document.createRange();rg.selectNodeContents(a);s.removeAllRanges();s.addRange(rg);o.textContent='Adres zaznaczony, skopiuj go skrótem Ctrl+C.';}
+    try{navigator.clipboard.writeText(a.textContent).then(function(){o.textContent='Skopiowano adres.';},sel);}catch(e){sel();}
+  });}
+})();
+</script>
+</body>
+</html>
