@@ -455,7 +455,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   document.querySelectorAll('.gbtn').forEach(function(b){ b.addEventListener('click',function(){ li.src=b.dataset.src; li.alt=b.querySelector('img').alt; if(lb.showModal) lb.showModal(); }); });
   if(lb){ document.getElementById('lbX').addEventListener('click',function(){lb.close()}); lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); }); }
   // Komentarze (giscus, GitHub Discussions). Włączają się po wpisaniu identyfikatora kategorii.
-  var GISCUS={repo:'pigulka/modeler3d',repoId:'R_kgDOWAQU4A',category:'Komentarze',categoryId:''};
+  var GISCUS={repo:'pigulka/modeler3d',repoId:'R_kgDOWAQU4A',category:'Announcements',categoryId:'DIC_kwDOWAQU4M4DMPdn'};
   if(GISCUS.categoryId){
     var g=document.createElement('script'); g.src='https://giscus.app/client.js'; g.async=true; g.crossOrigin='anonymous';
     var a={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,'data-category-id':GISCUS.categoryId,'data-mapping':'specific','data-term':'Strona Modeler 3D','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'preferred_color_scheme','data-lang':'pl','data-loading':'lazy'};
