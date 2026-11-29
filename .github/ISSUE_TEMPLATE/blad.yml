@@ -1,0 +1,30 @@
+name: Zgłoszenie błędu
+description: Coś nie działa albo działa inaczej, niż powinno
+title: "[Błąd] "
+labels: ["błąd"]
+body:
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co się stało?
+      placeholder: Np. po kliknięciu „Gwint” program się zawiesza…
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Jak to powtórzyć?
+      description: Kolejne kroki. Jeśli możesz, dołącz plik projektu (.json) albo zrzut ekranu.
+      placeholder: |
+        1. Dodaj prostopadłościan
+        2. …
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja programu
+      placeholder: FIX05.73
+  - type: input
+    id: przegladarka
+    attributes:
+      label: Przeglądarka i system
+      placeholder: Np. Chrome na Windows 11

@@ -1,0 +1,23 @@
+name: Propozycja funkcji
+description: Zaproponuj nowe narzędzie albo zmianę w Modeler 3D
+title: "[Propozycja] "
+labels: ["propozycja"]
+body:
+  - type: textarea
+    id: co
+    attributes:
+      label: Co chcesz zrobić w programie?
+      description: Opisz, jaki model albo część projektujesz i czego brakuje.
+      placeholder: Np. chcę zrobić zawias do pokrywy obudowy…
+    validations:
+      required: true
+  - type: textarea
+    id: jak
+    attributes:
+      label: Jak to mogłoby działać?
+      description: Jeśli masz pomysł, opisz go. Możesz wkleić rysunek lub zrzut ekranu.
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja programu
+      placeholder: FIX05.73
