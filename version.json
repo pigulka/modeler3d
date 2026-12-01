@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.76",
+  "version": "FIX05.77",
   "date": "2026-12-01",
-  "notes": "Pasek na mniejszych ekranach, podpowiedzi i blokada pozycji przy cięciu",
+  "notes": "Edycja zatwierdzonego szkicu na ścianie",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_76.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_77.zip"
 }
