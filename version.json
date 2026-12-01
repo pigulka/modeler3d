@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.75",
-  "date": "2026-11-29",
-  "notes": "Nowe logo programu",
+  "version": "FIX05.76",
+  "date": "2026-12-01",
+  "notes": "Pasek na mniejszych ekranach, podpowiedzi i blokada pozycji przy cięciu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_75.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_76.zip"
 }
