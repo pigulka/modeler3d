@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.79",
-  "date": "2026-12-01",
-  "notes": "Wypełnij: zaznaczanie obszaru, bez zawieszeń na dużych STL; powielanie zachowuje szkic",
+  "version": "FIX05.80",
+  "date": "2026-12-02",
+  "notes": "Plakietka aktywnego narzędzia, przesuwalny pasek pomocy",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_79.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_80.zip"
 }
