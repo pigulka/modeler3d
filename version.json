@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.82",
+  "version": "FIX05.83",
   "date": "2026-12-03",
-  "notes": "Menu podpowiada, co pasuje do zaznaczenia i czynności (podświetlenie i przyciemnienie narzędzi)",
+  "notes": "Podkład: obraz przyklejony do dowolnej ścianki, po którym rysuje się kształt",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_82.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_83.zip"
 }
