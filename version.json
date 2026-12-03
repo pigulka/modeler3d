@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.83",
+  "version": "FIX05.85",
   "date": "2026-12-03",
-  "notes": "Podkład: obraz przyklejony do dowolnej ścianki, po którym rysuje się kształt",
+  "notes": "Własne skróty klawiszowe do narzędzi (bezpieczne dla Windows); ołówek wyłącza się po zatwierdzeniu; nowe kształty: Kapsuła, Stożek ścięty",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_83.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_85.zip"
 }
