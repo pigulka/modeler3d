@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.90",
+  "version": "FIX05.91",
   "date": "2026-12-04",
-  "notes": "Opuść i znacznik wysokości działają na całej grupie",
+  "notes": "Ułóż do druku: grupa w całości i wykrywanie okruchów",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_90.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_91.zip"
 }
