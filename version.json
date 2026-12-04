@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.88",
+  "version": "FIX05.89",
   "date": "2026-12-04",
-  "notes": "Podkład zapisuje się razem z projektem",
+  "notes": "Podkład po Cofnij oraz pewniejszy autozapis dużych projektów",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_88.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_89.zip"
 }
