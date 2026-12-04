@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.87",
+  "version": "FIX05.88",
   "date": "2026-12-04",
-  "notes": "Połącz magnesem / Rozłącz oraz skalowanie z zachowaniem proporcji",
+  "notes": "Podkład zapisuje się razem z projektem",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_87.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_88.zip"
 }
