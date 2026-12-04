@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.92",
+  "version": "FIX05.94",
   "date": "2026-12-04",
-  "notes": "Ułóż do druku nie przechyla już płytek PCB",
+  "notes": "Dosuń do bryły oraz kształty: wygięty pręt i miotła",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_92.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_94.zip"
 }
