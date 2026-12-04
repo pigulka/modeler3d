@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.85",
-  "date": "2026-12-03",
-  "notes": "Własne skróty klawiszowe do narzędzi (bezpieczne dla Windows); ołówek wyłącza się po zatwierdzeniu; nowe kształty: Kapsuła, Stożek ścięty",
+  "version": "FIX05.86",
+  "date": "2026-12-04",
+  "notes": "Obracanie i skalowanie wielu zaznaczonych brył jako całości",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_85.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_86.zip"
 }
