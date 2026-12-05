@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.00",
+  "version": "FIX06.01",
   "date": "2026-12-05",
-  "notes": "Kreator szkicu: skala i położenie przy edycji, Wyczyść z podstawą 3D, ostrzeżenia przed utworzeniem",
+  "notes": "Kreator panelu czołowego: poprawione przeciąganie elementów, łączenie części, cofanie i ostrzeżenia",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_00.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_01.zip"
 }
