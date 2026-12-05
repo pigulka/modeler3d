@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.01",
+  "version": "FIX06.02",
   "date": "2026-12-05",
-  "notes": "Kreator panelu czołowego: poprawione przeciąganie elementów, łączenie części, cofanie i ostrzeżenia",
+  "notes": "Kreator wyświetlacza: łączenie panelu z referencją, poprawiona edycja, ostrzeżenie o ramce, nowy układ okna",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_01.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_02.zip"
 }
