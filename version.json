@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.95",
-  "date": "2026-12-04",
-  "notes": "Poprawne nierówne skalowanie grupy z obróconymi bryłami",
+  "version": "FIX05.96",
+  "date": "2026-12-05",
+  "notes": "Wygodniejszy kreator obudowy z profilu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_95.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_96.zip"
 }
