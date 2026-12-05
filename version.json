@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.97",
+  "version": "FIX05.99",
   "date": "2026-12-05",
-  "notes": "Wygodniejszy kreator obudowy prostokątnej",
+  "notes": "Kreatory: wyświetlacze, akumulator w obudowie z profilu, szczelna pokrywa",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_97.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_99.zip"
 }
