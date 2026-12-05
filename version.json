@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.02",
+  "version": "FIX06.03",
   "date": "2026-12-05",
-  "notes": "Kreator wyświetlacza: łączenie panelu z referencją, poprawiona edycja, ostrzeżenie o ramce, nowy układ okna",
+  "notes": "Kreator PCB: edycja nie przesuwa płytki, wolne miejsce dla nowych elementów, czytelne komunikaty",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_02.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_03.zip"
 }
