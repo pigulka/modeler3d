@@ -1,7 +1,7 @@
 {
-  "version": "FIX05.99",
+  "version": "FIX06.00",
   "date": "2026-12-05",
-  "notes": "Kreatory: wyświetlacze, akumulator w obudowie z profilu, szczelna pokrywa",
+  "notes": "Kreator szkicu: skala i położenie przy edycji, Wyczyść z podstawą 3D, ostrzeżenia przed utworzeniem",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX05_99.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_00.zip"
 }
