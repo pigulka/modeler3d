@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.03",
+  "version": "FIX06.04",
   "date": "2026-12-05",
-  "notes": "Kreator PCB: edycja nie przesuwa płytki, wolne miejsce dla nowych elementów, czytelne komunikaty",
+  "notes": "Modele referencyjne nie trafiają do STL po Lustrze; naprawiona biblioteka wpisów parametrycznych",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_03.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_04.zip"
 }
