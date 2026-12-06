@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.13",
+  "version": "FIX06.14",
   "date": "2026-12-06",
-  "notes": "Płytka z Kreatora PCB w generatorze obudowy, otwory w obudowie z profilu",
+  "notes": "Wypełnione narożniki słupków (brak pustych powłok w eksporcie), pokrywa z profilu leży na stole",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_13.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_14.zip"
 }
