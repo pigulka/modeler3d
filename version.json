@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.08",
+  "version": "FIX06.09",
   "date": "2026-12-06",
-  "notes": "Ułóż do druku: grupy z zablokowanymi bryłami zostają na miejscu, podsumowanie w oknie, dopasowanie widoku",
+  "notes": "Szczelne kształty Rura i Słupek (eksport STL/3MF bez blokady)",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_08.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_09.zip"
 }
