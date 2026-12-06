@@ -217,6 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <nav class="nav" aria-label="Sekcje strony">
     <a href="#film">Film</a>
     <a href="#funkcje">Funkcje</a>
+    <a href="#poradnik">Poradnik</a>
     <a href="#galeria">Galeria</a>
     <a href="#pobierz">Pobierz</a>
     <a href="#co-nowego">Co nowego</a>
@@ -355,6 +356,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <li><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span> zapisz projekt</li>
       <li><span><kbd>F1</kbd></span> wszystkie skróty</li>
     </ul>
+  </div>
+</section>
+
+<section id="poradnik">
+  <div class="wrap">
+    <p class="eyebrow">Poradnik</p>
+    <h2>Od zera do wydruku w sześciu krokach</h2>
+    <p class="intro">Najkrótsza droga od pomysłu do pliku dla drukarki. Przykład: obudowa dla własnej płytki z pokrywą.</p>
+    <ol class="steps">
+      <li><strong>Uruchom program.</strong> Kliknij „Uruchom online” albo otwórz <span class="mono">Modeler3D.html</span> z pobranego ZIP-a.</li>
+      <li><strong>Wybierz płytkę.</strong> Jeśli używasz gotowej (Raspberry Pi, ESP32, Arduino), wybierz ją na liście w oknie „▭ Obudowa…”. Własną płytkę narysujesz w zakładce „Płytki” (przycisk „Utwórz PCB”): wpisz wymiary, otwory na śruby i złącza.</li>
+      <li><strong>Ułóż obudowę wg płytki.</strong> W oknie „▭ Obudowa…” wybierz płytkę i zastosuj ją: program ustawi wnętrze, kołki pod otwory płytki i wycięcia na złącza. Dopasuj wymiary i połączenie pokrywy, a podgląd zmian zobaczysz na żywo. Okno ostrzeże, gdy nad najwyższym elementem zostaje mniej niż 2 mm.</li>
+      <li><strong>Ułóż do druku.</strong> Przycisk „▤ Ułóż do druku” rozmieści części obok siebie na stole, płasko i bez nakładania. Gdy nie zmieszczą się na jednym stole, reszta trafi na „Stół 2”.</li>
+      <li><strong>Sprawdź.</strong> „✔ Kontrola druku” pokaże cienkie ścianki, nawisy i rozmiar względem stołu drukarki. Przed eksportem program sprawdzi to jeszcze raz.</li>
+      <li><strong>Zapisz i eksportuj.</strong> „Zapisz jako…” tworzy plik projektu (.json), do którego wrócisz później. „Eksport STL” daje plik dla drukarki (przy kilku częściach archiwum .zip).</li>
+    </ol>
+    <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Wskazówka: pierwszy wydruk zrób na szybko (niska jakość), żeby sprawdzić pasowanie pokrywy i śrub, zanim wydrukujesz całość.</p>
   </div>
 </section>
 
