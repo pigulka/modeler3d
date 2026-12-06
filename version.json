@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.12",
+  "version": "FIX06.13",
   "date": "2026-12-06",
-  "notes": "Ułóż do druku: obrót o 90° i opcja omijania brył zablokowanych",
+  "notes": "Płytka z Kreatora PCB w generatorze obudowy, otwory w obudowie z profilu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_12.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_13.zip"
 }

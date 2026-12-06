@@ -229,12 +229,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.12 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.13 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_12.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_13.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -389,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_12.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_13.zip" download>Pobierz ZIP <small>1,3 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -435,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.12) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.13) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -451,7 +451,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX06.12</span><time datetime="2026-12-06">06.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX06.13</span><time datetime="2026-12-06">06.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Generator obudowy: płytka z Kreatora PCB jest na liście „Płytka / moduł”; „Ułóż obudowę wg płytki” ustawia wnętrze, kołki i otwory na złącza.</li><li>Obudowa z profilu ma sekcję „Otwory w ściankach” (przód, tył, boki: DB9, USB-C, LED, przełącznik…).</li><li>Pole „Wysokość środka” otworu opisane jako liczone od podłogi wnętrza.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX06.12</span><time datetime="2026-12-06">06.12.2026</time></div>
         <ul><li>„Ułóż do druku” układa części w wolnych miejscach płyty, z pominięciem brył, które zostają, i z obrotem o 90°, gdy się inaczej nie mieszczą (domyślny stół 200×200 mm).</li><li>Nowa opcja w oknie: bryły zablokowane i referencyjne (oraz grupy z nimi) można omijać albo nie – wtedy części mogą leżeć nad nimi, np. nad PCB.</li></ul></li>
       <li><div class="lv"><span class="mono">FIX06.09</span><time datetime="2026-12-06">06.12.2026</time></div>
         <ul><li>Kształty „Rura” i „Słupek” z biblioteki mają szczelną siatkę (wcześniej Słupek blokował bezpieczny eksport STL/3MF, a Rura wymagała naprawy przy eksporcie); wymiary bez zmian.</li></ul></li>
