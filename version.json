@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.17",
+  "version": "FIX06.18",
   "date": "2026-12-06",
-  "notes": "Szablony obudów z podglądami, gotowy model obudowy sniffera RS232",
+  "notes": "Model sniffera RS232 z częściami referencyjnymi (DB9, ESP32, wyświetlacz), poprawka opisu TM5400, Poradnik",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_17.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_18.zip"
 }
