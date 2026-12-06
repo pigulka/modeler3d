@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.09",
+  "version": "FIX06.12",
   "date": "2026-12-06",
-  "notes": "Szczelne kształty Rura i Słupek (eksport STL/3MF bez blokady)",
+  "notes": "Ułóż do druku: obrót o 90° i opcja omijania brył zablokowanych",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_09.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_12.zip"
 }
