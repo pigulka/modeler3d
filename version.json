@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.06",
+  "version": "FIX06.07",
   "date": "2026-12-06",
-  "notes": "Zaokrąglij / fazuj: pytanie przed utratą edycji i poprawne rozpoznawanie zaokrąglonych brył",
+  "notes": "Ułóż do druku: korpus dnem w dół, lepsze rozmieszczenie, pominięcie brył zablokowanych; poprawka eksportu po zaokrągleniu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_06.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_07.zip"
 }
