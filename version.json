@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.05",
-  "date": "2026-12-05",
-  "notes": "Zaokrąglij / fazuj nie zawiesza programu na bryłach z otworami i wcięciami",
+  "version": "FIX06.06",
+  "date": "2026-12-06",
+  "notes": "Zaokrąglij / fazuj: pytanie przed utratą edycji i poprawne rozpoznawanie zaokrąglonych brył",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_05.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_06.zip"
 }
