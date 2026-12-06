@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.07",
+  "version": "FIX06.08",
   "date": "2026-12-06",
-  "notes": "Ułóż do druku: korpus dnem w dół, lepsze rozmieszczenie, pominięcie brył zablokowanych; poprawka eksportu po zaokrągleniu",
+  "notes": "Ułóż do druku: grupy z zablokowanymi bryłami zostają na miejscu, podsumowanie w oknie, dopasowanie widoku",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_07.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_08.zip"
 }
