@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.14",
+  "version": "FIX06.15",
   "date": "2026-12-06",
-  "notes": "Wypełnione narożniki słupków (brak pustych powłok w eksporcie), pokrywa z profilu leży na stole",
+  "notes": "Kontrola eksportu bez fałszywych ostrzeżeń, Ułóż do druku: referencje i Stół 2",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_14.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_15.zip"
 }
