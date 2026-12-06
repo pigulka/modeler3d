@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.15",
+  "version": "FIX06.16",
   "date": "2026-12-06",
-  "notes": "Kontrola eksportu bez fałszywych ostrzeżeń, Ułóż do druku: referencje i Stół 2",
+  "notes": "Ułóż do druku: mniejszy odstęp przy braku miejsca; ostrzeżenie o zapasie nad płytką",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_15.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_16.zip"
 }
