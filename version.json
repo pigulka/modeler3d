@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.20",
+  "version": "FIX06.21",
   "date": "2026-12-07",
-  "notes": "Kreator płytki: małe płytki bez kolizji słupków pokrywy, przebudowane szablony",
+  "notes": "Części referencyjne sniffera jadą razem z korpusem przy „Ułóż do druku”",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_20.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_21.zip"
 }
