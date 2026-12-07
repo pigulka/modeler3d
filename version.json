@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.25",
+  "version": "FIX06.26",
   "date": "2026-12-07",
-  "notes": "Słupki na środkach dłuższych ścian i docisk płytki od pokrywy",
+  "notes": "Docisk płytki: grubość płytki, podgląd słupków środkowych, podpowiedzi",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_25.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_26.zip"
 }

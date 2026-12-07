@@ -230,12 +230,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.25 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.26 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_25.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_26.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -368,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <li><strong>Uruchom program.</strong> Kliknij „Uruchom online” albo otwórz <span class="mono">Modeler3D.html</span> z pobranego ZIP-a.</li>
       <li><strong>Zacznij od szablonu (opcjonalnie).</strong> W oknie „▭ Obudowa…” kliknij „🗂 Szablony obudów…”: galeria pokazuje podgląd każdego szablonu (osiem szablonów: TM5400, Raspberry Pi 4B, Pi Zero 2 W, Pi Pico, ESP32 DevKitC, Arduino Uno R3, moduł OLED 0,96″ i pudełko ogólne). Wybór wypełnia okno wymiarami, płytką i wycięciami, które możesz dalej zmieniać. Znajdziesz tam też gotowy model obudowy sniffera RS232 (korpus i pokrywa).</li>
       <li><strong>Wybierz płytkę.</strong> Jeśli używasz gotowej (Raspberry Pi, ESP32, Arduino), wybierz ją na liście w oknie „▭ Obudowa…”. Własną płytkę narysujesz w zakładce „Płytki” (przycisk „Utwórz PCB”): wpisz wymiary, otwory na śruby i złącza.</li>
-      <li><strong>Ułóż obudowę wg płytki.</strong> W oknie „▭ Obudowa…” wybierz płytkę i zastosuj ją: program ustawi wnętrze, kołki pod otwory płytki i wycięcia na złącza. Dopasuj wymiary i połączenie pokrywy, a podgląd zmian zobaczysz na żywo. Okno ostrzeże, gdy nad najwyższym elementem zostaje mniej niż 2 mm.</li>
+      <li><strong>Ułóż obudowę wg płytki.</strong> W oknie „▭ Obudowa…” wybierz płytkę i zastosuj ją: program ustawi wnętrze, kołki pod otwory płytki i wycięcia na złącza. Dopasuj wymiary i połączenie pokrywy, a podgląd zmian zobaczysz na żywo. Okno ostrzeże, gdy nad najwyższym elementem zostaje mniej niż 2 mm. Opcjonalnie włącz „Docisk płytki od pokrywy” (tuleje nad kołkami przytrzymują płytkę) i „Dodatkowe słupki na środkach dłuższych ścian” (mocniejsze przykręcenie dużej pokrywy).</li>
       <li><strong>Ułóż do druku.</strong> Przycisk „▤ Ułóż do druku” rozmieści części obok siebie na stole, płasko i bez nakładania. Gdy nie zmieszczą się na jednym stole, reszta trafi na „Stół 2”.</li>
       <li><strong>Sprawdź.</strong> „✔ Kontrola druku” pokaże cienkie ścianki, nawisy i rozmiar względem stołu drukarki. Przed eksportem program sprawdzi to jeszcze raz.</li>
       <li><strong>Zapisz i eksportuj.</strong> „Zapisz jako…” tworzy plik projektu (.json), do którego wrócisz później. „Eksport STL” daje plik dla drukarki (przy kilku częściach archiwum .zip).</li>
@@ -408,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_25.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_26.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.25) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.26) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -470,7 +470,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX06.25</span><time datetime="2026-12-07">07.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX06.26</span><time datetime="2026-12-07">07.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Docisk płytki od pokrywy: pole „Grubość płytki dla docisku” (domyślnie 1,6 mm), więc tuleje pasują do grubszych płytek.</li><li>Podgląd rzutu z góry w generatorze rysuje też słupki na środkach dłuższych ścian.</li><li>Podpowiedź pod opcją słupków środkowych, gdy nic ona nie zmieni (zatrzask, wyłączone słupki, brak pokrywy).</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX06.25</span><time datetime="2026-12-07">07.12.2026</time></div>
         <ul><li>Generator obudowy: opcja „Dodatkowe słupki na środkach dłuższych ścian (2 szt.)” – dodatkowe słupki pod śruby pokrywy, połączone ze ścianą. Kreator „Ułóż wg płytki” i ostrzeżenia uwzględniają je.</li></ul></li>
       <li><div class="lv"><span class="mono">FIX06.24</span><time datetime="2026-12-07">07.12.2026</time></div>
         <ul><li>Generator obudowy: opcja „Docisk płytki od pokrywy” – tuleje na spodzie pokrywy nad kołkami płytki dociskają ją i nie pozwalają jej się unosić. Domyślnie wyłączona, z podpowiedzią o dostępnym miejscu.</li></ul></li>
