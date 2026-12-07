@@ -230,12 +230,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.21 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.22 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_21.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_22.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -408,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_21.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_22.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.21) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.22) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -470,7 +470,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX06.21</span><time datetime="2026-12-07">07.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX06.22</span><time datetime="2026-12-07">07.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Generator obudowy: lista „Rozmiar śrub” (M3 domyślnie, M2,5, M2) – zmienia średnicę słupka, otworu w pokrywie i otworu pod gwint. Wartość zapisuje się w projekcie.</li><li>Ostrzeżenie w oknie generatora sprawdza też obrys wybranej płytki: gdy narożny słupek pokrywy nachodzi na jej róg, pokazuje komunikat z podpowiedzią.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX06.21</span><time datetime="2026-12-07">07.12.2026</time></div>
         <ul><li>„Ułóż do druku”: części referencyjne modelu sniffera RS232 (DB9, ESP32, wyświetlacz) przesuwają się i obracają razem z korpusem, więc nie zostają na środku stołu.</li></ul></li>
       <li><div class="lv"><span class="mono">FIX06.20</span><time datetime="2026-12-07">07.12.2026</time></div>
         <ul><li>Kreator „Ułóż wg płytki” poszerza wnętrze także w głąb, gdy narożne słupki pokrywy kolidowałyby z otworami małej płytki (np. OLED 0,96″). Ostrzeżenie odsyła do kreatora.</li><li>Szablony obudów przebudowane z nowymi wymiarami.</li></ul></li>
