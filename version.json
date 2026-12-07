@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.22",
+  "version": "FIX06.23",
   "date": "2026-12-07",
-  "notes": "Rozmiar śrub (M3/M2,5/M2) i kontrola obrysu płytki w generatorze",
+  "notes": "Ostrzeżenie dla pokrywy na zakładkę bez słupków",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_22.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_23.zip"
 }
