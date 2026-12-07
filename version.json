@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.26",
+  "version": "FIX06.27",
   "date": "2026-12-07",
-  "notes": "Docisk płytki: grubość płytki, podgląd słupków środkowych, podpowiedzi",
+  "notes": "Naprawa słupków pokrywy (M2/M2,5 i śruby od dołu), zatrzask w kreatorze",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_26.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_27.zip"
 }
