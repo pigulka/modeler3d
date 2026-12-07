@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.19",
+  "version": "FIX06.20",
   "date": "2026-12-07",
-  "notes": "Naprawione mocowanie płytki (słupki pokrywy a kołki płytki), przebudowane szablony",
+  "notes": "Kreator płytki: małe płytki bez kolizji słupków pokrywy, przebudowane szablony",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_19.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_20.zip"
 }
