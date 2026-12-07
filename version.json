@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.18",
-  "date": "2026-12-06",
-  "notes": "Model sniffera RS232 z częściami referencyjnymi (DB9, ESP32, wyświetlacz), poprawka opisu TM5400, Poradnik",
+  "version": "FIX06.19",
+  "date": "2026-12-07",
+  "notes": "Naprawione mocowanie płytki (słupki pokrywy a kołki płytki), przebudowane szablony",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_18.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_19.zip"
 }
