@@ -9,7 +9,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = pathlib.Path(os.environ.get("APP_HTML", ROOT / "program" / "Modeler3D.html")).resolve()
 FIX = ROOT / "fixtures"
 INIT = ("delete window.showSaveFilePicker; delete window.showOpenFilePicker;"
-        "try{localStorage.setItem('m3d_update_check','0')}catch(e){}")
+        "try{localStorage.setItem('m3d_update_check','0');"
+        # starsze testy sprawdzają pełny panel obudowy; prosty widok ma własne testy
+        "localStorage.setItem('m3d_enc_full','1')}catch(e){}")
 
 
 class App:

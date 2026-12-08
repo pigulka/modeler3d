@@ -1,3 +1,11 @@
+# FIX06.35 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.34 beta.
+
+- Obudowa otwiera się w prostym widoku: wymiary, zaokrąglenia, „dodaj otwór”, wentylacja, mocowania, ozdoby.
+- Nowe: uszy na śruby, przyrośnięte do korpusu.
+- Dotychczasowy panel bez zmian pod „Wszystkie ustawienia” (wybór zapamiętany).
+
 # FIX06.34 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.33 beta.
