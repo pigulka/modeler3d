@@ -26,8 +26,24 @@ def autozapis(app):
 
 def test_podglad_nie_trafia_do_autozapisu(app):
     zacznij_podglad(app)
-    app.page.evaluate("()=>window.dispatchEvent(new Event('beforeunload'))")
-    assert len(autozapis(app)["objects"]) == 1
+    # zmiana nazwy projektu wymusza autozapis przy otwartym podglądzie
+    app.click("#projName")
+    app.page.fill("#dlg input[type=text]", "nowa")
+    app.page.click("#dlgOk")
+    app.page.wait_for_timeout(1500)
+    z = autozapis(app)
+    assert z["name"] == "nowa", "autozapis się nie wykonał"
+    assert len(z["objects"]) == 1 and not z["geos"]
+
+
+def test_podglad_nie_wraca_przez_cofnij_ponow(app):
+    zacznij_podglad(app)
+    app.select(0)
+    app.set_field("p", "x", 5)  # krok historii przy otwartym podglądzie
+    app.click("#eNo")
+    app.click("#bUndo", 900)
+    app.click("#bRedo", 900)
+    assert len(app.objects()) == 1, "wycofany napis wrócił z historii"
 
 
 def test_podglad_nie_trafia_do_pliku(app):
@@ -70,3 +86,14 @@ def test_przyciski_tekstu_nie_sa_zasloniete(app, rozmiar):
     zacznij_podglad(app)
     for b in ("eOk", "eNo"):
         assert app.page.evaluate(widoczny, b), f"przycisk {b} zasłonięty"
+
+
+def test_kontrola_druku_nie_liczy_podgladu(app):
+    zacznij_podglad(app)
+    app.page.fill("#xD", "5")
+    app.page.wait_for_timeout(1500)
+    app.click("#bChk", 1000)
+    if app.page.is_visible("#dlgOk"):
+        app.page.click("#dlgOk")
+    app.page.wait_for_function("document.body.innerText.includes('Model: 40 × 40 ×')")
+    assert "Model: 40 × 40 × 20 mm" in app.page.inner_text("body")
