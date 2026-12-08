@@ -1,6 +1,6 @@
 import io, zipfile
 import pytest
-from helpers import assert_solid, box, project, read_3mf
+from helpers import assert_solid, box, project, read_3mf, self_intersections
 
 SCENE = project(box([-30, 0, 10], [20, 20, 20]), box([30, 0, 15], [24, 24, 30], type="cylinder"))
 
@@ -17,6 +17,7 @@ def test_3mf(app):
     assert len(meshes) == 2
     for m in meshes:
         assert m.is_watertight and m.is_winding_consistent
+        assert self_intersections(m) == 0
 
 
 def test_uloz_do_druku(app):

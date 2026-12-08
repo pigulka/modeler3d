@@ -15,6 +15,7 @@ jobs:
   prerelease:
     needs: testy
     runs-on: ubuntu-latest
+    environment: beta
     permissions:
       contents: write
     env:
@@ -23,16 +24,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Strażnik - beta nie zmienia plików publicznych ani zasad
+      - name: Strażnik - beta nie zmienia plików publicznych, zasad ani testów
+        env:
+          BASE: ${{ vars.AUTOPILOT_BASE_SHA || 'origin/main' }}
         run: |
-          changed=$(git diff --name-only origin/main...HEAD)
-          if echo "$changed" | grep -E '^(version\.json|index\.html|pobierz/|\.github/|\.claude/|CLAUDE\.md|fixtures/)'; then
-            echo "Niedozwolone zmiany w gałęzi beta"; exit 1
-          fi
-          # nowe testy można dodawać, istniejących nie wolno zmieniać ani usuwać
-          if git diff --name-only --diff-filter=MDRT origin/main...HEAD -- tests tools pytest.ini | grep .; then
-            echo "Zmienione istniejące testy"; exit 1
-          fi
+          git show "$BASE:tools/guard_beta.sh" > "$RUNNER_TEMP/guard.sh"
+          bash "$RUNNER_TEMP/guard.sh" "$BASE" HEAD
       - name: Strażnik - najwyżej jedno pre-release dziennie
         run: |
           today=$(date -u +%F)

@@ -1,7 +1,7 @@
 name: testy
 on:
   push:
-    branches: [main, "autopilot/**"]
+    branches: [main, "autopilot/**", "release/**"]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -13,12 +13,22 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y libopengl0
       - run: python -m pytest
+      - name: Bramka wyglądu (kandydat kontra stabilny program z main)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/baza"
+          git archive origin/main program | tar -x -C "$RUNNER_TEMP/baza"
+          python tools/compare_ui.py "$RUNNER_TEMP/baza/program/Modeler3D.html" program/Modeler3D.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:

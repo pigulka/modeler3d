@@ -3,6 +3,7 @@ import io, json, os, pathlib, re, zipfile
 import xml.etree.ElementTree as ET
 import numpy as np
 import trimesh
+import pymeshlab
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = pathlib.Path(os.environ.get("APP_HTML", ROOT / "program" / "Modeler3D.html")).resolve()
@@ -90,11 +91,35 @@ def bodies(mesh):
     return mesh.split(only_watertight=False)
 
 
+def self_intersections(mesh):
+    """Liczba trójkątów biorących udział w samoprzecięciach (VCGlib/pymeshlab)."""
+    ms = pymeshlab.MeshSet()
+    ms.add_mesh(pymeshlab.Mesh(np.asarray(mesh.vertices, dtype=np.float64), np.asarray(mesh.faces, dtype=np.int32)))
+    ms.compute_selection_by_self_intersections_per_face()
+    return ms.current_mesh().selected_face_number()
+
+
+def circles(mesh, z, max_size=12):
+    """Małe okręgi w przekroju na wysokości z: [(x, y, średnica)] względem środka bryły w XY."""
+    sec = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    if sec is None:
+        return []
+    mid = mesh.bounds.mean(axis=0)
+    out = []
+    for loop in sec.discrete:
+        ext = loop.max(0) - loop.min(0)
+        c = (loop.max(0) + loop.min(0)) / 2
+        if max(ext[:2]) <= max_size:
+            assert abs(ext[0] - ext[1]) < 0.05, f"to nie okrąg: {ext}"
+            out.append((round(float(c[0] - mid[0]), 2), round(float(c[1] - mid[1]), 2), round(float(ext[0]), 2)))
+    return sorted(out)
+
+
 def record(kind, mesh):
     """Dane do raportu geometrii (reports/geometry.jsonl)."""
     row = {"test": os.environ.get("PYTEST_CURRENT_TEST", "").split(" ")[0], "format": kind,
            "faces": int(len(mesh.faces)), "bodies": int(len(bodies(mesh))), "watertight": bool(mesh.is_watertight),
-           "winding": bool(mesh.is_winding_consistent), "volume": round(float(mesh.volume), 1),
+           "winding": bool(mesh.is_winding_consistent), "selfx": int(self_intersections(mesh)), "volume": round(float(mesh.volume), 1),
            "size": [round(float(v), 2) for v in mesh.extents]}
     (ROOT / "reports").mkdir(exist_ok=True)
     with open(ROOT / "reports" / "geometry.jsonl", "a", encoding="utf-8") as f:
@@ -108,6 +133,7 @@ def assert_solid(mesh, count=None):
     for i, p in enumerate(parts):
         assert p.is_watertight, f"bryła {i}: nieszczelna"
         assert p.is_winding_consistent, f"bryła {i}: niespójna orientacja"
+        assert self_intersections(p) == 0, f"bryła {i}: samoprzecięcia ({self_intersections(p)} trójkątów)"
     if count is not None:
         assert len(parts) == count, f"oczekiwano {count} brył, jest {len(parts)}"
     return parts

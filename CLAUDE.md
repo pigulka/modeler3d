@@ -25,6 +25,7 @@ Odpowiadaj po polsku i krótko.
 ## Dwa tory
 - Stabilne wydanie: tylko na polecenie właściciela „publikuj” (wpis w `<ol class="log">`, linki ZIP, `version.json`, `program/`, `pobierz/`, wydanie).
 - Beta (autopilot): gałąź `autopilot/beta-FIXxx.yy`, nigdy `main`. Domyślnie wyłączone.
+- Bazą gałęzi beta jest commit z infrastrukturą, wskazany przez właściciela w zmiennej `AUTOPILOT_BASE_SHA` (po scaleniu infrastruktury: `origin/main`). Bramka: `tools/guard_beta.sh`.
 
 ## Cykl autopilota
 audyt → odtworzenie błędu → test, który nie przechodzi → gałąź → poprawka → komplet testów → niezależny przegląd (agent `recenzent`) → porównanie wyglądu → numer FIX + `CHANGELOG.md` → ZIP (program, biblioteka, LICENSE, LICENCJE_BIBLIOTEK) → pre-release.
