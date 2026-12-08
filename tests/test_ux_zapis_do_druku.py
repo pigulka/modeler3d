@@ -1,0 +1,57 @@
+"""FIX06.38: proste okno zapisu do druku."""
+import pytest
+
+from helpers import assert_solid
+
+
+@pytest.fixture
+def obudowa(app):
+    app.page.evaluate("localStorage.removeItem('m3d_enc_full')")
+    app.page.click("[data-start=box]")
+    app.page.wait_for_timeout(2500)
+    app.page.click("#encOk")
+    app.page.wait_for_timeout(1500)
+    return app
+
+
+def zapisz(p):
+    with p.expect_download(timeout=30000) as d:
+        p.click("#dlgOk")
+    return d.value
+
+
+def test_proste_okno_i_plik(obudowa):
+    p = obudowa.page
+    p.click("#bStl")
+    p.wait_for_selector("#dlgOk", state="visible")
+    assert "pudełko i pokrywa" in p.inner_text("#dlgP")
+    assert p.inner_text("#dlgOk") == "Zapisz plik"
+    assert not p.is_visible("#dlgSels") and p.is_visible("#dlgMore")
+    assert zapisz(p).suggested_filename.endswith(".stl")
+
+
+def test_wiecej_opcji(obudowa):
+    p = obudowa.page
+    p.click("#bStl")
+    p.click("#dlgMore")
+    assert p.is_visible("#dlgSels") and p.locator("#dlgSels select").count() == 3
+    p.click("#dlgNo")
+    # następne okno programu nie jest zepsute
+    p.click("#bStl")
+    assert p.locator("#dlgMore").count() == 1 and not p.is_visible("#dlgSels")
+
+
+def test_zlozona_obudowa_rozkladana(obudowa):
+    p = obudowa.page
+    obudowa.click("#layoutSeg [data-l=assembled]", 800)
+    p.click("#bStl")
+    assert "obok pudełka" in p.inner_text("#dlgP")
+    zapisz(p)
+    p.wait_for_timeout(800)
+    assert {o["enc"]["layout"] for o in obudowa.objects() if o.get("enc")} == {"print"}
+
+
+def test_stl_poprawny(obudowa):
+    # tryb „Wszystkie ustawienia”: listy od razu widoczne
+    obudowa.page.evaluate("localStorage.setItem('m3d_enc_full','1')")
+    assert_solid(obudowa.stl())

@@ -25,6 +25,7 @@ def test_panel(start):
     p.click("#encOk")
     p.wait_for_timeout(2500)
     assert start.objects()[0]["enc"]["ui"]["eMode"] == "panel"
+    p.evaluate("localStorage.setItem('m3d_enc_full','1')")
     assert_solid(start.stl())
 
 

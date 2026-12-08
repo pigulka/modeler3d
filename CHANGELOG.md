@@ -1,3 +1,11 @@
+# FIX06.38 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.37 beta.
+
+- Prostsze okno zapisu STL/3MF: jedno zdanie i „Zapisz plik”; dotychczasowe listy pod „Więcej opcji”.
+- Zamknięta obudowa przy zapisie jest rozkładana do druku (pokrywa obok).
+- Mniej niezrozumiałych dymków przy obudowie.
+
 # FIX06.37 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.36 beta.

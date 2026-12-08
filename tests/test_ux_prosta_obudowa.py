@@ -19,6 +19,12 @@ def pole(app, sel, value):
     app.page.wait_for_timeout(200)
 
 
+def stl(app):
+    # pomocnik eksportu wybiera opcje z list, a te widać od razu tylko w trybie „Wszystkie ustawienia”
+    app.page.evaluate("localStorage.setItem('m3d_enc_full','1')")
+    return app.stl()
+
+
 def utworz(app):
     app.page.click("#encOk")
     app.page.wait_for_timeout(2500)
@@ -81,7 +87,7 @@ def test_otwory_i_wentylacja_nie_nachodza(prosta):
     cuts = ui(prosta)["cuts"]
     assert len(cuts) == 8 and not kolizje(cuts)
     assert prosta.page.locator("#encInfo .m3dOver").count() == 0
-    assert_solid(prosta.stl())
+    assert_solid(stl(prosta))
 
 
 def test_usuwanie_i_zmiana_scianki(prosta):
@@ -113,13 +119,13 @@ def test_zaokraglenia(prosta, rogi, cs, rm):
     utworz(prosta)
     u = ui(prosta)
     assert (u["eCs"], u["eRm"]) == (cs, rm)
-    assert_solid(prosta.stl())
+    assert_solid(stl(prosta))
 
 
 def test_uszy_na_sruby(prosta):
     prosta.page.check("#sEars")
     utworz(prosta)
-    mesh = prosta.stl()
+    mesh = stl(prosta)
     assert_solid(mesh)
     body = max(mesh.split(only_watertight=False), key=lambda m: m.volume)
     assert body.extents[0] == pytest.approx(100 + 2 * 2.4 + 2 * 15, abs=0.2)
@@ -134,7 +140,7 @@ def test_na_sciane_nozki_zatrzask(prosta):
     u = ui(prosta)
     assert [c["wall"] for c in u["cuts"]] == ["bottom", "bottom"]
     assert u["eFeet"] is False and u["eJoin"] == "snap"
-    assert_solid(prosta.stl())
+    assert_solid(stl(prosta))
 
 
 def test_plytka_zachowuje_dodane_otwory(prosta):
@@ -177,7 +183,7 @@ def test_grubosc_i_bez_pokrywy(prosta):
     u = ui(prosta)
     assert u["eT"] == "2" and u["eLid"] is False
     assert set(czesci(prosta)) == {"body"}
-    assert_solid(prosta.stl())
+    assert_solid(stl(prosta))
 
 
 def test_pudelko_widac_od_razu(prosta):
