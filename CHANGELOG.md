@@ -1,3 +1,11 @@
+# FIX06.31 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.30 beta.
+
+- Naprawione: podgląd płytki w obudowie z generatora leży na właściwej wysokości (był o pół wysokości korpusu za wysoko, np. o 11 mm), więc gniazda trafiają w otwory.
+- Naprawione tym samym: „osadź płytkę” dwuklikiem stawia ją w tym samym, właściwym miejscu. Płytki osadzone wcześniej i zapisane w projekcie nie są przesuwane – osadź je ponownie dwuklikiem.
+- Otwory, kołki i pliki STL bez zmian.
+
 # FIX06.30 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.29.
