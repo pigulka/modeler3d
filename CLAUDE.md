@@ -2,6 +2,14 @@
 
 Odpowiadaj po polsku i krótko.
 
+## Filozofia – User Experience Lab (nadrzędny kierunek rozwoju)
+Modeler 3D jest dla osoby bez doświadczenia w CAD, która ma pomysł i nie wie, jak go zrealizować.
+**Nie zmuszaj użytkownika do nauki skomplikowanego programu CAD. To Modeler 3D ma pomagać mu zrealizować pomysł.**
+- Każdą zmianę i propozycję oceniaj najpierw pytaniem: czy początkującemu będzie prościej?
+- Wolimy prowadzenie do celu (gotowe zadania, sensowne wartości domyślne, zrozumiałe słowa) niż kolejne przyciski i opcje.
+- Proponuj nowe, prostsze rozwiązania, nie tylko testuj istniejące.
+- Zmiany interfejsu wymagają zgody właściciela. Szczegóły: `ux-lab/ARCHITEKTURA.md`.
+
 ## Architektura
 - Program to `program/Modeler3D.html` + `program/biblioteka/`. Działa offline z dysku (file://). Bez serwera, bez CDN, bez etapu budowania.
 - Zmiany punktowe. Bez refaktoryzacji, o którą nikt nie prosił.

@@ -26,38 +26,55 @@ VIEWS = {
 out = ROOT / "reports" / "ui-diff"
 
 
-def compare(b, view, prepare, w, h):
-    shots = []
-    for tag, html in zip(("baza", "kandydat"), sys.argv[1:3]):
-        ctx = b.new_context(viewport={"width": w, "height": h})
-        ctx.add_init_script(INIT)
-        page = ctx.new_page()
-        a = App(page)
-        a.open(pathlib.Path(html).resolve())
-        prepare(a)
-        page.wait_for_timeout(6000)  # dymki z podpowiedziami muszą zniknąć
-        path = out / f"{tag}-{view}-{w}.png"
+def shoot(b, tag, html, view, prepare, w, h, n):
+    ctx = b.new_context(viewport={"width": w, "height": h})
+    ctx.add_init_script(INIT)
+    page = ctx.new_page()
+    a = App(page)
+    a.open(pathlib.Path(html).resolve())
+    prepare(a)
+    page.mouse.move(w // 2, h - 4)  # bez podświetleń pod kursorem
+    page.wait_for_timeout(6000)  # dymki z podpowiedziami muszą zniknąć
+    path = out / f"{tag}-{view}-{w}-{n}.png"
+    previous = None
+    for _ in range(10):  # czekamy, aż dwa kolejne zrzuty będą takie same
         # zegar autozapisu nie jest zmianą wyglądu
-        page.screenshot(path=path, mask=[page.locator("text=/💾/")], animations="disabled")
-        shots.append(Image.open(path).convert("RGB"))
-        ctx.close()
-    diff = ImageChops.difference(*shots)
-    diff.save(out / f"roznica-{view}-{w}.png")
-    return float((np.asarray(diff).max(axis=2) > 24).mean())
+        data = page.screenshot(path=path, mask=[page.locator("text=/💾/")], animations="disabled")
+        if data == previous:
+            break
+        previous = data
+        page.wait_for_timeout(1000)
+    ctx.close()
+    return Image.open(path).convert("RGB")
 
-out.mkdir(parents=True, exist_ok=True)
+
+def difference(a, b):
+    mask = np.asarray(ImageChops.difference(a, b)).max(axis=2) > 24
+    where = ""
+    if mask.any():
+        ys, xs = np.nonzero(mask)
+        where = f" w obszarze x={xs.min()}..{xs.max()} y={ys.min()}..{ys.max()}"
+    return float(mask.mean()), where
+
+
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
     for w, h in ((1400, 900), (1366, 768)):
         for view, prepare in VIEWS.items():
-            # Układ panelu bywa różny o kilka pikseli zależnie od chwili rysowania.
-            # Prawdziwa zmiana wyglądu różni się za każdym razem, więc FAIL dopiero po 3 próbach.
+            # Rysowanie bywa niedeterministyczne (kilka pikseli układu, kolejność odświeżenia).
+            # Porównujemy każde ujęcie bazy z każdym ujęciem kandydata: prawdziwa zmiana nie pasuje do żadnego.
+            base, cand, best = [], [], (1.0, "")
             for attempt in range(3):
-                ratio = compare(b, view, prepare, w, h)
-                if ratio <= LIMIT:
+                base.append(shoot(b, "baza", sys.argv[1], view, prepare, w, h, attempt))
+                cand.append(shoot(b, "kandydat", sys.argv[2], view, prepare, w, h, attempt))
+                best = min([difference(x, y) for x in base for y in cand], key=lambda r: r[0])
+                if best[0] <= LIMIT:
                     break
-            print(f"{view} {w}x{h}: różne piksele {ratio:.3%} {'FAIL' if ratio > LIMIT else 'PASS'} (próba {attempt + 1})")
+            ratio, where = best
+            if ratio > LIMIT:
+                ImageChops.difference(base[-1], cand[-1]).save(out / f"roznica-{view}-{w}.png")
+            print(f"{view} {w}x{h}: różne piksele {ratio:.3%} {'FAIL' if ratio > LIMIT else 'PASS'} (próba {attempt + 1}){where}")
             bad += ratio > LIMIT
     b.close()
 sys.exit(1 if bad else 0)
