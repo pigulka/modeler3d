@@ -1,0 +1,82 @@
+"""Bryła kliknięta w bibliotece, ale niepostawiona na scenie, nie może trafić do plików."""
+from helpers import bodies, box, project, read_3mf
+
+# jedna bryła z boku, żeby przyklejony do kursora walec (środek widoku) jej nie przenikał
+SCENA = project(box([-70, 0, 10], [1, 1, 1]))
+
+
+def start_wstawiania(app):
+    app.load(SCENA)
+    app.page.locator('.shape[data-k="cylinder"]').first.click()
+    app.page.wait_for_timeout(800)
+
+
+def klik_na_scenie(app):
+    r = app.page.evaluate("""()=>{const r=[...document.querySelectorAll('canvas')]
+        .map(c=>c.getBoundingClientRect()).sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+        return [r.x, r.y, r.width, r.height]}""")
+    app.page.mouse.move(r[0] + r[2] * 0.7, r[1] + r[3] * 0.6)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.down()
+    app.page.mouse.up()
+    app.page.wait_for_timeout(800)
+
+
+def edycja_w_trakcie_i_esc(app):
+    start_wstawiania(app)
+    app.select(0)
+    app.set_field("p", "x", -60)
+    app.page.wait_for_timeout(1200)  # autozapis ma opóźnienie 600 ms
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(800)
+
+
+def typy(objects):
+    return [o["type"] for o in objects]
+
+
+def test_stl_bez_niepostawionej(app):
+    start_wstawiania(app)
+    assert len(bodies(app.stl())) == 1
+
+
+def test_3mf_bez_niepostawionej(app):
+    start_wstawiania(app)
+    assert len(read_3mf(app.threemf())[1]) == 1
+
+
+def test_json_bez_niepostawionej(app):
+    start_wstawiania(app)
+    assert typy(app.objects()) == ["box"]
+
+
+def test_kopia_zapasowa_bez_niepostawionej(app):
+    start_wstawiania(app)
+    objects = app.page.evaluate("""async()=>{await window.__m3dBackup.snapshot('test', true);
+        const kopie = await window.__m3dBackup.all();
+        return JSON.parse(kopie.find(k=>k.reason==='test').json).objects}""")
+    assert typy(objects) == ["box"]
+
+
+def test_autozapis_po_edycji_i_esc(app):
+    edycja_w_trakcie_i_esc(app)
+    app.page.reload()
+    app.page.wait_for_timeout(2500)
+    assert typy(app.objects()) == ["box"]
+
+
+def test_ponow_nie_przywraca_niepostawionej(app):
+    edycja_w_trakcie_i_esc(app)
+    app.click("#bUndo", 900)
+    app.click("#bRedo", 900)
+    objects = app.objects()
+    assert objects[0]["p"][0] == -60, "ponów powinno przywrócić przesunięcie"
+    assert typy(objects) == ["box"]
+
+
+def test_postawiona_trafia_do_plikow(app):
+    start_wstawiania(app)
+    klik_na_scenie(app)
+    assert typy(app.objects()) == ["box", "cylinder"]
+    assert len(bodies(app.stl())) == 2
+    assert len(read_3mf(app.threemf())[1]) == 2
