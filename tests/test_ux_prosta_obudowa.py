@@ -166,7 +166,6 @@ def test_starsza_obudowa_bez_uszu(prosta):
     prosta.page.check("#sEars")
     utworz(prosta)
     assert ui(prosta)["eEars"] is True
-    prosta.page.click("#encCancel")
     prosta.click("#bEnc")
     assert not prosta.page.is_checked("#sEars")
 
@@ -179,3 +178,30 @@ def test_grubosc_i_bez_pokrywy(prosta):
     assert u["eT"] == "2" and u["eLid"] is False
     assert set(czesci(prosta)) == {"body"}
     assert_solid(prosta.stl())
+
+
+def test_pudelko_widac_od_razu(prosta):
+    prosta.page.wait_for_timeout(2500)
+    assert set(czesci(prosta)) == {"body", "lid"}
+
+
+def test_plytka_widac_przed_gotowe(prosta):
+    prosta.page.wait_for_timeout(1500)
+    prosta.page.select_option("#sBoard", "esp32dk")
+    prosta.page.wait_for_timeout(3000)
+    assert ui(prosta)["eBoard"] == "esp32dk"
+    assert len(czesci(prosta)) == 2
+
+
+def test_anuluj_usuwa_szkic(prosta):
+    prosta.page.wait_for_timeout(2000)
+    prosta.page.click("#encCancel")
+    prosta.page.wait_for_timeout(800)
+    assert prosta.objects() == []
+
+
+def test_gotowe_zamyka_i_zostawia(prosta):
+    prosta.page.wait_for_timeout(1500)
+    utworz(prosta)
+    assert not prosta.page.is_visible("#encBox")
+    assert set(czesci(prosta)) == {"body", "lid"}

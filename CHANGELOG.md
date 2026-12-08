@@ -1,3 +1,9 @@
+# FIX06.37 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.36 beta.
+
+- Naprawione: w prostym widoku pudełko (i wybraną płytkę) widać od razu, bez klikania „Utwórz”. „Gotowe” kończy, „Anuluj” usuwa.
+
 # FIX06.36 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.35 beta.

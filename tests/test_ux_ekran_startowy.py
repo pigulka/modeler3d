@@ -45,7 +45,6 @@ def test_nie_przy_modelu_wraca_po_wyczyszczeniu(start):
     p.click("[data-start=box]")
     p.click("#encOk")
     p.wait_for_timeout(2500)
-    p.click("#encCancel")
     p.wait_for_timeout(600)
     assert not p.is_visible("#m3dStart")
     p.mouse.click(600, 650)
