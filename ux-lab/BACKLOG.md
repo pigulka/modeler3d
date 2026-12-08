@@ -2,6 +2,15 @@
 
 Propozycje z sesji. Żadna zmiana interfejsu bez zgody właściciela.
 
+## Kolejka zadań (od właściciela, 08.12.2026)
+Nie zaczynać przed zakończeniem weryfikacji FIX06.30 beta i konfiguracją zabezpieczeń. Nowe funkcje tylko za zgodą.
+
+| # | Zadanie | Rodzaj | Stan |
+|---|---------|--------|------|
+| 1 | Nieprawidłowe położenie otworu USB (ESP32 DevKit przy „Złącza z przodu”) | błąd | czeka |
+| 2 | Brak mocowania płytki ESP32 | brak funkcji – najpierw propozycja | czeka |
+| 3 | Niezatwierdzony podgląd tekstu trafia do zapisu projektu | błąd | czeka |
+
 ## Sesja 2026-12-08: pudełko na ESP32 DevKit
 34 operacje, 3 min, wynik częściowy. Raport: `sesje/2026-12-08-esp32.md`.
 STL: 2 części, szczelne, bez samoprzecięć.

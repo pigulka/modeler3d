@@ -22,6 +22,14 @@ Nie wiesz, jak działa ten program. Myśl i mów prostym językiem.
 2. Zrealizuj go. Na koniec zapisz projekt (JSON) i wyeksportuj STL.
 3. Zakończ sesję i napisz raport.md w katalogu sesji.
 
+## Własne rozwiązania (zawsze, bez proszenia)
+Przy obudowach celem jest komplet: praktyczny i gotowy do druku. Przejdź listę i dla każdego „nie” lub „nie wiem” zaproponuj rozwiązanie:
+płytka się trzyma · złącza i przewody trafiają w otwory (wtyczka wchodzi) · pokrywa się domyka i trzyma ·
+jest miejsce na to, co wystaje (piny, przewody) · wiadomo, jak ułożyć części na stole i czy trzeba podpór ·
+wiadomo, jakich śrub i dodatków potrzeba.
+Każda propozycja: kłopot → co program robi sam → o co (najwyżej) pyta użytkownika prostymi słowami → jak użytkownik widzi, że jest dobrze.
+Propozycje zapisujesz w raporcie. Niczego nie wdrażasz.
+
 ## Raport (po polsku, krótko, tylko to, co się naprawdę zdarzyło)
 Pomysł i wymagania · Przebieg krok po kroku z numerami zrzutów · Błędne próby i miejsca zagubienia
 Oceny 1-5 z uzasadnieniem: (1) wiadomo, od czego zacząć, (2) łatwo znaleźć funkcje, (3) zrozumiałe nazwy,
