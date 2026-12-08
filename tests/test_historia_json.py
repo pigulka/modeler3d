@@ -1,0 +1,42 @@
+import json
+import pytest
+from helpers import FIX, assert_solid, box, project
+
+
+def shape(objs):
+    return [(o["type"], [round(v, 3) for v in o["p"]], [round(v, 3) for v in o["s"]]) for o in objs]
+
+
+def test_cofnij_i_ponow(app):
+    app.load(project(box([0, 0, 10], [40, 30, 20])))
+    app.select(0)
+    states = [shape(app.objects())]
+    app.set_field("s", "x", 60)
+    states.append(shape(app.objects()))
+    app.click("#bDup")
+    states.append(shape(app.objects()))
+    app.click("#bDel")
+    states.append(shape(app.objects()))
+    for expected in reversed(states[:-1]):
+        app.click("#bUndo", 700)
+        assert shape(app.objects()) == expected
+    for expected in states[1:]:
+        app.click("#bRedo", 700)
+        assert shape(app.objects()) == expected
+
+
+def test_zapis_odczyt_bez_zmian(app):
+    app.load(project(box([-30, 0, 10], [20, 20, 20]), box([30, 0, 15], [24, 24, 30], type="cylinder")))
+    first = app.save()
+    app.load(project())
+    app.load(first)
+    assert app.save()["objects"] == first["objects"]
+
+
+@pytest.mark.parametrize("path", sorted((FIX / "legacy").glob("*.json")), ids=lambda p: p.stem)
+def test_starsze_projekty(app, path):
+    old = json.loads(path.read_text(encoding="utf-8"))
+    app.load(str(path))
+    new = app.save()
+    assert shape(new["objects"]) == shape(old["objects"])
+    assert_solid(app.stl())

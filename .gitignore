@@ -1,0 +1,6 @@
+reports/screens/
+reports/ui-diff/
+__pycache__/
+.pytest_cache/
+reports/geometry.jsonl
+reports/junit.xml
