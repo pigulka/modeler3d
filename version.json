@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.27",
-  "date": "2026-12-07",
-  "notes": "Naprawa słupków pokrywy (M2/M2,5 i śruby od dołu), zatrzask w kreatorze",
+  "version": "FIX06.28",
+  "date": "2026-12-08",
+  "notes": "Naprawa zaokrąglania krawędzi wklęsłych na bryłach wypukłych",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_27.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_28.zip"
 }
