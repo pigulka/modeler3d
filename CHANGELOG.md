@@ -1,3 +1,18 @@
+# FIX06.33 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.32 beta.
+
+- Naprawione: „Obrót płytki” pokazuje stronę, po której złącza naprawdę będą (ESP32, Pico, Uno pokazywały złą).
+- Naprawione: gdy gniazdo USB jest głęboko za ścianką, kreator robi większy prostokątny otwór na wtyczkę.
+- Naprawione: ESP32-S3 – obudowa jest szersza, żeby słupki pod śruby nie zasłaniały gniazd USB-C; dwa ograniczniki płytki ustępują wtyczkom.
+- Nowe: kreator sam dodaje kratkę na powietrze na wolnej ściance (płytki bez kratki nad procesorem). Ręcznie dodana kratka też trafia na wolną ściankę.
+- Naprawione: otwór przeniesiony z pokrywy na ściankę nie ląduje już poniżej dna.
+- Naprawione: płytki ESP32-S3 nie da się już przesunąć w stronę gniazd (ogranicznik między nimi).
+- Nowe: w kreatorze wybiera się ekran na pokrywie (w tym OLED 0,96"). Program dodaje okno i słupki i dobiera wymiary. Wymiary modułu są przykładowe i można je poprawić.
+- Nowe: kontrola ostrzega, gdy ekran zderzy się z płytką.
+- Naprawione: dodawanie brył z biblioteki wywracało się, gdy program startował z pustym projektem (błąd także w FIX06.29).
+- Zmiana: program startuje z pustą sceną (bez dwóch przykładowych brył).
+
 # FIX06.32 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.31 beta.

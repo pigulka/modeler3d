@@ -27,7 +27,10 @@ def test_czujnik_z_bazy_plytki_nic_nie_trzyma(app):
 def test_nowa_obudowa_plytka_trzymana(app):
     zbuduj(app, "esp32v1")
     utworz(app)
-    t = kontrola(app)
+    # od FIX06.33 nowa obudowa nie ma ostrzeżeń, więc eksport nie otwiera okna – otwieramy kontrolę z menu
+    app.page.evaluate("document.getElementById('bPreCheck').click()")
+    app.page.wait_for_timeout(2000)
+    t = app.page.inner_text("#pcOv")
     assert "Płytka podparta i dociśnięta pokrywą" in t
     assert "Płytki nic nie trzyma" not in t
 
