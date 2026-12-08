@@ -82,7 +82,7 @@ def test_otwory_i_wentylacja_nie_nachodza(prosta):
     for sel in ("[data-h=usbc]", "[data-h=sw]", "[data-h=sw]", "[data-h=led]", "[data-h=cable]", "[data-h=round]",
                 "[data-v=side]", "[data-v=top]"):
         p.click("#encSimple " + sel)
-    assert p.locator("#sList .srow").count() == 8
+    assert p.locator("#encSimple .srow").count() == 8
     utworz(prosta)
     cuts = ui(prosta)["cuts"]
     assert len(cuts) == 8 and not kolizje(cuts)
@@ -211,3 +211,38 @@ def test_gotowe_zamyka_i_zostawia(prosta):
     utworz(prosta)
     assert not prosta.page.is_visible("#encBox")
     assert set(czesci(prosta)) == {"body", "lid"}
+
+
+def test_rozmiar_otworu(prosta):
+    p = prosta.page
+    p.click("#encSimple [data-h=round]")
+    p.fill("#sList input[data-s=w]", "24")
+    p.press("#sList input[data-s=w]", "Tab")
+    p.wait_for_timeout(600)
+    utworz(prosta)
+    c = ui(prosta)["cuts"][0]
+    assert c["w"] == 24 and c["h"] == 24
+
+
+def test_widac_cale_pudelko_i_pokrywe(prosta):
+    p = prosta.page
+    p.set_viewport_size({"width": 1366, "height": 768})
+    pole(prosta, "#sW", 120)
+    pole(prosta, "#sD", 80)
+    p.wait_for_timeout(3000)
+    left = p.eval_on_selector("#encModal", "e=>e.getBoundingClientRect().left")
+    rogi = p.evaluate("window.__m3dScreenCorners()")
+    assert rogi and all(0 <= x <= left and 40 <= y <= 740 for x, y in rogi), rogi
+
+
+def test_stl_nazwa_jak_projekt(prosta):
+    p = prosta.page
+    p.wait_for_timeout(2000)
+    utworz(prosta)
+    prosta.click("#projName", 500)
+    p.fill("#dlgIn", "pudelko-na-baterie")
+    p.click("#dlgOk")
+    p.click("#bStl")
+    with p.expect_download(timeout=30000) as d:
+        p.click("#dlgOk")
+    assert d.value.suggested_filename == "pudelko-na-baterie.stl"

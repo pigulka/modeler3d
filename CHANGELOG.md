@@ -1,3 +1,11 @@
+# FIX06.39 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.38 beta.
+
+- Plik STL/3MF nazywa się tak jak projekt.
+- Dodany otwór pojawia się przy przyciskach otworów i ma pola na rozmiar.
+- Widok sam pokazuje całe pudełko i pokrywę w wolnej części ekranu.
+
 # FIX06.38 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.37 beta.

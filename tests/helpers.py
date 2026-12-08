@@ -72,6 +72,8 @@ class App:
                 if anyway.is_visible():  # np. model większy niż pole druku; siatkę i tak sprawdza test
                     anyway.click()
                 elif self.page.is_visible("#dlgOk"):
+                    if self.page.is_visible("#dlgMore"):  # proste okno zapisu: listy są pod „Więcej opcji”
+                        self.page.click("#dlgMore")
                     sels = self.page.locator("#dlg select")
                     for i in range(sels.count()):
                         values = sels.nth(i).evaluate("s=>[...s.options].map(o=>o.value)")
