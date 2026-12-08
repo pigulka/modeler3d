@@ -1,3 +1,9 @@
+# FIX06.34 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.33 beta.
+
+- Naprawione: wyszukiwarka narzędzi rozumie zwykłe słowa, np. „uchwyt”, „wieszak”, „powiesić” (Mocowania) albo „przycisk”, „usb”, „płytka”, „czujnik” (Obudowa).
+
 # FIX06.33 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.32 beta.
