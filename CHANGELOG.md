@@ -1,3 +1,12 @@
+# FIX06.32 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.31 beta.
+
+- Nowe: płytka bez otworów montażowych (ESP32) dostaje podpórki, narożniki i docisk w pokrywie. W kreatorze pole „Przytrzymaj płytkę”. Istniejące projekty się nie zmieniają.
+- Nowe: kontrola przed eksportem osobno ocenia siatkę do druku i dopasowanie elektroniki: trzymanie płytki, wysokość pod pokrywą, otwory na złącza i zasięg wtyczki USB, nachodzące otwory. Czego nie sprawdza, pisze wprost.
+- Nowe: kreator mówi, gdy nie dodał kratki nad procesorem.
+- Naprawione: pasek podpowiedzi nie zasłania przycisków okien (np. kratki).
+
 # FIX06.31 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.30 beta.
