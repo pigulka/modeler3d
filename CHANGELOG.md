@@ -1,3 +1,9 @@
+# FIX06.36 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.35 beta.
+
+- Nowe: na pustej scenie ekran „Co chcesz dzisiaj stworzyć?” (Obudowa, Panel, Własny model, otwórz projekt).
+
 # FIX06.35 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.34 beta.
