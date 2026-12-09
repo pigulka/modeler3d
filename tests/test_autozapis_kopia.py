@@ -35,3 +35,27 @@ def test_nowy_projekt_nie_wraca_ze_starej_kopii(app):
     app.page.reload()
     app.page.wait_for_timeout(2500)
     assert app.objects() == []
+
+
+def test_usuniete_obiekty_nie_wracaja_z_kopii(app):
+    app.load(SCENA)
+    app.page.wait_for_timeout(1500)
+    app.page.keyboard.press("Control+a")
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(1500)
+    assert app.objects() == []
+    app.page.evaluate("localStorage.clear()")
+    app.page.reload()
+    app.page.wait_for_timeout(2500)
+    assert app.objects() == []
+
+
+def test_wczytany_inny_projekt_zastepuje_kopie(app):
+    app.load(SCENA)
+    app.page.wait_for_timeout(1500)
+    app.load(project(box([0, 0, 5], [10, 10, 10])))
+    app.page.wait_for_timeout(1500)
+    app.page.evaluate("localStorage.clear()")
+    app.page.reload()
+    app.page.wait_for_timeout(2500)
+    assert len(app.objects()) == 1
