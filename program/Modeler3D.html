@@ -12797,7 +12797,7 @@ three/build/three.module.js:
 /* FIX05.75 — informacja o nowej wersji. Przy starcie pobiera mały plik version.json ze strony programu.
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
-  var CUR = 'FIX06.32', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  var CUR = 'FIX06.41', URL = 'https://pigulka.github.io/modeler3d/version.json';
   function num(v){ var m = /(\d+)\.(\d+)/.exec(String(v||'')); return m ? [+m[1], +m[2]] : null; }
   function newer(a, b){ a = num(a); b = num(b); if (!a || !b) return false; return a[0] !== b[0] ? a[0] > b[0] : a[1] > b[1]; }
   var ls = {}; try{ ls = window.localStorage || {}; }catch(e){}

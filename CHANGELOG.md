@@ -1,11 +1,21 @@
-# FIX06.41 beta (wersja testowa, nieopublikowana)
+# FIX06.41 – wydanie stabilne (zbiorczo od FIX06.29)
+
+Od publicznej FIX06.29. Szczegóły każdej wersji pod spodem.
+
+- Autozapis nie gubi już projektu: druga kopia w IndexedDB wraca, gdy przeglądarka odda pusty localStorage. Usunięte obiekty, „Nowy projekt" i wczytany inny projekt nie wracają ze starej kopii.
+- Nowe: ekran startowy „Co chcesz dzisiaj stworzyć?", prosty widok obudowy (wymiary, zaokrąglenia, otwory, wentylacja, mocowania, uszy na śruby, ozdoby), proste okno zapisu STL/3MF z rozkładem do druku, plik nazywa się tak jak projekt.
+- Kreator obudowy: ekran na pokrywie, kratka na wolnej ściance, podpórki i docisk dla płytek bez otworów, lepsza kontrola przed eksportem, poprawne położenie płytki i gniazd USB.
+- Naprawy: bryła niepostawiona nie trafia do STL/zapisu/historii, wyszukiwarka narzędzi rozumie zwykłe słowa, widok nie skacze po wstawieniu kształtu.
+- Program startuje z pustą sceną. Starsze projekty JSON wczytują się jak dotąd.
+
+# FIX06.41
 
 Na bazie FIX06.39 beta.
 
 - Autozapis ma drugą kopię w IndexedDB: gdy przeglądarka po odświeżeniu odda pusty localStorage, projekt wraca z kopii. „Nowy projekt" nie wraca ze starej kopii.
 - Po wstawieniu kształtu z biblioteki widok nie skacze (Auto-widok nie przestawia kamery w trakcie wstawiania).
 
-# FIX06.39 beta (wersja testowa, nieopublikowana)
+# FIX06.39
 
 Na bazie FIX06.38 beta.
 
@@ -13,7 +23,7 @@ Na bazie FIX06.38 beta.
 - Dodany otwór pojawia się przy przyciskach otworów i ma pola na rozmiar.
 - Widok sam pokazuje całe pudełko i pokrywę w wolnej części ekranu.
 
-# FIX06.38 beta (wersja testowa, nieopublikowana)
+# FIX06.38
 
 Na bazie FIX06.37 beta.
 
@@ -21,19 +31,19 @@ Na bazie FIX06.37 beta.
 - Zamknięta obudowa przy zapisie jest rozkładana do druku (pokrywa obok).
 - Mniej niezrozumiałych dymków przy obudowie.
 
-# FIX06.37 beta (wersja testowa, nieopublikowana)
+# FIX06.37
 
 Na bazie FIX06.36 beta.
 
 - Naprawione: w prostym widoku pudełko (i wybraną płytkę) widać od razu, bez klikania „Utwórz”. „Gotowe” kończy, „Anuluj” usuwa.
 
-# FIX06.36 beta (wersja testowa, nieopublikowana)
+# FIX06.36
 
 Na bazie FIX06.35 beta.
 
 - Nowe: na pustej scenie ekran „Co chcesz dzisiaj stworzyć?” (Obudowa, Panel, Własny model, otwórz projekt).
 
-# FIX06.35 beta (wersja testowa, nieopublikowana)
+# FIX06.35
 
 Na bazie FIX06.34 beta.
 
@@ -41,13 +51,13 @@ Na bazie FIX06.34 beta.
 - Nowe: uszy na śruby, przyrośnięte do korpusu.
 - Dotychczasowy panel bez zmian pod „Wszystkie ustawienia” (wybór zapamiętany).
 
-# FIX06.34 beta (wersja testowa, nieopublikowana)
+# FIX06.34
 
 Na bazie FIX06.33 beta.
 
 - Naprawione: wyszukiwarka narzędzi rozumie zwykłe słowa, np. „uchwyt”, „wieszak”, „powiesić” (Mocowania) albo „przycisk”, „usb”, „płytka”, „czujnik” (Obudowa).
 
-# FIX06.33 beta (wersja testowa, nieopublikowana)
+# FIX06.33
 
 Na bazie FIX06.32 beta.
 
@@ -62,7 +72,7 @@ Na bazie FIX06.32 beta.
 - Naprawione: dodawanie brył z biblioteki wywracało się, gdy program startował z pustym projektem (błąd także w FIX06.29).
 - Zmiana: program startuje z pustą sceną (bez dwóch przykładowych brył).
 
-# FIX06.32 beta (wersja testowa, nieopublikowana)
+# FIX06.32
 
 Na bazie FIX06.31 beta.
 
@@ -71,7 +81,7 @@ Na bazie FIX06.31 beta.
 - Nowe: kreator mówi, gdy nie dodał kratki nad procesorem.
 - Naprawione: pasek podpowiedzi nie zasłania przycisków okien (np. kratki).
 
-# FIX06.31 beta (wersja testowa, nieopublikowana)
+# FIX06.31
 
 Na bazie FIX06.30 beta.
 
@@ -81,7 +91,7 @@ Na bazie FIX06.30 beta.
 - Naprawione: napis lub ozdobnik w podglądzie, jeszcze niezatwierdzony, nie trafia do zapisu projektu, STL, 3MF, kontroli druku ani historii cofnij/ponów. Przy zapisie program mówi, że go pominął.
 - Naprawione: pasek podpowiedzi nie zasłania już przycisków „Zatwierdź i połącz” i „Wskaż powierzchnię” – na czas okienek tekstu znika.
 
-# FIX06.30 beta (wersja testowa, nieopublikowana)
+# FIX06.30
 
 Na bazie FIX06.29.
 
