@@ -12,7 +12,7 @@ Od publicznej FIX06.29. Szczegóły każdej wersji pod spodem.
 
 Na bazie FIX06.39 beta.
 
-- Autozapis ma drugą kopię w IndexedDB: gdy przeglądarka po odświeżeniu odda pusty localStorage, projekt wraca z kopii. „Nowy projekt" nie wraca ze starej kopii.
+- Autozapis ma drugą kopię w IndexedDB: gdy przeglądarka po odświeżeniu odda pusty localStorage, projekt wraca z kopii. „Nowy projekt" nie wraca ze starej kopii. Zapisy kopii są numerowane, więc spóźniony starszy zapis nie nadpisze nowszego przy zamykaniu strony.
 - Po wstawieniu kształtu z biblioteki widok nie skacze (Auto-widok nie przestawia kamery w trakcie wstawiania).
 
 # FIX06.39
