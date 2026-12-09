@@ -1,3 +1,9 @@
+# Następne wydanie (jeszcze bez numeru, nieopublikowane)
+
+Na bazie FIX06.41.
+
+- Przy logo „Modeler 3D” mały szary numer wersji (10 px), pobierany z CUR, widoczny cały czas.
+
 # FIX06.41 – wydanie stabilne (zbiorczo od FIX06.29)
 
 Od publicznej FIX06.29. Szczegóły każdej wersji pod spodem.

@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 #top .brand{font-weight:700;font-size:15px;margin-right:10px;display:flex;align-items:center;gap:8px}
 #top .brand .m3logo{flex:none;filter:drop-shadow(0 0 4px rgba(26,127,212,.45))}#top .brand .m3word{font-weight:800;letter-spacing:-.2px}#top .brand .m3d3{font-weight:800;color:#13a150}html.dark #top .brand .m3d3{color:#39ff88!important;text-shadow:0 0 8px rgba(57,255,136,.55)}
+#top .brand .m3ver{font-size:10px;font-weight:400;letter-spacing:0;color:#8a919b;margin-left:-3px;align-self:flex-end;padding-bottom:2px;white-space:nowrap;user-select:none}#top .brand .m3ver:empty{display:none}html.dark #top .brand .m3ver{color:#7d8591}
 #top .brand i{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#1a7fd4,#7fc4f5);display:inline-block}
 .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -369,7 +370,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
 </head>
 <body>
 <div id="top">
-  <div class="brand" title="Modeler 3D © 2026 Piotr (amletka1@gmail.com) – darmowy program, licencja CC BY-NC-SA 4.0 (plik LICENSE), bez użytku komercyjnego. Licencje bibliotek: LICENCJE_BIBLIOTEK.txt. Skróty i informacje: F1"><svg class="m3logo" viewBox="0 0 110 110" width="22" height="22" aria-hidden="true"><defs><linearGradient id="m3lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa3df"/><stop offset=".55" stop-color="#1a7fd4"/><stop offset="1" stop-color="#135ea0"/></linearGradient></defs><rect width="110" height="110" rx="24" fill="url(#m3lg)"/><path d="M55,24 L82,39.5 L55,55 L28,39.5 Z" fill="#fff" fill-opacity=".28"/><path d="M55,24 L82,39.5 L82,70.5 L55,86 L28,70.5 L28,39.5 Z M28,39.5 L55,55 L82,39.5 M55,55 L55,86" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="m3word">Modeler <b class="m3d3">3D</b></span></div>
+  <div class="brand" title="Modeler 3D © 2026 Piotr (amletka1@gmail.com) – darmowy program, licencja CC BY-NC-SA 4.0 (plik LICENSE), bez użytku komercyjnego. Licencje bibliotek: LICENCJE_BIBLIOTEK.txt. Skróty i informacje: F1"><svg class="m3logo" viewBox="0 0 110 110" width="22" height="22" aria-hidden="true"><defs><linearGradient id="m3lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa3df"/><stop offset=".55" stop-color="#1a7fd4"/><stop offset="1" stop-color="#135ea0"/></linearGradient></defs><rect width="110" height="110" rx="24" fill="url(#m3lg)"/><path d="M55,24 L82,39.5 L55,55 L28,39.5 Z" fill="#fff" fill-opacity=".28"/><path d="M55,24 L82,39.5 L82,70.5 L55,86 L28,70.5 L28,39.5 Z M28,39.5 L55,55 L82,39.5 M55,55 L55,86" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="m3word">Modeler <b class="m3d3">3D</b></span><span class="m3ver" id="m3Ver" aria-label="Wersja programu"></span></div>
   <button class="btn" id="bUndo" title="Cofnij (Ctrl+Z)">↶</button>
   <button class="btn" id="bRedo" title="Ponów (Ctrl+Y)">↷</button>
   <div class="sep"></div>
@@ -12800,6 +12801,7 @@ three/build/three.module.js:
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
   var CUR = 'FIX06.41', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  try{ var mv = document.getElementById('m3Ver'); if (mv) mv.textContent = CUR; }catch(e){}   /* numer wersji przy logo: z CUR, nie na sztywno */
   function num(v){ var m = /(\d+)\.(\d+)/.exec(String(v||'')); return m ? [+m[1], +m[2]] : null; }
   function newer(a, b){ a = num(a); b = num(b); if (!a || !b) return false; return a[0] !== b[0] ? a[0] > b[0] : a[1] > b[1]; }
   var ls = {}; try{ ls = window.localStorage || {}; }catch(e){}
