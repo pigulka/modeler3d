@@ -8,9 +8,42 @@ on:
 permissions:
   contents: read
 jobs:
+  podzial:
+    # Pilnuje, żeby żaden plik testów nie wypadł z podziału na grupy poniżej.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Każdy plik testów jest w jakiejś grupie
+        run: |
+          python3 - <<'PY'
+          import glob, os, sys
+          yml = open(".github/workflows/testy.yml", encoding="utf-8").read()
+          brak = [f for f in sorted(glob.glob("tests/test_*.py")) if f not in yml]
+          print("Brak w podziale:", brak)
+          sys.exit(1 if brak else 0)
+          PY
   testy:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grupa: A
+            pliki: "tests/test_ux_mocowanie_plytki.py tests/test_ux_kontrola_elektroniki.py tests/test_ux_ostrzezenia.py tests/test_ux_referencja_czujnik.py"
+          - grupa: B
+            pliki: "tests/test_ux_prosta_obudowa.py tests/test_ux_ekran_startowy.py tests/test_ux_widok_po_wstawieniu.py tests/test_ux_zapis_do_druku.py"
+          - grupa: C
+            pliki: "tests/test_ux_zlacza_usb_kratka.py tests/test_interfejs.py tests/test_geometria.py tests/test_offline_wersja.py tests/test_autozapis_kopia.py"
+          - grupa: D
+            pliki: "tests/test_bryly.py tests/test_kreatory.py tests/test_boolean.py"
+          - grupa: E
+            pliki: "tests/test_ux_ekran_i_start.py tests/test_narzedzia.py tests/test_eksport_druk.py tests/test_regresja_podglad_plytki.py"
+          - grupa: F
+            pliki: "tests/test_regresja_podglad_tekstu.py tests/test_regresja_wstawianie.py tests/test_historia_json.py tests/test_slupki.py tests/test_ux_wyszukiwarka.py"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,9 +55,28 @@ jobs:
       - run: pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: sudo apt-get install -y libopengl0
-      - run: python -m pytest
+      - name: Testy grupy ${{ matrix.grupa }}
+        run: python -m pytest ${{ matrix.pliki }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raport-testy-${{ matrix.grupa }}
+          path: reports/
+  wyglad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y libopengl0
       - name: Bramka wyglądu (kandydat kontra stabilny program z main)
-        if: ${{ !cancelled() }}
         run: |
           mkdir -p "$RUNNER_TEMP/baza"
           git archive origin/main program | tar -x -C "$RUNNER_TEMP/baza"
@@ -32,5 +84,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raport
+          name: raport-wyglad
           path: reports/
