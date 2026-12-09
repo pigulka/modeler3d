@@ -35,7 +35,7 @@ jobs:
           - grupa: A
             pliki: "tests/test_ux_mocowanie_plytki.py tests/test_ux_kontrola_elektroniki.py tests/test_ux_ostrzezenia.py tests/test_ux_referencja_czujnik.py"
           - grupa: B
-            pliki: "tests/test_ux_prosta_obudowa.py tests/test_ux_ekran_startowy.py tests/test_ux_widok_po_wstawieniu.py tests/test_ux_zapis_do_druku.py"
+            pliki: "tests/test_ux_prosta_obudowa.py tests/test_ux_ekran_startowy.py tests/test_ux_widok_po_wstawieniu.py tests/test_ux_zapis_do_druku.py tests/test_ux_wersja_przy_logo.py"
           - grupa: C
             pliki: "tests/test_ux_zlacza_usb_kratka.py tests/test_interfejs.py tests/test_geometria.py tests/test_offline_wersja.py tests/test_autozapis_kopia.py"
           - grupa: D

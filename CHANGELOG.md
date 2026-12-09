@@ -1,6 +1,6 @@
-# Następne wydanie (jeszcze bez numeru, nieopublikowane)
+# FIX06.42 beta (wersja testowa, nieopublikowana)
 
-Na bazie FIX06.41.
+Na bazie FIX06.41. Numer 06.42 odróżnia ten kod od opublikowanej FIX06.41 (test spójności ZIP).
 
 - Przy logo „Modeler 3D” mały szary numer wersji (10 px), pobierany z CUR, widoczny cały czas.
 
