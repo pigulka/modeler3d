@@ -7611,14 +7611,16 @@ ${['#dcStatus','#p44status','#fpStatus'].map(s=>s+'.wzst[style*="b42318"],'+s+'.
   window.__idbSave = async txt=>{ try{ await tx('readwrite', s=>s.put(txt, KEY)); return true; }catch(e){ console.warn('autozapis IDB', e); return false; } };
   window.__idbDel = ()=>{ if (!window.__idbUsed) return; window.__idbUsed = false; tx('readwrite', s=>s.delete(KEY)).catch(()=>{}); };
   /* FIX06.41: kopia lustrzana - przeglądarka potrafi oddać pusty localStorage po odświeżeniu (odtworzone w teście), IndexedDB trzyma projekt */
-  window.__idbMirror = txt=>{ try{ window.__idbSave(txt); }catch{} };
+  window.__idbSeq = 0;
+  /* zapisy kopii są numerowane: spóźniony, starszy zapis nie nadpisze nowszego (flush przy zamykaniu) */
+  window.__idbMirror = txt=>{ const n = ++window.__idbSeq; try{ tx('readwrite', s=>{ if (n === window.__idbSeq) return s.put(txt, KEY); }).catch(e=>console.warn('autozapis IDB', e)); }catch{} };
   window.__idbLoad = async ()=>{ try{ return await tx('readonly', s=>s.get(KEY)); }catch(e){ return null; } };
   window.__idbRestore = async ()=>{
     try{
       if (localStorage.getItem('modeler3d.project.v1')) return;
       const txt = await window.__idbLoad(); if (!txt || typeof txt !== 'string') return;
       if (mi > 0 || Nt.length > 2) return;   // użytkownik zdążył już coś zrobić
-      $w(txt); window.__idbUsed = true; et('Przywrócono projekt z autozapisu (duży projekt – zapis w IndexedDB).');
+      $w(txt); window.__idbUsed = true; et('Przywrócono projekt z kopii autozapisu.');
     }catch(e){ console.warn('przywracanie IDB', e); }
   };
   setTimeout(()=>{ try{ window.__idbRestore(); }catch(e){} }, 400);
@@ -7636,7 +7638,7 @@ ${['#dcStatus','#p44status','#fpStatus'].map(s=>s+'.wzst[style*="b42318"],'+s+'.
   const flush = ()=>{
     if (xM == null && !busy) return;
     clearTimeout(xM); xM = null; const txt = sp();
-    try{ localStorage.setItem(_w, txt); try{ db && db.transaction('kv', 'readwrite').objectStore('kv').put(txt, 'project'); }catch{} return; }catch{}
+    try{ localStorage.setItem(_w, txt); window.__idbSeq = (window.__idbSeq||0) + 1; try{ if (db) db.transaction('kv', 'readwrite').objectStore('kv').put(txt, 'project'); else window.__idbMirror && window.__idbMirror(txt); }catch{} return; }catch{}
     if (!db){ window.__idbSave(txt); return; }
     try{ const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(txt, 'project'); t.commit && t.commit();
       window.__idbUsed = true; localStorage.removeItem(_w); }catch(e){ console.warn('FIX05.89 autozapis', e); }
