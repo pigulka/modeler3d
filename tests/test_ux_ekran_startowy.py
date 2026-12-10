@@ -17,16 +17,37 @@ def test_obudowa(start):
     assert p.is_visible("#sW") and not p.is_visible("#m3dStart")
 
 
-def test_panel(start):
+def test_panel_czolowy_otwiera_kreator_plyty(start):
+    """FIX06.43: karta „Panel czołowy” otwiera kreator płaskiego panelu (prostokąt), nie skrzynkę."""
     p = start.page
     p.click("[data-start=panel]")
+    p.wait_for_selector("#fpCreate", state="visible")
+    assert not p.is_visible("#m3dStart") and not p.is_visible("#encBox")
+    p.click("#fpCreate")
+    p.wait_for_timeout(2500)
+    assert len(start.objects()) >= 1
+    assert_solid(start.stl())
+
+
+def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
+    """Dawny przebieg karty „Panel” (skrzynka z płytą z przodu) – teraz przez Obudowa → ustawienia → Panel czołowy."""
+    p = start.page
+    p.click("[data-start=box]")
+    p.click("#encMode")   # „Wszystkie ustawienia”
+    p.select_option("#eMode", "panel")
     assert p.input_value("#eMode") == "panel"
-    p.click("#encSimple [data-h=sw]")
     p.click("#encOk")
     p.wait_for_timeout(2500)
     assert start.objects()[0]["enc"]["ui"]["eMode"] == "panel"
     p.evaluate("localStorage.setItem('m3d_enc_full','1')")
     assert_solid(start.stl())
+
+
+def test_kolejnosc_kart_nowy_na_gorze(start):
+    kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
+    assert kart == ["own", "box", "panel", "open"]
+    assert start.page.inner_text("[data-start=own] b") == "Nowy"
+    assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
 
 def test_wlasny_model(start):

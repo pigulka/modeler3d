@@ -1,3 +1,9 @@
+# FIX06.43 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.42.
+
+- Ekran startowy: „Własny model” zmienił nazwę na „Nowy” i stoi na górze. Karta „Panel” nazywa się „Panel czołowy” i otwiera kreator płaskiego panelu (prostokąt z otworami, napisami, ramką), czyli ozdobny element albo front obudowy. Skrzynka z panelem czołowym jest nadal dostępna: Obudowa → Wszystkie ustawienia → Zamknięcie.
+
 # FIX06.42 – wydanie stabilne
 
 Na bazie FIX06.41.
