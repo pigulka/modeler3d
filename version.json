@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.41",
-  "date": "2026-12-09",
-  "notes": "Autozapis nie gubi projektu po odświeżeniu; ekran startowy i prosty widok obudowy",
+  "version": "FIX06.42",
+  "date": "2026-12-10",
+  "notes": "Rura: pola Średnica i Otwór; numer wersji przy logo",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_41.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_42.zip"
 }

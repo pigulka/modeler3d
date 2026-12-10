@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 #top .brand{font-weight:700;font-size:15px;margin-right:10px;display:flex;align-items:center;gap:8px}
 #top .brand .m3logo{flex:none;filter:drop-shadow(0 0 4px rgba(26,127,212,.45))}#top .brand .m3word{font-weight:800;letter-spacing:-.2px}#top .brand .m3d3{font-weight:800;color:#13a150}html.dark #top .brand .m3d3{color:#39ff88!important;text-shadow:0 0 8px rgba(57,255,136,.55)}
-#top .brand .m3ver{font-size:10px;font-weight:400;letter-spacing:0;color:#8a919b;margin-left:-3px;align-self:flex-end;padding-bottom:2px;white-space:nowrap;user-select:none}#top .brand .m3ver:empty{display:none}html.dark #top .brand .m3ver{color:#7d8591}
+#top .brand{position:relative}#top .brand .m3ver{position:absolute;right:0;top:min(calc(100% - 5px),30px);line-height:10px;font-size:10px;font-weight:400;letter-spacing:0;color:#8a919b;white-space:nowrap;user-select:none;pointer-events:none}#top .brand .m3ver:empty{display:none}html.dark #top .brand .m3ver{color:#7d8591}
 #top .brand i{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#1a7fd4,#7fc4f5);display:inline-block}
 .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
