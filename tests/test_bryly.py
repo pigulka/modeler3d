@@ -111,3 +111,22 @@ def test_pola_rury_tylko_przy_rurze(app):
     for i in (0, 1):
         app.select(i)
         assert app.page.locator("#insp input[data-rura]").count() == 0
+
+
+def test_rura_wartosc_bez_enter_nie_trafia_do_innej_rury(app):
+    """Wpisana średnica, potem klik w drugą rurę: druga nie może się zmienić."""
+    app.load(project(box([-40, 0, 10], [20, 20, 20], type="tube"), box([40, 0, 10], [20, 20, 20], type="tube")))
+    app.select(0)
+    app.page.locator('#insp input[data-rura="d"]').fill("40")
+    app.page.locator("span.onm").nth(1).click()
+    app.page.wait_for_timeout(600)
+    szer = [round(o["s"][0], 2) for o in app.objects()]
+    assert szer == [40, 20]
+
+
+@pytest.mark.parametrize("d,otwor", [(300, 0.5), (500, 499.5)])
+def test_rura_skrajne_wymiary_nadal_jest_rura(app, d, otwor):
+    _rura_z_biblioteki(app)
+    _pole_rury(app, "d", d)
+    _pole_rury(app, "otwor", otwor)
+    assert app.page.locator("#insp input[data-rura]").count() == 2
