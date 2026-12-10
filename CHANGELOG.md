@@ -2,6 +2,7 @@
 
 Na bazie FIX06.41. Numer 06.42 odróżnia ten kod od opublikowanej FIX06.41 (test spójności ZIP).
 
+- Rura z biblioteki ma w panelu po prawej pola „Średnica” i „Otwór” (mm) oraz grubość ścianki. Wcześniej otworu nie dało się ustawić, a ścianka rosła razem z rurą.
 - Przy logo „Modeler 3D” mały szary numer wersji (10 px), pobierany z CUR, widoczny cały czas.
 
 # FIX06.41 – wydanie stabilne (zbiorczo od FIX06.29)

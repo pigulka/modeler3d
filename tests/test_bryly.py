@@ -1,4 +1,5 @@
 import math
+import numpy as np
 import pytest
 from helpers import assert_solid, box, project
 
@@ -39,3 +40,74 @@ def test_proporcje_nierowne_boki(app, axis):
     m = app.stl()
     assert m.extents == pytest.approx([80, 60, 40], abs=1e-3)
     assert m.bounds[0][2] == pytest.approx(0, abs=1e-3)
+
+
+def _rura_z_biblioteki(app):
+    app.load(project())
+    app.page.locator('.shape[data-k="tube"]').first.click()
+    app.page.mouse.move(700, 600)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 600)
+    app.page.wait_for_timeout(800)
+
+
+def _pole_rury(app, nazwa, wartosc):
+    pole = app.page.locator(f'#insp input[data-rura="{nazwa}"]')
+    pole.fill(str(wartosc))
+    pole.press("Enter")
+    app.page.wait_for_timeout(500)
+
+
+def _przekroj(mesh):
+    """Średnice zewnętrzna i otworu (oś rury pionowa, środek bryły w XY)."""
+    r = np.linalg.norm(mesh.vertices[:, :2] - mesh.bounds.mean(axis=0)[:2], axis=1)
+    return 2 * r.max(), 2 * r.min()
+
+
+def test_rura_srednica_i_otwor(app):
+    """Początkujący podaje dwie liczby: średnicę i otwór - reszta wymiarów zostaje."""
+    _rura_z_biblioteki(app)
+    _pole_rury(app, "d", 40)
+    _pole_rury(app, "otwor", 36)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents == pytest.approx([40, 40, 20], abs=1e-3)
+    assert _przekroj(m) == pytest.approx((40, 36), abs=1e-3)
+    assert m.bounds[0][2] == pytest.approx(0, abs=1e-3)
+    assert "Ścianka: 2 mm" in app.page.inner_text("#insp")
+    assert app.page.locator("span.onm").first.inner_text() == "Rura 1"
+
+
+def test_rura_otwor_przezywa_zapis_i_zmiane_srednicy(app):
+    _rura_z_biblioteki(app)
+    _pole_rury(app, "d", 32)
+    _pole_rury(app, "otwor", 28)
+    zapis = app.save()
+    app.load(zapis)
+    app.select(0)
+    assert app.page.input_value('#insp input[data-rura="otwor"]') == "28"
+    _pole_rury(app, "d", 44)  # zmiana średnicy nie rusza otworu
+    m = app.stl()
+    assert_solid(m, 1)
+    assert _przekroj(m) == pytest.approx((44, 28), abs=1e-3)
+    app.click("#bUndo")
+    # po wczytaniu siatka jest zaokrąglona w pliku projektu (0,0001 jednostki) - dopuszczamy 0,01 mm
+    assert _przekroj(app.stl()) == pytest.approx((32, 28), abs=1e-2)
+
+
+def test_rura_otwor_nie_wiekszy_niz_srednica(app):
+    _rura_z_biblioteki(app)
+    _pole_rury(app, "d", 20)
+    _pole_rury(app, "otwor", 50)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert _przekroj(m) == pytest.approx((20, 19.2), abs=1e-3)
+    _pole_rury(app, "d", 10)  # mniejsza niż otwór: zostaje poprzednia ścianka
+    assert _przekroj(app.stl()) == pytest.approx((10, 9.2), abs=1e-3)
+
+
+def test_pola_rury_tylko_przy_rurze(app):
+    app.load(project(box([0, 0, 10], [20, 20, 20]), box([40, 0, 10], [20, 20, 20], type="cylinder")))
+    for i in (0, 1):
+        app.select(i)
+        assert app.page.locator("#insp input[data-rura]").count() == 0
