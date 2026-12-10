@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.42",
+  "version": "FIX06.43",
   "date": "2026-12-10",
-  "notes": "Rura: pola Średnica i Otwór; numer wersji przy logo",
+  "notes": "Ekran startowy: Nowy na górze, Panel czołowy otwiera kreator płaskiego panelu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_42.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_43.zip"
 }
