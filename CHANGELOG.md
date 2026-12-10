@@ -6,6 +6,7 @@ Na bazie FIX06.43.
 - Panel czołowy: przycisk „Szyk…” powiela zaznaczony element w rzędzie (poziomo lub pionowo): ile sztuk, stały odstęp albo „równo na całej szerokości” z marginesem (np. 10 potencjometrów korektora). Rząd „równo” sam się przelicza po zmianie wymiarów panelu. „Rozbij szyk” zwraca zwykłe elementy.
 - Panel czołowy: element może trzymać odstęp od lewej/prawej oraz górnej/dolnej krawędzi po zmianie wymiarów panelu (domyślnie zostaje względem środka, jak dotąd; otwory mocujące nadal idą za rogami). Przy wyjściu poza panel ostrzeżenie podpowiada poprawkę.
 - Panel czołowy: cały szyk przesuwa się razem (przeciąganie myszą albo pola X/Y zaznaczonego elementu); okno kreatora można przesuwać za nagłówek i przewijać.
+- Podgląd 3D na żywo w kreatorach odświeża się po każdej zmianie parametrów (także po dodaniu otworu i przeciągnięciu), bez klikania w inny obiekt.
 
 # FIX06.43
 

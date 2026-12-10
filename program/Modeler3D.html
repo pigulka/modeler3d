@@ -7134,7 +7134,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       }catch(err){ msg.textContent = '(błąd: ' + String(err.message||err).slice(0,60) + ')'; parts.forEach(p=>{ try{ p.geo.dispose(); }catch(e){} }); }
       busy = false;
     }
-    const sig = ()=>[...dlg.querySelectorAll('input,select,textarea')].map(i=>i.value+(i.checked?'1':'')).join('|') + (dlg.querySelector('svg')?dlg.querySelector('svg').innerHTML.length:0);
+    const sig = ()=>[...dlg.querySelectorAll('input,select,textarea')].map(i=>i.value+(i.checked?'1':'')).join('|') + (dlg.querySelector('svg')?dlg.querySelector('svg').innerHTML.length:0) + '|' + (()=>{ try{ return dlg.__pv ? JSON.stringify(dlg.__pv()) : ''; }catch(e){ return ''; } })();
     const tick = ()=>{ if (dead || busy || !wrap.open) return; const h = sig(); if (h !== hash){ hash = h; rebuild(); } };
     const iv = setInterval(tick, 350); setTimeout(tick, 60);
     let drag = null;

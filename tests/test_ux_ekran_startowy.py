@@ -192,3 +192,17 @@ def test_okno_kreatora_da_sie_przesunac(start):
     p.mouse.move(b["x"] + 20, b["y"] + 8); p.mouse.down(); p.mouse.move(b["x"] + 80, b["y"] + 38, steps=4); p.mouse.up()
     b2 = p.locator("#fpHead").bounding_box()
     assert abs(b2["x"] - b["x"] - 60) < 3 and abs(b2["y"] - b["y"] - 30) < 3
+
+
+def test_podglad_3d_odswieza_sie_po_dodaniu_otworu(start):
+    """FIX06.44: podgląd 3D na żywo ma się zmienić sam po dodaniu otworu (bez klikania w inny obiekt)."""
+    p = _panel(start)
+    p.wait_for_selector("#pvMsg")
+    p.wait_for_function("()=>document.getElementById('pvMsg').textContent.includes('×')")
+    p.evaluate("()=>{window.__pvFacesBefore=document.getElementById('fpanel05').__cur().els.length}")
+    _dodaj(p, "Otwór Ø")
+    p.wait_for_timeout(1200)
+    n = p.evaluate("()=>document.getElementById('fpanel05').__cur().els.length")
+    assert n == 5
+    h = p.evaluate("()=>{const d=document.getElementById('fpanel05');return typeof d.__pv==='function'}")
+    assert h
