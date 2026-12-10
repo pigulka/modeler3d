@@ -6743,9 +6743,9 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     P.els.forEach(e=>{ if (!e.id) e.id = 'e'+(uid++); });
     let sel = null, valid = null, trialT = 0, histT = 0, lastW = num(P.pw,100), lastH = num(P.ph,60), warn = [];
     const dlg = document.createElement('dialog'); dlg.id = 'fpanel05';
-    dlg.style.cssText = 'width:min(1120px,96vw);max-height:95vh;border:1px solid #d9e0e8;border-radius:12px;padding:14px;color:var(--text);box-shadow:0 10px 45px #0005';
+    dlg.style.cssText = 'width:min(1120px,96vw);max-height:95vh;border:1px solid #d9e0e8;border-radius:12px;padding:14px;color:var(--text);box-shadow:0 10px 45px #0005;overflow:auto';
     dlg.innerHTML = `<style>#fpanel05::backdrop{background:#14203088}#fpanel05 .fpg{display:grid;grid-template-columns:330px 1fr;gap:12px;align-items:start}#fpanel05 .fpg>div:first-child{max-height:max(300px,calc(94vh - 150px));overflow:auto;padding-right:4px}#fpanel05 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}#fpanel05 input,#fpanel05 select{width:100%}#fpanel05 .fpr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:5px 0}#fpanel05 .fpt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}#fpanel05 .fpt .btn{font-size:11px;padding:4px 2px;white-space:normal}#fpanel05 svg{width:100%;height:auto;max-height:66vh;background:#f5f8fb;border:1px solid #d9e0e8;border-radius:8px;font:11px system-ui;touch-action:none;user-select:none}#fpanel05 .fpl{max-height:110px;overflow:auto;border:1px solid #d9e0e8;border-radius:6px}#fpanel05 .fpl div{padding:3px 6px;font-size:12px;cursor:pointer}#fpanel05 .fpl div.on{background:#dbeafe;color:#10243e!important}#fpanel05 .fpl div.on small{color:#475569!important}@media(max-width:800px){#fpanel05 .fpg{grid-template-columns:1fr}}</style>
-<h2 style="margin:0 0 6px;font-size:18px">Kreator panelu czołowego</h2>
+<h2 id="fpHead" style="margin:0 0 6px;font-size:18px;cursor:move;user-select:none" title="Przeciągnij, aby przesunąć okno">Kreator panelu czołowego ✥</h2>
 <div class="fpg"><div>
  <div class="fpr"><label style="grid-column:1/3">Nazwa<input id="fpName" maxlength="60"></label>
   <label>Szerokość X [mm]<input id="fpPw" data-p="pw"></label><label>Wysokość Y [mm]<input id="fpPh" data-p="ph"></label>
@@ -6801,6 +6801,9 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       b.innerHTML = '<div style="margin-bottom:10px;font-weight:600">Zamknąć kreator i odrzucić zmiany w panelu?</div><button class="btn" type="button" id="fpAskNo">Wróć do edycji</button> <button class="btn primary" type="button" id="fpAskYes">Odrzuć i zamknij</button>';
       dlg.append(b); b.querySelector('#fpAskNo').onclick = ()=>{ b.remove(); dlg.focus({preventScroll:true}); }; b.querySelector('#fpAskYes').onclick = ()=>dlg.close(); b.querySelector('#fpAskNo').focus();
     }
+    { let mv = null; const hd = $('#fpHead'); hd.addEventListener('pointerdown', e=>{ if (e.button !== 0) return; mv = {id:e.pointerId, x:e.clientX, y:e.clientY, ox:dlg.__dx||0, oy:dlg.__dy||0}; hd.setPointerCapture(e.pointerId); });
+      hd.addEventListener('pointermove', e=>{ if (!mv || e.pointerId !== mv.id) return; dlg.__dx = mv.ox+e.clientX-mv.x; dlg.__dy = mv.oy+e.clientY-mv.y; dlg.style.translate = dlg.__dx+'px '+dlg.__dy+'px'; });
+      hd.addEventListener('pointerup', ()=>{ mv = null; }); hd.addEventListener('pointercancel', ()=>{ mv = null; }); }
     dlg.tabIndex = -1; dlg.addEventListener('cancel', e=>{ e.preventDefault(); askClose(); });
     /* Esc łapany na oknie – działa także, gdy fokus „uciekł” poza kreator */
     const onEsc = e=>{ if (!dlg.isConnected){ window.removeEventListener('keydown', onEsc, true); return; } if (e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); if (!e.repeat) askClose(); };
@@ -6837,6 +6840,13 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     }
     function renderAll(){ renderList(); fillProps(); refresh(); }
     /* szyk – powielanie elementu w rzędzie */
+    function moveRow(el, nx, ny){
+      const a = (P.arrs||[]).find(x=>x.id === el.arr); if (!a){ el.x = nx; el.y = ny; return; }
+      const h = a.dir !== 'v'; let dx = nx-num(el.x,0), dy = ny-num(el.y,0);
+      if (a.mode === 'fit'){ if (h) dx = 0; else dy = 0; } else if (h ? dx : dy) a.center = false;
+      for (const e of P.els) if (e.arr === a.id){ e.x = rnd(num(e.x,0)+dx); e.y = rnd(num(e.y,0)+dy); }
+      const ms = P.els.filter(e=>e.arr === a.id); a.c = rnd(num(ms[0][h ? 'y' : 'x'],0)); a.s0 = rnd(num(ms[0][h ? 'x' : 'y'],0));
+    }
     function layoutArr(a){
       const ms = P.els.filter(e=>e.arr === a.id), n = ms.length; if (!n) return;
       const h = a.dir !== 'v', L = num(h ? P.pw : P.ph, NaN); if (!(L > 0)) return;
@@ -6893,7 +6903,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       const t = e.target;
       if (t.id === 'fpName'){ P.name = t.value; refresh(); return; }
       if (t.dataset.p){ P[t.dataset.p] = t.value; if (t.dataset.p === 'pw' || t.dataset.p === 'ph') relayoutArrs(); refresh(); if (t.dataset.p === 'pw' || t.dataset.p === 'ph') renderList(); return; }
-      if (t.dataset.f && sel){ const el = get(sel); el[t.dataset.f] = t.dataset.f === 'text' || t.dataset.f === 'font' || t.dataset.f === 'mode' || t.dataset.f === 'color' ? t.value : t.value; if (t.dataset.f === 'mode'){ if (t.value !== 'cut' && !num(el.depth,0)) el.depth = 0.6; fillProps(); } renderList(); refresh(); }
+      if (t.dataset.f && sel){ const el = get(sel); if (el.arr && (t.dataset.f === 'x' || t.dataset.f === 'y') && isNum(t.value)){ moveRow(el, t.dataset.f === 'x' ? num(t.value,0) : num(el.x,0), t.dataset.f === 'y' ? num(t.value,0) : num(el.y,0)); renderAll(); return; } el[t.dataset.f] = t.dataset.f === 'text' || t.dataset.f === 'font' || t.dataset.f === 'mode' || t.dataset.f === 'color' ? t.value : t.value; if (t.dataset.f === 'mode'){ if (t.value !== 'cut' && !num(el.depth,0)) el.depth = 0.6; fillProps(); } renderList(); refresh(); }
     });
     dlg.addEventListener('change', e=>{
       const k = e.target.dataset && e.target.dataset.p; if (k !== 'pw' && k !== 'ph') return;
@@ -6927,7 +6937,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     });
     svg.addEventListener('pointermove', e=>{
       if (!drag || e.pointerId !== drag.pid) return; const el = get(drag.id), z = pt(e), g = e.altKey ? .1 : .5;
-      el.x = Math.round((drag.x + (z.x-drag.z.x)/K)/g)*g; el.y = Math.round((drag.y - (z.y-drag.z.y)/K)/g)*g; el.x = rnd(el.x); el.y = rnd(el.y);
+      let nx = rnd(Math.round((drag.x + (z.x-drag.z.x)/K)/g)*g), ny = rnd(Math.round((drag.y - (z.y-drag.z.y)/K)/g)*g); if (el.arr) moveRow(el, nx, ny); else { el.x = nx; el.y = ny; }
       dlg.querySelectorAll('#fpProps [data-f="x"],#fpProps [data-f="y"]').forEach(i=>i.value = el[i.dataset.f]); draw();
     });
     const stop = e=>{ if (drag && e.pointerId === drag.pid){ drag = null; renderList(); showProps(); refresh(); commit(); } };

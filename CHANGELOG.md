@@ -5,6 +5,7 @@ Na bazie FIX06.43.
 - Wyszukiwarka narzędzi (Ctrl+K) zna „Kreator panelu czołowego”: wpisz „panel”, „front”, „emblemat”, „korektor” – Enter otwiera kreator.
 - Panel czołowy: przycisk „Szyk…” powiela zaznaczony element w rzędzie (poziomo lub pionowo): ile sztuk, stały odstęp albo „równo na całej szerokości” z marginesem (np. 10 potencjometrów korektora). Rząd „równo” sam się przelicza po zmianie wymiarów panelu. „Rozbij szyk” zwraca zwykłe elementy.
 - Panel czołowy: element może trzymać odstęp od lewej/prawej oraz górnej/dolnej krawędzi po zmianie wymiarów panelu (domyślnie zostaje względem środka, jak dotąd; otwory mocujące nadal idą za rogami). Przy wyjściu poza panel ostrzeżenie podpowiada poprawkę.
+- Panel czołowy: cały szyk przesuwa się razem (przeciąganie myszą albo pola X/Y zaznaczonego elementu); okno kreatora można przesuwać za nagłówek i przewijać.
 
 # FIX06.43
 

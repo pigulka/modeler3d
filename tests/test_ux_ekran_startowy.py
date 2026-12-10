@@ -170,3 +170,25 @@ def test_wystawanie_poza_panel_daje_podpowiedz(start):
     p.wait_for_timeout(400)
     t = p.inner_text("#fpStatus")
     assert ("poza panel" in t) and "Szyk" in t
+
+
+def test_szyk_przesuwa_sie_w_calosci(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.click("#fpArr")
+    p.fill("#arN", "3"); p.select_option("#arM", "gap"); p.fill("#arG", "10")
+    p.click("#arOk"); p.wait_for_timeout(300)
+    p.fill("[data-f=y]", "8"); p.wait_for_timeout(300)
+    r = [e for e in _els(p) if e["arr"]]
+    assert [e["y"] for e in r] == [8, 8, 8] and [e["x"] for e in r] == [-10, 0, 10]
+    p.fill("[data-f=x]", "-5"); p.wait_for_timeout(300)
+    r = [e for e in _els(p) if e["arr"]]
+    assert [e["x"] for e in r] == [-5, 5, 15]   # zaznaczony był środkowy → cały rząd o -5
+
+
+def test_okno_kreatora_da_sie_przesunac(start):
+    p = _panel(start)
+    b = p.locator("#fpHead").bounding_box()
+    p.mouse.move(b["x"] + 20, b["y"] + 8); p.mouse.down(); p.mouse.move(b["x"] + 80, b["y"] + 38, steps=4); p.mouse.up()
+    b2 = p.locator("#fpHead").bounding_box()
+    assert abs(b2["x"] - b["x"] - 60) < 3 and abs(b2["y"] - b["y"] - 30) < 3
