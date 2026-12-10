@@ -76,3 +76,97 @@ def test_nie_przy_modelu_wraca_po_wyczyszczeniu(start):
     # kolejność ważna: objects() klika „zapisz”, a każdy klik poza kartą ją chowa
     assert p.is_visible("#m3dStart")
     assert start.objects() == []
+
+
+# ---- FIX06.44: szyk, kotwiczenie i równe rozmieszczenie w kreatorze panelu czołowego ----
+def _panel(start):
+    p = start.page
+    p.click("[data-start=panel]")
+    p.wait_for_selector("#fpCreate", state="visible")
+    return p
+
+
+def _els(p):
+    return p.evaluate("()=>{const d=document.getElementById('fpanel05');return d.__cur()?d.__cur().els.map(e=>({t:e.type,x:e.x,y:e.y,arr:e.arr||null})):null}")
+
+
+def _dodaj(p, nazwa):
+    p.click(f"#fpTools button:has-text('{nazwa}')")
+
+
+def test_szyk_10_otworow_rowno_na_szerokosci(start):
+    p = _panel(start)
+    p.fill("#fpPw", "200"); p.fill("#fpPh", "60"); p.press("#fpPw", "Tab")
+    _dodaj(p, "Jack / pot.")
+    p.click("#fpArr")
+    p.fill("#arN", "10"); p.select_option("#arM", "fit"); p.fill("#arB", "15")
+    p.click("#arOk")
+    p.wait_for_timeout(400)
+    rzad = [e for e in _els(p) if e["arr"]]
+    assert len(rzad) == 10
+    xs = [e["x"] for e in rzad]
+    assert xs[0] == -85 and xs[-1] == 85
+    kroki = [b - a for a, b in zip(xs, xs[1:])]
+    assert max(kroki) - min(kroki) < 0.03
+    # zmiana szerokości panelu przelicza cały rząd
+    p.fill("#fpPw", "300"); p.press("#fpPw", "Tab")
+    p.wait_for_timeout(300)
+    xs = [e["x"] for e in _els(p) if e["arr"]]
+    assert xs[0] == -135 and xs[-1] == 135
+    p.click("#fpCreate")
+    p.wait_for_timeout(3000)
+    assert len(start.objects()) >= 1
+    assert_solid(start.stl())
+
+
+def test_szyk_staly_odstep_wysrodkowany(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.click("#fpArr")
+    p.fill("#arN", "5"); p.select_option("#arM", "gap"); p.fill("#arG", "12")
+    p.click("#arOk"); p.wait_for_timeout(300)
+    xs = [e["x"] for e in _els(p) if e["arr"]]
+    assert xs == [-24, -12, 0, 12, 24]
+
+
+def test_szyk_pionowo_i_rozbicie(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.click("#fpArr")
+    p.select_option("#arD", "v"); p.fill("#arN", "3"); p.select_option("#arM", "gap"); p.fill("#arG", "10")
+    p.click("#arOk"); p.wait_for_timeout(300)
+    ys = [e["y"] for e in _els(p) if e["arr"]]
+    assert ys == [10, 0, -10]
+    p.click("#arOff"); p.wait_for_timeout(200)
+    assert not [e for e in _els(p) if e["arr"]]
+
+
+def test_kotwica_trzyma_odstep_od_lewej_krawedzi(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.fill("[data-f=x]", "-40"); p.fill("[data-f=y]", "0")
+    p.select_option("[data-f=ax]", "l")
+    p.fill("#fpPw", "200"); p.press("#fpPw", "Tab")
+    p.wait_for_timeout(300)
+    led = [e for e in _els(p) if e["t"] == "led"][0]
+    assert led["x"] == -90   # było 10 mm od lewego brzegu przy szerokości 100
+
+
+def test_bez_kotwicy_element_zostaje_przy_srodku(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.fill("[data-f=x]", "-40"); p.fill("[data-f=y]", "0")
+    p.fill("#fpPw", "200"); p.press("#fpPw", "Tab")
+    p.wait_for_timeout(300)
+    led = [e for e in _els(p) if e["t"] == "led"][0]
+    assert led["x"] == -40
+
+
+def test_wystawanie_poza_panel_daje_podpowiedz(start):
+    p = _panel(start)
+    _dodaj(p, "LED")
+    p.fill("[data-f=x]", "-40"); p.fill("[data-f=y]", "0")
+    p.fill("#fpPw", "50"); p.press("#fpPw", "Tab")
+    p.wait_for_timeout(400)
+    t = p.inner_text("#fpStatus")
+    assert ("poza panel" in t) and "Szyk" in t

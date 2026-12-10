@@ -15,3 +15,19 @@ def test_zwykle_slowo_znajduje_narzedzie(app, narzedzie, slowo):
     app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
     assert narzedzie in wynik[:3], f"„{slowo}” → {wynik[:5]}"
+
+
+@pytest.mark.parametrize("slowo", ["panel", "panel czołowy", "front", "emblemat", "korektor", "potencjometry"])
+def test_wyszukiwarka_zna_kreator_panelu_czolowego(app, slowo):
+    """FIX06.44: kreator panelu czołowego da się znaleźć w wyszukiwarce i otwiera się jednym kliknięciem."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
+    assert "wzPanel" in wynik[:3], f"„{slowo}” → {wynik[:5]}"
+
+
+def test_wyszukiwarka_otwiera_kreator_panelu(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "panel czolowy")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#fpCreate", state="visible")
