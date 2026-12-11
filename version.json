@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.45",
+  "version": "FIX06.46",
   "date": "2026-12-11",
-  "notes": "Nowy kreator Adapter / Redukcja na ekranie startowym",
+  "notes": "Porządek na pasku narzędzi: bez nieaktywnych narzędzi",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_45.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_46.zip"
 }
