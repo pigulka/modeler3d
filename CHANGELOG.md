@@ -1,3 +1,9 @@
+# FIX06.47 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.46.
+
+- Kreator obudowy: nowa płytka „Raspberry Pi 3B+ / 3B” (85×56 mm, otwory 58×49). Pozycje wycięć (zasilanie micro-USB, HDMI, audio, Ethernet, 2×2 USB, karta microSD) i otworów wzięte z oficjalnych rysunków mechanicznych Raspberry Pi.
+
 # FIX06.46
 
 Na bazie FIX06.45.

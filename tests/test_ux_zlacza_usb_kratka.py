@@ -7,7 +7,7 @@ from test_kreatory import set_ctl
 from test_ux_mocowanie_plytki import pomiary, utworz, wewnatrz, zbuduj
 
 STRONA = {"z przodu": "front", "po prawej": "right", "z tyłu": "back", "po lewej": "left"}
-ZE_ZLACZAMI = ["pi4", "pi5", "pizero", "pico", "esp32dk", "esp32v1", "esp32s3", "uno"]
+ZE_ZLACZAMI = ["pi4", "pi3", "pi5", "pizero", "pico", "esp32dk", "esp32v1", "esp32s3", "uno"]
 
 
 def otwory(app):
@@ -122,3 +122,13 @@ def test_przenoszenie_miedzy_sciankami_nie_rusza_wysokosci(app):
     app.page.select_option("#cuts .ccard:last-child [data-k=wall]", "back")
     app.page.wait_for_timeout(600)
     assert otwory(app)[-1]["v"] == 2
+
+
+def test_pi3_wyciecia_wg_rysunku_producenta(app):
+    """Raspberry Pi 3B+ (RP-008337): zasilanie 10,6 / HDMI 32 / audio 53,5 mm od lewej."""
+    zbuduj(app, "pi3")
+    lista = otwory(app)
+    front = sorted(c["u"] for c in lista if c["wall"] == "front")
+    assert [round(x + 42.5, 1) for x in front] == [10.6, 32.2, 53.5], front
+    prawa = sorted(c["u"] for c in lista if c["wall"] == "right")
+    assert [round(x + 28, 2) for x in prawa] == [10.2, 29.0, 47.0], prawa

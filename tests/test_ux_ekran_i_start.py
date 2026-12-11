@@ -101,7 +101,7 @@ def test_usuniety_ekran_nie_wraca(app):
     assert app.page.locator("#tfts .ccard").count() == 0
 
 
-@pytest.mark.parametrize("board", ["pi4", "pi5", "pizero"])
+@pytest.mark.parametrize("board", ["pi4", "pi3", "pi5", "pizero"])
 def test_ekran_nie_laduje_na_kratce(app, board):
     zbuduj(app, board)
     set_ctl(app, "wzDisp", "oled096")
