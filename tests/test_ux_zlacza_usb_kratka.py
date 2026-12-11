@@ -7,7 +7,7 @@ from test_kreatory import set_ctl
 from test_ux_mocowanie_plytki import pomiary, utworz, wewnatrz, zbuduj
 
 STRONA = {"z przodu": "front", "po prawej": "right", "z tyłu": "back", "po lewej": "left"}
-ZE_ZLACZAMI = ["pi4", "pi3", "pi5", "pizero", "pico", "esp32dk", "esp32v1", "esp32s3", "uno"]
+ZE_ZLACZAMI = ["pi4", "pi3", "xiao", "pi5", "pizero", "pico", "esp32dk", "esp32v1", "esp32s3", "uno"]
 
 
 def otwory(app):

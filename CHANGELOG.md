@@ -1,3 +1,9 @@
+# FIX06.48 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.47.
+
+- Kreator obudowy: nowa płytka „Seeed XIAO ESP32 (C3, C6, S3)” – 21×17,8 mm, wycięcie na USB-C na środku krótszego boku. Obrys z danych producenta; pozycja USB-C wg zdjęcia płytki (dokładny rysunek DXF do weryfikacji).
+
 # FIX06.47
 
 Na bazie FIX06.46.
