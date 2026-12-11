@@ -689,6 +689,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
   <button type="button" data-start="own"><span>✨</span><b>Nowy</b><small>Pusty stół – układaj klocki po swojemu.</small></button>
   <button type="button" data-start="box"><span>📦</span><b>Obudowa</b><small>Pudełko na elektronikę albo drobiazgi. Podasz wymiary, resztę dodasz przyciskami.</small></button>
   <button type="button" data-start="panel"><span>🎛️</span><b>Panel czołowy</b><small>Płaska płyta (prostokąt) z otworami, napisami i emblematem – ozdoba albo front obudowy.</small></button>
+  <button type="button" data-start="adapter"><span>🔗</span><b>Adapter / Redukcja</b><small>Łączy dwie okrągłe części o różnych średnicach, np. wąż odkurzacza z końcówką.</small></button>
   <a href="#" data-start="open">Mam już zapisany projekt – otwórz</a>
 </div>
 
@@ -5433,6 +5434,7 @@ D("#m3dStart").addEventListener("click",e=>{const b=e.target.closest("[data-star
  m3dStartOff=!0,m3dStartShow();
  if(k==="own"){et("Kliknij kształt po lewej, a pojawi się na stole.");return}
  if(k==="panel"&&window.__m3dPanel){window.__m3dPanel.open();return}   /* FIX06.43: karta „Panel czołowy” otwiera kreator płaskiego panelu */
+ if(k==="adapter"&&window.__m3dAdapter){window.__m3dAdapter.open();return}   /* FIX06.45 */
  D("#bEnc").click(),k==="panel"&&(m3dSet("eMode","panel"),m3dSimpleSync())});
 for(const ev of["pointerdown","click"])document.addEventListener(ev,e=>{const t=e.target;t===se||t.id==="fileIn"||D("#m3dStart").contains(t)||D("#m3dStart").hidden||(m3dStartOff=!0,D("#m3dStart").hidden=!0)},!0);
 setInterval(m3dStartShow,300);

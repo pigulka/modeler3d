@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "open"]
+    assert kart == ["own", "box", "panel", "adapter", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -206,3 +206,25 @@ def test_podglad_3d_odswieza_sie_po_dodaniu_otworu(start):
     assert n == 5
     h = p.evaluate("()=>{const d=document.getElementById('fpanel05');return typeof d.__pv==='function'}")
     assert h
+
+
+def test_karta_adapter_otwiera_kreator(start):
+    """FIX06.45: karta „Adapter / Redukcja” na ekranie startowym otwiera kreator i daje bryłę do druku."""
+    p = start.page
+    assert p.inner_text("[data-start=adapter] b") == "Adapter / Redukcja"
+    p.click("[data-start=adapter]")
+    p.wait_for_selector("#adCreate", state="visible")
+    assert not p.is_visible("#m3dStart") and not p.is_visible("#encBox")
+    p.click("#adCreate")
+    p.wait_for_timeout(2000)
+    assert_solid(start.stl(), 1)
+
+
+@pytest.mark.parametrize("w,h", [(1366, 768), (1280, 650), (390, 844)])
+def test_ekran_startowy_z_czterema_kartami_miesci_sie(start, w, h):
+    p = start.page
+    p.set_viewport_size({"width": w, "height": h})
+    p.wait_for_timeout(900)
+    for k in ["own", "box", "panel", "adapter", "open"]:
+        b = p.locator(f"[data-start={k}]").bounding_box()
+        assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)

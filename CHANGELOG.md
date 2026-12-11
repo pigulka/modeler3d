@@ -3,6 +3,8 @@
 Na bazie FIX06.44.
 
 - Nowe: „Kreator adaptera / redukcji” (wyszukiwarka Ctrl+K: „adapter”, „redukcja”, „przejściówka”, „wąż odkurzacza”). Dla każdego końca wybierasz, czy wchodzi do środka, czy nakłada się na zewnątrz, i podajesz zmierzoną średnicę oraz długość; pasowanie ciasno / normalnie / luźno i grubość ścianki mają wartości domyślne.
+- Ekran startowy: nowa karta „Adapter / Redukcja” otwiera kreator.
+- Edycja adaptera zachowuje kolor, blokadę i wysokość nad stołem i ostrzega, gdy był przeskalowany; adapter można zapisać w bibliotece jako wpis parametryczny.
 - Wynik to jedna szczelna bryła ze stożkowym przejściem 40°, drukowalna bez podpór, postawiona na stole szerszym końcem. Dwuklik otwiera edycję. „Prosta rura” i starsze projekty bez zmian.
 
 # FIX06.44

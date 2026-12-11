@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.44",
-  "date": "2026-12-10",
-  "notes": "Panel czołowy: szyk otworów, kotwiczenie, równe rozmieszczenie; kreator w wyszukiwarce",
+  "version": "FIX06.45",
+  "date": "2026-12-11",
+  "notes": "Nowy kreator Adapter / Redukcja na ekranie startowym",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_44.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_45.zip"
 }
