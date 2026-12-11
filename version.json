@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.46",
+  "version": "FIX06.47",
   "date": "2026-12-11",
-  "notes": "Porządek na pasku narzędzi: bez nieaktywnych narzędzi",
+  "notes": "Nowa płytka w kreatorze obudowy: Raspberry Pi 3B+ / 3B",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_46.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_47.zip"
 }
