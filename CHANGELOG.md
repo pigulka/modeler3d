@@ -1,3 +1,9 @@
+# FIX06.46 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.45.
+
+- Porządek we wstążce: nieaktywne narzędzia (wyszarzone) nie są już pokazywane – widzisz tylko to, co w tej chwili działa. Grupa bez żadnego aktywnego narzędzia znika razem z podpisem. Pasek nie wychodzi poza ekran. Dotyczy też „★ Mój pasek” (także odpiętego). Po zaznaczeniu bryły odpowiednie narzędzia pojawiają się same; wszystkie funkcje i wyszukiwarka Ctrl+K działają jak dotąd.
+
 # FIX06.45
 
 Na bazie FIX06.44.
