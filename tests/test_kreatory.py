@@ -155,3 +155,39 @@ def test_adapter_komunikat_widoczny_bez_przewijania(app, w, h):
     set_ctl(app, "adDB", "5")
     st, stopka = app.page.locator("#adStatus").bounding_box(), app.page.locator("#adCreate").bounding_box()
     assert st["y"] + st["height"] <= stopka["y"], "komunikat o błędzie schowany pod stopką okna"
+
+
+def test_adapter_edycja_nie_gubi_koloru_blokady_i_stolu(app):
+    """Po „Zaktualizuj” zostaje kolor, blokada i wysokość nad stołem (także dla adaptera leżącego na boku)."""
+    otworz_adapter(app)
+    app.click("#adCreate", 2000)
+    data = app.save()
+    o = data["objects"][0]
+    o.update(color="#e5484d", locked=True, q=[0.7071068, 0, 0, 0.7071068], p=[0, 0, 22.2])  # leży na boku
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dAdapter.edit()")
+    set_ctl(app, "adDA", "60")
+    app.click("#adCreate", 2000)
+    nowy = app.objects()[0]
+    assert (nowy["color"], nowy.get("locked")) == ("#e5484d", True)
+    m = app.stl()
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.05), "adapter zapadł się pod stół"
+
+
+def test_adapter_przeskalowany_ostrzega(app):
+    otworz_adapter(app)
+    app.click("#adCreate", 2000)
+    data = app.save()
+    data["objects"][0]["s"] = [1.5, 1.5, 1]
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dAdapter.edit()")
+    app.page.wait_for_selector("#adCreate", state="visible")
+    assert "przeskalowany" in app.page.inner_text("#adStatus")
+
+
+def test_adapter_jako_wpis_parametryczny(app):
+    otworz_adapter(app)
+    app.click("#adCreate", 2000)
+    app.page.evaluate("()=>window.__m3dLib.merge([{id:'x1',name:'Mój adapter',kind:'adapter',params:window.__m3dAdapter.validate("
+                      "{name:'A',w:2,fit:0.4,a:{type:'over',d:40,len:30},b:{type:'in',d:32,len:30}})}])")
+    assert [p["name"] for p in app.page.evaluate("()=>window.__m3dLib.presets()")] == ["Mój adapter"]

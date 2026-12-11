@@ -7025,8 +7025,9 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     finally{ cs.delete(); if (m) m.delete(); }
   }
   function dialog(EDIT){
+    const PRE = EDIT && EDIT.params;
     if (EDIT && !(EDIT.objs && EDIT.objs.length)) EDIT = null;
-    const P = Object.assign(defaults(), EDIT ? JSON.parse(JSON.stringify(EDIT.params)) : {});
+    const P = Object.assign(defaults(), PRE ? JSON.parse(JSON.stringify(PRE)) : {});
     let valid = null;
     const dlg = document.createElement('dialog'); dlg.id = 'adapter06';
     const endBox = (K, nm)=>`<fieldset style="border:1px solid #d9e0e8;border-radius:8px;padding:6px 8px;margin:0 0 8px"><legend style="font-weight:700;font-size:12px">${nm}</legend>
@@ -7066,7 +7067,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       for (const K of ['A','B']) $('#adLbl'+K).textContent = $('#adType'+K).value === 'in' ? 'Średnica otworu, w który wejdzie [mm]' : 'Średnica rurki, na którą się nałoży [mm]';
       try{
         valid = validate(read()); const g = geom(valid);
-        setSt('Gotowe do utworzenia. Na stole stoi koniec '+(g.flip ? 'B' : 'A')+' – drukuj tak jak stoi, bez podpór.'+(valid.w < 1.2 ? ' Uwaga: ścianka poniżej 1,2 mm będzie delikatna.' : ''), false);
+        setSt('Gotowe do utworzenia. Na stole stoi koniec '+(g.flip ? 'B' : 'A')+' – drukuj tak jak stoi, bez podpór.'+(valid.w < 1.2 ? ' Uwaga: ścianka poniżej 1,2 mm będzie delikatna.' : '')
+          +(EDIT && ['x','y','z'].some(a=>Math.abs(EDIT.s[a]-1) > 0.001) ? ' Uwaga: ten adapter jest przeskalowany (×'+['x','y','z'].map(a=>pl(EDIT.s[a])).join(' / ×')+'), więc jego średnice będą inne niż wpisane.' : ''), false);
         $('#adCreate').disabled = false;
       }catch(e){ valid = null; setSt(e.message, true); $('#adCreate').disabled = true; }
       draw();
@@ -7080,12 +7082,15 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     $('#adCreate').onclick = ()=>{
       if (!valid) return; const created = [];
       try{
-        const p = build(valid)[0], WZP = JSON.parse(JSON.stringify(valid)), center = p.geo.boundingBox.getCenter(new u), b = ll(p.geo, p.name, p.color); created.push(b);
+        const oldZ = EDIT ? m3dBoxOf(EDIT.objs).min.z : 0;
+        const p = build(valid)[0], WZP = JSON.parse(JSON.stringify(valid)), center = p.geo.boundingBox.getCenter(new u), b = ll(p.geo, p.name, (EDIT && EDIT.color) || p.color); created.push(b);
         b.userData.wz = {kind:'adapter', id:EDIT ? EDIT.id : 'wz'+Date.now().toString(36), role:'panel', params:WZP, hist:__wzHist(EDIT, WZP), c:[center.x, center.y, center.z]};
         __wzPlace(b, center, {x:0, y:0}, EDIT);
         if (EDIT){
           if (EDIT.s){ b.scale.copy(EDIT.s); b.position.copy(EDIT.O).add(center.clone().multiply(EDIT.s).applyQuaternion(EDIT.q)); }
-          if (EDIT.gid){ b.userData.gid = EDIT.gid; b.userData.gname = EDIT.gname; }
+          Object.assign(b.userData, EDIT.keep);
+          /* bryła zostaje na tej samej wysokości, np. nie zapada się pod stół, gdy leży na boku */
+          b.updateMatrixWorld(true); b.position.z += oldZ - m3dBoxOf([b]).min.z;
         }
         b.updateMatrixWorld(true);
         if (EDIT) EDIT.objs.forEach(o=>{ if (Nt.includes(o)) Rn(o); }); const moved = !EDIT && m3dFreePlace(created); vt(created);
@@ -7101,11 +7106,12 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if (!wz || wz.kind !== 'adapter') return __orig(o);
     const group = Nt.filter(x=>x.userData.wz && x.userData.wz.id === wz.id); vt([o]); o.updateMatrixWorld(true);
     const q = o.quaternion.clone(), s = o.scale.clone(), O = o.position.clone().sub(new u(...wz.c).multiply(s).applyQuaternion(q));
-    dialog({id:wz.id, params:JSON.parse(JSON.stringify(wz.params)), hist:wz.hist||[], objs:group, O, q, s, gid:o.userData.gid, gname:o.userData.gname});
+    const keep = {}; for (const k of ['gid','gname','sid','dock','plock','locked']) if (o.userData[k] !== undefined) keep[k] = o.userData[k];
+    dialog({id:wz.id, params:JSON.parse(JSON.stringify(wz.params)), hist:wz.hist||[], objs:group, O, q, s, keep, color:'#'+o.material.color.getHexString()});
     et('Edycja adaptera: zmień wartości i kliknij „Zaktualizuj”.');
     return true;
   };
-  window.__m3dAdapter = {open:()=>dialog(), build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'adapter'); return o ? __wzEdit(o) : false; }};
+  window.__m3dAdapter = {open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'adapter'); return o ? __wzEdit(o) : false; }};
 }catch(err){ console.error('FIX06.45 adapter', err); } })();
 
 
@@ -7118,7 +7124,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const saveP = ()=>{ try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){ et('Nie udało się zapisać wpisów parametrycznych w przeglądarce – użyj eksportu.'); } libraryDiskChangedFIX021L(); };
   const allFolders = ()=>[...new Set([...folders, ...Re.map(x=>x.folder).filter(Boolean), ...presets.map(x=>x.folder).filter(Boolean), ...(window.__packPresets||[]).map(x=>x.folder)])].sort((a,b)=>a.localeCompare(b,'pl'));
   const esc = s=>String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const KINDN = {display:'Wyświetlacz/panel', pcb:'Płytka PCB', fpanel:'Panel czołowy'};
+  const KINDN = {display:'Wyświetlacz/panel', pcb:'Płytka PCB', fpanel:'Panel czołowy', adapter:'Adapter / redukcja'};
   let curFolder = '*', q = '', sortBy = 'order', picked = new Set();
 
   function presetIcon(p){
@@ -7178,7 +7184,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       const f = find(id); if (!f) return; close();
       if (f.k === 's'){ mw(f.it.id, undefined, true); return; }
       const E = {id:'wz'+Date.now().toString(36), params:JSON.parse(JSON.stringify(f.p.params)), objs:[]};
-      if (f.p.kind === 'display') displayDialogFIX043(E); else if (f.p.kind === 'pcb') pcbDialogFIX044(E); else if (f.p.kind === 'fpanel') window.__m3dPanel.open(E);
+      if (f.p.kind === 'display') displayDialogFIX043(E); else if (f.p.kind === 'pcb') pcbDialogFIX044(E); else if (f.p.kind === 'fpanel') window.__m3dPanel.open(E); else if (f.p.kind === 'adapter') window.__m3dAdapter.open(E);
       et('Wpis parametryczny wczytany do kreatora – popraw wartości i kliknij „Utwórz”.');
     };
     $('#lmG').addEventListener('dblclick', e=>{ const c = e.target.closest('[data-id]'); if (c) insert(c.dataset.id); });
@@ -7203,7 +7209,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     $('#lmImp').onclick = ()=>D('#libFile').click(); $('#lmPk').onclick = ()=>{ if (window.__m3dPacks) window.__m3dPacks.open(); };
     $('#lmSaveS').onclick = ()=>{ close(); D('#bSaveShape').click(); };
     $('#lmSaveP').onclick = async ()=>{
-      const o = Mt.find(x=>x.userData.wz && ['display','pcb','fpanel'].includes(x.userData.wz.kind)); if (!o){ et('Zaznacz panel, wyświetlacz lub płytkę utworzoną kreatorem (elementy sprzed FIX05.6 nie mają zapisanych parametrów).'); return; }
+      const o = Mt.find(x=>x.userData.wz && ['display','pcb','fpanel','adapter'].includes(x.userData.wz.kind)); if (!o){ et('Zaznacz panel, wyświetlacz, płytkę lub adapter utworzony kreatorem (elementy sprzed FIX05.6 nie mają zapisanych parametrów).'); return; }
       const wz = o.userData.wz, n = await $e({title:'Nazwa wpisu parametrycznego', input:String(wz.params.name||KINDN[wz.kind]).slice(0,40), ok:'Zapisz'}); if (!n || !n.trim()) return;
       presets.push({id:Math.random().toString(36).slice(2,8), name:n.trim().slice(0,40), kind:wz.kind, params:JSON.parse(JSON.stringify(wz.params)), folder:curFolder && curFolder !== '*' ? curFolder : undefined}); saveP(); render(); et('Zapisano wpis parametryczny.'); };
     $('#lmQ').value = q; $('#lmSort').value = sortBy; render();
@@ -7222,7 +7228,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   // import: obsłuż też wpisy parametryczne z pliku (kształty obsługuje istniejący kod)
   const fi = D('#libFile'); if (fi) fi.addEventListener('change', async ()=>{ const f = fi.files[0]; if (!f) return; try{ const t = JSON.parse(await f.text()); if (t && Array.isArray(t.presets)){ let n = 0; for (const p of t.presets) if (p && p.id && p.params && !presets.some(x=>x.id===p.id)){ presets.push(p); n++; } if (n){ saveP(); et('Wczytano wpisów parametrycznych: '+n); } } }catch(e){} }, true);
   /* FIX06.04: wpisy z katalogu Biblioteki; przy tym samym ID wygrywa dysk */
-  const merge = list=>{ const ok = (Array.isArray(list)?list:[]).filter(p=>p && p.id && p.name && ['display','pcb','fpanel'].includes(p.kind) && p.params && typeof p.params === 'object'); if (!ok.length) return; const ids = new Set(ok.map(p=>p.id)); presets = [...ok, ...presets.filter(p=>!ids.has(p.id))]; try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){} };
+  const merge = list=>{ const ok = (Array.isArray(list)?list:[]).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter'].includes(p.kind) && p.params && typeof p.params === 'object'); if (!ok.length) return; const ids = new Set(ok.map(p=>p.id)); presets = [...ok, ...presets.filter(p=>!ids.has(p.id))]; try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){} };
   window.__m3dLib = {open, presets:()=>presets, folders:allFolders, merge};
 }catch(err){ console.error('FIX05.9', err); } })();
 
@@ -7383,7 +7389,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus'].map(s=>s+'.wzst[style*="b42
   function parse(txt, fname){
     const j = JSON.parse(txt); if (!j || typeof j !== 'object') throw Error('Niepoprawny plik pakietu.');
     const items = (Array.isArray(j.items) ? j.items : []).filter(x=>x && x.id && Array.isArray(x.pos) && Array.isArray(x.nor)).map(x=>{ const c = Object.assign({}, x); delete c.folder; delete c.pack; delete c.builtin; return c; });
-    const presets = (Array.isArray(j.presets) ? j.presets : []).filter(p=>p && p.id && p.name && ['display','pcb','fpanel'].includes(p.kind) && p.params && typeof p.params === 'object').map(p=>({id:String(p.id), name:String(p.name).slice(0,60), kind:p.kind, params:p.params}));
+    const presets = (Array.isArray(j.presets) ? j.presets : []).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter'].includes(p.kind) && p.params && typeof p.params === 'object').map(p=>({id:String(p.id), name:String(p.name).slice(0,60), kind:p.kind, params:p.params}));
     if (!items.length && !presets.length) throw Error('Pakiet jest pusty albo ma niepoprawny format.');
     return {name:String(j.name || fname.replace(/\.json$/i,'')).slice(0,40), version:String(j.version||''), items, presets};
   }
