@@ -31,3 +31,28 @@ def test_wyszukiwarka_otwiera_kreator_panelu(app):
     p.fill("#m3FindIn", "panel czolowy")
     p.keyboard.press("Enter")
     p.wait_for_selector("#fpCreate", state="visible")
+
+
+OPISY = [
+    ("chcę zrobić pudełko na płytkę", "bEnc"),
+    ("potrzebuję obudowę na arduino", "bEnc"),
+    ("pudełko na raspberry", "bEnc"),
+    ("otwór na przycisk", "wzPanel"),
+    ("dziura na wyłącznik", "wzPanel"),
+    ("rząd potencjometrów", "wzPanel"),
+    ("redukcja rury", "wzAdapter"),
+    ("chcę połączyć dwie rury", "wzAdapter"),
+    ("przejściówka do węża odkurzacza", "wzAdapter"),
+    ("zrobić napis na pokrywie", "bText"),
+    ("jak zrobić gwint", "bThread"),
+    ("uchwyt na ścianę", "bMount"),
+]
+
+
+@pytest.mark.parametrize("opis,narzedzie", OPISY)
+def test_wyszukiwarka_rozumie_opis_zadania(app, opis, narzedzie):
+    """FIX06.49: całe zdanie początkującego („chcę zrobić…”) prowadzi do właściwego kreatora lub narzędzia."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    app.page.wait_for_function("()=>window.__m3dPanel && window.__m3dAdapter")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert narzedzie in wynik[:3], f"„{opis}” → {wynik[:5]}"

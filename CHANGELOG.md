@@ -1,3 +1,9 @@
+# FIX06.49 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.48 beta.
+
+- Wyszukiwarka Ctrl+K rozumie opis zadania, nie tylko nazwę narzędzia: „chcę zrobić pudełko na płytkę”, „otwór na przycisk”, „rząd potencjometrów”, „chcę połączyć dwie rury”, „zrobić napis na pokrywie”. Słowa łączące są pomijane, końcówki odmiany ignorowane; więcej słów-kluczy w kreatorach panelu i adaptera. Wygląd bez zmian.
+
 # FIX06.48 beta (wersja testowa, nieopublikowana)
 
 Na bazie FIX06.47.
