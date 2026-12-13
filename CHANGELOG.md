@@ -1,4 +1,4 @@
-# FIX06.53 beta (wersja testowa, nieopublikowana)
+# FIX06.53
 
 Na bazie FIX06.52. Dalsze ujednolicenie kolorów i podpowiedź przy wymiarach:
 

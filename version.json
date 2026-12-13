@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.52",
+  "version": "FIX06.53",
   "date": "2026-12-13",
-  "notes": "Jednolity zielony kolor zaznaczeń i podkreśleń w całym programie",
+  "notes": "Spójny zielony kolor (suwaki, pola, przekrój) i podświetlanie parametru po kliknięciu wymiaru",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_52.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_53.zip"
 }
