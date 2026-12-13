@@ -1,3 +1,9 @@
+# FIX06.51 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.50.
+
+- Biblioteka kształtów (lewy panel): miniatury w jasnym stylu szkicowym – pastelowe wypełnienie w kolorze bryły i zielone krawędzie, zamiast ciemnych, nasyconych brył. Tylko wygląd miniatur: scena 3D, kolory brył i eksporty bez zmian.
+
 # FIX06.50
 
 Na bazie FIX06.49. Podkład (obraz do przerysowania na ściance):
