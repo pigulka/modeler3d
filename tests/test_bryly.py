@@ -160,3 +160,27 @@ def test_podkladka_ma_otwor_a_zaokraglony_prostokat_zaokraglone_rogi(app):
     _wstaw_z_biblioteki(app, "rrect")
     m = app.stl()
     assert m.volume < 40 * 30 * 10 - 1  # rogi ścięte łukiem
+
+
+def test_czerwony_uchwyt_skaluje_bryle_proporcjonalnie(app):
+    """FIX06.54: róg-uchwyt skaluje bryłę we wszystkich wymiarach jednym współczynnikiem, przeciwny róg stoi w miejscu."""
+    app.load(project(box([0, 0, 10], [40, 30, 20])))
+    app.select(0)
+    app.page.wait_for_selector("#mvCorner", state="visible", timeout=10000)
+    przed = app.stl().bounds.copy()
+    bb = app.page.locator("#mvCorner").bounding_box()
+    x, y = bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
+    app.page.mouse.move(x, y)
+    app.page.mouse.down()
+    app.page.mouse.move(x + 25, y + 12, steps=8)
+    app.page.mouse.move(x + 60, y + 30, steps=8)
+    app.page.mouse.up()
+    app.page.wait_for_timeout(400)
+    m = app.stl()
+    ext = m.extents
+    assert ext[0] > 40.5, ext  # coś się zmieniło
+    assert ext[0] / 40 == pytest.approx(ext[1] / 30, rel=1e-3) == pytest.approx(ext[2] / 20, rel=1e-3), ext
+    assert m.bounds[0][2] == pytest.approx(0, abs=1e-3)  # nadal na stole
+    # przeciwny róg (min X, max Y) stoi w miejscu
+    assert m.bounds[0][0] == pytest.approx(przed[0][0], abs=1e-3)
+    assert m.bounds[1][1] == pytest.approx(przed[1][1], abs=1e-3)

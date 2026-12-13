@@ -1,3 +1,9 @@
+# FIX06.54 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.53.
+
+- Uchwyt w rogu zaznaczonej bryły (czerwony kwadrat) skaluje ją proporcjonalnie we wszystkich wymiarach (długość, szerokość i wysokość tym samym współczynnikiem); przeciwny róg i podstawa na stole stoją w miejscu. Wcześniej rozciągał tylko X i Y niezależnie.
+
 # FIX06.53
 
 Na bazie FIX06.52. Dalsze ujednolicenie kolorów i podpowiedź przy wymiarach:
