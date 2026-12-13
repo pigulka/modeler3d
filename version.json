@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.49",
-  "date": "2026-12-12",
-  "notes": "Wyszukiwarka rozumie opis zadania; nowa płytka XIAO ESP32 w kreatorze obudowy",
+  "version": "FIX06.50",
+  "date": "2026-12-13",
+  "notes": "Podkład: obraz na liście Elementy, łatwe usuwanie i cofanie, nie znika po wycięciu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_49.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_50.zip"
 }

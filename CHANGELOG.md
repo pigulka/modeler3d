@@ -1,10 +1,11 @@
-# FIX06.50 beta
+# FIX06.50
 
 Na bazie FIX06.49. Podkład (obraz do przerysowania na ściance):
 
 - Obraz ma własny wiersz na liście „Elementy”: klik zaznacza, oko ukrywa (zapisuje się w projekcie).
 - Delete usuwa zaznaczony obraz, a nie płytkę pod nim; Ctrl+Z / Cofnij przywraca (także po „Usuń” w panelu).
 - Po wycięciu („Szkic na ścianie”, „Przetnij”) obraz nie zapada się w bryłę i dalej jest do niej przypięty.
+- Panel „Podkład” otwiera się pod listą „Elementy” i już jej nie zasłania.
 - Nowy obraz mieści się w klikniętej ściance.
 - „Szkic na ścianie” z panelu od razu bierze ściankę z obrazem.
 - Wyszukiwarka Ctrl+K znajduje Podkład po „zdjęcie”, „rysunek”, „szablon”, „przerysuj”.

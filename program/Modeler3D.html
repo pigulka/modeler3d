@@ -5004,7 +5004,7 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
   /* FIX06.50: inny kształt bryły (np. po wycięciu) – obraz zostaje tam, gdzie leży, zamiast skalować się ze starej bryły */
   function shape(b){let g=b.geometry;g.boundingBox||g.computeBoundingBox();return b.userData.type+'|'+g.attributes.position.count+'|'+[...g.boundingBox.min.toArray(),...g.boundingBox.max.toArray()].map(x=>Math.round(x*1e3)).join()}
   function follow(m){let d=m.userData,b=d.body;if(!d.att||!b||d.pending||!d.lP)return;if(!Nt.includes(b))return;b.updateMatrixWorld(!0);let k=b.matrixWorld.elements.join(',');if(d.sh&&d.sh!==shape(b)){if(!drag)cap(m);return}if(k===d.mk||drag)return;d.mk=k;d.P=d.lP.clone().applyMatrix4(b.matrixWorld);['U','v','n','U0','v0'].forEach(q=>{d[q]=d['l'+q].clone().transformDirection(b.matrixWorld)});setPlane(m)}
-  (function lp(){UL.forEach(m=>{relink(m);follow(m)});listSync();requestAnimationFrame(lp)})();
+  (function lp(){UL.forEach(m=>{relink(m);follow(m)});listSync();dock();requestAnimationFrame(lp)})();
   /* FIX06.50: miejsce na bryle pod obrazem (środek albo któryś róg) */
   function spot(m,list){let d=m.userData,rc=new uo.constructor,hw=d.w*.45,hh=d.w*d.asp*.45;list.forEach(o=>o.updateMatrixWorld(!0));
     for(const [a,b] of [[0,0],[1,1],[-1,1],[1,-1],[-1,-1]]){rc.set(d.P.clone().addScaledVector(d.U,a*hw).addScaledVector(d.v,b*hh).addScaledVector(d.n,.5),d.n.clone().negate());let h=rc.intersectObjects(list,false)[0];if(h&&Math.abs(h.distance-.5)<.05)return h}return null}
@@ -5021,6 +5021,9 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
   const canBack=()=>{let t=trash[trash.length-1];return !!t&&mi===t.mi&&Di[mi]===t.top};
   function back(){let m=revive(trash.pop().o);if(m){picked=m;vt([])}if(panel)ui();dirty();listSync();et('Przywrócono podkład.')}
   /* FIX06.50: wiersze podkładów na liście „Elementy” */
+  /* FIX06.50: panel pod listą „Elementy” (nie zasłania jej); gdy listy nie widać – jak dawniej w rogu */
+  function dock(){if(!panel)return;let o=document.getElementById('outl'),r=o&&o.getBoundingClientRect(),top=r&&r.width?Math.round(r.bottom+8):118;top=Math.min(top,Math.max(118,innerHeight-220))+'px';
+    if(panel.style.top!==top){panel.style.top=top;panel.style.maxHeight='calc(100vh - '+top+' - 10px)'}}
   function listSync(){let o=document.getElementById('outl');if(!o)return;let L=UL.filter(m=>!m.userData.pending);
     if(picked&&(!L.includes(picked)||Mt.length||window.__fsOn))picked=null;
     let sig=L.map(m=>m.uuid+(m.userData.hidden?0:1)+(m===picked?1:0)).join();
@@ -5085,7 +5088,7 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
   function syncVals(){if(!act||!vals.w)return;vals.w.value=Math.round(act.userData.w*100)/100;vals.r.value=Math.round((act.userData.rot||0)*10)/10;vals.o.value=act.material.opacity;if(vals.a){vals.a.checked=!!act.userData.att;vals.a.disabled=!act.userData.body||!Nt.includes(act.userData.body)}}
   function ui(){
     if(!panel){
-      panel=mk('div',null,'position:fixed;right:18px;top:118px;width:280px;z-index:9000;background:#fff;color:#1b2733;border-radius:12px;padding:12px;box-shadow:0 10px 40px #0004;font:13px system-ui;display:flex;flex-direction:column;gap:8px');panel.id='ulPanel';
+      panel=mk('div',null,'position:fixed;right:18px;top:118px;width:280px;z-index:9000;background:#fff;color:#1b2733;border-radius:12px;padding:12px;box-shadow:0 10px 40px #0004;font:13px system-ui;display:flex;flex-direction:column;gap:8px;overflow:auto');panel.id='ulPanel';
       let hd=mk('div',null,'display:flex;align-items:center');hd.appendChild(mk('b','Podkład (obraz na ściance)','flex:1;font-size:14px'));let x=mk('button','✕');x.className='btn';x.onclick=close;hd.appendChild(x);panel.appendChild(hd);
       panel.appendChild(mk('div','Wczytaj obraz (plik albo Ctrl+V ze schowka), kliknij ściankę i narysuj po nim kształt narzędziem „Szkic na ścianie”.','font-size:12px;color:#5b6b7b'));
       let row=mk('div',null,'display:flex;gap:6px');let b1=mk('button','📁 Wybierz obraz…');b1.className='btn';b1.style.flex='1';b1.onclick=pickFile;let b2=mk('button','📋 Wklej');b2.className='btn';b2.onclick=async()=>{try{let it=await navigator.clipboard.read();for(let c of it){let t=c.types.find(t=>/^image\//.test(t));if(t){load(new File([await c.getType(t)],'schowek'));return}}et('W schowku nie ma obrazu.')}catch(e){et('Użyj Ctrl+V na widoku, aby wkleić obraz.')}};row.append(b1,b2);panel.appendChild(row);
