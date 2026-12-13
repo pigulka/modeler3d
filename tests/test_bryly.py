@@ -130,3 +130,33 @@ def test_rura_skrajne_wymiary_nadal_jest_rura(app, d, otwor):
     _pole_rury(app, "d", d)
     _pole_rury(app, "otwor", otwor)
     assert app.page.locator("#insp input[data-rura]").count() == 2
+
+
+def _wstaw_z_biblioteki(app, klucz):
+    app.load(project())
+    app.page.locator(f'#shapes .shape[data-k="{klucz}"]').first.click()
+    app.page.mouse.move(700, 600)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 600)
+    app.page.wait_for_timeout(800)
+
+
+def test_nowe_bryly_biblioteki_sa_i_maja_sensowne_wymiary(app):
+    """FIX06.51: zaokrąglony prostokąt, deska, listwa i podkładka z otworem są w bibliotece z gotowymi wymiarami."""
+    oczekiwane = {"rrect": [40, 30, 10], "board": [100, 50, 18], "strip": [100, 20, 8], "washer": [20, 20, 2]}
+    for klucz, wym in oczekiwane.items():
+        _wstaw_z_biblioteki(app, klucz)
+        m = app.stl()
+        assert m.extents == pytest.approx(wym, abs=0.05), (klucz, m.extents)
+        assert m.is_watertight, klucz
+        assert m.bounds[0][2] == pytest.approx(0, abs=1e-3), klucz
+
+
+def test_podkladka_ma_otwor_a_zaokraglony_prostokat_zaokraglone_rogi(app):
+    _wstaw_z_biblioteki(app, "washer")
+    m = app.stl()
+    r = np.linalg.norm(m.vertices[:, :2] - m.bounds.mean(axis=0)[:2], axis=1)
+    assert 2 * r.max() == pytest.approx(20, abs=0.05) and 2 * r.min() == pytest.approx(10, abs=0.05)
+    _wstaw_z_biblioteki(app, "rrect")
+    m = app.stl()
+    assert m.volume < 40 * 30 * 10 - 1  # rogi ścięte łukiem

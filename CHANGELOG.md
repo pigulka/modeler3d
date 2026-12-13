@@ -4,6 +4,7 @@ Na bazie FIX06.50.
 
 - Biblioteka kształtów (lewy panel): miniatury w jasnym stylu szkicowym – pastelowe wypełnienie w kolorze bryły i zielone krawędzie, zamiast ciemnych, nasyconych brył. Tylko wygląd miniatur: scena 3D, kolory brył i eksporty bez zmian.
 - Zakładka „Moje kształty” ma ten sam jasny styl miniatur, żeby cała biblioteka wyglądała jednakowo.
+- Nowe bryły w bibliotece: Zaokrąglony prostokąt (40×30×10), Deska (100×50×18), Listwa (100×20×8) i Podkładka z otworem (Ø20, otwór Ø10, grubość 2). Rozmiar zmieniasz w panelu Właściwości.
 
 # FIX06.50
 
