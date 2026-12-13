@@ -358,3 +358,12 @@ def test_brak_niebieskich_napisow_w_tytule_karty_narzedzia(app):
     """FIX06.53: tytuł karty narzędzia (#m3Tool .n) ma ten sam zielony akcent co reszta programu."""
     kolor = app.page.evaluate("""()=>{const e=document.createElement('div');e.id='m3Tool';const n=document.createElement('div');n.className='n';n.textContent='x';e.appendChild(n);document.body.appendChild(e);const c=getComputedStyle(n).color;e.remove();return c}""")
     assert kolor == "rgb(37, 143, 85)", kolor
+
+
+def test_suwaki_ptaszki_i_przekroj_maja_zielony_akcent(app):
+    """FIX06.53: suwaki i pola wyboru używają koloru akcentu, a zaślepka przekroju jest zielona zamiast pomarańczowej."""
+    akcent = app.page.evaluate("""()=>{const r=document.createElement('input');r.type='range';document.body.appendChild(r);const c=document.createElement('input');c.type='checkbox';document.body.appendChild(c);const o=[getComputedStyle(r).accentColor,getComputedStyle(c).accentColor];r.remove();c.remove();return o}""")
+    assert akcent == ["rgb(37, 143, 85)"] * 2, akcent
+    import pathlib
+    html = pathlib.Path(__file__).resolve().parent.parent.joinpath("program", "Modeler3D.html").read_text(encoding="utf-8")
+    assert "color:2461525,stencilWrite:!0,stencilRef:0" in html and "color:16747039,stencilWrite" not in html  # zaślepka przekroju
