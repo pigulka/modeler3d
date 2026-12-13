@@ -1,4 +1,4 @@
-# FIX06.54 beta (wersja testowa, nieopublikowana)
+# FIX06.54
 
 Na bazie FIX06.53.
 

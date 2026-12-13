@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.53",
+  "version": "FIX06.54",
   "date": "2026-12-13",
-  "notes": "Spójny zielony kolor (suwaki, pola, przekrój) i podświetlanie parametru po kliknięciu wymiaru",
+  "notes": "Uchwyt w rogu bryły skaluje ją proporcjonalnie we wszystkich wymiarach",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_53.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_54.zip"
 }
