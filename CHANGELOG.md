@@ -1,4 +1,4 @@
-# FIX06.52 beta (wersja testowa, nieopublikowana)
+# FIX06.52
 
 Na bazie FIX06.51. Jednolity, zielony kolor zaznaczeń i podkreśleń (#258f55, jak krawędzie w bibliotece):
 

@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.51",
+  "version": "FIX06.52",
   "date": "2026-12-13",
-  "notes": "Jaśniejsza biblioteka kształtów i nowe bryły: zaokrąglony prostokąt, deska, listwa, podkładka z otworem",
+  "notes": "Jednolity zielony kolor zaznaczeń i podkreśleń w całym programie",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_51.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_52.zip"
 }
