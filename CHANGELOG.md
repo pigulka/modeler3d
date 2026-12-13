@@ -1,3 +1,11 @@
+# FIX06.52 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.51. Jednolity, zielony kolor zaznaczeń i podkreśleń (#258f55, jak krawędzie w bibliotece):
+
+- Zaznaczona bryła na scenie: zielone krawędzie i zielona poświata; podgląd wstawianej bryły też zielony.
+- Aktywne przyciski, zaznaczone wiersze listy Elementy, zakładki, pola w ramce i przyciski „OK” w oknach – zielone zamiast niebieskich.
+- Bez zmian: kolory brył, rysunki techniczne (okna, wnęki), logo.
+
 # FIX06.51
 
 Na bazie FIX06.50.

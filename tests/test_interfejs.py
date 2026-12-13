@@ -321,3 +321,17 @@ def test_miniatury_moje_ksztalty_maja_taki_sam_jasny_styl(app):
       return out;
     }""")
     assert jasnosc and all(j > 150 for j in jasnosc), jasnosc
+
+
+def test_kolor_zaznaczen_jest_jednolity_zielony(app):
+    """FIX06.52: akcent (zaznaczenia, aktywne przyciski) jest zielony jak krawędzie biblioteki, a kolory brył zostają."""
+    akcent = app.page.evaluate("()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase()")
+    assert akcent == "#258f55", akcent
+    app.page.locator('.shape[data-k="box"]').first.click()
+    app.page.mouse.move(700, 600)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 600)
+    app.page.wait_for_timeout(600)
+    kolor_wiersza = app.page.evaluate("()=>{const r=document.querySelector('.orow.sel'); return r?getComputedStyle(r).boxShadow:''}")
+    assert "37, 143, 85" in kolor_wiersza, kolor_wiersza
+    assert app.objects()[0]["color"].lower() == "#3f7fc6"  # kolor bryły bez zmian
