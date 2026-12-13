@@ -4,6 +4,7 @@ Na bazie FIX06.52. Dalsze ujednolicenie kolorów i podpowiedź przy wymiarach:
 
 - Pozostałe niebieskie akcenty i napisy (tytuł karty narzędzia, ramki, plakietki, tryb ciemny) zmienione na ten sam zielony.
 - Suwaki, pola wyboru (ptaszki) i przełączniki mają zielony akcent; przekrój tnie bryłę na zielono zamiast pomarańczowego.
+- Zaznaczony tekst w polach (np. liczba wymiaru po kliknięciu na scenie) jest zielony zamiast niebieskiego.
 - Klik w liczbę wymiaru na scenie podświetla ten sam parametr (Szer / Głęb / Wys) w prawym panelu; po wyjściu z pola podświetlenie znika.
 
 # FIX06.52

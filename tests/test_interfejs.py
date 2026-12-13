@@ -367,3 +367,12 @@ def test_suwaki_ptaszki_i_przekroj_maja_zielony_akcent(app):
     import pathlib
     html = pathlib.Path(__file__).resolve().parent.parent.joinpath("program", "Modeler3D.html").read_text(encoding="utf-8")
     assert "color:2461525,stencilWrite:!0,stencilRef:0" in html and "color:16747039,stencilWrite" not in html  # zaślepka przekroju
+
+
+def test_zaznaczony_tekst_w_polu_jest_zielony(app):
+    """FIX06.53: zaznaczenie tekstu w polu (liczba wymiaru na scenie) nie jest już domyślnie niebieskie."""
+    import pathlib
+    html = pathlib.Path(__file__).resolve().parent.parent.joinpath("program", "Modeler3D.html").read_text(encoding="utf-8")
+    assert "input::selection,textarea::selection{background:#258f55;color:#fff}" in html
+    kolor = app.page.evaluate("""()=>{const i=document.createElement('input');i.value='31';document.body.appendChild(i);i.focus();i.select();const c=getComputedStyle(i,'::selection').backgroundColor;i.remove();return c}""")
+    assert kolor == "rgb(37, 143, 85)", kolor
