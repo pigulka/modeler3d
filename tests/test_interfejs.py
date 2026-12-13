@@ -302,3 +302,22 @@ def test_miniatury_biblioteki_sa_jasne_ze_srodkiem_bryly(app):
       return out;
     }""")
     assert all(j > 150 for j in jasnosc), jasnosc
+
+
+def test_miniatury_moje_ksztalty_maja_taki_sam_jasny_styl(app):
+    """FIX06.51: zakładka „Moje kształty” ma ten sam jasny styl miniatur co reszta biblioteki."""
+    app.page.wait_for_function("document.querySelectorAll('#shapes3 .shape').length > 0", timeout=20000)
+    app.page.evaluate("()=>window.__libTab && window.__libTab('shapes3')")
+    app.page.wait_for_function("document.querySelectorAll('#shapes3 .shape img.th').length > 0", timeout=20000)
+    jasnosc = app.page.evaluate("""() => {
+      const out = [];
+      for (const im of [...document.querySelectorAll('#shapes3 .shape img.th')].slice(0, 6)) {
+        const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { s += (d[i] + d[i + 1] + d[i + 2]) / 3; n++; }
+        out.push(n ? s / n : 0);
+      }
+      return out;
+    }""")
+    assert jasnosc and all(j > 150 for j in jasnosc), jasnosc
