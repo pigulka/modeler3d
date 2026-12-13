@@ -335,3 +335,26 @@ def test_kolor_zaznaczen_jest_jednolity_zielony(app):
     kolor_wiersza = app.page.evaluate("()=>{const r=document.querySelector('.orow.sel'); return r?getComputedStyle(r).boxShadow:''}")
     assert "37, 143, 85" in kolor_wiersza, kolor_wiersza
     assert app.objects()[0]["color"].lower() == "#3f7fc6"  # kolor bryły bez zmian
+
+
+def test_klik_w_wymiar_na_scenie_podswietla_parametr_w_panelu(app):
+    """FIX06.53: po kliknięciu liczby wymiaru na scenie podświetla się ten sam parametr w prawym panelu."""
+    app.page.locator('.shape[data-k="box"]').first.click()
+    app.page.mouse.move(700, 600)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 600)
+    app.page.wait_for_timeout(800)
+    app.page.wait_for_selector('.sizeIn[data-a="z"]', state="visible", timeout=10000)
+    app.page.locator('.sizeIn[data-a="z"]').focus()
+    app.page.wait_for_timeout(200)
+    assert app.page.evaluate("()=>document.querySelector('#insp input[data-g=\"s\"][data-a=\"z\"]').classList.contains('hlParam')")
+    assert not app.page.evaluate("()=>document.querySelector('#insp input[data-g=\"s\"][data-a=\"x\"]').classList.contains('hlParam')")
+    app.page.evaluate("()=>document.activeElement.blur()")
+    app.page.wait_for_timeout(200)
+    assert app.page.evaluate("()=>document.querySelectorAll('.hlParam').length") == 0
+
+
+def test_brak_niebieskich_napisow_w_tytule_karty_narzedzia(app):
+    """FIX06.53: tytuł karty narzędzia (#m3Tool .n) ma ten sam zielony akcent co reszta programu."""
+    kolor = app.page.evaluate("""()=>{const e=document.createElement('div');e.id='m3Tool';const n=document.createElement('div');n.className='n';n.textContent='x';e.appendChild(n);document.body.appendChild(e);const c=getComputedStyle(n).color;e.remove();return c}""")
+    assert kolor == "rgb(37, 143, 85)", kolor

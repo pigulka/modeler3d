@@ -1,3 +1,10 @@
+# FIX06.53 beta (wersja testowa, nieopublikowana)
+
+Na bazie FIX06.52. Dalsze ujednolicenie kolorów i podpowiedź przy wymiarach:
+
+- Pozostałe niebieskie akcenty i napisy (tytuł karty narzędzia, ramki, plakietki, tryb ciemny) zmienione na ten sam zielony.
+- Klik w liczbę wymiaru na scenie podświetla ten sam parametr (Szer / Głęb / Wys) w prawym panelu; po wyjściu z pola podświetlenie znika.
+
 # FIX06.52
 
 Na bazie FIX06.51. Jednolity, zielony kolor zaznaczeń i podkreśleń (#258f55, jak krawędzie w bibliotece):
