@@ -1,0 +1,256 @@
+"""Podkład (obraz na ściance): widoczny na liście, łatwy do usunięcia, nie gubi się po wycięciu."""
+import io
+from PIL import Image, ImageDraw
+
+
+def png():
+    im = Image.new("RGB", (160, 100), "white")
+    ImageDraw.Draw(im).rectangle([10, 10, 150, 90], outline="black", width=4)
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    return {"name": "rysunek.png", "mimeType": "image/png", "buffer": b.getvalue()}
+
+
+def bryla(x=0, y=0, sx=80, sy=50, sz=4, hole=False, typ="box"):
+    return {"type": typ, "color": "#3f7fc6", "hole": hole, "p": [x, y, sz / 2], "q": [0, 0, 0, 1], "s": [sx, sy, sz]}
+
+
+def poloz(app, *objects):
+    """Płytka + obraz położony kliknięciem w środek jej wierzchu (widok z góry)."""
+    pg = app.page
+    app.load({"objects": list(objects) or [bryla()]})
+    app.click('#views [data-view="top"]', 900)
+    app.click("#bUnder")
+    with pg.expect_file_chooser() as fc:
+        pg.get_by_role("button", name="Wybierz obraz").click()
+    fc.value.set_files(png())
+    pg.wait_for_timeout(900)
+    box = pg.evaluate("()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}")
+    pg.mouse.click(*box)
+    pg.wait_for_timeout(900)
+    assert ile(app) == 1, "obraz nie został położony"
+
+
+def ile(app):
+    return app.page.evaluate("()=>window.__m3dUnder.list.length")
+
+
+def bryly(app):
+    return app.page.evaluate("()=>window.__m3dSelInfo().all.length")
+
+
+def zamknij(app):
+    app.page.locator("#ulPanel button", has_text="✕").click()
+    app.page.wait_for_timeout(300)
+
+
+def wiersz(app):
+    return app.page.locator("#ulList .orow")
+
+
+def test_obraz_jest_na_liscie_elementow(app):
+    poloz(app)
+    assert wiersz(app).count() == 1
+    assert "Podkład" in wiersz(app).inner_text()
+    assert bryly(app) == 1
+
+
+def test_delete_po_polozeniu_usuwa_obraz_a_nie_plytke(app):
+    poloz(app)
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(600)
+    assert (ile(app), bryly(app)) == (0, 1)
+    assert wiersz(app).count() == 0
+    app.page.keyboard.press("Control+z")
+    app.page.wait_for_timeout(900)
+    assert (ile(app), bryly(app)) == (1, 1), "Ctrl+Z ma przywrócić obraz i nie cofać płytki"
+
+
+def test_zaznaczenie_z_listy_i_delete(app):
+    poloz(app)
+    zamknij(app)
+    wiersz(app).locator(".ulnm").click()
+    app.page.wait_for_timeout(400)
+    assert app.page.is_visible("#ulPanel")
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(600)
+    assert (ile(app), bryly(app)) == (0, 1)
+
+
+def test_delete_po_wybraniu_plytki_usuwa_plytke(app):
+    poloz(app)
+    zamknij(app)
+    app.page.locator("#outl span.onm").first.click()
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(600)
+    assert (ile(app), bryly(app)) == (1, 0)
+
+
+def test_przycisk_usun_w_panelu_mozna_cofnac(app):
+    poloz(app)
+    zamknij(app)
+    app.page.locator("#outl span.onm").first.click()
+    app.set_field("p", "x", 10)  # zmiana w historii, żeby „Cofnij” było aktywne
+    wiersz(app).locator(".ulnm").click()
+    app.page.get_by_role("button", name="Usuń").click()
+    app.page.wait_for_timeout(400)
+    assert ile(app) == 0
+    app.click("#bUndo", 900)
+    assert (ile(app), bryly(app)) == (1, 1)
+    assert app.objects()[0]["p"][0] == 10, "Cofnij przywraca obraz, nie cofa przesunięcia"
+
+
+def test_ukrycie_zapisuje_sie_w_projekcie(app):
+    poloz(app)
+    zamknij(app)
+    wiersz(app).locator(".oeye").click()
+    app.page.wait_for_timeout(400)
+    assert not app.page.evaluate("()=>window.__m3dUnder.list[0].visible")
+    data = app.save()
+    assert data["underlays"][0]["hidden"] is True
+    app.load(data)
+    assert not app.page.evaluate("()=>window.__m3dUnder.list[0].visible")
+    assert wiersz(app).count() == 1
+    del data["underlays"][0]["hidden"]  # projekt z FIX05.88–06.49
+    app.load(data)
+    assert app.page.evaluate("()=>window.__m3dUnder.list[0].visible")
+
+
+def test_miesci_sie_na_malej_sciance(app):
+    poloz(app, bryla(sx=20, sy=20))
+    w, h = app.page.evaluate("()=>{const d=window.__m3dUnder.list[0].userData;return [d.w,d.w*d.asp]}")
+    assert w <= 20.01 and h <= 20.01, (w, h)
+
+
+def test_po_wycieciu_obraz_dalej_idzie_z_plytka(app):
+    poloz(app, bryla(), bryla(x=30, y=15, sx=6, sy=6, sz=10, hole=False))
+    zamknij(app)
+    app.select(0, 1)
+    app.click("#bCut", 1500)
+    assert bryly(app) == 1
+    app.page.locator("#outl span.onm").first.click()
+    before = app.page.evaluate("()=>window.__m3dUnder.list[0].userData.P.x")
+    pos = app.objects()[0]["p"]
+    app.set_field("p", "x", pos[0] + 40)
+    after = app.page.evaluate("()=>window.__m3dUnder.list[0].userData.P.x")
+    assert abs(after - before - 40) < 0.01, (before, after)
+
+
+def test_szkic_na_scianie_bierze_sciane_z_obrazem(app):
+    poloz(app)
+    app.page.get_by_role("button", name="Szkic na ścianie").last.click()
+    app.page.wait_for_timeout(900)
+    assert app.page.evaluate("()=>!!window.__m3dFaceSk.face"), "nie powinien prosić o ponowne kliknięcie ściany"
+
+
+def test_wyszukiwarka_znajduje_po_zdjeciu(app):
+    for q in ("zdjęcie", "rysunek", "chcę przerysować zdjęcie"):
+        app.page.fill("#m3Find input", q)
+        app.page.wait_for_timeout(300)
+        assert "Podkład" in app.page.locator("#m3FindList").inner_text(), q
+
+
+def test_po_wycieciu_w_szkicu_obraz_zostaje_na_wierzchu(app):
+    plytka = bryla()
+    plytka["p"] = [0, 0, 10]  # wierzch płytki na wysokości 12
+    poloz(app, plytka)
+    pg = app.page
+    z = "()=>window.__m3dUnder.list[0].userData.P.z"
+    pg.get_by_role("button", name="Szkic na ścianie").last.click()
+    pg.wait_for_timeout(1500)
+    pg.get_by_role("button", name="◯ Koło").click()
+    box = pg.evaluate("()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}")
+    pg.mouse.move(*box)
+    pg.mouse.down()
+    pg.mouse.move(box[0] + 15, box[1], steps=5)
+    pg.mouse.up()
+    pg.wait_for_timeout(600)
+    pg.select_option("#fsKind", "through")
+    pg.keyboard.press("Enter")
+    pg.wait_for_timeout(2500)
+    if pg.locator("#dlg.show").count():
+        pg.click("#dlgOk")
+        pg.wait_for_timeout(1500)
+    assert app.objects()[0]["type"].startswith("baked"), "wycięcie się nie wykonało"
+    assert abs(pg.evaluate(z) - 12) < 0.01, pg.evaluate(z)
+    pg.keyboard.press("Control+z")
+    pg.wait_for_timeout(1500)
+    assert app.objects()[0]["type"] == "box"
+    assert abs(pg.evaluate(z) - 12) < 0.01, pg.evaluate(z)
+
+
+def test_cofnij_przesuniecie_cofa_tez_obraz(app):
+    poloz(app)
+    pg = app.page
+    zamknij(app)
+    x = "()=>window.__m3dUnder.list[0].userData.P.x"
+    before = pg.evaluate(x)
+    pg.locator("#outl span.onm").first.click()
+    app.set_field("p", "x", 30)
+    assert abs(pg.evaluate(x) - before - 30) < 0.01
+    pg.keyboard.press("Control+z")
+    pg.wait_for_timeout(900)
+    assert abs(pg.evaluate(x) - before) < 0.01
+
+
+def test_w_oknie_rysowania_klawisze_nie_ruszaja_obrazu(app):
+    poloz(app)  # obraz jest zaznaczony, użytkownik od razu otwiera „Szkic”
+    app.click("#bSk", 900)
+    assert app.page.is_visible("#profModal")
+    app.page.keyboard.press("Backspace")
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(300)
+    assert ile(app) == 1
+
+
+def test_ctrl_z_w_oknie_rysowania_nie_przywraca_obrazu(app):
+    poloz(app)
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(300)
+    app.click("#bSk", 900)
+    app.page.keyboard.press("Control+z")
+    app.page.wait_for_timeout(500)
+    assert ile(app) == 0
+
+
+def test_delete_po_uzyciu_innego_narzedzia_nie_usuwa_obrazu(app):
+    poloz(app)
+    zamknij(app)
+    wiersz(app).locator(".ulnm").click()
+    app.click('#views [data-view="iso"]', 600)  # użytkownik przeszedł do czegoś innego
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(300)
+    assert ile(app) == 1
+
+
+def test_cofa_kolejno_dwa_usuniete_obrazy(app):
+    poloz(app)
+    pg = app.page
+    pg.evaluate("()=>{const d=window.__m3dUnder.dump();window.__m3dUnder.restore([d[0],d[0]])}")
+    pg.wait_for_timeout(500)
+    for _ in range(2):
+        if pg.is_visible("#ulPanel"):  # panel zasłania listę
+            zamknij(app)
+        wiersz(app).locator(".ulnm").first.click()
+        pg.keyboard.press("Delete")
+        pg.wait_for_timeout(300)
+    assert ile(app) == 0
+    for _ in range(2):
+        pg.keyboard.press("Control+z")
+        pg.wait_for_timeout(500)
+    assert (ile(app), bryly(app)) == (2, 1)
+
+
+def test_klik_w_liste_podczas_wstawiania_nie_blokuje(app):
+    poloz(app)
+    pg = app.page
+    with pg.expect_file_chooser() as fc:
+        pg.get_by_role("button", name="Wybierz obraz").click()
+    fc.value.set_files(png())
+    pg.wait_for_timeout(900)
+    tryb = pg.evaluate("()=>window.__m3dUnder.mode")
+    assert tryb == "pick"
+    pg.evaluate("()=>document.querySelector('#ulList .ulnm').click()")
+    pg.wait_for_timeout(400)
+    assert pg.evaluate("()=>window.__m3dUnder.mode") == ""
+    assert ile(app) == 1
