@@ -1,3 +1,16 @@
+# FIX06.57
+
+Na bazie FIX06.54. Zbiera zmiany z FIX06.55 i FIX06.56 (nie były publikowane osobno).
+
+- Nowy kreator „Skrzynka z zawiasem” (karta na ekranie startowym i wyszukiwarka Ctrl+K): podajesz wymiary wnętrza, program robi korpus, pokrywę i zawias z tyłu. Kołkiem jest kawałek filamentu 1,75 mm (kreator podaje długość).
+- Zamknięcie: osobne klamry (domyślnie) albo zatrzask w pokrywie; pasowanie ciasno / normalnie / luźno. Opcje: przejście na kable z tyłu i próbny kawałek zawiasu.
+- Części leżą gotowe do druku, bez podpór; układ uwzględnia pole druku, a gdy wszystko naraz się nie mieści, program o tym mówi. Dwuklik na części otwiera edycję.
+- Ważne: pasowanie zawiasu zależy od tolerancji Twojej drukarki. Zanim wydrukujesz całą skrzynkę, wydrukuj próbkę zawiasu („Tylko próbny kawałek zawiasu”) i w razie potrzeby zmień pasowanie. Kreator nie był sprawdzany na prawdziwej drukarce (pasowanie zawiasu, siła klamer).
+- Przy liczbach wymiarów bryły są podpisy: Szer. (X), Głęb. (Y), Wys. (Z).
+- Obudowa: otwory „na ścianę” nie wypadają już na ramce „Miejsce na akumulator” – przesuwają się na wolne miejsce; gdy go brak, program o tym mówi.
+- Obudowa: gdy słupki pod śruby w rogach wchodziłyby na akumulator (mała obudowa), program ostrzega i podaje, o ile powiększyć szerokość lub głębokość.
+- Edycja kreatorem panelu, adaptera lub wyświetlacza nie kasuje już kopii tego elementu.
+
 # FIX06.54
 
 Na bazie FIX06.53.

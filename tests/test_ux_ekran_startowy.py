@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "adapter", "open"]
+    assert kart == ["own", "box", "panel", "adapter", "hinge", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -220,11 +220,23 @@ def test_karta_adapter_otwiera_kreator(start):
     assert_solid(start.stl(), 1)
 
 
+def test_karta_skrzynka_otwiera_kreator(start):
+    """FIX06.55: karta „Skrzynka z zawiasem” otwiera kreator i daje części do druku."""
+    p = start.page
+    assert p.inner_text("[data-start=hinge] b") == "Skrzynka z zawiasem"
+    p.click("[data-start=hinge]")
+    p.wait_for_selector("#hbCreate", state="visible")
+    assert not p.is_visible("#m3dStart") and not p.is_visible("#encBox")
+    p.click("#hbCreate")
+    p.wait_for_timeout(2500)
+    assert_solid(start.stl())
+
+
 @pytest.mark.parametrize("w,h", [(1366, 768), (1280, 650), (390, 844)])
-def test_ekran_startowy_z_czterema_kartami_miesci_sie(start, w, h):
+def test_ekran_startowy_z_piecioma_kartami_miesci_sie(start, w, h):
     p = start.page
     p.set_viewport_size({"width": w, "height": h})
     p.wait_for_timeout(900)
-    for k in ["own", "box", "panel", "adapter", "open"]:
+    for k in ["own", "box", "panel", "adapter", "hinge", "open"]:
         b = p.locator(f"[data-start={k}]").bounding_box()
         assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)

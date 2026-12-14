@@ -376,3 +376,26 @@ def test_zaznaczony_tekst_w_polu_jest_zielony(app):
     assert "input::selection,textarea::selection{background:#258f55;color:#fff}" in html
     kolor = app.page.evaluate("""()=>{const i=document.createElement('input');i.value='31';document.body.appendChild(i);i.focus();i.select();const c=getComputedStyle(i,'::selection').backgroundColor;i.remove();return c}""")
     assert kolor == "rgb(37, 143, 85)", kolor
+
+
+def test_podpisy_wymiarow_na_scenie(app):
+    """FIX06.57: przy liczbach wymiarów bryły stoją podpisy Szer. (X), Głęb. (Y), Wys. (Z), obok liczby, bez nachodzenia."""
+    app.page.locator('.shape[data-k="box"]').first.click()
+    app.page.mouse.move(700, 600)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 600)
+    app.page.wait_for_timeout(800)
+    app.page.wait_for_selector('.sizeIn[data-a="z"]', state="visible", timeout=10000)
+    teksty = app.page.evaluate("()=>[...document.querySelectorAll('.sizeLb')].filter(e=>e.style.display!=='none').map(e=>e.textContent)")
+    assert sorted(teksty) == sorted(["Szer. (X)", "Głęb. (Y)", "Wys. (Z)"]), teksty
+    ramki = app.page.evaluate("""()=>['x','y','z'].map(a=>{const i=document.querySelector('.sizeIn[data-a="'+a+'"]').getBoundingClientRect(),
+        l=[...document.querySelectorAll('.sizeLb')].find(e=>e.textContent.includes('('+a.toUpperCase()+')')).getBoundingClientRect();
+        return {a, lewo:l.right<=i.left+4, wys:Math.abs((l.top+l.bottom)/2-(i.top+i.bottom)/2)<3}})""")
+    assert all(r["lewo"] and r["wys"] for r in ramki), ramki
+    assert "Szerokość (oś X)" in app.page.get_attribute('.sizeIn[data-a="x"]', "title")
+    assert "Głębokość (oś Y)" in app.page.get_attribute('.sizeIn[data-a="y"]', "title")
+    # etykiety znikają razem z liczbami (nic nie zaznaczone)
+    app.page.keyboard.press("Escape")
+    app.page.mouse.click(300, 700)
+    app.page.wait_for_timeout(500)
+    assert app.page.evaluate("()=>[...document.querySelectorAll('.sizeLb')].every(e=>e.offsetParent===null||getComputedStyle(e.parentElement).display==='none')")

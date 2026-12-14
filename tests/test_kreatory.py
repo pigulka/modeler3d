@@ -1,5 +1,10 @@
 """Kreatory obudów i PCB, słupki, kołki, pokrywy."""
+import json
+
+import numpy as np
+import pymeshlab
 import pytest
+import trimesh
 from helpers import assert_solid, project
 
 
@@ -191,3 +196,409 @@ def test_adapter_jako_wpis_parametryczny(app):
     app.page.evaluate("()=>window.__m3dLib.merge([{id:'x1',name:'Mój adapter',kind:'adapter',params:window.__m3dAdapter.validate("
                       "{name:'A',w:2,fit:0.4,a:{type:'over',d:40,len:30},b:{type:'in',d:32,len:30}})}])")
     assert [p["name"] for p in app.page.evaluate("()=>window.__m3dLib.presets()")] == ["Mój adapter"]
+
+
+# ---------- FIX06.55: kreator „Skrzynka z zawiasem” ----------
+# Układ zamkniętej skrzynki: dno na z=0, tył = +Y, oś zawiasu na brzegu korpusu, 3,6 mm za tylną ścianką.
+SKRZ = dict(W=100, D=70, H=35, t=2)                       # wartości domyślne
+HL, HB = 10, 25                                           # wnętrze pokrywy i korpusu (razem 35)
+KORPUS_H, WIEKO_H = 2 + HB, 2 + HL
+ZEW_W, ZEW_D = 104, 74
+OS_Y, OS_Z = ZEW_D / 2 + 3.6, KORPUS_H
+
+
+def otworz_skrzynke(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "skrzynka z zawiasem")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hbCreate", state="visible", timeout=5000)
+
+
+def czesci(app):
+    """(korpus, wieko, [klamry]) z pliku STL, tak jak leżą na stole."""
+    parts = sorted(assert_solid(app.stl()), key=lambda m: -m.volume)
+    for m in parts:
+        assert m.bounds[0][2] == pytest.approx(0, abs=0.01), "część nie leży na stole"
+    for i, a in enumerate(parts):
+        for b in parts[i + 1:]:
+            wolne = (a.bounds[1][:2] < b.bounds[0][:2]) | (b.bounds[1][:2] < a.bounds[0][:2])
+            assert wolne.any(), "części nachodzą na siebie na stole"
+    return parts[0], parts[1], parts[2:]
+
+
+def wneka(mesh, z):
+    """(środek XY, rozmiar XY) największej pętli wewnętrznej przekroju na wysokości z."""
+    petle = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]).discrete
+    petle = sorted(petle, key=lambda l: -np.prod((l.max(0) - l.min(0))[:2]))
+    l = petle[1]
+    return (l.max(0) + l.min(0))[:2] / 2, (l.max(0) - l.min(0))[:2]
+
+
+def zloz(korpus, wieko):
+    """Korpus i wieko z wydruku → zamknięta skrzynka (korpus w środku układu)."""
+    k, w = korpus.copy(), wieko.copy()
+    c, _ = wneka(k, 10)
+    k.apply_translation([-c[0], -c[1], 0])
+    c, _ = wneka(w, 6)
+    w.apply_translation([-c[0], -c[1], 0])
+    w.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
+    w.apply_translation([0, 0, KORPUS_H + WIEKO_H])
+    return k, w
+
+
+def kolizja(a, b):
+    """Objętość części wspólnej w mm³."""
+    ms = pymeshlab.MeshSet()
+    for m in (a, b):
+        ms.add_mesh(pymeshlab.Mesh(np.asarray(m.vertices, dtype=np.float64), np.asarray(m.faces, dtype=np.int32)))
+    try:
+        ms.generate_boolean_intersection(first_mesh=0, second_mesh=1)
+    except pymeshlab.PyMeshLabException as e:
+        if "Vertex matrix is empty" in str(e):  # pusta część wspólna
+            return 0.0
+        raise
+    r = ms.current_mesh()
+    if r.face_number() == 0:
+        return 0.0
+    return abs(float(trimesh.Trimesh(r.vertex_matrix(), r.face_matrix()).volume))
+
+
+def otwarte(wieko, kat):
+    w = wieko.copy()
+    w.apply_transform(trimesh.transformations.rotation_matrix(-np.radians(kat), [1, 0, 0], [0, OS_Y, OS_Z]))
+    return w
+
+
+def kolek(srednica, dlugosc=60):
+    c = trimesh.creation.cylinder(radius=srednica / 2, height=dlugosc, sections=48)
+    c.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+    c.apply_translation([0, OS_Y, OS_Z])
+    return c
+
+
+def klamra_na_miejscu(klamra, x0=33):
+    """Klamra drukowana na boku (x = od ścianki, y = wysokość) → na przodzie zamkniętej skrzynki, na zaczepie x0."""
+    v = klamra.vertices - klamra.bounds[0]
+    d, dz, x = v[:, 0] + 0.3, v[:, 1] - 10, x0 + v[:, 2] - klamra.extents[2] / 2
+    m = trimesh.Trimesh(np.column_stack([x, -ZEW_D / 2 - d, KORPUS_H + dz]), klamra.faces.copy())
+    if m.volume < 0:
+        m.invert()
+    return m
+
+
+@pytest.mark.parametrize("slowo", ["skrzynka", "zawias", "walizka", "kuferek", "pudełko z zawiasem", "klamry"])
+def test_wyszukiwarka_zna_kreator_skrzynki(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
+    assert "wzHinge" in wynik[:3], f"„{slowo}” → {wynik[:5]}"
+
+
+def test_skrzynka_domyslna_z_klamrami(app):
+    """Korpus, pokrywa i klamry: szczelne, płasko na stole, otwierają się do 180° bez kolizji."""
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    korpus, wieko, klamry = czesci(app)
+    assert len(klamry) == 2  # szeroka skrzynka dostaje dwie
+    assert wneka(korpus, 10)[1] == pytest.approx([100, 70], abs=0.05)
+    assert wneka(wieko, 6)[1] == pytest.approx([100, 70], abs=0.05)
+    assert korpus.bounds[1][2] == pytest.approx(KORPUS_H + 3.2, abs=0.05)  # brzeg + zawias
+    k, w = zloz(korpus, wieko)
+    for kat in (0, 3, 10, 45, 90, 135, 180):
+        assert kolizja(k, otwarte(w, kat)) < 0.2, f"pokrywa zahacza o korpus przy {kat}°"
+    # kołek z filamentu 1,75 mm przechodzi przez cały zawias, a zawias ma materiał po obu stronach
+    for m in (k, w):
+        assert kolizja(m, kolek(1.75)) < 0.05, "filament 1,75 nie wejdzie"
+        assert kolizja(m, kolek(4.0)) > 20, "brak uszu zawiasu"
+    # klamra zatrzaśnięta nie przenika, a przytrzymuje pokrywę przed uniesieniem
+    kl = klamra_na_miejscu(klamry[0])
+    assert kolizja(k, kl) < 0.05 and kolizja(w, kl) < 0.05
+    wyzej = w.copy()
+    wyzej.apply_translation([0, 0, 0.8])
+    assert kolizja(wyzej, kl) > 0.3, "klamra nie trzyma pokrywy"
+    nizej = k.copy()
+    nizej.apply_translation([0, 0, -0.8])
+    assert kolizja(nizej, kl) > 0.3, "klamra nie trzyma korpusu"
+
+
+def test_skrzynka_z_zatrzaskiem(app):
+    otworz_skrzynke(app)
+    set_ctl(app, "hbLock", "snap")
+    app.click("#hbCreate", 2500)
+    korpus, wieko, klamry = czesci(app)
+    assert klamry == []
+    k, w = zloz(korpus, wieko)
+    assert kolizja(k, w) < 0.2, "zamknięta skrzynka się przenika"
+    for kat in (30, 90, 180):
+        assert kolizja(k, otwarte(w, kat)) < 0.2, f"pokrywa zahacza przy {kat}°"
+    wyzej = w.copy()
+    wyzej.apply_translation([0, 0, 0.8])
+    assert kolizja(k, wyzej) > 0.3, "zatrzask nie trzyma"
+
+
+@pytest.mark.parametrize("wym", [(30, 25, 16), (250, 180, 120)])
+def test_skrzynka_skrajne_wymiary(app, wym):
+    otworz_skrzynke(app)
+    for i, v in zip(("hbWi", "hbDi", "hbHi"), wym):
+        set_ctl(app, i, v)
+    set_ctl(app, "hbLock", "snap")
+    app.click("#hbCreate", 3000)
+    korpus, wieko, _ = czesci(app)
+    assert wneka(korpus, 6)[1] == pytest.approx(wym[:2], abs=0.05)
+
+
+def test_skrzynka_przejscie_na_kable(app):
+    otworz_skrzynke(app)
+    app.page.check("#hbCable")
+    app.click("#hbCreate", 2500)
+    korpus, wieko, _ = czesci(app)
+    k, w = zloz(korpus, wieko)
+    przewod = trimesh.creation.box((5, 4, 4))  # przewód na styku korpusu i pokrywy, tył po lewej
+    przewod.apply_translation([-ZEW_W / 2 + 8, ZEW_D / 2 - 1, KORPUS_H])
+    assert kolizja(k, przewod) < 0.05 and kolizja(w, przewod) < 0.05, "brak wycięcia na kable"
+    for kat in (0, 90, 180):
+        assert kolizja(k, otwarte(w, kat)) < 0.2
+
+
+def test_skrzynka_probny_kawalek(app):
+    otworz_skrzynke(app)
+    app.page.check("#hbTest")
+    app.click("#hbCreate", 2500)
+    parts = assert_solid(app.stl(), 2)
+    for m in parts:
+        assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+        assert m.extents[0] < 30 and m.extents[2] < 20
+
+
+def test_skrzynka_informuje_o_tolerancji_drukarki(app):
+    """Pasowanie zawiasu zależy od drukarki – kreator mówi to od razu i zaleca próbkę."""
+    otworz_skrzynke(app)
+    tekst = app.page.inner_text("#hbox06")
+    assert "tolerancji" in tekst and "próbk" in tekst
+    assert "najpierw wydrukować próbkę" in app.page.inner_text("#hbStatus")
+    app.page.check("#hbTest")
+    assert "najpierw wydrukować próbkę" not in app.page.inner_text("#hbStatus")
+
+
+def test_skrzynka_zle_wymiary(app):
+    otworz_skrzynke(app)
+    for ident, value, tekst in [("hbWi", "10", "Szerokość"), ("hbDi", "abc", "Głębokość"), ("hbHi", "8", "Wysokość")]:
+        stare = app.page.input_value("#" + ident)
+        set_ctl(app, ident, value)
+        assert app.page.is_disabled("#hbCreate"), (ident, value)
+        assert tekst in app.page.inner_text("#hbStatus")
+        set_ctl(app, ident, stare)
+
+
+def test_skrzynka_edycja_po_zapisie_projektu(app):
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    data = app.save()
+    assert {o["wz"]["kind"] for o in data["objects"]} == {"hbox"}
+    n = len(data["objects"])
+    app.load(data)
+    assert app.page.evaluate("()=>window.__m3dHinge.edit()")
+    app.page.wait_for_selector("#hbCreate", state="visible")
+    assert app.page.input_value("#hbWi") == "100"
+    set_ctl(app, "hbWi", "60")
+    app.click("#hbCreate", 2500)
+    assert len(app.objects()) == n - 1  # węższa ma jedną klamrę, bez dubli
+    korpus = czesci(app)[0]
+    assert wneka(korpus, 10)[1] == pytest.approx([60, 70], abs=0.05)
+
+
+def rozmiar_calosci(app):
+    b = app.stl().bounds
+    return b[1][:2] - b[0][:2]
+
+
+@pytest.mark.parametrize("wym", [(100, 100), (100, 70), (90, 90)])
+def test_skrzynka_cala_miesci_sie_na_stole(app, wym):
+    otworz_skrzynke(app)
+    set_ctl(app, "hbWi", wym[0])
+    set_ctl(app, "hbDi", wym[1])
+    assert "naraz" not in app.page.inner_text("#hbStatus")
+    app.click("#hbCreate", 2500)
+    assert (rozmiar_calosci(app) <= 216).all(), "układ wystaje poza stół 220 × 220"
+
+
+def test_skrzynka_za_duza_na_stol_ostrzega(app):
+    """150 × 120: części osobno się mieszczą, ale nie wszystkie naraz."""
+    otworz_skrzynke(app)
+    set_ctl(app, "hbWi", 150)
+    set_ctl(app, "hbDi", 120)
+    assert "naraz" in app.page.inner_text("#hbStatus")
+
+
+def test_skrzynka_uwzglednia_wlasne_pole_druku(app):
+    app.page.evaluate("localStorage.setItem('m3d_bed','300,300,300')")
+    otworz_skrzynke(app)
+    set_ctl(app, "hbWi", 150)
+    set_ctl(app, "hbDi", 120)
+    assert "naraz" not in app.page.inner_text("#hbStatus")
+    app.page.evaluate("localStorage.setItem('m3d_bed','180,180,180')")
+    set_ctl(app, "hbDi", 70)
+    set_ctl(app, "hbWi", 100)
+    app.click("#hbCreate", 2500)
+    assert (rozmiar_calosci(app) <= 176).all()
+
+
+def test_skrzynka_edycja_zostaje_na_miejscu(app):
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    data = app.save()
+    for o in data["objects"]:
+        o["p"][0] += 40  # użytkownik przesunął całość w prawo
+    pokrywa = next(o for o in data["objects"] if o["wz"]["role"] == "lid")
+    pokrywa["p"][1] += 50  # a pokrywę osobno dalej
+    korpus = next(o for o in data["objects"] if o["wz"]["role"] == "body")["p"]
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHinge.edit()")
+    app.click("#hbCreate", 2500)
+    nowy = next(o for o in app.objects() if o["wz"]["role"] == "body")["p"]
+    assert nowy[:2] == pytest.approx(korpus[:2], abs=0.6)
+
+
+def test_skrzynka_edycja_nie_kasuje_kopii(app):
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    data = app.save()
+    n = len(data["objects"])
+    kopie = json.loads(json.dumps(data["objects"]))
+    for o in kopie:
+        o["p"][0] += 150
+    data["objects"] += kopie
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHinge.edit()")
+    set_ctl(app, "hbHi", 40)
+    app.click("#hbCreate", 2500)
+    po = app.objects()
+    assert len(po) == 2 * n, "edycja jednej skrzynki skasowała jej kopię"
+    assert len({o["wz"]["id"] for o in po}) == 2
+
+
+def test_skrzynka_probka_przy_edycji_nie_zastepuje_skrzynki(app):
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    n = len(app.objects())
+    app.page.evaluate("()=>window.__m3dHinge.edit()")
+    app.page.check("#hbTest")
+    app.click("#hbCreate", 2500)
+    assert len(app.objects()) == n + 2
+
+
+def test_skrzynka_dluga_nazwa_i_niska_wysokosc(app):
+    otworz_skrzynke(app)
+    set_ctl(app, "hbName", "Skrzynka na bardzo drobne części elektroniczne")
+    set_ctl(app, "hbHi", 16)
+    app.click("#hbCreate", 2500)
+    nazwy = [o["name"] for o in app.objects()]
+    assert nazwy[0].endswith("– korpus") and nazwy[1].endswith("– pokrywa") and nazwy[-1].endswith("klamra 2"), nazwy
+    korpus, wieko, klamry = czesci(app)
+    # klamra kończy się 8 mm nad brzegiem korpusu – pokrywa ma być co najmniej tak wysoka
+    assert wieko.extents[2] - 3.2 >= 8 - 0.01 and korpus.extents[2] - 3.2 >= 10
+
+
+# ---------- edycja kreatorem elementu, który ma kopię (ten sam identyfikator kreatora) ----------
+def dwuklik_na_czesci(app, rola, dx=-40, dy=30):
+    """Prawdziwy dwuklik w widoku z góry na pierwszej (lewej) części o danej roli."""
+    app.click('[data-view="top"]', 600)
+    xy = app.page.evaluate("""r=>{const o=window.__m3dMagnet.objs().filter(o=>o.userData.wz&&(o.userData.wz.role||'panel')===r)
+        .sort((a,b)=>a.position.x-b.position.x)[0]; return window.__m3dMagnet.screen(o)}""", rola)
+    app.page.mouse.dblclick(xy[0] + dx, xy[1] + dy)  # obok środka, gdzie leżą uchwyty
+
+
+@pytest.mark.parametrize("okno,przycisk", [("window.__m3dAdapter.open()", "#adCreate"),
+                                           ("window.__m3dPanel.open()", "#fpCreate"),
+                                           ("[...document.querySelectorAll('button')].find(b=>b.textContent==='＋ Kreator wyświetlacza').click()",
+                                            "#dcCreate")])
+def test_edycja_kreatorem_nie_kasuje_kopii(app, okno, przycisk):
+    app.page.wait_for_function("()=>window.__m3dPanel && window.__m3dAdapter")
+    app.page.evaluate("()=>{%s}" % okno)
+    app.click(przycisk, 2500)
+    data = app.save()
+    n = len(data["objects"])
+    kopie = json.loads(json.dumps(data["objects"]))
+    for o in kopie:
+        o["p"][0] += 150
+    data["objects"] += kopie
+    app.load(data)
+    app.click('[data-view="fit"]', 600)
+    dwuklik_na_czesci(app, "panel")
+    app.page.wait_for_selector(przycisk, state="visible", timeout=5000)
+    app.click(przycisk, 2500)
+    po = app.objects()
+    assert len(po) == 2 * n, "edycja jednego elementu skasowała jego kopię"
+    assert len({o["wz"]["id"] for o in po}) == 2
+    assert sorted(round(o["p"][0]) for o in po) == sorted(round(o["p"][0]) for o in data["objects"])
+
+
+def test_dwuklik_na_plytce_z_kreatora_otwiera_edycje(app):
+    app.page.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Kreator własnej PCB')).click()")
+    app.page.wait_for_timeout(1000)
+    app.click("#p44create", 2500)
+    dwuklik_na_czesci(app, "panel")
+    app.page.wait_for_selector("#p44create", state="visible", timeout=5000)
+
+
+def test_edycja_panelu_zastepuje_wszystkie_czesci_o_tym_samym_srodku(app):
+    """Dwie części w różnych kolorach mogą mieć ten sam środek – edycja ma zastąpić obie, bez zostawiania starych."""
+    app.page.wait_for_function("()=>window.__m3dPanel")
+    app.page.evaluate("()=>window.__m3dPanel.open()")
+    app.click("#fpCreate", 2500)
+    data = app.save()
+    for x in (150, 150):
+        o = json.loads(json.dumps(data["objects"][0]))
+        o["wz"]["role"], o["wz"]["c"], o["p"][0] = "part", [0, 0, 10], x
+        data["objects"].append(o)
+    app.load(data)
+    app.click('[data-view="fit"]', 600)
+    dwuklik_na_czesci(app, "panel")
+    app.page.wait_for_selector("#fpCreate", state="visible", timeout=5000)
+    app.click("#fpCreate", 2500)
+    assert len(app.objects()) == 1
+
+
+def test_edycja_niepelnej_kopii_nie_zabiera_czesci_oryginalowi(app):
+    """Skopiowany sam panel wyświetlacza (bez referencji): edycja kopii nie rusza referencji oryginału."""
+    app.page.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent==='＋ Kreator wyświetlacza').click()")
+    app.click("#dcCreate", 2500)
+    data = app.save()
+    oryginal = data["objects"]
+    assert sorted(o["wz"]["role"] for o in oryginal) == ["panel", "ref"]
+    kopia = json.loads(json.dumps(next(o for o in oryginal if o["wz"]["role"] == "panel")))
+    kopia["p"][0] -= 150  # z lewej, więc to ją trafi dwuklik
+    data["objects"] = oryginal + [kopia]
+    app.load(data)
+    app.click('[data-view="fit"]', 600)
+    dwuklik_na_czesci(app, "panel", dx=-98, dy=0)  # w ramkę – środek to otwór na ekran
+    app.page.wait_for_selector("#dcCreate", state="visible", timeout=5000)
+    app.click("#dcCreate", 2500)
+    po = app.objects()
+    assert len(po) == 3, [o["wz"]["role"] for o in po]
+    stare = {o["wz"]["role"]: round(o["p"][0]) for o in po if o["wz"]["id"] == oryginal[0]["wz"]["id"]}
+    assert stare == {o["wz"]["role"]: round(o["p"][0]) for o in oryginal}
+
+
+def test_edycja_niepelnej_kopii_panelu_nie_zabiera_czesci_kolorowych(app):
+    """Skopiowana sama płyta panelu z dwiema częściami kolorowymi: edycja oryginału zastępuje obie."""
+    app.page.wait_for_function("()=>window.__m3dPanel")
+    app.page.evaluate("()=>window.__m3dPanel.open()")
+    app.click("#fpCreate", 2500)
+    data = app.save()
+    plyta = data["objects"][0]
+    for c in ([10, 0, 10], [-10, 0, 10]):
+        o = json.loads(json.dumps(plyta))
+        o["wz"]["role"], o["wz"]["c"] = "part", c
+        o["p"] = [c[0], 0, 10]
+        data["objects"].append(o)
+    kopia = json.loads(json.dumps(plyta))
+    kopia["p"][0] += 150
+    data["objects"].append(kopia)
+    app.load(data)
+    app.click('[data-view="fit"]', 600)
+    dwuklik_na_czesci(app, "panel")  # lewa płyta, czyli oryginał
+    app.page.wait_for_selector("#fpCreate", state="visible", timeout=5000)
+    app.click("#fpCreate", 2500)
+    po = app.objects()
+    assert sorted(round(o["p"][0]) for o in po) == [0, 150], [o["p"] for o in po]

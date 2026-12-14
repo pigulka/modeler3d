@@ -246,3 +246,118 @@ def test_stl_nazwa_jak_projekt(prosta):
     with p.expect_download(timeout=30000) as d:
         p.click("#dlgOk")
     assert d.value.suggested_filename == "pudelko-na-baterie.stl"
+
+
+# ---------- otwory na ścianę a „Miejsce na akumulator” ----------
+def zawadza(u):
+    """Otwory w spodzie, których łeb wkręta (Ø8) wchodzi na ramkę/wnękę akumulatora albo w ściankę."""
+    f = lambda k: float(u[k] or 0)
+    pol_x, pol_y = f("eBl") / 2 + f("eBc") + 1.2, f("eBw") / 2 + f("eBc") + 1.2
+    zle = []
+    for c in u["cuts"]:
+        if c["wall"] != "bottom":
+            continue
+        dx = max(abs(c["u"] - f("eBx")) - pol_x, 0)
+        dy = max(abs(c["v"] - f("eBy")) - pol_y, 0)
+        if (dx * dx + dy * dy) ** 0.5 < 4 or abs(c["u"]) + 4 > f("eW") / 2 or abs(c["v"]) + 4 > f("eD") / 2:
+            zle.append((c["u"], c["v"]))
+    return zle
+
+
+@pytest.mark.parametrize("kolejnosc", [("#sHang", "#sBat"), ("#sBat", "#sHang")])
+def test_otwory_na_sciane_omijaja_akumulator(prosta, kolejnosc):
+    for sel in kolejnosc:
+        prosta.page.check(sel)
+    utworz(prosta)
+    u = ui(prosta)
+    assert u["eBat"] is True and len(u["cuts"]) == 2
+    assert not zawadza(u), zawadza(u)
+    assert_solid(stl(prosta))
+
+
+@pytest.mark.parametrize("w,d", [(100, 70), (70, 80), (160, 90), (64, 90)])
+def test_otwory_na_sciane_omijaja_akumulator_po_zmianie_wymiarow(prosta, w, d):
+    prosta.page.check("#sHang")
+    prosta.page.check("#sBat")
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    utworz(prosta)
+    u = ui(prosta)
+    assert len(u["cuts"]) == 2 and not zawadza(u), zawadza(u)
+
+
+def test_otwory_na_sciane_wracaja_po_wylaczeniu_akumulatora(prosta):
+    prosta.page.check("#sHang")
+    prosta.page.check("#sBat")
+    prosta.page.uncheck("#sBat")
+    utworz(prosta)
+    assert sorted((c["u"], c["v"]) for c in ui(prosta)["cuts"]) == [(-25, 0), (25, 0)]
+
+
+def test_otwory_na_sciane_bez_miejsca_ostrzegaja(prosta):
+    """Ramka zajmuje prawie całe dno – nie ma gdzie przenieść otworów, więc program o tym mówi."""
+    pole(prosta, "#sW", 60)
+    pole(prosta, "#sD", 45)
+    prosta.page.check("#sHang")
+    prosta.page.check("#sBat")
+    prosta.page.wait_for_function("()=>document.body.innerText.includes('Otwory na ścianę trafiają w miejsce na akumulator')")
+
+
+# ---------- słupki pod śruby a „Miejsce na akumulator” (FIX06.57) ----------
+def slupek_w_wnece(app):
+    """Liczba punktów siatki 1 mm na obrysie akumulatora, w których jest materiał korpusu (słupek)."""
+    import numpy as np
+    u = ui(app)
+    f = lambda k: float(u[k] or 0)
+    korpus = max(stl(app).split(only_watertight=False), key=lambda m: m.volume)
+    b = korpus.bounds
+    cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
+    hx, hy = f("eBl") / 2 - 0.05, f("eBw") / 2 - 0.05  # sam akumulator, bez luzu wnęki
+    xs, ys = np.arange(-hx, hx + 0.01, 1.0), np.arange(-hy, hy + 0.01, 1.0)
+    z = f("eB") + 2.5
+    pts = np.array([[cx + f("eBx") + x, cy + f("eBy") + y, z] for x in xs for y in ys])
+    # przekrój poziomy + parzystość przecięć (reguła even-odd), bez dodatkowych bibliotek
+    petle = [l[:, :2] for l in korpus.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]).discrete]
+    w = np.zeros(len(pts), dtype=bool)
+    for l in petle:
+        x1, y1, x2, y2 = l[:-1, 0], l[:-1, 1], l[1:, 0], l[1:, 1]
+        for i, (px, py) in enumerate(pts[:, :2]):
+            kr = ((y1 > py) != (y2 > py)) & (px < (x2 - x1) * (py - y1) / np.where(y2 == y1, 1, y2 - y1) + x1)
+            if kr.sum() % 2:
+                w[i] = not w[i]
+    return int(w.sum())
+
+
+@pytest.mark.parametrize("w,d", [(58, 45), (60, 45), (61, 45)])
+def test_slupki_wchodza_w_akumulator_ostrzezenie_i_potwierdzenie(prosta, w, d):
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    prosta.page.check("#sBat")
+    prosta.page.wait_for_function("()=>document.body.innerText.includes('Słupki pod śruby wchodzą w miejsce na akumulator')")
+    utworz(prosta)
+    assert slupek_w_wnece(prosta) > 0, "słupek nie wchodzi we wnękę – ostrzeżenie niepotrzebne"
+
+
+@pytest.mark.parametrize("w,d", [(100, 70), (70, 50), (64, 44), (62, 46), (66, 48)])
+def test_slupki_nie_wchodza_w_akumulator_gdy_wymiary_wystarczaja(prosta, w, d):
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    prosta.page.check("#sBat")
+    prosta.page.wait_for_timeout(500)
+    assert "Słupki pod śruby wchodzą" not in prosta.page.inner_text("body")
+    utworz(prosta)
+    assert slupek_w_wnece(prosta) == 0
+
+
+def test_slupki_ostrzezenie_podaje_wymiar_ktory_naprawia(prosta):
+    import re
+    pole(prosta, "#sW", 60)
+    pole(prosta, "#sD", 45)
+    prosta.page.check("#sBat")
+    prosta.page.wait_for_function("()=>document.body.innerText.includes('Słupki pod śruby wchodzą')")
+    tekst = prosta.page.inner_text("body")
+    szer = int(re.search(r"szerokość do (\d+) mm", tekst).group(1))
+    pole(prosta, "#sW", szer)
+    prosta.page.wait_for_timeout(400)
+    utworz(prosta)
+    assert slupek_w_wnece(prosta) == 0, f"po powiększeniu do {szer} mm słupek dalej wchodzi we wnękę"
