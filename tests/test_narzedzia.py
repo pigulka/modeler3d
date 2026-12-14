@@ -198,3 +198,25 @@ def test_pokrywa_opcja_otwory_na_sruby_nad_slupkami(app):
     assert len(kola) == 4, kola
     assert all(abs(d - 3.4) < 0.15 for _, _, d in kola), kola
     assert sorted((round(abs(x)), round(abs(y))) for x, y, _ in kola) == [(47, 27)] * 4, kola  # nad słupkami w narożnikach
+
+
+def test_wpust_pokrywy_liczony_od_otworu_obudowy_z_uskokiem(app):
+    """FIX06.60: gdy górna część ścianki jest cieńsza (uskok na pokrywę), wpust przylega do niej z luzem, a nie do grubości z okna."""
+    app.load(project(
+        box([0, 0, 1], [60, 30, 2]),
+        box([0, -13, 14], [60, 4, 24]), box([0, 13, 14], [60, 4, 24]),        # grube ścianki do z=26
+        box([-28, 0, 14], [4, 30, 24]), box([28, 0, 14], [4, 30, 24]),
+        box([0, -14.25, 28], [60, 1.5, 4]), box([0, 14.25, 28], [60, 1.5, 4]),  # cienka górna część 1,5 mm (z 26–30)
+        box([-29.25, 0, 28], [1.5, 30, 4]), box([29.25, 0, 28], [1.5, 30, 4]),
+    ))
+    app.select(*range(9))
+    app.page.evaluate("()=>document.getElementById('bLid').click()")
+    app.page.wait_for_selector("#dlgOk", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_timeout(2500)
+    parts = app.stl().split(only_watertight=False)
+    lid = next(b for b in parts if b.extents[2] < 10 and b.extents[0] > 50)
+    sec = lid.section(plane_origin=[0, 0, 3.5], plane_normal=[0, 0, 1])
+    ext = max((l.max(0) - l.min(0) for l in sec.discrete), key=lambda e: e[0])
+    # otwór u góry obudowy 57 x 27 mm, luz 0,25 mm z każdej strony
+    assert ext[0] == pytest.approx(56.5, abs=0.3) and ext[1] == pytest.approx(26.5, abs=0.3), ext
