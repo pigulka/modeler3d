@@ -3,6 +3,7 @@
 Na bazie FIX06.59.
 
 - „Wyciągnij ścianę”: wcięcie (wartość ujemna) górnej ścianki po „Wydrąż” zostawiało cienką warstwę na wnęce, wystającą nad obniżoną ścianką. Teraz ścianka jest usuwana w całości.
+- „Pokrywa do zaznaczonej obudowy”: gdy obudowa ma otwór w ścianie (np. na USB), pokrywa wychodziła jako sam cienki pierścień, bez płyty. Obrys jest teraz liczony z kilku wysokości, więc płyta pokrywy jest pełna.
 - Pasek narzędzi: przyciski Cofnij i Ponów są zawsze na samym początku paska i przypięte – nie znikają przy przewijaniu ani gdy nie ma jeszcze historii (wtedy są wyszarzone).
 
 # FIX06.59

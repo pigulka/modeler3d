@@ -99,3 +99,23 @@ def test_wciecie_obraczki_wydrazonej_bryly_nie_zostawia_cienkiej_scianki(app):
     assert m.is_watertight
     assert m.bounds[1][2] == pytest.approx(35, abs=0.02), f"zostało coś ponad obniżoną ścianką: z max {m.bounds[1][2]}"
     assert m.section(plane_origin=[0, 0, 38], plane_normal=[0, 0, 1]) is None
+
+
+def test_pokrywa_do_obudowy_z_wycieciem_w_scianie_ma_pelna_plyte(app):
+    """FIX06.60: wycięcie w ścianie na wysokości środka obudowy nie może zamieniać płyty pokrywy w sam pierścień."""
+    app.load(project(
+        box([0, 0, 1], [60, 30, 2]),
+        box([0, -14, 15], [60, 2, 30]), box([0, 14, 15], [60, 2, 30]),
+        box([29, 0, 15], [2, 26, 30]),
+        box([-29, 0, 4], [2, 26, 8]), box([-29, 0, 26], [2, 26, 8]),  # lewa ściana z otworem na środku wysokości (z 8–22)
+    ))
+    app.select(0, 1, 2, 3, 4, 5)
+    app.page.evaluate("()=>document.getElementById('bLid').click()")
+    app.page.wait_for_selector("#dlgOk", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_timeout(2500)
+    m = app.stl()
+    lid = [b for b in m.split(only_watertight=False) if b.extents[2] < 10 and b.extents[0] > 50]
+    assert len(lid) == 1, [b.extents for b in m.split(only_watertight=False)]
+    lid = lid[0]
+    assert lid.volume > 60 * 30 * 2 * 0.95, f"w pokrywie brakuje płyty: objętość {lid.volume:.0f} mm³"
