@@ -399,3 +399,22 @@ def test_podpisy_wymiarow_na_scenie(app):
     app.page.mouse.click(300, 700)
     app.page.wait_for_timeout(500)
     assert app.page.evaluate("()=>[...document.querySelectorAll('.sizeLb')].every(e=>e.offsetParent===null||getComputedStyle(e.parentElement).display==='none')")
+
+
+def test_cofnij_zawsze_na_poczatku_paska(app):
+    """FIX06.60: przycisk Cofnij jest pierwszy na pasku, widoczny także bez historii i po przewinięciu paska."""
+    app.page.set_viewport_size({"width": 760, "height": 800})
+    app.page.wait_for_timeout(1500)
+    js = """()=>{const rib=document.getElementById('ribbon'), rb=rib.getBoundingClientRect(),
+      b=rib.querySelector('.rb[data-for="bUndo"]'), q=b.getBoundingClientRect(),
+      top=document.elementFromPoint(q.left+q.width/2, q.top+q.height/2),
+      first=[...rib.children].find(x=>x.classList.contains('rg'));
+      return {over: rib.scrollWidth>rib.clientWidth+2, dx:q.left-rb.left, w:q.width,
+              vis: !!top && (top===b || b.contains(top)), first: first.contains(b)}}"""
+    r = app.page.evaluate(js)
+    assert r["vis"] and r["first"] and r["w"] > 0, r
+    app.page.evaluate("()=>{const r=document.getElementById('ribbon'); r.scrollLeft=r.scrollWidth}")
+    app.page.wait_for_timeout(400)
+    r = app.page.evaluate(js)
+    assert r["over"], "pasek powinien się przewijać przy tej szerokości"
+    assert r["vis"] and r["dx"] < 40, r

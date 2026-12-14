@@ -9145,7 +9145,9 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus'].map(s=>s+'.wzst
 #ribbon.cmp .rgl{font-size:9px;letter-spacing:.02em}
 #ribbon .rarr{position:sticky;z-index:3;flex:0 0 22px;align-self:stretch;display:none;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.96);box-shadow:0 0 6px rgba(0,0,0,.18);font-size:16px;line-height:1;padding:0;cursor:pointer;color:var(--accent-d,#1c7344)}
 #ribbon .rarr.show{display:flex}
-#ribbon .rarr.l{left:0;margin-right:-22px}
+#ribbon .rarr.l{left:0;margin-right:-22px;z-index:5}
+#ribbon .rg.rpin{position:sticky;left:0;z-index:4;background:var(--panel);box-shadow:4px 0 6px -4px rgba(0,0,0,.25);display:flex!important}
+#ribbon .rg.rpin .rb:disabled{display:flex;opacity:.4;cursor:default}
 #ribbon .rarr.r{right:0;margin-left:-22px}
 @media (max-width:900px){
  body{overflow-y:auto}
@@ -9166,6 +9168,9 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus'].map(s=>s+'.wzst
     rb.classList.remove('cmp');
     if (rb.scrollWidth > rb.clientWidth + 2){ rb.classList.add('cmp');
       rb.querySelectorAll('.rb').forEach(b=>{ if (!b.title){ const s = b.querySelector('span'); if (s) b.title = s.textContent.trim(); } }); }
+    /* FIX06.60: grupa „Historia” (Cofnij / Ponów) zawsze na początku paska – nie znika przy przewijaniu */
+    const pin = [...rb.querySelectorAll('.rg')].find(g=>{ const l = g.querySelector('.rgl'); return l && l.textContent.trim() === 'Historia'; });
+    if (pin){ pin.classList.add('rpin'); if (rb.firstElementChild !== pin) rb.insertBefore(pin, rb.firstChild); L.style.left = pin.offsetWidth+'px'; }
     arrows();
   } finally { busy = false; } };
   let t = null; const later = ()=>{ clearTimeout(t); t = setTimeout(fit, 80); };
