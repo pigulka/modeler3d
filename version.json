@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.54",
-  "date": "2026-12-13",
-  "notes": "Uchwyt w rogu bryły skaluje ją proporcjonalnie we wszystkich wymiarach",
+  "version": "FIX06.57",
+  "date": "2026-12-14",
+  "notes": "Kreator Skrzynka z zawiasem, podpisy wymiarów (Szer./Głęb./Wys.), poprawki obudowy",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_54.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_57.zip"
 }
