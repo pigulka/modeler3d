@@ -6,7 +6,7 @@ Na bazie FIX06.59.
 - „Pokrywa do zaznaczonej obudowy”: gdy obudowa ma otwór w ścianie (np. na USB), pokrywa wychodziła jako sam cienki pierścień, bez płyty. Obrys jest teraz liczony z kilku wysokości, więc płyta pokrywy jest pełna.
 - „Pokrywa do zaznaczonej obudowy”: wpust pokrywy omija słupki w narożnikach obudowy (wycięcia z luzem), żeby pokrywa dała się założyć.
 - „Pokrywa do zaznaczonej obudowy”: nowa opcja „Otwory na śruby w pokrywie” – otwory nad słupkami z otworami w obudowie, ze średnicą do wyboru (domyślnie 3,4 mm). Domyślnie wyłączona.
-- „Pokrywa do zaznaczonej obudowy”: wpust jest liczony od rzeczywistego otworu obudowy tuż pod górną krawędzią (nie od grubości ścianki z okna), więc pasuje do obudów z uskokiem i cieńszą górną częścią ścianki.
+- „Pokrywa do zaznaczonej obudowy”: wpust jest liczony od najwęższego otworu obudowy na swojej głębokości, więc zaokrąglona lub ścięta górna krawędź nie rozsuwa go ani nie wycina. Wcześniej: liczony od rzeczywistego otworu obudowy tuż pod górną krawędzią (nie od grubości ścianki z okna), co pasuje do obudów z uskokiem na pokrywę.
 - Pasek narzędzi: przyciski Cofnij i Ponów są zawsze na samym początku paska i przypięte – nie znikają przy przewijaniu ani gdy nie ma jeszcze historii (wtedy są wyszarzone).
 
 # FIX06.59

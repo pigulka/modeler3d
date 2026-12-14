@@ -220,3 +220,28 @@ def test_wpust_pokrywy_liczony_od_otworu_obudowy_z_uskokiem(app):
     ext = max((l.max(0) - l.min(0) for l in sec.discrete), key=lambda e: e[0])
     # otwór u góry obudowy 57 x 27 mm, luz 0,25 mm z każdej strony
     assert ext[0] == pytest.approx(56.5, abs=0.3) and ext[1] == pytest.approx(26.5, abs=0.3), ext
+
+
+def test_wpust_pokrywy_pasuje_do_najwezszego_otworu_pod_zaokraglona_krawedzia(app):
+    """FIX06.60: gdy górna krawędź obudowy jest zaokrąglona/ścięta (otwór szerszy tuż przy brzegu), wpust pasuje do najwęższego miejsca na swojej głębokości."""
+    app.load(project(
+        box([0, 0, 1], [60, 30, 2]),
+        box([0, -14, 15.5], [60, 2, 27]), box([0, 14, 15.5], [60, 2, 27]),   # ścianki 2 mm do z=29
+        box([-29, 0, 15.5], [2, 26, 27]), box([29, 0, 15.5], [2, 26, 27]),
+        box([0, -14.6, 29.5], [60, 0.8, 1]), box([0, 14.6, 29.5], [60, 0.8, 1]),  # ostatni 1 mm cieńszy (0,8 mm) – jak zaokrąglona krawędź
+        box([-29.6, 0, 29.5], [0.8, 28.4, 1]), box([29.6, 0, 29.5], [0.8, 28.4, 1]),
+    ))
+    app.select(*range(9))
+    app.page.evaluate("()=>document.getElementById('bLid').click()")
+    app.page.wait_for_selector("#dlgOk", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_timeout(2500)
+    parts = app.stl().split(only_watertight=False)
+    lid = next(b for b in parts if b.extents[2] < 10 and b.extents[0] > 50)
+    assert lid.is_watertight
+    sec = lid.section(plane_origin=[0, 0, 3.5], plane_normal=[0, 0, 1])
+    loops = sorted(sec.discrete, key=lambda l: -(l.max(0) - l.min(0))[0])
+    ext = loops[0].max(0) - loops[0].min(0)
+    assert len(loops) == 2, f"wpust powinien być zamkniętym pierścieniem, jest {len(loops)} pętli"
+    # najwęższy otwór na głębokości wpustu: 56 x 26 mm, luz 0,25 mm z każdej strony
+    assert ext[0] == pytest.approx(55.5, abs=0.3) and ext[1] == pytest.approx(25.5, abs=0.3), ext
