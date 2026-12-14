@@ -1,4 +1,4 @@
-# FIX06.59 (do sprawdzenia, nieopublikowana)
+# FIX06.59
 
 Na bazie FIX06.58.
 
