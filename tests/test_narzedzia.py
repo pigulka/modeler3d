@@ -159,3 +159,42 @@ def test_wpust_pokrywy_nie_wchodzi_w_slupki_obudowy(app):
     assert wpust.sum() > 1000
     zderzenie = (wpust & material).sum() / SC**2
     assert zderzenie < 1.0, f"wpust wchodzi w słupki: {zderzenie:.1f} mm²"
+
+
+def test_pokrywa_opcja_otwory_na_sruby_nad_slupkami(app):
+    """FIX06.60: w oknie pokrywy można wybrać otwory na śruby nad słupkami obudowy (średnica do wyboru)."""
+    from helpers import circles
+    app.page.evaluate("localStorage.removeItem('m3d_enc_full')")
+    app.click("#bEnc")
+    app.page.click("#encOk")
+    app.page.wait_for_timeout(3000)
+    objs = app.objects()
+    idx = [i for i, o in enumerate(objs) if (o.get("enc") or {}).get("role") == "lid"]
+    body = [i for i, o in enumerate(objs) if (o.get("enc") or {}).get("role") == "body"]
+    assert idx and body, [o.get("enc") for o in objs]
+    app.select(idx[0])
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(400)
+    app.select(body[0])
+
+    def pokrywa(otwory):
+        app.page.evaluate("()=>document.getElementById('bLid').click()")
+        app.page.wait_for_selector("#dlgOk", timeout=5000)
+        if otwory:
+            app.page.select_option("#dlgSels select", "1")
+        app.page.click("#dlgOk")
+        app.page.wait_for_timeout(1000)
+        app.page.wait_for_timeout(2000)
+        parts = app.stl().split(only_watertight=False)
+        return next(b for b in parts if b.extents[2] < 12 and b.extents[0] > 20)
+
+    bez = pokrywa(False)
+    app.page.keyboard.press("Delete")  # świeżo utworzona pokrywa jest zaznaczona
+    app.page.wait_for_timeout(400)
+    app.select(body[0])
+    z = pokrywa(True)
+    assert len(circles(bez, 1.0, 5)) == 0
+    kola = circles(z, 1.0, 5)  # przekrój płyty pokrywy
+    assert len(kola) == 4, kola
+    assert all(abs(d - 3.4) < 0.15 for _, _, d in kola), kola
+    assert sorted((round(abs(x)), round(abs(y))) for x, y, _ in kola) == [(47, 27)] * 4, kola  # nad słupkami w narożnikach
