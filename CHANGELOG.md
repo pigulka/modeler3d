@@ -1,3 +1,9 @@
+# FIX06.60 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.59.
+
+- „Wyciągnij ścianę”: wcięcie (wartość ujemna) górnej ścianki po „Wydrąż” zostawiało cienką warstwę na wnęce, wystającą nad obniżoną ścianką. Teraz ścianka jest usuwana w całości.
+
 # FIX06.59
 
 Na bazie FIX06.58.

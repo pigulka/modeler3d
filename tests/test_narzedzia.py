@@ -64,3 +64,38 @@ def test_wyciagnij_po_sciezce(app):
     along, across = flat @ vt[0], flat @ vt[1]
     assert np.ptp(along) > 20, "bryła nie została wyciągnięta"
     assert m.volume == pytest.approx(10 * np.ptp(across) * np.ptp(along), rel=0.02)
+
+
+def test_wciecie_obraczki_wydrazonej_bryly_nie_zostawia_cienkiej_scianki(app):
+    """FIX06.60: po „Wydrąż” wcięcie górnej ścianki (obrączki) o -5 mm usuwa ją w całości, bez warstwy na wnęce."""
+    from test_bryly import _wstaw_z_biblioteki
+    _wstaw_z_biblioteki(app, "rrect")
+    p = app.page
+    for a, v in (("x", 66), ("y", 50), ("z", 40)):
+        el = p.locator(f'.sizeIn[data-a="{a}"]')
+        el.fill(str(v))
+        el.press("Enter")
+        p.wait_for_timeout(500)
+    p.click('[data-view="top"]')
+    p.wait_for_timeout(500)
+    p.evaluate("()=>window.__m3dShell.open()")
+    p.wait_for_timeout(500)
+    p.mouse.click(700, 600)
+    p.wait_for_timeout(800)
+    p.evaluate("()=>window.__m3dShell.setThickness(2)")
+    p.wait_for_timeout(2500)
+    p.evaluate("()=>window.__m3dShell.apply()")
+    p.wait_for_timeout(3000)
+    p.evaluate("()=>window.__m3dShell.close && window.__m3dShell.close()")
+    p.evaluate("()=>window.__m3dPush.open()")
+    p.wait_for_timeout(500)
+    ok = p.evaluate("""()=>{const o=window.__m3dSelInfo().all[0], P=o.position;
+      const f=window.__m3dPush.findFace(o, new P.constructor(P.x, P.y+24, P.z+20));
+      if(!f) return false; window.__m3dPush.pick(f); window.__m3dPush.setDist(-5); return true;}""")
+    assert ok, "nie znaleziono górnej ścianki"
+    p.evaluate("()=>window.__m3dPush.apply()")
+    p.wait_for_timeout(4000)
+    m = app.stl()
+    assert m.is_watertight
+    assert m.bounds[1][2] == pytest.approx(35, abs=0.02), f"zostało coś ponad obniżoną ścianką: z max {m.bounds[1][2]}"
+    assert m.section(plane_origin=[0, 0, 38], plane_normal=[0, 0, 1]) is None
