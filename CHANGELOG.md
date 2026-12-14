@@ -1,3 +1,9 @@
+# FIX06.59 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.58.
+
+- Skrzynka z zawiasem: po próbnym wydruku otwór w pokrywie był za luźny (kołek latał). Zmniejszony: ciasno 2,1 mm, normalnie 2,25 mm, luźno 2,45 mm (było 2,2 / 2,4 / 2,6). Otwór w korpusie bez zmian. Pasowanie nadal zależy od drukarki – drukuj najpierw próbkę.
+
 # FIX06.58
 
 Na bazie FIX06.57.
