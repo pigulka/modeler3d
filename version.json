@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.57",
+  "version": "FIX06.58",
   "date": "2026-12-14",
-  "notes": "Kreator Skrzynka z zawiasem, podpisy wymiarów (Szer./Głęb./Wys.), poprawki obudowy",
+  "notes": "Skrzynka z zawiasem: pełne ucho w próbnym kawałku zawiasu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_57.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_58.zip"
 }
