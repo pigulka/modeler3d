@@ -119,3 +119,43 @@ def test_pokrywa_do_obudowy_z_wycieciem_w_scianie_ma_pelna_plyte(app):
     assert len(lid) == 1, [b.extents for b in m.split(only_watertight=False)]
     lid = lid[0]
     assert lid.volume > 60 * 30 * 2 * 0.95, f"w pokrywie brakuje płyty: objętość {lid.volume:.0f} mm³"
+
+
+def test_wpust_pokrywy_nie_wchodzi_w_slupki_obudowy(app):
+    """FIX06.60: wpust pokrywy ma wycięcia tam, gdzie w narożnikach obudowy stoją słupki sięgające górnej krawędzi."""
+    app.load(project(
+        box([0, 0, 1], [60, 30, 2]),
+        box([0, -14, 15], [60, 2, 30]), box([0, 14, 15], [60, 2, 30]),
+        box([29, 0, 15], [2, 26, 30]), box([-29, 0, 15], [2, 26, 30]),
+        box([-25.5, -10.5, 15], [5, 5, 30]), box([25.5, 10.5, 15], [5, 5, 30]),  # słupki w narożnikach
+    ))
+    app.select(0, 1, 2, 3, 4, 5, 6)
+    app.page.evaluate("()=>document.getElementById('bLid').click()")
+    app.page.wait_for_selector("#dlgOk", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_timeout(2500)
+    m = app.stl()
+    parts = m.split(only_watertight=False)
+    lid = next(b for b in parts if b.extents[2] < 10 and b.extents[0] > 50)
+    box_m = next(b for b in parts if b.extents[2] > 20)
+
+    from PIL import Image, ImageDraw
+    SC = 10  # 0,1 mm na piksel
+
+    def raster(mesh, z, shift):
+        sec = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        img = np.zeros((40 * SC, 80 * SC), dtype=bool)
+        for loop in sec.discrete:  # parzystość: zagnieżdżone pętle odejmują się
+            mask = Image.new("1", (80 * SC, 40 * SC), 0)
+            pts = [((x + shift[0] + 40) * SC, (y + shift[1] + 20) * SC) for x, y in loop[:, :2]]
+            ImageDraw.Draw(mask).polygon(pts, fill=1)
+            img ^= np.array(mask, dtype=bool)
+        return img
+    c_box = (box_m.bounds[0][:2] + box_m.bounds[1][:2]) / 2
+    c_lid = (lid.bounds[0][:2] + lid.bounds[1][:2]) / 2
+    wpust = raster(lid, 3.5, -c_lid)              # płyta 2 mm + wpust 3 mm
+    material = raster(box_m, 28, -c_box)          # ściany i słupki tuż pod górną krawędzią
+    assert lid.is_watertight
+    assert wpust.sum() > 1000
+    zderzenie = (wpust & material).sum() / SC**2
+    assert zderzenie < 1.0, f"wpust wchodzi w słupki: {zderzenie:.1f} mm²"
