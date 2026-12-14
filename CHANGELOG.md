@@ -1,3 +1,9 @@
+# FIX06.58 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.57.
+
+- Skrzynka z zawiasem: „Tylko próbny kawałek zawiasu” – próbka pokrywy miała ucho przecięte w połowie (otwór na kołek był otwartym rowkiem), więc nie dało się sprawdzić pasowania. Teraz ucho jest pełne, tak jak w całej skrzynce.
+
 # FIX06.57
 
 Na bazie FIX06.54. Zbiera zmiany z FIX06.55 i FIX06.56 (nie były publikowane osobno).

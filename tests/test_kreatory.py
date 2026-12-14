@@ -602,3 +602,39 @@ def test_edycja_niepelnej_kopii_panelu_nie_zabiera_czesci_kolorowych(app):
     app.click("#fpCreate", 2500)
     po = app.objects()
     assert sorted(round(o["p"][0]) for o in po) == [0, 150], [o["p"] for o in po]
+
+
+def test_skrzynka_probka_ma_pelne_uszy_zawiasu(app):
+    """Obie próbki mają ucho z zamkniętym otworem na kołek (przekrój przez środek ucha ma pętlę zewnętrzną i otwór)."""
+    otworz_skrzynke(app)
+    app.page.check("#hbTest")
+    app.click("#hbCreate", 2500)
+    for m in sorted(assert_solid(app.stl(), 2), key=lambda m: m.bounds[0][1]):
+        c = (m.bounds[0][0] + m.bounds[1][0]) / 2
+        # korpus ma ucha na brzegach (x=±8), pokrywa pośrodku – bierzemy ucho z każdej części
+        for x in (c, c - 8):
+            petle = m.section(plane_origin=[x, 0, 0], plane_normal=[1, 0, 0])
+            if petle is None:
+                continue
+            n = len(petle.discrete)
+            if n >= 2:
+                break
+        else:
+            raise AssertionError("ucho zawiasu w próbce jest otwarte (brak zamkniętego otworu na kołek)")
+        # kołek 1,75 mm nie może przecinać materiału, a ucho ma go otaczać
+        assert kolizja(m, kolek_probki(m, 1.75)) < 0.05
+
+
+def kolek_probki(m, srednica):
+    """Kołek wzdłuż X na osi ucha próbki: oś jest w połowie wysokości największego otworu – bierzemy ją z przekroju."""
+    c = (m.bounds[0][0] + m.bounds[1][0]) / 2
+    for x in (c, c - 8):
+        petle = m.section(plane_origin=[x, 0, 0], plane_normal=[1, 0, 0])
+        if petle is not None and len(petle.discrete) >= 2:
+            otwor = min(petle.discrete, key=lambda l: np.prod(l.max(0) - l.min(0)))
+            sr = (otwor.max(0) + otwor.min(0)) / 2
+            k = trimesh.creation.cylinder(radius=srednica / 2, height=60, sections=48)
+            k.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+            k.apply_translation([c, sr[1], sr[2]])
+            return k
+    raise AssertionError("brak otworu")
