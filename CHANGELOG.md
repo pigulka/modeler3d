@@ -1,3 +1,9 @@
+# FIX06.61 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.60.
+
+- „Ułóż obudowę wg płytki” z ekranem w pokrywie: wycięcie „Dostęp do GPIO”, które zachodziłoby na okno ekranu (dawało jedno okno w kształcie litery L), jest pomijane, a w notatce kreatora jest o tym informacja.
+
 # FIX06.60
 
 Na bazie FIX06.59.

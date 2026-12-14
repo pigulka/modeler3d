@@ -638,3 +638,20 @@ def kolek_probki(m, srednica):
             k.apply_translation([c, sr[1], sr[2]])
             return k
     raise AssertionError("brak otworu")
+
+
+def test_uloz_wg_plytki_nie_naklada_dostepu_do_gpio_na_okno_ekranu(app):
+    """FIX06.61: „Ułóż obudowę wg płytki” z ekranem: dostęp do GPIO, który zachodziłby na okno ekranu, jest pomijany z wyjaśnieniem."""
+    app.page.evaluate("localStorage.setItem('m3d_enc_full','1')")
+    app.click("#bEnc")
+    app.page.wait_for_timeout(500)
+    app.page.select_option("#eBoard", "pizero")
+    app.page.wait_for_timeout(500)
+    app.page.select_option("#wzDisp", "t18")
+    app.page.evaluate("()=>{const c=document.getElementById('wzLid'); if(!c.checked) c.click();}")
+    app.page.click("#wzApply")
+    app.page.wait_for_timeout(1500)
+    note = app.page.inner_text("#wzNote")
+    zle = app.page.locator(".m3dOver").count()
+    assert zle == 0, f"okna nakładają się: {app.page.inner_text('.m3dOver')}"
+    assert "pominąłem" in note and "GPIO" in note, note
