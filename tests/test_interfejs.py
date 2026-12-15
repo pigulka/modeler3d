@@ -2,7 +2,7 @@
 import io, json, os
 import pytest
 from PIL import Image, ImageDraw
-from helpers import FIX
+from helpers import FIX, box, project
 
 JS = """()=>[...new Set([...document.querySelectorAll('button[id],input[id],select[id]')].map(e=>e.tagName+'#'+e.id))].sort()"""
 BASE = FIX / "ui" / "kontrolki.json"
@@ -95,13 +95,39 @@ def test_zaznaczenie_z_listy_i_delete(app):
     assert (ile(app), bryly(app)) == (0, 1)
 
 
-def test_delete_po_wybraniu_plytki_usuwa_plytke(app):
+def test_delete_po_wybraniu_plytki_usuwa_plytke_razem_z_przypietym_obrazem(app):
+    """FIX06.64 (decyzja właściciela): obraz przypięty do bryły znika razem z nią; Cofnij przywraca oba, Ponów usuwa oba."""
     poloz(app)
     zamknij(app)
     app.page.locator("#outl span.onm").first.click()
     app.page.keyboard.press("Delete")
     app.page.wait_for_timeout(600)
+    assert (ile(app), bryly(app)) == (0, 0)
+    assert "podkładu" in app.page.inner_text("#toast")
+    app.click("#bUndo", 900)
+    assert (ile(app), bryly(app)) == (1, 1)
+    assert app.page.evaluate("()=>window.__m3dUnder.list[0].userData.att")
+    app.click("#bRedo", 900)
+    assert (ile(app), bryly(app)) == (0, 0)
+
+
+def test_obraz_nieprzypiety_zostaje_po_usunieciu_bryly(app):
+    poloz(app)
+    zamknij(app)
+    app.page.evaluate("()=>{window.__m3dUnder.list[0].userData.att=false}")
+    app.page.locator("#outl span.onm").first.click()
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(600)
     assert (ile(app), bryly(app)) == (1, 0)
+
+
+def test_usuniecie_innej_bryly_nie_rusza_obrazu(app):
+    poloz(app, bryla(), bryla(x=120, sy=30))
+    zamknij(app)
+    app.select(1)
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(600)
+    assert (ile(app), bryly(app)) == (1, 1)
 
 
 def test_przycisk_usun_w_panelu_mozna_cofnac(app):
@@ -418,3 +444,61 @@ def test_cofnij_zawsze_na_poczatku_paska(app):
     r = app.page.evaluate(js)
     assert r["over"], "pasek powinien się przewijać przy tej szerokości"
     assert r["vis"] and r["dx"] < 40, r
+
+
+# ---------- FIX06.63: zmiana wymiaru nie odrywa bryły od stołu ----------
+def spod(app):
+    """Wysokość spodu jedynej bryły (kostka 1 mm przeskalowana: wysokość = skala Z)."""
+    o = app.objects()[0]
+    return o["p"][2] - o["s"][2] / 2
+
+
+def proporcje(app, wlacz):
+    if app.page.evaluate("()=>localStorage.getItem('m3dProp')==='1'") != wlacz:
+        app.click("#bProp")
+
+
+@pytest.mark.parametrize("wlacz,os_,wartosc", [(False, "z", 10), (False, "z", 40), (True, "x", 10), (True, "z", 10)])
+def test_wymiar_w_panelu_zostawia_bryle_na_stole(app, wlacz, os_, wartosc):
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    proporcje(app, wlacz)
+    app.select(0)
+    app.set_field("s", os_, wartosc)
+    assert spod(app) == pytest.approx(0, abs=0.01)
+
+
+@pytest.mark.parametrize("os_", ["x", "y", "z"])
+def test_wymiar_na_scenie_z_proporcjami_zostawia_bryle_na_stole(app, os_):
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    proporcje(app, True)
+    app.select(0)
+    pole = app.page.locator(f'.sizeIn[data-a="{os_}"]').first
+    pole.fill("10")
+    pole.press("Enter")
+    app.page.wait_for_timeout(500)
+    assert app.objects()[0]["s"] == pytest.approx([10, 10, 10])
+    assert spod(app) == pytest.approx(0, abs=0.01)
+
+
+@pytest.mark.parametrize("wlacz", [False, True])
+def test_otwor_poziomy_po_zmianie_wymiaru_na_scenie_nie_zmienia_osi(app, wlacz):
+    """Otwór to nie stojąca bryła: zmiana średnicy otworu w ściance nie przesuwa jego osi."""
+    otwor = {**box([0, 0, 10], [5, 5, 20], type="cylinder", hole=True), "q": [0.7071068, 0, 0, 0.7071068]}
+    app.load(project(otwor))
+    proporcje(app, wlacz)
+    app.select(0)
+    pole = app.page.locator('.sizeIn[data-a="x"]').first
+    pole.fill("8")
+    pole.press("Enter")
+    app.page.wait_for_timeout(500)
+    assert app.objects()[0]["p"][2] == pytest.approx(10, abs=0.01)
+
+
+def test_otwor_poziomy_po_zmianie_wymiaru_w_panelu_nie_zmienia_osi(app):
+    otwor = {**box([0, 0, 10], [5, 5, 20], type="cylinder", hole=True), "q": [0.7071068, 0, 0, 0.7071068]}
+    app.load(project(otwor))
+    proporcje(app, False)
+    app.select(0)
+    app.set_field("s", "x", 8)
+    app.set_field("s", "y", 8)
+    assert app.objects()[0]["p"][2] == pytest.approx(10, abs=0.01)

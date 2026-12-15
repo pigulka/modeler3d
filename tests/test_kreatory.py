@@ -655,3 +655,118 @@ def test_uloz_wg_plytki_nie_naklada_dostepu_do_gpio_na_okno_ekranu(app):
     zle = app.page.locator(".m3dOver").count()
     assert zle == 0, f"okna nakładają się: {app.page.inner_text('.m3dOver')}"
     assert "pominąłem" in note and "GPIO" in note, note
+
+
+def test_uloz_wg_plytki_nie_naklada_dostepu_do_gpio_na_okno_ekranu(app):
+    """FIX06.61: „Ułóż obudowę wg płytki” z ekranem: dostęp do GPIO, który zachodziłby na okno ekranu, jest pomijany z wyjaśnieniem."""
+    app.page.evaluate("localStorage.setItem('m3d_enc_full','1')")
+    app.click("#bEnc")
+    app.page.wait_for_timeout(500)
+    app.page.select_option("#eBoard", "pizero")
+    app.page.wait_for_timeout(500)
+    app.page.select_option("#wzDisp", "t18")
+    app.page.evaluate("()=>{const c=document.getElementById('wzLid'); if(!c.checked) c.click();}")
+    app.page.click("#wzApply")
+    app.page.wait_for_timeout(1500)
+    note = app.page.inner_text("#wzNote")
+    zle = app.page.locator(".m3dOver").count()
+    assert zle == 0, f"okna nakładają się: {app.page.inner_text('.m3dOver')}"
+    assert "pominąłem" in note and "GPIO" in note, note
+
+
+# ---------- FIX06.62: kreator „Gałka na oś” ----------
+def otworz_galke(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "gałka")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#knCreate", state="visible", timeout=5000)
+
+
+def otwor(mesh, z):
+    """(szerokość X, głębokość Y) otworu na oś w przekroju na wysokości z – pętla najbliżej środka."""
+    sec = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    srodek = mesh.bounds.mean(axis=0)[:2]
+    petle = [l for l in sec.discrete if np.all(np.abs((l.max(0) + l.min(0))[:2] / 2 - srodek) < 2)]
+    assert len(petle) >= 2, f"brak otworu na z={z}"
+    w = min(petle, key=lambda l: np.ptp(l[:, 0]))
+    return [float(np.ptp(w[:, 0])), float(np.ptp(w[:, 1]))]
+
+
+@pytest.mark.parametrize("slowo", ["gałka", "gałkę", "pokrętło", "potencjometr", "chcę zrobić gałkę na oś"])
+def test_wyszukiwarka_zna_kreator_galki(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
+    assert "wzKnob" in wynik[:3], f"„{slowo}” → {wynik[:5]}"
+
+
+def test_galka_domyslna(app):
+    """Oś 6 mm ze ścięciem (4,5 mm), luz 0,3: gałka Ø20 × 15 leży wierzchem na stole, otwór w kształcie D od góry."""
+    otworz_galke(app)
+    app.click("#knCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert m.extents == pytest.approx([20, 20, 15], abs=0.2)
+    assert otwor(m, 10) == pytest.approx([6.3, 4.8], abs=0.05)
+    # dno otworu: oś wchodzi 10 mm, wyżej (w druku niżej) gałka jest pełna
+    sec = m.section(plane_origin=[0, 0, 3], plane_normal=[0, 0, 1])
+    assert len(sec.discrete) == 1, "otwór na oś przebija gałkę"
+    # nic nie wisi (rowek wskaźnika w spodzie to mostek 1,6 mm)
+    down = (m.face_normals[:, 2] < -0.72) & (m.triangles_center[:, 2] > 0.9)
+    assert not down.any(), f"{down.sum()} trójkątów wymaga podpór"
+
+
+@pytest.mark.parametrize("typ,wym", [("round", [6.3, 6.3]), ("sq", [6.3, 6.3])])
+def test_galka_inne_osie(app, typ, wym):
+    otworz_galke(app)
+    set_ctl(app, "knType", typ)
+    for ident in ("knRibs", "knMark"):
+        set_ctl(app, ident, False)
+    app.click("#knCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert otwor(m, 10) == pytest.approx(wym, abs=0.05)
+    przekroj_pionowy_bez_podpor(m)
+
+
+def test_galka_zle_wymiary(app):
+    otworz_galke(app)
+    for ident, value, tekst in [("knF", "7", "ścięcia"), ("knF", "2", "ścięcia"), ("knKnob", "9", "Średnica gałki"),
+                                ("knH", "10", "Wysokość"), ("knD", "abc", "Średnica osi")]:
+        for k, v in {"knD": "6", "knF": "4,5", "knKnob": "20", "knH": "15"}.items():
+            set_ctl(app, k, v)
+        set_ctl(app, ident, value)
+        assert app.page.is_disabled("#knCreate"), (ident, value)
+        assert tekst in app.page.inner_text("#knStatus"), app.page.inner_text("#knStatus")
+
+
+def test_galka_edycja_po_zapisie_i_wpis_parametryczny(app):
+    otworz_galke(app)
+    app.click("#knCreate", 2000)
+    data = app.save()
+    assert data["objects"][0]["wz"]["kind"] == "knob"
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dKnob.edit()")
+    app.page.wait_for_selector("#knCreate", state="visible")
+    assert app.page.input_value("#knKnob") == "20"
+    set_ctl(app, "knKnob", "30")
+    app.click("#knCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[0] == pytest.approx(30, abs=0.3)
+    app.page.evaluate("()=>window.__m3dLib.merge([{id:'k1',name:'Moja gałka',kind:'knob',params:window.__m3dKnob.validate("
+                      "{name:'G',type:'d',d:6,f:4.5,depth:10,knob:20,h:15,fit:0.3,ribs:true,mark:true})}])")
+    assert [p["name"] for p in app.page.evaluate("()=>window.__m3dLib.presets()")] == ["Moja gałka"]
+
+
+def test_galka_graniczne_wymiary(app):
+    """Scięcie równe granicy (6,1 → 5,9) jest przyjmowane; pod kreską wskaźnika zostaje pełne 1,5 mm nad otworem."""
+    otworz_galke(app)
+    set_ctl(app, "knD", "6,1")
+    set_ctl(app, "knF", "5,9")
+    assert not app.page.is_disabled("#knCreate"), app.page.inner_text("#knStatus")
+    set_ctl(app, "knH", "11,5")
+    assert app.page.is_disabled("#knCreate"), "kreska zostawia tylko 0,7 mm nad otworem"
+    assert "12,3" in app.page.inner_text("#knStatus"), app.page.inner_text("#knStatus")
+    set_ctl(app, "knMark", False)
+    assert not app.page.is_disabled("#knCreate"), app.page.inner_text("#knStatus")

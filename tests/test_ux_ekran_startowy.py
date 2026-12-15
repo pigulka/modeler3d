@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "adapter", "hinge", "open"]
+    assert kart == ["own", "box", "panel", "adapter", "hinge", "knob", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -237,6 +237,19 @@ def test_ekran_startowy_z_piecioma_kartami_miesci_sie(start, w, h):
     p = start.page
     p.set_viewport_size({"width": w, "height": h})
     p.wait_for_timeout(900)
-    for k in ["own", "box", "panel", "adapter", "hinge", "open"]:
+    for k in ["own", "box", "panel", "adapter", "hinge", "knob", "open"]:
         b = p.locator(f"[data-start={k}]").bounding_box()
         assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)
+
+
+def test_karta_galka_otwiera_kreator_galki(start):
+    """FIX06.64: karta „Gałka na oś” na ekranie startowym otwiera kreator gałki."""
+    p = start.page
+    assert p.inner_text("[data-start=knob] b") == "Gałka na oś"
+    p.click("[data-start=knob]")
+    p.wait_for_selector("#knCreate", state="visible")
+    assert not p.is_visible("#m3dStart") and not p.is_visible("#encBox")
+    p.click("#knCreate")
+    p.wait_for_timeout(2500)
+    assert len(start.objects()) == 1
+    assert_solid(start.stl())
