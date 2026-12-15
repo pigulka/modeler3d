@@ -1,17 +1,17 @@
-# FIX06.64 (do sprawdzenia, nieopublikowana)
+# FIX06.64
 
 Na bazie FIX06.63 (beta). Zawiera też nieopublikowane FIX06.61, 06.62 i 06.63.
 
 - Usunięcie bryły usuwa teraz także obraz podkładu przypięty do niej. Program mówi o tym w komunikacie. „Cofnij” (Ctrl+Z) przywraca bryłę razem z obrazem, „Ponów” usuwa oba. Obraz, który nie jest przypięty do bryły, zostaje jak dawniej.
 - Ekran startowy ma nową kartę „Gałka na oś”, która otwiera kreator gałki. Ekran startowy ma teraz sześć kart (zmiana wyglądu za zgodą właściciela). Na niskich i wąskich ekranach (np. telefon) karty są nieco ciaśniejsze, żeby wszystkie mieściły się bez przewijania.
 
-# FIX06.63 (do sprawdzenia, nieopublikowana)
+# FIX06.63
 
 Na bazie FIX06.62 (beta). Tylko poprawka błędu, bez zmian wyglądu.
 
 - Zmiana wymiaru nie odrywa już bryły od stołu. Dotyczy pola „Wys” w prawym panelu oraz pól Szer./Głęb. na scenie przy włączonych „Proporcjach” – wcześniej po zmniejszeniu bryła wisiała nad stołem i wydruk by się nie udał. Teraz spód zostaje tam, gdzie był.
 
-# FIX06.62 (do sprawdzenia, nieopublikowana)
+# FIX06.62
 
 Na bazie FIX06.61 (beta).
 
@@ -19,7 +19,7 @@ Na bazie FIX06.61 (beta).
 - Kreator otwiera się z wyszukiwarki (Ctrl+K): „gałka”, „pokrętło”, „potencjometr”. Wcześniej na „gałka” wyszukiwarka nic nie znajdowała.
 - Ważne: kreator nie był sprawdzany na prawdziwej drukarce – jeśli gałka wchodzi za ciasno lub za luźno, zmień pasowanie.
 
-# FIX06.61 (do sprawdzenia, nieopublikowana)
+# FIX06.61
 
 Na bazie FIX06.60.
 

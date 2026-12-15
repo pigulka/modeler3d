@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.60",
-  "date": "2026-12-14",
-  "notes": "Pokrywa do obudowy: pełna płyta, wpust pasujący do otworu i słupków, otwory na śruby; Wyciągnij ścianę po Wydrąż; Cofnij na początku paska",
+  "version": "FIX06.64",
+  "date": "2026-12-15",
+  "notes": "Nowy kreator Gałka na oś; zmiana wymiaru nie odrywa bryły od stołu; usunięcie bryły usuwa przypięty podkład; Ułóż wg płytki bez kolizji z oknem ekranu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_60.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_64.zip"
 }
