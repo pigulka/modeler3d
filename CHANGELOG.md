@@ -1,4 +1,10 @@
-# FIX06.65 (do sprawdzenia, nieopublikowana)
+# FIX06.66 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.64 (opublikowanej); zawiera też zmianę z FIX06.65, która nie została opublikowana.
+
+- Gałka: każdy sposób zmiany rozmiaru – panel Wymiary, pola na scenie, czerwony uchwyt w rogu i uchwyty narzędzia „Skaluj” – zmienia tylko część zewnętrzną (średnicę i wysokość). Otwór na oś i ścięcie zostają takie, jak wpisano w kreatorze. Po puszczeniu myszy gałka jest budowana od nowa, więc skala wraca do 1. Zbyt mała średnica daje komunikat zamiast zepsutej bryły.
+
+# FIX06.65 (nieopublikowana, jej zmiana jest w FIX06.66)
 
 Na bazie FIX06.64 (opublikowanej).
 

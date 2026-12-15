@@ -828,3 +828,43 @@ def test_galka_zmiana_wymiaru_mozna_cofnac(app):
     app.page.wait_for_timeout(800)
     m = app.stl()
     assert m.extents == pytest.approx([20, 20, 15], abs=0.3)
+
+
+def test_galka_czerwony_uchwyt_skaluje_tylko_zewnetrzna_czesc(app):
+    """Czerwony róg-uchwyt: gałka rośnie, a otwór na oś zostaje 6,3 × 4,8."""
+    zrob_galke(app)
+    app.page.wait_for_selector("#mvCorner", state="visible", timeout=10000)
+    bb = app.page.locator("#mvCorner").bounding_box()
+    x, y = bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
+    app.page.mouse.move(x, y)
+    app.page.mouse.down()
+    app.page.mouse.move(x + 30, y + 15, steps=8)
+    app.page.mouse.move(x + 70, y + 35, steps=8)
+    app.page.mouse.up()
+    app.page.wait_for_timeout(1500)
+    m = app.stl()
+    assert m.extents[0] > 21, m.extents
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1], abs=0.001)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)
+
+
+def test_galka_narzedzie_skaluj_zostawia_otwor(app):
+    """Narzędzie „Skaluj”: uchwyt na prawej krawędzi – po puszczeniu myszy gałka ma nowy rozmiar, otwór bez zmian."""
+    zrob_galke(app)
+    app.page.get_by_role("button", name="Skaluj").first.click()
+    app.page.wait_for_timeout(800)
+    xy = app.page.evaluate("()=>window.__m3dScaleHandle(1, 0)")
+    assert xy, "brak uchwytu skali"
+    app.page.mouse.move(*xy)
+    app.page.mouse.down()
+    app.page.mouse.move(xy[0] + 30, xy[1], steps=8)
+    app.page.mouse.move(xy[0] + 70, xy[1], steps=8)
+    app.page.mouse.up()
+    app.page.wait_for_timeout(1500)
+    m = app.stl()
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1], abs=0.001), app.objects()[0]["s"]
+    assert max(m.extents[:2]) > 21, m.extents
+    assert m.extents[0] == pytest.approx(m.extents[1], abs=0.3), m.extents
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)
