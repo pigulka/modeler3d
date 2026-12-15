@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.64",
+  "version": "FIX06.66",
   "date": "2026-12-15",
-  "notes": "Nowy kreator Gałka na oś; zmiana wymiaru nie odrywa bryły od stołu; usunięcie bryły usuwa przypięty podkład; Ułóż wg płytki bez kolizji z oknem ekranu",
+  "notes": "Gałka: zmiana rozmiaru nie zmienia otworu na oś (panel, pola, uchwyty)",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_64.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_66.zip"
 }

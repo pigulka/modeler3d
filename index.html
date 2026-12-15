@@ -230,12 +230,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.64 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX06.66 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_64.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_66.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -408,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_64.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX06_66.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.64) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX06.66) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -470,7 +470,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX06.64</span><time datetime="2026-12-15">15.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX06.66</span><time datetime="2026-12-15">15.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Gałka: zmiana rozmiaru – w panelu Wymiary, w polach na scenie, czerwonym uchwytem w rogu i uchwytami narzędzia „Skaluj” – zmienia tylko część zewnętrzną (średnicę i wysokość). Otwór na oś i ścięcie zostają takie, jak wpisano w kreatorze. Gałki zrobione we wcześniejszych wersjach i już przeskalowane zrób od nowa.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX06.64</span><time datetime="2026-12-15">15.12.2026</time></div>
         <ul><li>Nowy kreator „Gałka na oś”: pokrętło do potencjometru lub enkodera. Podajesz oś i wielkość gałki, a program robi otwór z luzem, rowki pod palce i kreskę wskaźnika. Jest też kartą na ekranie startowym i w wyszukiwarce. Pasowanie sprawdź próbnym wydrukiem.</li><li>Zmiana wymiaru (pole „Wys” w panelu, Szer./Głęb. na scenie z proporcjami) nie odrywa już bryły od stołu.</li><li>Usunięcie bryły usuwa też przypięty do niej obraz podkładu; Cofnij przywraca oba.</li><li>„Ułóż obudowę wg płytki”: wycięcie „Dostęp do GPIO” nie nakłada się już na okno ekranu w pokrywie.</li></ul></li>
       <li><div class="lv"><span class="mono">FIX06.60</span><time datetime="2026-12-14">14.12.2026</time></div>
         <ul><li>Pokrywa do obudowy: płyta jest pełna także gdy obudowa ma otwór w ścianie, a wpust pasuje do rzeczywistego, najwęższego otworu obudowy (uskok, zaokrąglona krawędź) i omija słupki. Nowa opcja: otwory na śruby w pokrywie nad słupkami, ze średnicą do wyboru.</li><li>Wyciągnij ścianę: wcięcie ścianki po „Wydrąż” nie zostawia już cienkiej warstwy.</li><li>Przyciski Cofnij i Ponów są zawsze na początku paska narzędzi.</li></ul></li>

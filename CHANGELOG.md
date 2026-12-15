@@ -1,4 +1,4 @@
-# FIX06.66 (do sprawdzenia, nieopublikowana)
+# FIX06.66
 
 Na bazie FIX06.64 (opublikowanej); zawiera też zmianę z FIX06.65, która nie została opublikowana.
 
