@@ -868,3 +868,43 @@ def test_galka_narzedzie_skaluj_zostawia_otwor(app):
     assert m.extents[0] == pytest.approx(m.extents[1], abs=0.3), m.extents
     assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
     assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)
+
+
+@pytest.mark.parametrize("nr,typ,d,f", [(0, "d", "6", "4,5"), (1, "round", "6", None), (2, "round", "6,35", None)])
+def test_galka_gotowe_ustawienia_osi(app, nr, typ, d, f):
+    otworz_galke(app)
+    set_ctl(app, "knType", "sq")
+    set_ctl(app, "knD", "10")
+    app.page.select_option("#knPreset", str(nr))
+    app.page.wait_for_timeout(300)
+    assert app.page.input_value("#knType") == typ
+    assert app.page.input_value("#knD") == d
+    if f:
+        assert app.page.input_value("#knF") == f
+    assert app.page.input_value("#knPreset") == ""
+    assert not app.page.is_disabled("#knCreate"), app.page.inner_text("#knStatus")
+    app.click("#knCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert otwor(m, 10)[0] == pytest.approx(float(d.replace(",", ".")) + 0.3, abs=0.05)
+
+
+def test_galka_przeskalowana_w_starej_wersji_jest_przeliczana_przy_edycji(app):
+    """Gałka ze skalą ×1,5 (jak ze starszych wersji): edycja pokazuje rzeczywiste wymiary, a po „Zaktualizuj” skala = 1, otwór bez zmian."""
+    zrob_galke(app)
+    data = app.save()
+    data["objects"][0]["s"] = [1.5, 1.5, 1.5]
+    data["objects"][0]["p"][2] = 11.25   # środek wyżej, żeby spód nadal leżał na stole
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dKnob.edit()")
+    app.page.wait_for_selector("#knCreate", state="visible")
+    assert app.page.input_value("#knKnob") == "30"
+    assert app.page.input_value("#knH") == "22,5"
+    assert "przeskalowana" not in app.page.inner_text("#knStatus")
+    app.click("#knCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1], abs=0.001)
+    m = app.stl()
+    assert m.extents == pytest.approx([30, 30, 22.5], abs=0.4)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)

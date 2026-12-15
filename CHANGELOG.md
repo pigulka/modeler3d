@@ -1,3 +1,10 @@
+# FIX06.67 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.66.
+
+- Kreator gałki: lista „Gotowe ustawienia osi” (potencjometr 6 mm ze ścięciem, potencjometr lub enkoder 6 mm okrągła, 6,35 mm okrągła). Wybór wypełnia wymiary osi, więc nie trzeba mierzyć; resztę można nadal zmienić.
+- Gałka przeskalowana w starszej wersji (otwór rósł razem z gałką): przy otwarciu w kreatorze program sam przelicza ją na rzeczywiste wymiary zewnętrzne, a otwór zostaje jak wpisany. Po „Zaktualizuj” skala wraca do 1 – nie trzeba robić gałki od nowa.
+
 # FIX06.66
 
 Na bazie FIX06.64 (opublikowanej); zawiera też zmianę z FIX06.65, która nie została opublikowana.
