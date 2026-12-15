@@ -1,3 +1,9 @@
+# FIX06.65 (do sprawdzenia, nieopublikowana)
+
+Na bazie FIX06.64 (opublikowanej).
+
+- Gałka: zmiana wymiarów (panel Wymiary albo pola na scenie, także z „Proporcjami”) zmienia już tylko część zewnętrzną – średnicę i wysokość gałki. Otwór na oś i ścięcie zostają takie, jak wpisano w kreatorze (wcześniej rosły razem z gałką, więc nie pasowały do osi). Zbyt mała średnica daje komunikat zamiast zepsutej bryły. Cofnij przywraca poprzedni rozmiar.
+
 # FIX06.64
 
 Na bazie FIX06.63 (beta). Zawiera też nieopublikowane FIX06.61, 06.62 i 06.63.

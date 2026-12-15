@@ -770,3 +770,61 @@ def test_galka_graniczne_wymiary(app):
     assert "12,3" in app.page.inner_text("#knStatus"), app.page.inner_text("#knStatus")
     set_ctl(app, "knMark", False)
     assert not app.page.is_disabled("#knCreate"), app.page.inner_text("#knStatus")
+
+
+def zrob_galke(app):
+    otworz_galke(app)
+    app.click("#knCreate", 2000)
+    app.select(0)
+
+
+def test_galka_zmiana_wymiaru_w_panelu_nie_zmienia_otworu(app):
+    """Panel Wymiary: Ø gałki 20→30 i wysokość 15→25 zmieniają tylko część zewnętrzną; otwór na oś zostaje 6,3 × 4,8."""
+    zrob_galke(app)
+    app.set_field("s", "x", 30)
+    app.set_field("s", "z", 25)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert m.extents == pytest.approx([30, 30, 25], abs=0.3)
+    assert otwor(m, 20) == pytest.approx([6.3, 4.8], abs=0.05)
+    o = app.objects()[0]
+    assert o["s"] == pytest.approx([1, 1, 1], abs=0.001)
+    assert len(app.objects()) == 1
+
+
+def test_galka_zmiana_wymiaru_z_proporcjami_nie_zmienia_otworu(app):
+    zrob_galke(app)
+    app.click("#bProp")
+    app.set_field("s", "x", 40)
+    m = app.stl()
+    assert m.extents == pytest.approx([40, 40, 30], abs=0.4)
+    assert otwor(m, 25) == pytest.approx([6.3, 4.8], abs=0.05)
+
+
+def test_galka_za_mala_srednica_nie_psuje_gałki(app):
+    zrob_galke(app)
+    app.set_field("s", "x", 5)
+    m = app.stl()
+    assert m.extents == pytest.approx([20, 20, 15], abs=0.3)
+    assert len(app.objects()) == 1
+
+
+def test_galka_wymiar_na_scenie_nie_zmienia_otworu(app):
+    zrob_galke(app)
+    pole = app.page.locator('.sizeIn[data-a="x"]').first
+    pole.fill("28")
+    pole.press("Enter")
+    app.page.wait_for_timeout(1500)
+    m = app.stl()
+    assert m.extents[0] == pytest.approx(28, abs=0.3)
+    assert otwor(m, 10) == pytest.approx([6.3, 4.8], abs=0.05)
+
+
+def test_galka_zmiana_wymiaru_mozna_cofnac(app):
+    zrob_galke(app)
+    app.set_field("s", "x", 30)
+    app.click("#bUndo")
+    app.page.wait_for_timeout(800)
+    m = app.stl()
+    assert m.extents == pytest.approx([20, 20, 15], abs=0.3)
