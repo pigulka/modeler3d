@@ -1,3 +1,39 @@
+# FIX06.72
+
+Na bazie FIX06.71 (beta). Tylko poprawka błędu, bez zmian wyglądu.
+
+- Haczyk: zmiana rozmiaru (panel Wymiary, pola na scenie, uchwyt w rogu, narzędzie „Skaluj”) nie rozciąga już szczeliny na blat ani otworów na wkręty – haczyk jest budowany od nowa (szerokość Szer = miejsce na pałąk, Głęb = miejsce nad hakiem, przy haku na ścianie zagięcie; Wys = szerokość haka). Wcześniej np. po zmianie wymiaru haczyk nie pasował na blat. Zbyt mały lub duży wymiar daje komunikat i nic się nie zmienia.
+- Gałka i haczyk: gdy przeciągnięcie uchwytu w rogu daje rozmiar poza zakresem, bryła wraca też na swoje miejsce (wcześniej potrafiła zostać nad stołem albo pod nim).
+
+# FIX06.71
+
+Na bazie FIX06.70.
+
+- Nowy „Kreator haczyka / wieszaka” (słuchawki, klucze, torba): nasuwany na blat bez wiercenia, przykręcany pod blatem albo na ścianie. Widok z boku z blatem lub ścianą, podgląd 3D, druk na boku bez podpór, dwuklik otwiera edycję.
+- Wyszukiwarka (Ctrl+K): „haczyk”, „wieszak”, „uchwyt na słuchawki” otwierają kreator (wcześniej „haczyk” nie znajdował nic, a „wieszak” prowadził do ucha na śrubę).
+
+# FIX06.70
+
+Na bazie FIX06.69.
+
+- Karta „Organizer z przegródkami” na ekranie startowym (odtworzona z opisu z przekazu 2026-12-16-c).
+
+# FIX06.69
+
+Na bazie FIX06.68 (beta). Tylko poprawki błędów, bez zmian wyglądu.
+
+- Klawisz Esc zamyka okno zapisu do druku otwarte przyciskiem „Eksport STL” (i inne okna programu z przyciskiem „Anuluj”).
+- Wyszukiwarka: „drukuj”, „wydrukuj” i „chcę to wydrukować” prowadzą do zapisu pliku do druku (wcześniej pierwsze były narzędzia drugiego stołu albo nie ten wynik).
+- Wyszukiwarka: „wkład do szuflady” pokazuje najpierw kreator organizera, nie wkładki gwintowane.
+
+# FIX06.68
+
+Na bazie FIX06.67 (main cc52ab3).
+
+- Nowy „Kreator organizera z przegródkami” (tacka na biurko albo do szuflady): podajesz szerokość, głębokość, wysokość i liczbę przegródek; opcjonalnie długa przegródka z przodu na długopisy. Są trzy gotowe zestawy, widok z góry z rozmiarem każdej przegródki i podgląd 3D. Drukuje się dnem na stole, bez podpór; dwuklik otwiera edycję.
+- Kreator otwiera się z wyszukiwarki (Ctrl+K): „organizer”, „przegródki”, „przybornik”, „długopisy”. Wcześniej wyszukiwarka nic na te słowa nie znajdowała. Ekran startowy i pasek bez zmian.
+- Rozciągnięty organizer przy edycji jest przeliczany na rzeczywiste wymiary, więc ścianki wracają do wpisanej grubości.
+
 # FIX06.67
 
 Na bazie FIX06.66.

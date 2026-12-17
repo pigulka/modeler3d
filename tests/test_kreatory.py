@@ -908,3 +908,338 @@ def test_galka_przeskalowana_w_starej_wersji_jest_przeliczana_przy_edycji(app):
     assert m.extents == pytest.approx([30, 30, 22.5], abs=0.4)
     assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
     assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)
+
+
+# ---------- FIX06.68: kreator „Organizer z przegródkami” ----------
+def otworz_organizer(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "organizer")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#orCreate", state="visible", timeout=5000)
+
+
+def przegrodki(mesh, z):
+    """Lista (szer. X, głęb. Y) otworów w przekroju na wysokości z (bez obrysu zewnętrznego)."""
+    sec = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    petle = sorted(sec.discrete, key=lambda l: -np.ptp(l[:, 0]) * np.ptp(l[:, 1]))[1:]
+    return [(float(np.ptp(l[:, 0])), float(np.ptp(l[:, 1]))) for l in petle]
+
+
+@pytest.mark.parametrize("slowo", ["organizer", "przegródki", "przybornik", "organizer na śrubki",
+                                   "pudełko z przegródkami", "chcę zrobić organizer na biurko"])
+def test_wyszukiwarka_zna_kreator_organizera(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
+    assert wynik[:1] == ["wzOrg"], f"„{slowo}” → {wynik[:5]}"
+
+
+def test_organizer_domyslny(app):
+    """150 × 100 × 40, 3 × 2 przegródki, ścianki 1,6: szczelna bryła na stole, bez podpór."""
+    otworz_organizer(app)
+    info = app.page.inner_text("#orInfo")
+    assert "47,9 × 47,6" in info, info
+    app.click("#orCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert m.extents == pytest.approx([150, 100, 40], abs=0.1)
+    sz = przegrodki(m, 20)
+    assert len(sz) == 6
+    for w, d in sz:
+        assert (w, d) == pytest.approx((47.87, 47.6), abs=0.1)
+    assert przegrodki(m, 0.8) == [], "dno ma być pełne"
+    down = (m.face_normals[:, 2] < -0.72) & (m.triangles_center[:, 2] > 0.1)
+    assert not down.any(), f"{down.sum()} trójkątów wymaga podpór"
+
+
+def test_organizer_dluga_przegrodka_i_gotowy_zestaw(app):
+    otworz_organizer(app)
+    app.page.select_option("#orPreset", label="Na biurko: z miejscem na długopisy")
+    assert app.page.input_value("#orW") == "180"
+    assert app.page.is_checked("#orLong")
+    app.click("#orCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    sz = przegrodki(m, 20)
+    assert len(sz) == 7, sz
+    dluga = max(sz)
+    assert dluga[0] == pytest.approx(176.8, abs=0.1), "długa przegródka na całą szerokość"
+    assert dluga[1] >= 20
+
+
+def test_organizer_zle_wymiary(app):
+    otworz_organizer(app)
+    for ident, value, tekst in [("orW", "10", "Szerokość"), ("orH", "abc", "Wysokość"), ("orCols", "2,5", "w rzędzie"),
+                                ("orCols", "10", "za ciasne"), ("orT", "0,2", "Grubość")]:
+        for k, v in {"orW": "100", "orH": "40", "orCols": "3", "orT": "1,6"}.items():
+            set_ctl(app, k, v)
+        set_ctl(app, ident, value)
+        assert app.page.is_disabled("#orCreate"), (ident, value)
+        assert tekst in app.page.inner_text("#orStatus"), app.page.inner_text("#orStatus")
+
+
+def test_organizer_edycja_po_przeskalowaniu_i_zapisie(app):
+    """Po rozciągnięciu bryły edycja przelicza wymiary – ścianki wracają do wpisanej grubości."""
+    otworz_organizer(app)
+    app.click("#orCreate", 2000)
+    data = app.save()
+    assert data["objects"][0]["wz"]["kind"] == "org"
+    data["objects"][0]["s"] = [1.2, 1, 1]
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dOrg.edit()")
+    app.page.wait_for_selector("#orCreate", state="visible")
+    assert app.page.input_value("#orW") == "180"
+    app.click("#orCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1])
+    m = app.stl()
+    assert m.extents == pytest.approx([180, 100, 40], abs=0.1)
+    assert sum(w for w, d in przegrodki(m, 20)) / 2 == pytest.approx(180 - 4 * 1.6, abs=0.3)
+
+
+def test_organizer_cienka_scianka_w_narozniku(app):
+    """Przy wąskich przegródkach ścianka w narożniku zewnętrznym nie może być cieńsza niż wpisana."""
+    otworz_organizer(app)
+    for k, v in {"orW": "88", "orD": "60", "orCols": "8", "orRows": "2", "orT": "0,8"}.items():
+        set_ctl(app, k, v)
+    app.click("#orCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    sec = m.section(plane_origin=[0, 0, 20], plane_normal=[0, 0, 1])
+    petle = sorted(sec.discrete, key=lambda l: -np.ptp(l[:, 0]) * np.ptp(l[:, 1]))
+    zewn, najmniej = petle[0][:, :2], 99.0
+    a, b = zewn[:-1], zewn[1:]
+    for l in petle[1:]:
+        for p in l[:, :2]:
+            t = np.clip(((p - a) * (b - a)).sum(1) / np.maximum(((b - a) ** 2).sum(1), 1e-12), 0, 1)
+            najmniej = min(najmniej, float(np.linalg.norm(a + t[:, None] * (b - a) - p, axis=1).min()))
+    assert najmniej >= 0.75, f"najcieńsze miejsce {najmniej:.2f} mm"
+
+
+def test_organizer_za_plytki_na_dluga_przegrodke(app):
+    otworz_organizer(app)
+    for k, v in {"orD": "30", "orRows": "1"}.items():
+        set_ctl(app, k, v)
+    set_ctl(app, "orLong", True)
+    assert app.page.is_disabled("#orCreate")
+    assert "odznacz długą" in app.page.inner_text("#orStatus"), app.page.inner_text("#orStatus")
+
+
+# ---------- FIX06.71: kreator „Haczyk / wieszak” ----------
+def otworz_haczyk(app, fraza="haczyk"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hkCreate", state="visible", timeout=5000)
+
+
+def pelne(mesh, x, y):
+    """Czy w przekroju w połowie szerokości punkt (x od lewej, y od dołu obrysu) jest materiałem."""
+    lo, hi = mesh.bounds
+    px, py = lo[0] + x, lo[1] + y
+    sec = mesh.section(plane_origin=[0, 0, (lo[2] + hi[2]) / 2 + 0.013], plane_normal=[0, 0, 1])
+    n = 0
+    for petla in sec.discrete:
+        for (x0, y0), (x1, y1) in zip(petla[:-1, :2], petla[1:, :2]):
+            if (y0 > py) != (y1 > py) and x0 + (py - y0) * (x1 - x0) / (y1 - y0) > px:
+                n += 1
+    return n % 2 == 1
+
+
+@pytest.mark.parametrize("slowo", ["haczyk", "wieszak", "wieszak na słuchawki", "uchwyt na słuchawki",
+                                   "haczyk na klucze", "chcę powiesić torbę pod biurkiem"])
+def test_wyszukiwarka_zna_kreator_haczyka(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
+    assert wynik[:1] == ["wzHook"], f"„{slowo}” → {wynik[:5]}"
+
+
+def test_wyszukiwarka_mocowania_zostaja(app):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("()=>window.__m3dFind.search('mocowanie')")[:1] == ["bMount"]
+
+
+def test_haczyk_nasuwany_na_blat(app):
+    """Domyślnie: słuchawki, nasuwany na blat 25 mm. Leży na boku, bez podpór, szczelina pasuje na blat."""
+    otworz_haczyk(app)
+    app.click("#hkCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    # t=6, szczelina 25,4, miejsce pod blatem 45, hak 35, szczęki 40, szerokość 30
+    assert m.extents == pytest.approx([40 + 6 + 35 + 6, 6 + 25.4 + 6 + 45 + 6, 30], abs=0.1)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    wys = m.extents[1]
+    assert pelne(m, 10, wys - 3), "górna szczęka"
+    assert not pelne(m, 10, wys - 6 - 12), "miejsce na blat ma być puste"
+    assert not pelne(m, 39.8, wys - 6 - 0.3), "róg blatu nie może trafiać w zaokrąglenie"
+    assert pelne(m, 10, wys - 6 - 25.4 - 3), "dolna szczęka"
+    assert pelne(m, 40 + 20, 3), "dno haka"
+    assert not pelne(m, 40 + 20, 20), "miejsce na pałąk"
+    down = (m.face_normals[:, 2] < -0.72) & (m.triangles_center[:, 2] > 0.1)
+    assert not down.any()
+
+
+@pytest.mark.parametrize("mount,rozmiar", [("under", [34 + 47, 45 + 12, 30]), ("wall", [47, 6 + 12 + 39, 30])])
+def test_haczyk_na_wkrety(app, mount, rozmiar):
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", mount)
+    assert not app.page.is_visible("#hkB")
+    app.click("#hkCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents == pytest.approx(rozmiar, abs=0.1)
+    # dwa otwory na wkręty: genus 2
+    assert m.euler_number == -2
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+
+
+def test_haczyk_zle_wartosci(app):
+    otworz_haczyk(app)
+    for ident, value, tekst in [("hkB", "3", "Grubość blatu"), ("hkG", "abc", "pałąk"), ("hkW", "5", "Szerokość"),
+                                ("hkT", "2", "Grubość haka")]:
+        for k, v in {"hkB": "25", "hkG": "35", "hkW": "30", "hkT": "6"}.items():
+            set_ctl(app, k, v)
+        set_ctl(app, ident, value)
+        assert app.page.is_disabled("#hkCreate"), (ident, value)
+        assert tekst in app.page.inner_text("#hkStatus"), app.page.inner_text("#hkStatus")
+
+
+def test_haczyk_zestaw_i_edycja(app):
+    otworz_haczyk(app)
+    app.page.select_option("#hkPreset", label="Klucze i drobiazgi")
+    assert app.page.input_value("#hkG") == "15"
+    app.click("#hkCreate", 2000)
+    data = app.save()
+    assert data["objects"][0]["wz"]["kind"] == "hook"
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHook.edit()")
+    app.page.wait_for_selector("#hkCreate", state="visible")
+    assert app.page.input_value("#hkG") == "15"
+    set_ctl(app, "hkW", "25")
+    app.click("#hkCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[2] == pytest.approx(25, abs=0.1)
+
+
+def test_haczyk_pod_blatem_musi_zostac_miejsce_na_rzecz(app):
+    """Zagięcie nie może sięgać blatu – inaczej haka nie da się przykręcić ani użyć."""
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "under")
+    for k, v in {"hkDrop": "10", "hkT": "4", "hkLip": "40"}.items():
+        set_ctl(app, k, v)
+    assert app.page.is_disabled("#hkCreate")
+    assert "Zagięcie" in app.page.inner_text("#hkStatus")
+    set_ctl(app, "hkDrop", "60")
+    assert not app.page.is_disabled("#hkCreate")
+
+
+def test_haczyk_wiekszy_niz_stol_ostrzega(app):
+    otworz_haczyk(app)
+    for k, v in {"hkB": "60", "hkT": "10", "hkDrop": "120", "hkG": "80"}.items():
+        set_ctl(app, k, v)
+    app.page.evaluate("localStorage.setItem('m3d_bed','180,180,180')")
+    set_ctl(app, "hkW", "30")
+    assert "większy niż stół" in app.page.inner_text("#hkStatus"), app.page.inner_text("#hkStatus")
+
+
+# ---------- FIX06.72: zmiana rozmiaru haczyka nie psuje szczeliny na blat ani otworów ----------
+def szczelina(mesh):
+    """Wysokość pustego miejsca na blat, mierzona 10 mm od końca szczęk."""
+    wys = mesh.extents[1]
+    puste = [y for y in np.arange(0.05, wys, 0.1) if not pelne(mesh, 10, wys - y)]
+    koniec = puste[0]
+    for y in puste[1:]:
+        if y - koniec > 0.15:
+            break
+        koniec = y
+    return koniec - puste[0] + 0.1
+
+
+def nowy_haczyk(app):
+    otworz_haczyk(app)
+    app.click("#hkCreate", 2000)
+
+
+@pytest.mark.parametrize("os_,wartosc,oczekiwane", [("x", 100, [100, 88.4, 30]), ("y", 100, [87, 100, 30]),
+                                                    ("z", 45, [87, 88.4, 45])])
+def test_haczyk_zmiana_wymiaru_nie_rozciaga_szczeliny(app, os_, wartosc, oczekiwane):
+    """Grubość blatu to pomiar z życia – zmiana wymiaru haczyka w panelu nie może jej zmienić."""
+    nowy_haczyk(app)
+    app.set_field("s", os_, wartosc)
+    app.page.wait_for_timeout(800)
+    o = app.objects()
+    assert len(o) == 1 and o[0]["s"] == pytest.approx([1, 1, 1])
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents == pytest.approx(oczekiwane, abs=0.15)
+    assert szczelina(m) == pytest.approx(25.4, abs=0.2)
+
+
+def test_haczyk_za_maly_wymiar_zostaje_bez_zmian(app):
+    nowy_haczyk(app)
+    app.set_field("s", "y", 40)
+    app.page.wait_for_timeout(800)
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1])
+    assert app.stl().extents == pytest.approx([87, 88.4, 30], abs=0.15)
+
+
+def test_haczyk_przeskalowany_jest_przeliczany_przy_edycji(app):
+    nowy_haczyk(app)
+    data = app.save()
+    data["objects"][0]["s"] = [1.5, 1.5, 1.5]
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHook.edit()")
+    app.page.wait_for_selector("#hkCreate", state="visible")
+    assert app.page.input_value("#hkB") == "25"
+    app.click("#hkCreate", 2000)
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1])
+    m = app.stl()
+    assert m.extents[2] == pytest.approx(45, abs=0.15)
+    assert szczelina(m) == pytest.approx(25.4, abs=0.2)
+
+
+def test_haczyk_uchwyt_w_rogu_nie_rozciaga_szczeliny(app):
+    nowy_haczyk(app)
+    app.set_field("p", "y", 40)   # uchwyt musi być nad podpowiedziami na dole ekranu
+    u = app.page.locator("#mvCorner")
+    u.wait_for(state="visible")
+    b = u.bounding_box()
+    x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+    assert app.page.evaluate("([x,y])=>document.elementFromPoint(x,y).id", [x, y]) == "mvCorner"
+    app.page.mouse.move(x, y)
+    app.page.mouse.down()
+    app.page.mouse.move(x + 60, y + 40, steps=8)
+    app.page.mouse.up()
+    app.page.wait_for_timeout(1500)
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1])
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[2] != pytest.approx(30, abs=0.3), "uchwyt nic nie zmienił"
+    assert szczelina(m) == pytest.approx(25.4, abs=0.2)
+
+
+@pytest.mark.parametrize("fraza,przycisk,dx,dy", [("haczyk", "#hkCreate", 450, 250), ("haczyk", "#hkCreate", -200, -130),
+                                                  ("gałka", "#knCreate", -60, -45)])
+def test_odrzucone_skalowanie_uchwytem_nie_rusza_bryly(app, fraza, przycisk, dx, dy):
+    """Rozmiar poza zakresem: bryła wraca do rozmiaru I położenia (nie wisi nad stołem ani pod nim)."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector(przycisk, state="visible", timeout=5000)
+    app.click(przycisk, 2000)
+    app.set_field("p", "y", 40)
+    przed = app.objects()[0]
+    b = p.locator("#mvCorner").bounding_box()
+    x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+    p.mouse.move(x, y)
+    p.mouse.down()
+    p.mouse.move(x + dx, y + dy, steps=8)
+    p.mouse.up()
+    p.wait_for_timeout(1500)
+    po = app.objects()[0]
+    assert po["s"] == pytest.approx([1, 1, 1])
+    assert po["type"] == przed["type"], "to przeciągnięcie miało być odrzucone (rozmiar poza zakresem)"
+    assert po["p"] == pytest.approx(przed["p"], abs=0.01)

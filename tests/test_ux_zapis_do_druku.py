@@ -55,3 +55,28 @@ def test_stl_poprawny(obudowa):
     # tryb „Wszystkie ustawienia”: listy od razu widoczne
     obudowa.page.evaluate("localStorage.setItem('m3d_enc_full','1')")
     assert_solid(obudowa.stl())
+
+
+# ---------- FIX06.69: Esc zamyka okno zapisu otwarte przyciskiem ----------
+def test_esc_zamyka_okno_zapisu(obudowa):
+    """Po kliknięciu „Eksport STL” fokus zostaje na przycisku – Esc ma mimo to zamknąć okno."""
+    p = obudowa.page
+    p.click("#bStl")
+    p.wait_for_selector("#dlgOk", state="visible")
+    zaznaczone = p.locator("span.onm").count()
+    p.keyboard.press("Escape")
+    p.wait_for_timeout(300)
+    assert not p.is_visible("#dlgOk")
+    assert p.locator("span.onm").count() == zaznaczone
+    # następne okno działa normalnie: zapis po Esc nadal daje plik
+    p.click("#bStl")
+    assert zapisz(p).suggested_filename.endswith(".stl")
+
+
+def test_esc_w_polu_nazwy_nadal_anuluje(app):
+    p = app.page
+    app.click("#bSave")
+    p.wait_for_selector("#dlgIn", state="visible")
+    p.press("#dlgIn", "Escape")
+    p.wait_for_timeout(300)
+    assert not p.is_visible("#dlgOk")

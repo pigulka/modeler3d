@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.67",
-  "date": "2026-12-15",
-  "notes": "Gałka: gotowe ustawienia osi; stare przeskalowane gałki przeliczane przy edycji",
+  "version": "FIX06.72",
+  "date": "2026-12-17",
+  "notes": "Nowe kreatory: organizer z przegródkami i haczyk/wieszak; poprawki skalowania i okna zapisu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_67.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_72.zip"
 }

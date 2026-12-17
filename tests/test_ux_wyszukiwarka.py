@@ -56,3 +56,13 @@ def test_wyszukiwarka_rozumie_opis_zadania(app, opis, narzedzie):
     app.page.wait_for_function("()=>window.__m3dPanel && window.__m3dAdapter")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
     assert narzedzie in wynik[:3], f"„{opis}” → {wynik[:5]}"
+
+
+# ---------- FIX06.69: „drukuj” i „wkład do szuflady” ----------
+@pytest.mark.parametrize("zapytanie,narzedzie", [("drukuj", "bStl"), ("wydrukuj", "bStl"),
+                                                 ("chcę to wydrukować", "bStl"), ("wkład do szuflady", "wzOrg"),
+                                                 ("wkład", "bInsert")])
+def test_drukuj_i_wklad_do_szuflady(app, zapytanie, narzedzie):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", zapytanie)
+    assert wynik[:1] == [narzedzie], f"„{zapytanie}” → {wynik[:5]}"
