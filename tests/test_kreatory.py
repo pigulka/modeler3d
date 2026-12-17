@@ -1243,3 +1243,27 @@ def test_odrzucone_skalowanie_uchwytem_nie_rusza_bryly(app, fraza, przycisk, dx,
     assert po["s"] == pytest.approx([1, 1, 1])
     assert po["type"] == przed["type"], "to przeciągnięcie miało być odrzucone (rozmiar poza zakresem)"
     assert po["p"] == pytest.approx(przed["p"], abs=0.01)
+
+
+# ---------- FIX06.74: skalowanie kilku zaznaczonych brył naraz ----------
+def test_skalowanie_kilku_bryl_naraz_nie_rozciaga_gałki_i_haczyka(app):
+    """Gałka + haczyk zaznaczone razem: po skalowaniu grupy obie mają skalę 1 i parametry otworu/szczeliny bez zmian."""
+    p = app.page
+    zrob_galke(app)
+    nowy_haczyk(app)
+    przed = {o["wz"]["kind"]: o["wz"]["params"] for o in app.objects()}
+    assert {"knob", "hook"} <= set(przed)
+    app.select(0, 1)
+    p.get_by_role("button", name="Skaluj").first.click()
+    p.wait_for_timeout(500)
+    p.evaluate("()=>window.__m3dGroupScale(1.5)")
+    p.wait_for_timeout(1500)
+    po = app.objects()
+    assert len(po) == 2
+    for o in po:
+        assert o["s"] == pytest.approx([1, 1, 1], abs=0.001), (o["wz"]["kind"], o["s"])
+    po_p = {o["wz"]["kind"]: o["wz"]["params"] for o in po}
+    assert po_p["hook"]["b"] == przed["hook"]["b"], "grubość blatu nie może się zmienić"
+    assert po_p["knob"]["fit"] == przed["knob"]["fit"] if "fit" in przed["knob"] else True
+    assert po_p["knob"]["knob"] > przed["knob"]["knob"], "gałka miała urosnąć"
+    assert app.page.locator("span.onm").count() == 2

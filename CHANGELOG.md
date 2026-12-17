@@ -1,3 +1,9 @@
+# FIX06.74
+
+Na bazie FIX06.73. Tylko poprawka błędu, bez zmian wyglądu.
+
+- Skalowanie kilku zaznaczonych brył naraz (narzędzie „Skaluj”) nie rozciąga już gałki i haczyka: każda jest budowana od nowa w nowym rozmiarze (otwory i szczeliny zachowują wymiary), a skala wraca do 1.
+
 # FIX06.73
 
 Na bazie FIX06.72.
