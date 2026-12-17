@@ -1,3 +1,9 @@
+# FIX06.73
+
+Na bazie FIX06.72.
+
+- Kliknięcie w logo „Modeler 3D” otwiera stronę programu (https://pigulka.github.io/modeler3d/) w nowej karcie. Wygląd bez zmian, kursor zmienia się na rękę.
+
 # FIX06.72
 
 Na bazie FIX06.71 (beta). Tylko poprawka błędu, bez zmian wyglądu.

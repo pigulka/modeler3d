@@ -31,3 +31,14 @@ def test_numer_maly_szary_nie_psuje_paska(app):
 def test_numer_widoczny_po_wejsciu_w_obudowe(app):
     app.page.keyboard.press("Escape")
     assert app.page.locator("#top .brand .m3ver").is_visible()
+
+
+def test_klik_w_logo_otwiera_strone_programu(app):
+    """FIX06.73: logo prowadzi na stronę programu (w nowej karcie)."""
+    p = app.page
+    p.evaluate("()=>{window.__otwarto=[];window.open=(u,t,f)=>{window.__otwarto.push([u,t,f]);return null}}")
+    p.click("#top .brand")
+    assert p.evaluate("()=>window.__otwarto") == [["https://pigulka.github.io/modeler3d/", "_blank", "noopener"]]
+    p.focus("#top .brand")
+    p.keyboard.press("Enter")
+    assert len(p.evaluate("()=>window.__otwarto")) == 2

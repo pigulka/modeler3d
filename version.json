@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.72",
+  "version": "FIX06.73",
   "date": "2026-12-17",
-  "notes": "Nowe kreatory: organizer z przegródkami i haczyk/wieszak; poprawki skalowania i okna zapisu",
+  "notes": "Klik w logo otwiera stronę programu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_72.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_73.zip"
 }
