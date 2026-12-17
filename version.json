@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.74",
+  "version": "FIX06.75",
   "date": "2026-12-17",
-  "notes": "Skalowanie kilku brył naraz nie rozciąga gałki i haczyka",
+  "notes": "Ekran startowy jako małe ikony z podpisem, kafelek haczyka",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_74.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_75.zip"
 }

@@ -1,3 +1,9 @@
+# FIX06.75
+
+Na bazie FIX06.74. Zmiana wyglądu ekranu startowego (za zgodą właściciela).
+
+- Ekran startowy: zamiast długich kart – małe kafelki z ikoną i podpisem (opis po najechaniu myszą), mieści się też na telefonie. Dodany kafelek „Haczyk / wieszak” otwierający kreator haczyka. Kolejność i działanie pozostałych kafelków bez zmian.
+
 # FIX06.74
 
 Na bazie FIX06.73. Tylko poprawka błędu, bez zmian wyglądu.
