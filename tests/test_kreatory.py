@@ -1267,3 +1267,37 @@ def test_skalowanie_kilku_bryl_naraz_nie_rozciaga_gałki_i_haczyka(app):
     assert po_p["knob"]["fit"] == przed["knob"]["fit"] if "fit" in przed["knob"] else True
     assert po_p["knob"]["knob"] > przed["knob"]["knob"], "gałka miała urosnąć"
     assert app.page.locator("span.onm").count() == 2
+
+
+# ---------- FIX06.76: zmiana wymiaru organizera nie rozciąga ścianek ----------
+def test_organizer_zmiana_wymiaru_w_panelu_zachowuje_scianki(app):
+    otworz_organizer(app)
+    app.click("#orCreate", 2000)
+    app.select(0)
+    app.set_field("s", "x", 210)
+    app.set_field("s", "z", 60)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    assert m.extents == pytest.approx([210, 100, 60], abs=0.2)
+    assert app.objects()[0]["s"] == pytest.approx([1, 1, 1], abs=0.001)
+    assert len(app.objects()) == 1
+    sz = przegrodki(m, 20)
+    assert len(sz) == 6
+    assert sum(w for w, d in sz) / 2 == pytest.approx(210 - 4 * 1.6, abs=0.3)
+
+
+def test_organizer_skalowanie_kilku_bryl_nie_rozciaga_scianek(app):
+    for _ in range(2):
+        otworz_organizer(app)
+        app.click("#orCreate", 2000)
+    app.select(0, 1)
+    app.page.get_by_role("button", name="Skaluj").first.click()
+    app.page.evaluate("()=>window.__m3dGroupScale(1.5)")
+    app.page.wait_for_timeout(1200)
+    obs = app.objects()
+    assert len(obs) == 2
+    for o in obs:
+        assert o["s"] == pytest.approx([1, 1, 1], abs=0.001)
+        assert o["wz"]["params"]["w"] == pytest.approx(225, abs=0.2)
+        assert o["wz"]["params"]["t"] == pytest.approx(1.6)

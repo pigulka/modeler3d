@@ -1,3 +1,9 @@
+# FIX06.76
+
+Na bazie FIX06.75. Tylko poprawka błędu, bez zmian wyglądu.
+
+- Organizer: zmiana wymiaru (panel Wymiary, pola na scenie, uchwyt w rogu, narzędzie „Skaluj”, także przy kilku zaznaczonych bryłach) buduje organizer od nowa – ścianki i przegródki zachowują wpisane wymiary zamiast się rozciągać.
+
 # FIX06.75
 
 Na bazie FIX06.74. Zmiana wyglądu ekranu startowego (za zgodą właściciela).

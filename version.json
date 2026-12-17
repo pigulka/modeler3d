@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.75",
+  "version": "FIX06.76",
   "date": "2026-12-17",
-  "notes": "Ekran startowy jako małe ikony z podpisem, kafelek haczyka",
+  "notes": "Organizer: zmiana wymiaru nie rozciąga ścianek",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_75.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_76.zip"
 }
