@@ -1,3 +1,9 @@
+# FIX06.77
+
+Na bazie FIX06.76. Tylko poprawka błędu, bez zmian wyglądu.
+
+- Prosta obudowa: przy małym pudełku (zewnętrznie poniżej 45 mm, np. głębokość wnętrza 40 mm) „Gotowe” nie jest już zablokowane komunikatem o „stopkach w narożnikach”. Domyślne gumowe nóżki wyłączają się same (z krótką informacją) i wracają, gdy pudełko urośnie. Ręcznie włączone nóżki w małym pudełku nadal ostrzegają.
+
 # FIX06.76
 
 Na bazie FIX06.75. Tylko poprawka błędu, bez zmian wyglądu.

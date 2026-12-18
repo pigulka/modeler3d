@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.76",
-  "date": "2026-12-17",
-  "notes": "Organizer: zmiana wymiaru nie rozciąga ścianek",
+  "version": "FIX06.77",
+  "date": "2026-12-18",
+  "notes": "Małe pudełko nie blokuje „Gotowe” z powodu nóżek",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_76.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_77.zip"
 }

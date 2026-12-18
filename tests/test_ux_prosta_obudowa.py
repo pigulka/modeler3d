@@ -361,3 +361,34 @@ def test_slupki_ostrzezenie_podaje_wymiar_ktory_naprawia(prosta):
     prosta.page.wait_for_timeout(400)
     utworz(prosta)
     assert slupek_w_wnece(prosta) == 0, f"po powiększeniu do {szer} mm słupek dalej wchodzi we wnękę"
+
+
+# ---------- małe pudełko nie blokuje „Gotowe” z powodu nóżek (FIX06.77) ----------
+@pytest.mark.parametrize("w,d", [(60, 40), (40, 30), (30, 25)])
+def test_male_pudelko_nie_blokuje_gotowe_z_powodu_nozek(prosta, w, d):
+    p = prosta.page
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    assert not p.is_disabled("#encOk"), "Gotowe zablokowane przez domyślne nóżki"
+    assert "Obudowa za mała na stopki" not in p.inner_text("body")
+    assert not p.is_checked("#sFeet")
+    utworz(prosta)
+    assert ui(prosta)["eFeet"] is False
+    assert_solid(stl(prosta))
+
+
+def test_nozki_wracaja_gdy_pudelko_znow_wystarczajaco_duze(prosta):
+    p = prosta.page
+    pole(prosta, "#sD", 30)
+    assert not p.is_checked("#sFeet")
+    pole(prosta, "#sD", 60)
+    assert p.is_checked("#sFeet") and not p.is_disabled("#encOk")
+
+
+def test_recznie_wlaczone_nozki_w_malym_pudelku_nadal_ostrzegaja(prosta):
+    p = prosta.page
+    pole(prosta, "#sD", 30)
+    p.check("#sFeet")
+    p.wait_for_timeout(300)
+    assert p.is_disabled("#encOk")
+    assert "za mała na stopki" in p.inner_text("body")
