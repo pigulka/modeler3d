@@ -1,3 +1,9 @@
+# FIX06.81
+
+Na bazie FIX06.80. Poprawka wydajności, bez zmian wyglądu.
+
+- Wydrąż: bryła z dużą liczbą trójkątów (np. z gładkim wgłębieniem) nie jest przeliczana przy każdej zmianie grubości i kliknięciu ściany (zawieszało program na kilka sekund). Liczenie odbywa się raz, po przycisku „Wydrąż”; panel mówi o tym wprost.
+
 # FIX06.80
 
 Na bazie FIX06.79. Zmiana tekstów (za zgodą właściciela), bez zmiany układu.

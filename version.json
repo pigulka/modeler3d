@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.80",
+  "version": "FIX06.81",
   "date": "2026-12-18",
-  "notes": "Ujednolicone słowa: gumowe nóżki",
+  "notes": "Wydrążanie dużych brył liczy się raz, po przycisku",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_80.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_81.zip"
 }

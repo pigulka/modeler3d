@@ -245,3 +245,35 @@ def test_wpust_pokrywy_pasuje_do_najwezszego_otworu_pod_zaokraglona_krawedzia(ap
     assert len(loops) == 2, f"wpust powinien być zamkniętym pierścieniem, jest {len(loops)} pętli"
     # najwęższy otwór na głębokości wpustu: 56 x 26 mm, luz 0,25 mm z każdej strony
     assert ext[0] == pytest.approx(55.5, abs=0.3) and ext[1] == pytest.approx(25.5, abs=0.3), ext
+
+
+def test_wydraz_duzej_bryly_liczy_sie_raz_po_przycisku(app):
+    """FIX06.81: bryła z dużą liczbą trójkątów nie jest liczona przy każdym kliknięciu – tylko raz, po „Wydrąż”."""
+    import trimesh
+    s = trimesh.creation.icosphere(subdivisions=3, radius=15)
+    key = "baked81"
+    v = s.vertices[s.faces].reshape(-1, 3)
+    n = np.repeat(s.face_normals, 3, axis=0)
+    sc = project(box([0, 0, 15], [1, 1, 1], type=key))
+    sc["geos"] = {key: {"pos": [round(float(x), 4) for x in v.ravel()], "nor": [round(float(x), 3) for x in n.ravel()], "idx": None}}
+    app.load(sc)
+    app.page.wait_for_timeout(1500)
+    app.select(0)
+    p = app.page
+    p.evaluate("()=>window.__m3dShell.open()")
+    p.wait_for_timeout(600)
+    p.evaluate("()=>window.__m3dShell.choose(window.__m3dSelInfo().all[0])")
+    p.evaluate("()=>window.__m3dShell.setThickness(2)")
+    p.wait_for_timeout(1200)
+    assert p.evaluate("()=>window.__m3dShell.working") is False
+    assert p.evaluate("()=>window.__m3dShell.res") is None
+    assert "podglądu nie liczę" in p.inner_text("#shSt")
+    assert not p.is_disabled("#shOk")
+    p.evaluate("()=>window.__m3dShell.apply()")
+    for _ in range(120):
+        p.wait_for_timeout(500)
+        if not p.evaluate("()=>window.__m3dShell.on"):
+            break
+    m = app.stl()
+    assert m.is_watertight
+    assert m.volume < 0.75 * (4 / 3 * np.pi * 15 ** 3)
