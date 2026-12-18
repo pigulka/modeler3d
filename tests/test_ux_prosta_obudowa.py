@@ -417,9 +417,24 @@ def otwory_zasloniete_slupkiem(app):
                 z = B + v
                 pts.append({"front": [cx + a, cy - D / 2 + .6, z], "back": [cx - a, cy + D / 2 - .6, z],
                             "left": [cx - W / 2 + .6, cy - a, z]}.get(wall, [cx + W / 2 - .6, cy + a, z]))
-        if korpus.contains(np.array(pts)).any():
+        if any(w_punkcie(korpus, x, y, z) for x, y, z in pts):
             zle.append((c["name"], wall))
     return zle
+
+
+def w_punkcie(korpus, x, y, z, _cache={}):
+    """Czy punkt leży w materiale – przekrój poziomy i reguła even-odd (bez rtree)."""
+    import numpy as np
+    k = (id(korpus), round(z, 3))
+    if k not in _cache:
+        _cache[k] = [l[:, :2] for l in korpus.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]).discrete]
+    in_ = False
+    for l in _cache[k]:
+        x1, y1, x2, y2 = l[:-1, 0], l[:-1, 1], l[1:, 0], l[1:, 1]
+        kr = ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / np.where(y2 == y1, 1, y2 - y1) + x1)
+        if kr.sum() % 2:
+            in_ = not in_
+    return in_
 
 
 @pytest.mark.parametrize("plytka", ["pi4", "uno"])
