@@ -1,3 +1,9 @@
+# FIX06.78
+
+Na bazie FIX06.77. Tylko poprawka błędu, bez zmian wyglądu.
+
+- Przycisk „Nowy” (menu Plik) znów pokazuje ekran startowy z kreatorami: wcześniej, po wybraniu „Nowy” albo po zamknięciu kreatora na pustym stole, ekran nie wracał i nie dało się otworzyć kolejnego kreatora z menu początkowego. Otwarty panel obudowy jest przy tym zamykany.
+
 # FIX06.77
 
 Na bazie FIX06.76. Tylko poprawka błędu, bez zmian wyglądu.

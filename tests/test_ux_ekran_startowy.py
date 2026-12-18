@@ -279,3 +279,24 @@ def test_karta_haczyka_otwiera_kreator(start):
     p.click("[data-start=hook]")
     p.wait_for_selector("#hkCreate", state="visible", timeout=5000)
     assert not p.is_visible("#m3dStart")
+
+
+def test_przycisk_nowy_znow_pokazuje_ekran_startowy(start):
+    """FIX06.78: po wybraniu „Nowy” i po kreatorze przycisk „Nowy” w pasku wraca do ekranu startowego z kreatorami."""
+    p = start.page
+    p.click("[data-start=own]")
+    p.wait_for_timeout(500)
+    assert not p.is_visible("#m3dStart")
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_selector("#m3dStart", state="visible", timeout=3000)
+    p.click("[data-start=box]")
+    p.wait_for_selector("#sW", state="visible")
+    p.click("#encOk")
+    p.wait_for_timeout(2000)
+    assert len(start.objects()) >= 1
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_timeout(300)
+    if p.is_visible("#dlgOk"):
+        p.click("#dlgOk")
+    p.wait_for_selector("#m3dStart", state="visible", timeout=3000)
+    assert start.objects() == []
