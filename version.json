@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.79",
+  "version": "FIX06.80",
   "date": "2026-12-18",
-  "notes": "Słupki nie zasłaniają otworów na porty (Pi, Uno)",
+  "notes": "Ujednolicone słowa: gumowe nóżki",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_79.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_80.zip"
 }

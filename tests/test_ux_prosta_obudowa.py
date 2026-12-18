@@ -370,7 +370,7 @@ def test_male_pudelko_nie_blokuje_gotowe_z_powodu_nozek(prosta, w, d):
     pole(prosta, "#sW", w)
     pole(prosta, "#sD", d)
     assert not p.is_disabled("#encOk"), "Gotowe zablokowane przez domyślne nóżki"
-    assert "Obudowa za mała na stopki" not in p.inner_text("body")
+    assert "Obudowa za mała na gumowe nóżki" not in p.inner_text("body")
     assert not p.is_checked("#sFeet")
     utworz(prosta)
     assert ui(prosta)["eFeet"] is False
@@ -391,7 +391,7 @@ def test_recznie_wlaczone_nozki_w_malym_pudelku_nadal_ostrzegaja(prosta):
     p.check("#sFeet")
     p.wait_for_timeout(300)
     assert p.is_disabled("#encOk")
-    assert "za mała na stopki" in p.inner_text("body")
+    assert "za mała na gumowe nóżki" in p.inner_text("body")
 
 
 # ---------- słupki pod śruby nie zasłaniają otworów na porty (FIX06.79) ----------
@@ -443,3 +443,4 @@ def test_slupek_nie_zaslania_otworu_na_porty(prosta, plytka):
     prosta.page.wait_for_timeout(600)
     utworz(prosta)
     assert otwory_zasloniete_slupkiem(prosta) == []
+

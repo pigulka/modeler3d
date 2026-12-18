@@ -1,3 +1,9 @@
+# FIX06.80
+
+Na bazie FIX06.79. Zmiana tekstów (za zgodą właściciela), bez zmiany układu.
+
+- Obudowa: ujednolicone słownictwo – „gumowe nóżki” zamiast „stopki” w nagłówku ustawień, etykietach, komunikatach o błędach i podpowiedzi przy kliknięciu w model.
+
 # FIX06.79
 
 Na bazie FIX06.78. Tylko poprawka błędu, bez zmian wyglądu.
