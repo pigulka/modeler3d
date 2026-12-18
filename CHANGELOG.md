@@ -1,3 +1,9 @@
+# FIX06.79
+
+Na bazie FIX06.78. Tylko poprawka błędu, bez zmian wyglądu.
+
+- Obudowa dobrana do płytki: słupek pod śrubę wchodził w skraj otworu na Ethernet/USB (Raspberry Pi 3/4/5) i na gniazdo DC (Uno). Ścianka z takim portem jest teraz dłuższa o tyle, by słupek mieścił się obok otworu.
+
 # FIX06.78
 
 Na bazie FIX06.77. Tylko poprawka błędu, bez zmian wyglądu.

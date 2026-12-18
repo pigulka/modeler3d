@@ -392,3 +392,39 @@ def test_recznie_wlaczone_nozki_w_malym_pudelku_nadal_ostrzegaja(prosta):
     p.wait_for_timeout(300)
     assert p.is_disabled("#encOk")
     assert "za mała na stopki" in p.inner_text("body")
+
+
+# ---------- słupki pod śruby nie zasłaniają otworów na porty (FIX06.79) ----------
+def otwory_zasloniete_slupkiem(app):
+    """Dla każdego otworu w ściance: odsetek punktów tuż za ścianką, w których jest materiał (słupek)."""
+    import numpy as np
+    u = ui(app)
+    f = lambda k: float(u[k] or 0)
+    korpus = max(stl(app).split(only_watertight=False), key=lambda m: m.volume)
+    b = korpus.bounds
+    cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
+    W, D, B = f("eW"), f("eD"), f("eB")
+    zle = []
+    for c in u["cuts"]:
+        wall = c["wall"]
+        if wall in ("lid", "bottom"):
+            continue
+        w = c["w"]
+        h = c["w"] if c["shape"] == "round" else c["h"]
+        pts = []
+        for a in np.linspace(c["u"] - w / 2 + .3, c["u"] + w / 2 - .3, 9):
+            for v in np.linspace(c["v"] - h / 2 + .3, c["v"] + h / 2 - .3, 5):
+                z = B + v
+                pts.append({"front": [cx + a, cy - D / 2 + .6, z], "back": [cx - a, cy + D / 2 - .6, z],
+                            "left": [cx - W / 2 + .6, cy - a, z]}.get(wall, [cx + W / 2 - .6, cy + a, z]))
+        if korpus.contains(np.array(pts)).any():
+            zle.append((c["name"], wall))
+    return zle
+
+
+@pytest.mark.parametrize("plytka", ["pi4", "uno"])
+def test_slupek_nie_zaslania_otworu_na_porty(prosta, plytka):
+    prosta.page.select_option("#sBoard", plytka)
+    prosta.page.wait_for_timeout(600)
+    utworz(prosta)
+    assert otwory_zasloniete_slupkiem(prosta) == []
