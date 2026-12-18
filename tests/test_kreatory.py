@@ -1301,3 +1301,26 @@ def test_organizer_skalowanie_kilku_bryl_nie_rozciaga_scianek(app):
         assert o["s"] == pytest.approx([1, 1, 1], abs=0.001)
         assert o["wz"]["params"]["w"] == pytest.approx(225, abs=0.2)
         assert o["wz"]["params"]["t"] == pytest.approx(1.6)
+
+
+def test_haczyk_esc_nie_gubi_wpisanych_wartosci(app):
+    """FIX06.82: Esc lub „Anuluj” w kreatorze haczyka nie kasuje ustawień; po „Utwórz” kreator zaczyna od nowa."""
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "under")
+    set_ctl(app, "hkW", "37")
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(400)
+    assert not app.page.is_visible("#hkCreate")
+    otworz_haczyk(app)
+    assert app.page.input_value("#hkMount") == "under"
+    assert app.page.input_value("#hkW") == "37"
+    app.click("#hkCreate", 2000)
+    otworz_haczyk(app)
+    assert app.page.input_value("#hkW") != "37"
+
+
+def test_haczyk_pod_blatem_podpowiada_dlugosc_wkretow(app):
+    """FIX06.82: przy mocowaniu pod blatem kreator mówi, jak dobrać długość wkrętów do grubości blatu."""
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "under")
+    assert "co najmniej 5 mm" in app.page.inner_text("#hkInfo")

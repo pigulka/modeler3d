@@ -1,3 +1,10 @@
+# FIX06.82
+
+Na bazie FIX06.81. Dwie drobne poprawki kreatora haczyka z testu UX (początkujący), bez zmiany układu.
+
+- Esc lub „Anuluj” w kreatorze haczyka nie kasuje wpisanych wartości; po „Utwórz” kreator zaczyna od nowa.
+- Mocowanie pod blatem: podpowiedź, że wkręty mają być krótsze od grubości blatu o co najmniej 5 mm.
+
 # FIX06.81
 
 Na bazie FIX06.80. Poprawka wydajności, bez zmian wyglądu.
