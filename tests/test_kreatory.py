@@ -1108,7 +1108,8 @@ def test_haczyk_zle_wartosci(app):
 
 def test_haczyk_zestaw_i_edycja(app):
     otworz_haczyk(app)
-    app.page.select_option("#hkPreset", label="Klucze i drobiazgi")
+    app.page.click("#hkPre [data-pre=\"1\"]")
+    assert "Klucze" in app.page.inner_text("#hkPre")
     assert app.page.input_value("#hkG") == "15"
     app.click("#hkCreate", 2000)
     data = app.save()

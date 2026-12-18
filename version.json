@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.82",
+  "version": "FIX06.83",
   "date": "2026-12-19",
-  "notes": "Kreator haczyka: Esc nie gubi wartości, podpowiedź o wkrętach",
+  "notes": "Kreator haczyka: Co wieszasz jako kafelki",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_82.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_83.zip"
 }

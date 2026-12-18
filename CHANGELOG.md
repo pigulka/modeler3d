@@ -1,3 +1,9 @@
+# FIX06.83
+
+Na bazie FIX06.82. Zmiana kreatora haczyka za zgodą właściciela (propozycja z testu UX).
+
+- Kreator haczyka: „Co wieszasz” jako trzy kafelki na początku zamiast listy rozwijanej; kliknięcie ustawia wymiary.
+
 # FIX06.82
 
 Na bazie FIX06.81. Dwie drobne poprawki kreatora haczyka z testu UX (początkujący), bez zmiany układu.
