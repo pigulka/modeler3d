@@ -1,3 +1,9 @@
+# FIX06.93
+
+Na bazie FIX06.92. Za zgodą właściciela (propozycja z 19.12: „za dużo tych gadżetów w głównym oknie”).
+
+- Ekran startowy: kafelki Nowy, Obudowa, Panel czołowy oraz nowy „Gotowe modele 3D”. Po jego kliknięciu: Adapter, Skrzynka z zawiasem, Gałka, Organizer, Haczyk, Stojak na telefon, Podstawka pod kubek; „Wróć do wyboru” wraca. Kreatory działają jak dotąd.
+
 # FIX06.92
 
 Na bazie FIX06.91. Za zgodą właściciela („następne !”, 19.12) – kolejny kreator.

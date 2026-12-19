@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "open"]
+    assert kart == ["own", "box", "panel", "models", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "back", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -211,6 +211,7 @@ def test_podglad_3d_odswieza_sie_po_dodaniu_otworu(start):
 def test_karta_adapter_otwiera_kreator(start):
     """FIX06.45: karta „Adapter / Redukcja” na ekranie startowym otwiera kreator i daje bryłę do druku."""
     p = start.page
+    p.click("[data-start=models]")
     assert p.inner_text("[data-start=adapter] b") == "Adapter / Redukcja"
     p.click("[data-start=adapter]")
     p.wait_for_selector("#adCreate", state="visible")
@@ -223,6 +224,7 @@ def test_karta_adapter_otwiera_kreator(start):
 def test_karta_skrzynka_otwiera_kreator(start):
     """FIX06.55: karta „Skrzynka z zawiasem” otwiera kreator i daje części do druku."""
     p = start.page
+    p.click("[data-start=models]")
     assert p.inner_text("[data-start=hinge] b") == "Skrzynka z zawiasem"
     p.click("[data-start=hinge]")
     p.wait_for_selector("#hbCreate", state="visible")
@@ -237,14 +239,30 @@ def test_ekran_startowy_z_piecioma_kartami_miesci_sie(start, w, h):
     p = start.page
     p.set_viewport_size({"width": w, "height": h})
     p.wait_for_timeout(900)
-    for k in ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "open"]:
+    for k in ["own", "box", "panel", "models", "open"]:
         b = p.locator(f"[data-start={k}]").bounding_box()
         assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)
+    p.click("[data-start=models]")
+    for k in ["adapter", "hinge", "knob", "org", "hook", "stand", "coast", "back"]:
+        b = p.locator(f"[data-start={k}]").bounding_box()
+        assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)
+
+
+def test_gotowe_modele_wracaja_do_wyboru(start):
+    """FIX06.93: gadżety są w jednej kategorii „Gotowe modele 3D”; „Wróć” przywraca główny wybór."""
+    p = start.page
+    assert not p.is_visible("[data-start=hook]")
+    p.click("[data-start=models]")
+    assert p.is_visible("[data-start=hook]") and not p.is_visible("[data-start=box]")
+    assert "Gotowe modele" in p.inner_text("#m3dStart h2")
+    p.click("[data-start=back]")
+    assert p.is_visible("[data-start=box]") and not p.is_visible("[data-start=hook]")
 
 
 def test_karta_galka_otwiera_kreator_galki(start):
     """FIX06.64: karta „Gałka na oś” na ekranie startowym otwiera kreator gałki."""
     p = start.page
+    p.click("[data-start=models]")
     assert p.inner_text("[data-start=knob] b") == "Gałka na oś"
     p.click("[data-start=knob]")
     p.wait_for_selector("#knCreate", state="visible")
@@ -258,6 +276,7 @@ def test_karta_galka_otwiera_kreator_galki(start):
 # ---------- FIX06.70: karta „Organizer z przegródkami” ----------
 def test_karta_organizera_otwiera_kreator(start):
     p = start.page
+    p.click("[data-start=models]")
     p.click("[data-start=org]")
     p.wait_for_selector("#orCreate", state="visible", timeout=5000)
     assert not p.is_visible("#m3dStart")
@@ -275,6 +294,7 @@ def test_ekran_startowy_miesci_sie(start, w, h):
 def test_karta_haczyka_otwiera_kreator(start):
     """FIX06.75: karta „Haczyk / wieszak” na ekranie startowym otwiera kreator haczyka."""
     p = start.page
+    p.click("[data-start=models]")
     assert p.inner_text("[data-start=hook] b") == "Haczyk / wieszak"
     p.click("[data-start=hook]")
     p.wait_for_selector("#hkCreate", state="visible", timeout=5000)

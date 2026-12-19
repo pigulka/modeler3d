@@ -1372,6 +1372,7 @@ def test_wyszukiwarka_zna_kreator_stojaka(app, slowo):
 
 def test_karta_startowa_otwiera_kreator(app):
     p = app.page
+    p.click("[data-start=models]")
     p.click("[data-start=stand]")
     p.wait_for_selector("#stCreate", state="visible", timeout=5000)
     assert "stojaka na telefon" in p.inner_text("#stand06 h2")
@@ -1463,6 +1464,7 @@ def test_wyszukiwarka_zna_kreator_podstawki(app, slowo):
 
 
 def test_karta_startowa_otwiera_kreator_podstawki(app):
+    app.page.click("[data-start=models]")
     app.page.click("[data-start=coast]")
     app.page.wait_for_selector("#coCreate", state="visible", timeout=5000)
 
