@@ -184,3 +184,17 @@ def test_czerwony_uchwyt_skaluje_bryle_proporcjonalnie(app):
     # przeciwny róg (min X, max Y) stoi w miejscu
     assert m.bounds[0][0] == pytest.approx(przed[0][0], abs=1e-3)
     assert m.bounds[1][1] == pytest.approx(przed[1][1], abs=1e-3)
+
+
+def test_wstawianie_z_widoku_z_boku_nie_wyrzuca_bryly_daleko(app):
+    """FIX06.89: w widoku z boku promień prawie równoległy do stołu nie może postawić bryły kilometry od stołu."""
+    app.load(project())
+    app.page.click('[data-view="front"]')
+    app.page.wait_for_timeout(500)
+    app.page.locator('#shapes .shape[data-k="box"]').first.click()
+    app.page.mouse.move(700, 480)
+    app.page.wait_for_timeout(300)
+    app.page.mouse.click(700, 480)
+    app.page.wait_for_timeout(800)
+    p = app.objects()[0]["p"]
+    assert abs(p[0]) <= 600 and abs(p[1]) <= 600, p

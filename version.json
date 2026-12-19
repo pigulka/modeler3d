@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.88",
+  "version": "FIX06.89",
   "date": "2026-12-19",
-  "notes": "Zapis do druku: przełącznik „Zapisz też projekt”",
+  "notes": "Wstawianie z boku nie wyrzuca bryły daleko od stołu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_88.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_89.zip"
 }

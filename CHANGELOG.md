@@ -1,3 +1,9 @@
+# FIX06.89
+
+Na bazie FIX06.88. Poprawka błędu z testu UX („stojak na telefon”), bez zmian wyglądu.
+
+- Kształt z biblioteki wstawiany w widoku z boku (Przód/Bok/Tył/Lewy): promień myszy prawie równoległy do stołu dawał pozycję rzędu tysięcy milimetrów od stołu. Pozycja jest teraz ograniczona do ±600 mm.
+
 # FIX06.88
 
 Na bazie FIX06.87. Za zgodą właściciela („pierwszy” 19.12) – zmiana prostego okna zapisu do druku (propozycja z testu UX).
