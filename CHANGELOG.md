@@ -1,3 +1,9 @@
+# FIX06.95
+
+Na bazie FIX06.94. Za zgodą właściciela („zaślepka”, 19.12) – kolejny kreator w kategorii „Gotowe modele 3D”.
+
+- Kreator „Zaślepka”: kafelek w „Gotowe modele 3D” i hasła w wyszukiwarce (zaślepka, zatyczka, kapturek, nasadka…). Dwa rodzaje: „Do otworu (wtyczka)” z kołnierzem i „Na rurkę lub nóżkę (nasadka)”. Gotowe ustawienia: Otwór 6 mm, Otwór 20 mm, Rurka 25 mm; średnica 3–100 mm, luz 0–1 mm, długość 3–40 mm. Podgląd z boku, edycja dwuklikiem, druk bez podpór.
+
 # FIX06.94
 
 Na bazie FIX06.93. Za zgodą właściciela („następny kreator”, 19.12) – kolejny kreator w kategorii „Gotowe modele 3D”.

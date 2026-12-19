@@ -1576,3 +1576,75 @@ def test_pokrywka_edycja_i_esc(app):
     app.page.evaluate("()=>window.__m3dLid.open()")
     app.page.wait_for_selector("#liCreate", state="visible")
     assert app.page.input_value("#liTop") == "5"
+
+
+# ===== FIX06.95: kreator „Zaślepka” =====
+def otworz_zaslepke(app, fraza="zaślepka"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#zsCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("slowo", ["zaślepka", "zatyczka", "kapturek"])
+def test_wyszukiwarka_zna_kreator_zaslepki(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)[:1] == ["wzPlug"]
+
+
+def test_karta_startowa_otwiera_kreator_zaslepki(app):
+    app.page.click("[data-start=models]")
+    app.page.click("[data-start=plug]")
+    app.page.wait_for_selector("#zsCreate", state="visible", timeout=5000)
+
+
+def test_zaslepka_do_otworu_wymiary(app):
+    otworz_zaslepke(app)
+    app.click("#zsCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[0] == pytest.approx(6 + 6, abs=0.3)
+    assert m.extents[2] == pytest.approx(2 + 8, abs=0.05)
+
+
+def test_zaslepka_nasadka_na_rurke_wymiary(app):
+    otworz_zaslepke(app)
+    app.page.click('#zsPre [data-pre="2"]')
+    assert app.page.input_value("#zsMode") == "tube"
+    app.click("#zsCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[0] == pytest.approx(25 + 0.4 + 4.8, abs=0.5)
+    assert m.extents[2] == pytest.approx(2.5 + 15, abs=0.05)
+
+
+def test_zaslepka_zle_wartosci(app):
+    otworz_zaslepke(app)
+    for pole, wart, tekst, dom in [("zsD", "1", "Średnica", "6"), ("zsGap", "3", "Luz", "0,2"), ("zsLen", "1", "Długość", "8"), ("zsRim", "30", "Kołnierz", "3"), ("zsTh", "0", "denka", "2")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#zsCreate")
+        assert tekst in app.page.inner_text("#zsStatus")
+        set_ctl(app, pole, dom)
+
+
+def test_zaslepka_edycja_i_esc(app):
+    otworz_zaslepke(app)
+    app.click("#zsCreate", 2000)
+    dane = app.save()
+    assert dane["objects"][0]["wz"]["kind"] == "plug"
+    app.load(dane)
+    app.page.evaluate("()=>window.__m3dPlug.edit()")
+    app.page.wait_for_selector("#zsCreate", state="visible")
+    set_ctl(app, "zsD", "10")
+    app.click("#zsCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[0] == pytest.approx(10 + 6, abs=0.3)
+    app.page.evaluate("()=>window.__m3dPlug.open()")
+    app.page.wait_for_selector("#zsCreate", state="visible")
+    set_ctl(app, "zsTh", "4")
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(400)
+    app.page.evaluate("()=>window.__m3dPlug.open()")
+    app.page.wait_for_selector("#zsCreate", state="visible")
+    assert app.page.input_value("#zsTh") == "4"
