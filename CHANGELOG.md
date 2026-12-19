@@ -1,3 +1,9 @@
+# FIX06.86
+
+Na bazie FIX06.85. Za zgodą właściciela („tak rób”), propozycja z nocnego testu UX.
+
+- Kreator „Gałka na oś”: do listy gotowych ustawień osi dopisane: oś ząbkowana 6 mm (mierzona po czubkach ząbków) oraz małe osie okrągłe 4 mm i 3 mm.
+
 # FIX06.85
 
 Na bazie FIX06.84. Drobne rozszerzenie słów wyszukiwarki, bez zmiany wyglądu.

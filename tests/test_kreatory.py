@@ -884,7 +884,8 @@ def test_galka_narzedzie_skaluj_zostawia_otwor(app):
     assert otwor(m, m.bounds[1][2] - 5) == pytest.approx([6.3, 4.8], abs=0.05)
 
 
-@pytest.mark.parametrize("nr,typ,d,f", [(0, "d", "6", "4,5"), (1, "round", "6", None), (2, "round", "6,35", None)])
+@pytest.mark.parametrize("nr,typ,d,f", [(0, "d", "6", "4,5"), (1, "round", "6", None), (2, "round", "6,35", None),
+                                     (3, "round", "6", None), (4, "round", "4", None), (5, "round", "3", None)])
 def test_galka_gotowe_ustawienia_osi(app, nr, typ, d, f):
     otworz_galke(app)
     set_ctl(app, "knType", "sq")
