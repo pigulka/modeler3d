@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.87",
+  "version": "FIX06.88",
   "date": "2026-12-19",
-  "notes": "Kreatory: podgląd 3D szarzeje przy błędnych wartościach",
+  "notes": "Zapis do druku: przełącznik „Zapisz też projekt”",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_87.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_88.zip"
 }

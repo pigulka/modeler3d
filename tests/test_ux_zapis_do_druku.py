@@ -80,3 +80,27 @@ def test_esc_w_polu_nazwy_nadal_anuluje(app):
     p.press("#dlgIn", "Escape")
     p.wait_for_timeout(300)
     assert not p.is_visible("#dlgOk")
+
+
+def test_zapis_projektu_razem_z_plikiem(obudowa):
+    """FIX06.88: w prostym oknie jest widoczny przełącznik „Zapisz też projekt”, domyślnie wyłączony."""
+    p = obudowa.page
+    p.evaluate("localStorage.removeItem('m3d_exp_proj')")
+    p.click("#bStl")
+    p.wait_for_selector("#dlgOk", state="visible")
+    assert p.is_visible("#dlgProj") and not p.is_checked("#dlgProj")
+    assert zapisz(p).suggested_filename.endswith(".stl")   # bez przełącznika – sam plik STL
+    p.wait_for_timeout(800)
+    p.click("#bStl")
+    p.wait_for_selector("#dlgOk", state="visible")
+    p.check("#dlgProj")
+    nazwy = []
+    p.on("download", lambda d: nazwy.append(d.suggested_filename))
+    p.click("#dlgOk")
+    for _ in range(40):
+        p.wait_for_timeout(500)
+        if p.is_visible("#dlgOk"):
+            p.click("#dlgOk")   # ewentualne okno nazwy projektu
+        if any(n.endswith(".json") for n in nazwy):
+            break
+    assert any(n.endswith(".stl") for n in nazwy) and any(n.endswith(".json") for n in nazwy), nazwy

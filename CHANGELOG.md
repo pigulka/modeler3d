@@ -1,3 +1,9 @@
+# FIX06.88
+
+Na bazie FIX06.87. Za zgodą właściciela („pierwszy” 19.12) – zmiana prostego okna zapisu do druku (propozycja z testu UX).
+
+- Okno „Zapisz do druku” (STL/3MF): pod zdaniem opisu widoczny przełącznik „Zapisz też projekt (.json), żeby móc go potem edytować”. Domyślnie wyłączony; wybór jest pamiętany. Po zapisaniu pliku do druku program zapisuje projekt tak, jak „Zapisz” (Ctrl+S).
+
 # FIX06.87
 
 Na bazie FIX06.86. Za zgodą właściciela („Utwórz i publikuj”), propozycja z nocnego testu UX.
