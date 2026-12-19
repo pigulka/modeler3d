@@ -1,3 +1,9 @@
+# FIX06.94
+
+Na bazie FIX06.93. Za zgodą właściciela („następny kreator”, 19.12) – kolejny kreator w kategorii „Gotowe modele 3D”.
+
+- Kreator „Pokrywka na słoik”: kafelek w „Gotowe modele 3D” i hasła w wyszukiwarce (pokrywka, przykrywka, zakrętka, słoik…). Gotowe ustawienia: Mały słoik (43 mm), Słoik 66 mm, Duży słoik (82 mm); średnica słoika 30–150 mm, luz 0–1 mm, wysokość osłony 5–40 mm, grubość wieczka i ścianki. Podgląd przekroju z boku, edycja dwuklikiem, druk płaską górą na stole bez podpór.
+
 # FIX06.93
 
 Na bazie FIX06.92. Za zgodą właściciela (propozycja z 19.12: „za dużo tych gadżetów w głównym oknie”).

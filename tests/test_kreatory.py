@@ -1513,3 +1513,66 @@ def test_podstawka_edycja_i_esc(app):
     app.page.evaluate("()=>window.__m3dCoast.open()")
     app.page.wait_for_selector("#coCreate", state="visible")
     assert app.page.input_value("#coTh") == "9"
+
+
+# ===== FIX06.94: kreator „Pokrywka na słoik” =====
+def otworz_pokrywke(app, fraza="pokrywka na słoik"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#liCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("slowo", ["pokrywka na słoik", "przykrywka", "zakrętka", "słoik"])
+def test_wyszukiwarka_zna_kreator_pokrywki(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)[:1] == ["wzLid"]
+
+
+def test_karta_startowa_otwiera_kreator_pokrywki(app):
+    app.page.click("[data-start=models]")
+    app.page.click("[data-start=lid]")
+    app.page.wait_for_selector("#liCreate", state="visible", timeout=5000)
+
+
+def test_pokrywka_szczelna_i_wymiary(app):
+    otworz_pokrywke(app)
+    app.click("#liCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[0] == pytest.approx(66 + 0.6 + 4.8, abs=0.5)
+    assert m.extents[2] == pytest.approx(3 + 15, abs=0.05)
+
+
+def test_pokrywka_zle_wartosci(app):
+    otworz_pokrywke(app)
+    for pole, wart, tekst, dom in [("liD", "10", "Średnica", "66"), ("liGap", "3", "Luz", "0,3"), ("liH", "1", "Wysokość", "15"), ("liTop", "0", "wieczka", "3"), ("liWall", "0,5", "ścianki", "2,4")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#liCreate")
+        assert tekst in app.page.inner_text("#liStatus")
+        set_ctl(app, pole, dom)
+
+
+def test_pokrywka_edycja_i_esc(app):
+    otworz_pokrywke(app)
+    app.page.click('#liPre [data-pre="2"]')
+    assert app.page.input_value("#liD") == "82"
+    app.click("#liCreate", 2000)
+    dane = app.save()
+    assert dane["objects"][0]["wz"]["kind"] == "lid"
+    app.load(dane)
+    app.page.evaluate("()=>window.__m3dLid.edit()")
+    app.page.wait_for_selector("#liCreate", state="visible")
+    set_ctl(app, "liD", "100")
+    app.click("#liCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[0] == pytest.approx(100 + 0.6 + 5.6, abs=0.5)
+    app.page.evaluate("()=>window.__m3dLid.open()")
+    app.page.wait_for_selector("#liCreate", state="visible")
+    set_ctl(app, "liTop", "5")
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(400)
+    app.page.evaluate("()=>window.__m3dLid.open()")
+    app.page.wait_for_selector("#liCreate", state="visible")
+    assert app.page.input_value("#liTop") == "5"
