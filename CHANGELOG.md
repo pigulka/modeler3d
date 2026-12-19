@@ -1,3 +1,9 @@
+# FIX06.90
+
+Na bazie FIX06.89. Za zgodą właściciela („tak zgoda” 19.12) – nowy kreator z testu UX („stojak na telefon”).
+
+- Kreator „Stojak na telefon”: kafelek na ekranie startowym i hasła w wyszukiwarce (stojak, podstawka pod telefon, tablet…). Gotowe ustawienia: Telefon, Telefon w grubym etui, Tablet; pochylenie oparcia 55°/65°/75°; opcjonalne wycięcie na kabel ładowarki. Podgląd z boku z telefonem, edycja dwuklikiem, drukuje się na boku bez podpór.
+
 # FIX06.89
 
 Na bazie FIX06.88. Poprawka błędu z testu UX („stojak na telefon”), bez zmian wyglądu.
