@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.86",
+  "version": "FIX06.87",
   "date": "2026-12-19",
-  "notes": "Kreator gałki: nowe gotowe osie (ząbkowana 6, 4 i 3 mm)",
+  "notes": "Kreatory: podgląd 3D szarzeje przy błędnych wartościach",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_86.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_87.zip"
 }

@@ -1340,3 +1340,15 @@ def test_haczyk_pod_blatem_podpowiada_dlugosc_wkretow(app):
     otworz_haczyk(app)
     app.page.select_option("#hkMount", "under")
     assert "co najmniej 5 mm" in app.page.inner_text("#hkInfo")
+
+
+def test_galka_podglad_szarzeje_przy_bledzie(app):
+    """FIX06.87: gdy wpisane wartości są błędne, stary podgląd 3D jest wyszarzony; po poprawce wraca do normy."""
+    otworz_galke(app)
+    app.page.wait_for_function("()=>document.querySelector('#knob06 #pvMsg') && /mm\\)/.test(document.querySelector('#knob06 #pvMsg').textContent)", timeout=20000)
+    op = lambda: app.page.evaluate("()=>document.querySelector('#knob06 canvas').style.opacity")
+    assert op() in ("", "1")
+    set_ctl(app, "knKnob", "9")
+    app.page.wait_for_function("()=>document.querySelector('#knob06 canvas').style.opacity === '0.3'", timeout=5000)
+    set_ctl(app, "knKnob", "20")
+    app.page.wait_for_function("()=>document.querySelector('#knob06 canvas').style.opacity === ''", timeout=20000)

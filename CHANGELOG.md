@@ -1,3 +1,9 @@
+# FIX06.87
+
+Na bazie FIX06.86. Za zgodą właściciela („Utwórz i publikuj”), propozycja z nocnego testu UX.
+
+- Kreatory z podglądem 3D na żywo: przy błędnych wartościach stary podgląd jest wyszarzony (do tej pory wyglądał jak aktualny). Po poprawce wraca do normy.
+
 # FIX06.86
 
 Na bazie FIX06.85. Za zgodą właściciela („tak rób”), propozycja z nocnego testu UX.
