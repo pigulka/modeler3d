@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "open"]
+    assert kart == ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -237,7 +237,7 @@ def test_ekran_startowy_z_piecioma_kartami_miesci_sie(start, w, h):
     p = start.page
     p.set_viewport_size({"width": w, "height": h})
     p.wait_for_timeout(900)
-    for k in ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "open"]:
+    for k in ["own", "box", "panel", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "open"]:
         b = p.locator(f"[data-start={k}]").bounding_box()
         assert b["x"] >= 0 and b["y"] >= 0 and b["x"] + b["width"] <= w and b["y"] + b["height"] <= h, (k, b)
 

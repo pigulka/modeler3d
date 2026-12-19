@@ -1445,3 +1445,69 @@ def test_stojak_esc_nie_gubi_wpisanych_wartosci(app):
     app.page.wait_for_timeout(400)
     otworz_stojak(app)
     assert app.page.input_value("#stPh") == "14"
+
+
+# ===== FIX06.92: kreator „Podstawka pod kubek” =====
+def otworz_podstawke(app, fraza="podstawka pod kubek"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#coCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("slowo", ["podstawka pod kubek", "podkładka", "podstawka", "szklanka", "coaster"])
+def test_wyszukiwarka_zna_kreator_podstawki(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)[:1] == ["wzCoast"]
+
+
+def test_karta_startowa_otwiera_kreator_podstawki(app):
+    app.page.click("[data-start=coast]")
+    app.page.wait_for_selector("#coCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("ksztalt,rim", [("round", "2"), ("round", "0"), ("square", "3")])
+def test_podstawka_szczelna_i_wymiary(app, ksztalt, rim):
+    otworz_podstawke(app)
+    set_ctl(app, "coShape", ksztalt)
+    set_ctl(app, "coRim", rim)
+    app.click("#coCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[0] == pytest.approx(90, abs=0.5) and m.extents[1] == pytest.approx(90, abs=0.5)
+    assert m.extents[2] == pytest.approx(6 + float(rim), abs=0.05)
+
+
+def test_podstawka_zle_wartosci(app):
+    otworz_podstawke(app)
+    for pole, wart, tekst in [("coD", "10", "Średnica"), ("coTh", "1", "Grubość"), ("coRim", "30", "brzegu")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#coCreate")
+        assert tekst in app.page.inner_text("#coStatus")
+        otworz_default = {"coD": "90", "coTh": "6", "coRim": "2"}[pole]
+        set_ctl(app, pole, otworz_default)
+
+
+def test_podstawka_edycja_i_esc(app):
+    otworz_podstawke(app)
+    app.page.click('#coPre [data-pre="2"]')
+    assert app.page.input_value("#coShape") == "square"
+    app.click("#coCreate", 2000)
+    dane = app.save()
+    assert dane["objects"][0]["wz"]["kind"] == "coast"
+    app.load(dane)
+    app.page.evaluate("()=>window.__m3dCoast.edit()")
+    app.page.wait_for_selector("#coCreate", state="visible")
+    set_ctl(app, "coD", "120")
+    app.click("#coCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[0] == pytest.approx(120, abs=0.5)
+    app.page.evaluate("()=>window.__m3dCoast.open()")
+    app.page.wait_for_selector("#coCreate", state="visible")
+    set_ctl(app, "coTh", "9")
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(400)
+    app.page.evaluate("()=>window.__m3dCoast.open()")
+    app.page.wait_for_selector("#coCreate", state="visible")
+    assert app.page.input_value("#coTh") == "9"

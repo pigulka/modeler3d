@@ -1,3 +1,9 @@
+# FIX06.92
+
+Na bazie FIX06.91. Za zgodą właściciela („następne !”, 19.12) – kolejny kreator.
+
+- Kreator „Podstawka pod kubek”: kafelek na ekranie startowym i hasła w wyszukiwarce (podstawka, podkładka, szklanka, garnek…). Gotowe ustawienia: Kubek, Szklanka, Gorący garnek; kształt okrągły/kwadratowy, grubość 3–20 mm, brzeg wokół 0–10 mm. Podgląd z boku, edycja dwuklikiem.
+
 # FIX06.91
 
 Na bazie FIX06.90. Za zgodą właściciela („Pole Pochyl o … stopni”, 19.12).
