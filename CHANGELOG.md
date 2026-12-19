@@ -1,3 +1,9 @@
+# FIX06.91
+
+Na bazie FIX06.90. Za zgodą właściciela („Pole Pochyl o … stopni”, 19.12).
+
+- Panel bryły: grupa „Pochylenie” z polem kąta (1–90°, domyślnie 15°, wartość jest pamiętana) i przyciskami „do przodu” / „do tyłu”. Pola obrotu X/Y/Z działają jak dotąd.
+
 # FIX06.90
 
 Na bazie FIX06.89. Za zgodą właściciela („tak zgoda” 19.12) – nowy kreator z testu UX („stojak na telefon”).

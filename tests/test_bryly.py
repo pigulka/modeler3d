@@ -198,3 +198,24 @@ def test_wstawianie_z_widoku_z_boku_nie_wyrzuca_bryly_daleko(app):
     app.page.wait_for_timeout(800)
     p = app.objects()[0]["p"]
     assert abs(p[0]) <= 600 and abs(p[1]) <= 600, p
+
+
+def test_pochyl_o_kat_do_przodu_i_do_tylu(app):
+    """FIX06.91: przyciski „Pochyl o … ° do przodu / do tyłu” w panelu bryły."""
+    app.load(project(box([0, 0, 30], [40, 30, 20])))
+    app.select(0)
+    app.page.fill("#tiltDeg", "30")
+    app.page.click("#bTiltF")
+    app.page.wait_for_timeout(200)
+    assert float(app.page.input_value('input[data-g="r"][data-a="x"]')) == pytest.approx(30, abs=0.1)
+    m = app.stl()
+    assert m.extents[1] > 30 + 5          # pochylona bryła jest głębsza
+    app.page.click("#bTiltB")
+    app.page.wait_for_timeout(500)
+    app.page.click("#bTiltB")
+    app.page.wait_for_timeout(200)
+    assert float(app.page.input_value('input[data-g="r"][data-a="x"]')) == pytest.approx(-30, abs=0.1)
+    app.page.fill("#tiltDeg", "500")
+    app.page.click("#bTiltF")
+    assert float(app.page.input_value('input[data-g="r"][data-a="x"]')) == pytest.approx(-30, abs=0.1)   # zły kąt nic nie zmienia
+    assert_solid(app.stl(), 1)
