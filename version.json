@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.83",
+  "version": "FIX06.84",
   "date": "2026-12-19",
-  "notes": "Kreator haczyka: Co wieszasz jako kafelki",
+  "notes": "Kreator gałki: rysunek osi zostaje przy błędzie w innym polu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_83.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_84.zip"
 }

@@ -730,6 +730,20 @@ def test_galka_inne_osie(app, typ, wym):
     przekroj_pionowy_bez_podpor(m)
 
 
+def test_galka_rysunek_osi_zostaje_przy_bledzie_gdzie_indziej(app):
+    """Błąd w wysokości/średnicy gałki nie może kasować rysunku „jak zmierzyć oś” (dobrze wpisanej osi)."""
+    otworz_galke(app)
+    assert app.page.locator("#knSvg text").count() > 0
+    set_ctl(app, "knKnob", "9")
+    assert app.page.is_disabled("#knCreate")
+    assert "Średnica gałki" in app.page.inner_text("#knStatus")
+    assert "Oś" in app.page.text_content("#knSvg"), "rysunek osi zniknął mimo poprawnej osi"
+    # błąd w samej osi: rysunku nie ma sensu pokazywać
+    set_ctl(app, "knKnob", "20")
+    set_ctl(app, "knD", "abc")
+    assert app.page.locator("#knSvg text").count() == 0
+
+
 def test_galka_zle_wymiary(app):
     otworz_galke(app)
     for ident, value, tekst in [("knF", "7", "ścięcia"), ("knF", "2", "ścięcia"), ("knKnob", "9", "Średnica gałki"),

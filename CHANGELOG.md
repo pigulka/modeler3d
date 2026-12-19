@@ -1,3 +1,9 @@
+# FIX06.84
+
+Na bazie FIX06.83. Drobna poprawka kreatora gałki z nocnego testu UX, bez zmiany układu.
+
+- Kreator „Gałka na oś”: gdy wpisałeś błędną średnicę lub wysokość gałki, rysunek „Oś – tak ją zmierz” znikał – dokładnie wtedy, gdy początkujący potrzebuje podpowiedzi. Rysunek zostaje, dopóki sama oś jest wpisana poprawnie.
+
 # FIX06.83
 
 Na bazie FIX06.82. Zmiana kreatora haczyka za zgodą właściciela (propozycja z testu UX).
