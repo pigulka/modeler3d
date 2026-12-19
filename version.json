@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.84",
+  "version": "FIX06.85",
   "date": "2026-12-19",
-  "notes": "Kreator gałki: rysunek osi zostaje przy błędzie w innym polu",
+  "notes": "Wyszukiwarka: brelok, zawiesić",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_84.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_85.zip"
 }

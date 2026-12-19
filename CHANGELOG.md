@@ -1,3 +1,9 @@
+# FIX06.85
+
+Na bazie FIX06.84. Drobne rozszerzenie słów wyszukiwarki, bez zmiany wyglądu.
+
+- Wyszukiwarka (Ctrl+K): „brelok”, „breloczek” i „zawiesić” prowadzą do kreatora haczyka / wieszaka.
+
 # FIX06.84
 
 Na bazie FIX06.83. Drobna poprawka kreatora gałki z nocnego testu UX, bez zmiany układu.

@@ -1063,7 +1063,7 @@ def pelne(mesh, x, y):
 
 
 @pytest.mark.parametrize("slowo", ["haczyk", "wieszak", "wieszak na słuchawki", "uchwyt na słuchawki",
-                                   "haczyk na klucze", "chcę powiesić torbę pod biurkiem"])
+                                   "haczyk na klucze", "chcę powiesić torbę pod biurkiem", "brelok", "zawiesić torbę"])
 def test_wyszukiwarka_zna_kreator_haczyka(app, slowo):
     app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)
