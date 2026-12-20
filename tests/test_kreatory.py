@@ -1903,3 +1903,39 @@ def test_futeral_figurka_pol_na_pol_w_korpusie_i_pokrywie(app):
     assert not wewnatrz(pokrywa, [[px, py, Hl - 15.0]]).any(), "górna połowa figurki nie mieści się we wnęce pokrywy"
     assert wewnatrz(pokrywa, [[px, py, Hl - 16.0]]).all(), "wnęka pokrywy jest głębsza niż figurka + luz"
     assert wewnatrz(pokrywa, [[px, py, 1.0]]).all(), "brak sufitu pokrywy"
+
+
+def test_futeral_wlasne_zaglebienie_i_pusta_pokrywa(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',split:'custom',pct:'40',lidm:'empty',name:'x'}); const q=s.plan(o,[30,20,30]); return {w:q.w,d:q.d,hb:q.hb,hl:q.hl,Hb:q.Hb,s:q.s,t:q.hv.t,FL:window.__m3dHinge.FL};}""")
+    assert p["s"] == pytest.approx(12.0, abs=0.01)
+    app.page.fill("#sgPct", "40")                       # wpisanie procentu przełącza na własne zagłębienie
+    assert app.page.input_value("#sgSplit") == "custom"
+    assert app.page.input_value("#sgPctR") == "40"
+    app.page.select_option("#sgLidMode", "empty")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=60000)
+    m = app.stl()
+    czesci = sorted([c for c in m.split(only_watertight=False) if c.volume > 0], key=lambda c: -c.volume)
+    korpus = czesci[0]
+    lo, hi = korpus.bounds
+    cx, cy = (lo[0] + hi[0]) / 2, lo[1] + 1.0 + (p["d"] + 2 * p["t"]) / 2
+    dno = p["Hb"] - p["s"]                              # spód figurki nad podłogą
+    assert not wewnatrz(korpus, [[cx, cy, dno + 1.0]]).any(), "brak wnęki na dolną część"
+    assert wewnatrz(korpus, [[cx, cy, dno - 1.0]]).all(), "wnęka głębsza niż figurka + luz"
+    pokrywa = [c for c in czesci if c is not korpus and c.bounds[1][2] - c.bounds[0][2] > 8][0]
+    plo, phi = pokrywa.bounds
+    px, py = (plo[0] + phi[0]) / 2, (plo[1] + phi[1]) / 2
+    Hl = p["FL"] + p["hl"]
+    assert not wewnatrz(pokrywa, [[px, py, Hl - 0.3]]).any() and not wewnatrz(pokrywa, [[px, py, Hl - 8.0]]).any(), "pokrywa miała być pusta"
+    assert wewnatrz(pokrywa, [[px, py, 1.0]]).all(), "brak sufitu pokrywy"
+
+
+def test_futeral_zle_zaglebienie(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    app.page.select_option("#sgSplit", "custom")
+    app.page.fill("#sgPct", "5")
+    assert app.page.is_disabled("#sgCreate")
+    assert "10 do 100" in app.page.inner_text("#sgStatus")

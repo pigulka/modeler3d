@@ -1,3 +1,9 @@
+# FIX07.02
+
+Na bazie FIX07.01. Prośba właściciela (20.12): przesuwanie odcisku w dół i w górę, pokrywa z wycięciem lub bez.
+
+- Kreator „Futerał na figurkę”: suwak i pole „Zagłębienie figurki w korpusie [% wysokości]” (10–100, przełącza podział na „własne zagłębienie”); lista „Pokrywa”: z odciskiem górnej części albo pusta, bez wycięcia (wtedy pokrywa jest wyższa tak, by przykryć wystającą górę).
+
 # FIX07.01
 
 Na bazie FIX07.00. Zgłoszenie właściciela (zrzut ekranu: wnęka niemal zamknięta od góry).
