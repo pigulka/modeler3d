@@ -2032,3 +2032,15 @@ def test_futeral_podglad_figurki_w_oknie(app):
     JS = """()=>{const c=document.getElementById('sgPrev'), d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=0;i<d.length;i+=4) if(d[i+3]>0) n++; return n;}"""
     assert app.page.evaluate(JS) > 3000
     app.page.screenshot(path="/tmp/sg_prev.png")
+
+
+def test_futeral_figurka_z_dziurami_uzywa_obwiedni(app):
+    futeral_scena(app)
+    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")      # symuluje siatkę, której silnik nie przyjmuje
+    otworz_futeral(app)
+    app.page.select_option("#sgSplit", "custom")
+    app.page.fill("#sgPct", "60")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
+    assert app.page.locator("span.onm").count() == 4
+    app.page.wait_for_function("()=>document.body.innerText.includes('obwiedni wypukłej')", timeout=9000)

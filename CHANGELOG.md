@@ -1,3 +1,9 @@
+# FIX07.06
+
+Na bazie FIX07.05. Zgłoszenie właściciela (20.12): dwa własne modele dawały błędy „siatka ma dziury” i „Aborted()”.
+
+- Kreator „Futerał na figurkę”: gdy silnik nie przyjmie figurki (dziury, samoprzecięcia, zbyt złożona siatka), kreator liczy wnękę wg jej obwiedni wypukłej i ostrzega o tym po utworzeniu. Razem z FIX07.05 (pasek „Pokaż złożone” po utworzeniu, podgląd figurki w oknie).
+
 # FIX07.05
 
 Na bazie FIX07.04. Prośby właściciela (20.12): „Pokaż złożone” ma być od razu dostępne; w wolnym miejscu kreatora pokazać figurkę.
