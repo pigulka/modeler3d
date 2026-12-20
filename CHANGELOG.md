@@ -1,3 +1,9 @@
+# FIX07.03
+
+Na bazie FIX07.02. Zgłoszenie właściciela (20.12): górne warstwy wnęki przeszkadzają we włożeniu figurki; brak podglądu i powrotu do edycji.
+
+- Kreator „Futerał na figurkę”: dla każdego przekroju figurki wnęka biegnie pionowo ku brzegowi (korpusu, a w pokrywie ku jej brzegowi), więc nic nie zahacza przy wkładaniu. Powrót do edycji: dwuklik na futerale albo figurce, „Zaktualizuj” podmienia części (te same pola i miejsce); ustawienia są w projekcie (wz.kind snug / snugfig).
+
 # FIX07.02
 
 Na bazie FIX07.01. Prośba właściciela (20.12): przesuwanie odcisku w dół i w górę, pokrywa z wycięciem lub bez.

@@ -1939,3 +1939,49 @@ def test_futeral_zle_zaglebienie(app):
     app.page.fill("#sgPct", "5")
     assert app.page.is_disabled("#sgCreate")
     assert "10 do 100" in app.page.inner_text("#sgStatus")
+
+
+def test_futeral_pionowe_sciany_figurka_da_sie_wlozyc(app):
+    """Cała figurka w korpusie: nad najszerszym miejscem wnęka ma pionowe ściany aż do brzegu (nic nie zahacza przy wkładaniu)."""
+    futeral_scena(app)
+    otworz_futeral(app)
+    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',split:'none',lidm:'imprint',name:'x'}); const q=s.plan(o,[30,20,30]); return {d:q.d,Hb:q.Hb,s:q.s,t:q.hv.t};}""")
+    app.page.select_option("#sgSplit", "none")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
+    m = app.stl()
+    czesci = sorted([c for c in m.split(only_watertight=False) if c.volume > 0], key=lambda c: -c.volume)
+    korpus = czesci[0]
+    lo, hi = korpus.bounds
+    cx, cy = (lo[0] + hi[0]) / 2, lo[1] + 1.0 + (p["d"] + 2 * p["t"]) / 2
+    # elipsoida 15 x 10 x 15 ma na brzegu (czubek) tylko punkt, a wnęka ma tam mieć pełny przekrój 31 x 21
+    for dx, dy in ((14.5, 0), (-14.5, 0), (0, 9.5), (0, -9.5)):
+        assert not wewnatrz(korpus, [[cx + dx, cy + dy, p["Hb"] - 0.3]]).any(), "górna część wnęki zwęża się – figury nie da się włożyć"
+    assert wewnatrz(korpus, [[cx + 17.5, cy, p["Hb"] - 0.3]]).all()
+
+
+def test_futeral_powrot_do_edycji_i_zapis_projektu(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    app.page.select_option("#sgSplit", "custom")
+    app.page.fill("#sgPct", "40")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
+    n = app.page.locator("span.onm").count()
+    assert n == 4                                        # figurka, korpus, pokrywa, klamra
+    projekt = app.save()
+    rodzaje = sorted((o.get("wz") or {}).get("kind", "") for o in projekt["objects"])
+    assert rodzaje.count("snug") == 3 and rodzaje.count("snugfig") == 1
+    # po wczytaniu projektu edycja nadal działa i pamięta ustawienia
+    app.load(projekt)
+    app.page.wait_for_timeout(500)
+    assert app.page.evaluate("()=>window.__m3dSnug.edit()") is True
+    app.page.wait_for_selector("#sgCreate", state="visible", timeout=5000)
+    assert "Edycja" in app.page.inner_text("#snug06 .wzbadge")
+    assert app.page.input_value("#sgPct") == "40" and app.page.input_value("#sgSplit") == "custom"
+    assert "Zaktualizuj" in app.page.inner_text("#sgCreate")
+    app.page.fill("#sgPct", "70")
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
+    assert app.page.locator("span.onm").count() == n    # części podmienione, a nie dodane obok
