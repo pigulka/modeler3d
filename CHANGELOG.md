@@ -1,3 +1,15 @@
+# FIX07.10
+
+Po zamknięciu pokrywy w podglądzie futerału klamry nasuwają się na zaczepy. Zakończenie podglądu przywraca układ do druku.
+
+# FIX07.09
+
+Podgląd figurki w kreatorze futerału wyświetla wszystkie trójkąty z buforem głębokości. Zwiększono rozdzielczość podglądu.
+
+# FIX07.08
+
+Futerał domyślnie mieści cały model w korpusie. Wnęka powstaje z dolnego profilu trójkątów, również dla otwartych siatek. Podział pozwala uzyskać drugi odcisk w pokrywie. Luz jest dodawany po bokach oraz w pionie. Dokładność zależy od rozmiaru modelu i podziału na warstwy.
+
 # FIX07.07
 
 Na bazie FIX07.06. Wzór: GridPocket (3D Revolution). Prośba właściciela (20.12): „najpierw zrób odcisk”.

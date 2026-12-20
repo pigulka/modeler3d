@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.07",
+  "version": "FIX07.10",
   "date": "2026-12-19",
-  "notes": "Futerał: odcisk z mapy wysokości (modele otwarte), pasek Pokaż złożone, podgląd figurki",
+  "notes": "Futerał: klamry nasuwają się w podglądzie złożonego pudełka",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_07.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_10.zip"
 }

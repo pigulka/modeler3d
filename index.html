@@ -230,12 +230,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX07.07 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX07.10 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_07.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_10.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -408,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_07.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_10.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX07.07) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX07.10) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -470,7 +470,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX07.07</span><time datetime="2026-12-20">20.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX07.10</span><time datetime="2026-12-20">20.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Futerał na figurkę: po zamknięciu pokrywy w podglądzie „Pokaż złożone” klamry nasuwają się na zaczepy. Zakończenie podglądu przywraca układ do druku.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.09</span><time datetime="2026-12-20">20.12.2026</time></div>
+        <ul><li>Podgląd figurki w kreatorze futerału pokazuje wszystkie trójkąty z buforem głębokości, w wyższej rozdzielczości.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.08</span><time datetime="2026-12-20">20.12.2026</time></div>
+        <ul><li>Futerał domyślnie mieści cały model w korpusie. Wnęka powstaje z dolnego profilu trójkątów, także dla otwartych siatek (bez zamkniętej bryły). Podział pozwala uzyskać drugi odcisk w pokrywie; luz jest dodawany po bokach i w pionie.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.07</span><time datetime="2026-12-20">20.12.2026</time></div>
         <ul><li>Kreator „Futerał na figurkę”: odcisk z mapy wysokości (jak w GridPocket). Model z dziurami albo otwarty (np. obudowa bez wieczka) nie wymaga zamkniętej siatki: program zapamiętuje dla każdego miejsca najniższy i najwyższy punkt modelu, wypełnia zamknięte kieszenie w przekroju i robi z tego pełną figurę, więc wnęka kopiuje jego kształt od spodu. Poprawiono też zawieszanie się przy figurach wklęsłych. Pasek „Pokaż złożone” i podgląd figurki w oknie kreatora są w tej wersji (FIX07.05–07.06).</li></ul></li>
       <li><div class="lv"><span class="mono">FIX07.06</span><time datetime="2026-12-20">20.12.2026</time></div>
         <ul><li>Poprawka w kreatorze „Futerał na figurkę”: własne modele, których siatka ma dziury albo jest zbyt złożona (komunikaty „siatka ma dziury” i „Aborted()”), nie kończą się już błędem. Kreator sam domyka siatkę w bryłę zamkniętą (przybliżenie ok. 1 mm), a gdy się nie da, liczy wnękę wg obwiedni wypukłej i ostrzega o tym. Pasek „Pokaż złożone” otwiera się sam, a w oknie kreatora jest podgląd figurki (FIX07.05).</li></ul></li>

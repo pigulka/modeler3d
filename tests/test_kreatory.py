@@ -2034,30 +2034,6 @@ def test_futeral_podglad_figurki_w_oknie(app):
     app.page.screenshot(path="/tmp/sg_prev.png")
 
 
-def test_futeral_figurka_z_dziurami_uzywa_obwiedni(app):
-    futeral_scena(app)
-    app.page.evaluate("()=>{window.__m3dSnugHull='hull';}")      # symuluje siatkę, której silnik nie przyjmuje
-    otworz_futeral(app)
-    app.page.select_option("#sgSplit", "custom")
-    app.page.fill("#sgPct", "60")
-    app.click("#sgCreate", 6000)
-    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
-    assert app.page.locator("span.onm").count() == 4
-    app.page.wait_for_function("()=>document.body.innerText.includes('obwiedni wypukłej')", timeout=9000)
-
-
-def test_futeral_dziurawa_figurka_odcisk_z_mapy_wysokosci(app):
-    futeral_scena(app)
-    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")       # silnik nie przyjmuje siatki -> domknięcie wokselami
-    otworz_futeral(app)
-    app.page.select_option("#sgSplit", "custom")
-    app.page.fill("#sgPct", "60")
-    app.click("#sgCreate", 6000)
-    app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
-    assert app.page.locator("span.onm").count() == 4
-    app.page.wait_for_function("()=>document.body.innerText.includes('mapy wysokości')", timeout=9000)
-
-
 def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
     import trimesh
     m = trimesh.creation.box(extents=(30, 24, 26))
@@ -2065,7 +2041,6 @@ def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
     plik = tmp_path / "otwarta.stl"; m.export(str(plik))
     app.load(project(box([0, 0, 10], [20, 20, 20])))
     app.page.wait_for_timeout(500)
-    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")   # wymusza ścieżkę awaryjną (mapa wysokości)
     otworz_futeral(app)
     with app.page.expect_file_chooser() as fc:
         app.page.click("#sgLoad")
@@ -2076,5 +2051,4 @@ def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
     app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
-    app.page.wait_for_function("()=>document.body.innerText.includes('mapy wysokości')", timeout=9000)
     assert app.page.locator("span.onm").count() >= 4
