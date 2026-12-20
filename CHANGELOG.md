@@ -1,3 +1,10 @@
+# FIX06.97
+
+Na bazie FIX06.95; łączy nocne wydania FIX06.96 i FIX06.97 (nie publikowano ich osobno). Za zgodą właściciela (stała zgoda na publikację po zielonych testach).
+
+- Kreator „Nóżki do mebli” (FIX06.96): kafelek w „Gotowe modele 3D” i hasła w wyszukiwarce (nóżki, stopki, krzesło, regał…). Mocowanie „Na wkręt” (otwór przelotowy + schowany łebek, od spodu) albo „Do przyklejenia”. Gotowe ustawienia: Pod krzesło 30 mm, Pod regał 40 mm, Klejone 20 mm; średnice 8–80 mm, wysokość 3–60 mm, 1–8 sztuk w rzędzie. Nóżka zwęża się ku górze (druk bez podpór, dołem na stole). Podgląd z boku, edycja dwuklikiem, wpisy w Bibliotece.
+- Prosta obudowa, „Dwa otwory w spodzie (na ścianę)” (poprawka błędu): w bardzo małych pudełkach (ok. 41×41 mm) otwory wchodziły na zagłębienia pod gumowe nóżki. Teraz program szuka wolnego miejsca (także gdy jest włączony akumulator), a przy zmianie nóżek lub grubości ścianki przelicza otwory.
+
 # FIX06.95
 
 Na bazie FIX06.94. Za zgodą właściciela („zaślepka”, 19.12) – kolejny kreator w kategorii „Gotowe modele 3D”.

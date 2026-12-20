@@ -1648,3 +1648,81 @@ def test_zaslepka_edycja_i_esc(app):
     app.page.evaluate("()=>window.__m3dPlug.open()")
     app.page.wait_for_selector("#zsCreate", state="visible")
     assert app.page.input_value("#zsTh") == "4"
+
+
+# ===== FIX06.96: kreator „Nóżki do mebli” =====
+def otworz_nozki(app, fraza="nóżki do mebli"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#nfCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("slowo", ["nóżki do mebli", "stopki", "nóżki pod krzesło"])
+def test_wyszukiwarka_zna_kreator_nozek(app, slowo):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", slowo)[:1] == ["wzFeet"]
+
+
+def test_karta_startowa_otwiera_kreator_nozek(app):
+    app.page.click("[data-start=models]")
+    app.page.click("[data-start=feet]")
+    app.page.wait_for_selector("#nfCreate", state="visible", timeout=5000)
+
+
+def test_nozki_domyslne_cztery_z_otworem(app):
+    otworz_nozki(app)
+    app.click("#nfCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 4)
+    assert m.extents[0] == pytest.approx(4 * 30 + 3 * 5, abs=0.3)
+    assert m.extents[2] == pytest.approx(12, abs=0.05)
+    # otwór na wkręt jest przelotowy: pole przekroju nad otworem mniejsze niż pełny stożek
+    assert m.volume < 4 * 3.14159 * 12 / 3 * (15 ** 2 + 15 * 13 + 13 ** 2)
+
+
+def test_nozka_przyklejana_jest_pelna(app):
+    otworz_nozki(app)
+    app.page.click('#nfPre [data-pre="2"]')
+    assert app.page.input_value("#nfMode") == "glue"
+    assert app.page.is_disabled("#nfHole")
+    set_ctl(app, "nfCnt", "1")
+    app.click("#nfCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[0] == pytest.approx(20, abs=0.3)
+    assert m.extents[2] == pytest.approx(8, abs=0.05)
+    assert m.volume == pytest.approx(3.14159 * 10 ** 2 * 8, rel=0.02)
+
+
+def test_nozki_zle_wartosci(app):
+    otworz_nozki(app)
+    for pole, wart, tekst, dom in [("nfD", "5", "u dołu", "30"), ("nfTop", "40", "u góry", "26"), ("nfH", "4", "Wysokość", "12"), ("nfHole", "20", "Wkręt", "4"), ("nfCnt", "9", "Liczba", "4"), ("nfCnt", "2,5", "Liczba", "4")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#nfCreate"), (pole, wart)
+        assert tekst in app.page.inner_text("#nfStatus"), (pole, app.page.inner_text("#nfStatus"))
+        set_ctl(app, pole, dom)
+    assert not app.page.is_disabled("#nfCreate")
+
+
+def test_nozki_edycja_i_esc(app):
+    otworz_nozki(app)
+    app.click("#nfCreate", 2000)
+    dane = app.save()
+    assert dane["objects"][0]["wz"]["kind"] == "feet"
+    app.load(dane)
+    app.page.evaluate("()=>window.__m3dFeet.edit()")
+    app.page.wait_for_selector("#nfCreate", state="visible")
+    set_ctl(app, "nfCnt", "2")
+    app.click("#nfCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[0] == pytest.approx(2 * 30 + 5, abs=0.3)
+    app.page.evaluate("()=>window.__m3dFeet.open()")
+    app.page.wait_for_selector("#nfCreate", state="visible")
+    set_ctl(app, "nfH", "15")
+    app.page.keyboard.press("Escape")
+    app.page.wait_for_timeout(400)
+    app.page.evaluate("()=>window.__m3dFeet.open()")
+    app.page.wait_for_selector("#nfCreate", state="visible")
+    assert app.page.input_value("#nfH") == "15"

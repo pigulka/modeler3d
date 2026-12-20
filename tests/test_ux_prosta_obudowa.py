@@ -444,3 +444,33 @@ def test_slupek_nie_zaslania_otworu_na_porty(prosta, plytka):
     utworz(prosta)
     assert otwory_zasloniete_slupkiem(prosta) == []
 
+
+
+# ---------- otwory na ścianę a zagłębienia pod gumowe nóżki (cykl poprawek 20.12.2026) ----------
+def nozki_zawadzaja(u):
+    """Otwory w spodzie (łeb Ø8), które wchodzą na zagłębienie pod gumową nóżkę (w rogach, 15 mm od krawędzi)."""
+    f = lambda k: float(u[k] or 0)
+    if not u.get("eFeet"):
+        return []
+    px, py = f("eW") / 2 + f("eT") - 15, f("eD") / 2 + f("eT") - 15
+    zle = []
+    for c in u["cuts"]:
+        if c["wall"] != "bottom":
+            continue
+        for sx in (1, -1):
+            for sy in (1, -1):
+                if ((c["u"] - sx * px) ** 2 + (c["v"] - sy * py) ** 2) ** 0.5 < 4 + f("eFd") / 2:
+                    zle.append((c["u"], c["v"], sx * px, sy * py))
+    return zle
+
+
+@pytest.mark.parametrize("w,d", [(41, 41), (43, 50), (46, 46), (60, 60), (100, 100)])
+def test_otwory_na_sciane_omijaja_zaglebienia_nozek(prosta, w, d):
+    prosta.page.check("#sHang")
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    prosta.page.check("#sFeet")
+    utworz(prosta)
+    u = ui(prosta)
+    assert u["eFeet"] is True and len(u["cuts"]) == 2
+    assert nozki_zawadzaja(u) == []
