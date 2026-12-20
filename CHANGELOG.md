@@ -1,3 +1,19 @@
+# FIX07.15
+
+- Kreator futerału oferuje dokładność szybką, standardową i wysoką. Gęstsza siatka i większa liczba warstw wydłużają obliczenia. Podgląd podaje przybliżony krok obliczeń, a nie gwarantowaną tolerancję wydruku.
+- Luz XY określa poszerzenie wnęki po każdej stronie. Luz Z zwiększa głębokość każdej wycinanej części. Przy 100% zagłębienia figurka spoczywa na dnie i pozostawia luz pod pełną pokrywą. Starsze projekty przejmują poprzedni luz dla obu pól.
+- Wysokość pokrywy jest mierzona od styku z korpusem do wierzchu, bez występów zawiasu i zapięcia. Puste pole zachowuje automatyczne proporcje. Jeśli podasz wysokość pokrywy i pozostawisz puste Z, program dopasuje korpus. Jeśli podasz także Z, wysokość korpusu będzie różnicą między Z a wysokością pokrywy.
+- Po kliknięciu „Podgląd odcisku” lub „Utwórz” program sprawdza przecięcia powierzchni pokrywy i modeli od 180° do 0° co jeden stopień. Suwak otwarcia pozwala obejrzeć wynik. Czerwona pokrywa oznacza wykryte przecięcie. Ostrzeżenie wstrzymuje tworzenie do ponownego zatwierdzenia. Po zmianie położenia modeli na scenie ponownie przelicz futerał.
+- Analiza dotyczy sztywnych siatek w wybranych położeniach. Nie obejmuje sprężystości, luzów zawiasu, kolizji między próbkami, samego styku ani wszystkich możliwych przypadków zawierania brył. Zawsze sprawdź dopasowanie na wydruku.
+
+# FIX07.14
+
+- Wstaw modele na scenę i zaznacz je przed uruchomieniem kreatora albo wybierz „Dodaj ze sceny”. „Usuń z zestawu” zachowuje model na scenie.
+- W sekcji „Układ figurek” wybierz element, następnie „Z góry · przesuń”. Przeciągnij myszą albo wpisz współrzędne środka w mm. Pomarańczowy kolor oznacza aktywną figurkę. „Cały zestaw” przesuwa wszystkie elementy razem. „Ułóż w rzędzie” rozstawia środki figur wzdłuż X. Wysokość i orientację części ustaw na scenie przed otwarciem kreatora.
+- Opcja „Wycięcia na palce w korpusie” dodaje okrągłe wybrania przy wybranych bokach obrysu każdej figurki. Średnica i głębokość są wspólne. Kreator ogranicza głębokość, aby nie naruszyć dna. Przy nietypowych kształtach lub blisko ustawionych elementach sprawdź położenie i ewentualne łączenie wycięć na podglądzie.
+- Kliknij „Podgląd odcisku”, odznacz „Pokrywa”, „Figurka” i „Przezroczysty”, aby obejrzeć wnęki. Przyciemnienie obrazuje głębokość i nie zmienia wydruku.
+- Pozycje i parametry wycięć są zapisywane w projekcie. Animacja korzysta z zapisanego układu.
+
 # FIX07.13
 
 - Otwórz Modeler3D.html po rozpakowaniu całego katalogu. Zostaw folder biblioteka obok pliku HTML.
