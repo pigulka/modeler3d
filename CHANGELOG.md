@@ -1,3 +1,9 @@
+# FIX07.04
+
+Na bazie FIX07.03. Pomysł właściciela (20.12): „pokaż złożone” – animacja na suwaku.
+
+- Futerał na figurkę: podgląd „Pokaż złożone” (Ctrl+K albo przycisk w oknie edycji): suwak i odtwarzanie – pokrywa się otwiera, figurka wchodzi do wnęki, pokrywa zamyka się na zawiasie. Tylko podgląd; „Zakończ podgląd” przywraca dawne położenie. Futerały z FIX07.03 wymagają jednorazowego „Zaktualizuj”.
+
 # FIX07.03
 
 Na bazie FIX07.02. Zgłoszenie właściciela (20.12): górne warstwy wnęki przeszkadzają we włożeniu figurki; brak podglądu i powrotu do edycji.

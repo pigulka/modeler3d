@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.03",
+  "version": "FIX07.04",
   "date": "2026-12-19",
-  "notes": "Futerał: pionowe ściany wnęki i powrót do edycji",
+  "notes": "Futerał: Pokaż złożone (animacja zamykania)",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_03.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_04.zip"
 }

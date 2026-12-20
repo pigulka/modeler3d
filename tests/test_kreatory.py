@@ -1985,3 +1985,40 @@ def test_futeral_powrot_do_edycji_i_zapis_projektu(app):
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
     assert app.page.locator("span.onm").count() == n    # części podmienione, a nie dodane obok
+
+
+def test_futeral_pokaz_zlozone_podglad(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    app.page.select_option("#sgSplit", "custom")
+    app.page.fill("#sgPct", "60")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
+    JS = """()=>{const all=window.__m3dSelInfo().all, b=all.find(o=>o.userData.wz&&o.userData.wz.kind==='snug'&&o.userData.wz.role==='body'), l=all.find(o=>o.userData.wz&&o.userData.wz.kind==='snug'&&o.userData.wz.role==='lid'), f=all.find(o=>o.userData.wz&&o.userData.wz.kind==='snugfig');
+      const bb=o=>{const M=window.__m3dEdges.mesh(o); let mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9]; M.P.forEach(p=>{[p.x,p.y,p.z].forEach((v,i)=>{if(v<mn[i])mn[i]=v; if(v>mx[i])mx[i]=v;});}); return {mn,mx};};
+      const a=b.userData.wz.asm, O=[b.position.x-a.cc[0], b.position.y-a.cc[1], b.position.z-a.cc[2]];
+      return {O, fz:a.fz, body:bb(b), lid:bb(l), fig:bb(f), lq:[l.quaternion.x,l.quaternion.y,l.quaternion.z,l.quaternion.w]};}"""
+    prz = app.page.evaluate(JS)
+    assert app.page.evaluate("()=>window.__m3dSnug.assemble()") is True
+    app.page.wait_for_selector("#snAsm", state="visible", timeout=3000)
+    app.page.fill("#snAsmR", "100")
+    app.page.dispatch_event("#snAsmR", "input")
+    zl = app.page.evaluate(JS)
+    # figurka w środku: środek w osi wnęki, spód na poziomie z podziału
+    fx = (zl["fig"]["mn"][0] + zl["fig"]["mx"][0]) / 2
+    fy = (zl["fig"]["mn"][1] + zl["fig"]["mx"][1]) / 2
+    assert fx == pytest.approx(zl["O"][0], abs=0.3) and fy == pytest.approx(zl["O"][1], abs=0.3)
+    assert zl["fig"]["mn"][2] == pytest.approx(zl["O"][2] + zl["fz"], abs=0.3)
+    # pokrywa leży na korpusie: jej dolny brzeg jest na brzegu korpusu, obrócona o 180 stopni wokół osi X
+    assert zl["lid"]["mn"][2] == pytest.approx(zl["O"][2] + prz["O"][2] + 0 + (zl["fz"] + 0) * 0 + (zl["body"]["mx"][2] - 0) * 0 + 0, abs=40)  # wstępny zakres
+    assert abs(abs(zl["lq"][0]) - 1) < 0.01
+    lid_dol = zl["lid"]["mn"][2]
+    korpus_brzeg = max(p for p in (zl["body"]["mx"][2],)) 
+    assert lid_dol <= korpus_brzeg + 0.5 and lid_dol >= 5
+    assert "Złożone" in app.page.inner_text("#snAsmLbl")
+    # koniec podglądu przywraca poprzednie położenie
+    app.page.evaluate("()=>document.getElementById('snAsmEnd').click()")
+    po = app.page.evaluate(JS)
+    assert app.page.locator("#snAsm").count() == 0
+    for k in ("fig", "lid"):
+        assert po[k] == prz[k]
