@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.00",
+  "version": "FIX07.01",
   "date": "2026-12-19",
-  "notes": "Futerał: przykładowa figurka i wczytanie własnego modelu",
+  "notes": "Futerał: figurka w korpusie i pokrywie (otwarta wnęka)",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_00.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_01.zip"
 }

@@ -1803,7 +1803,8 @@ def test_futeral_zle_wartosci(app):
 def test_futeral_wneka_ma_ksztalt_figurki_z_luzem(app):
     futeral_scena(app)
     otworz_futeral(app)
-    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',name:'x'}); const q=s.plan(o,[30,20,30]); return {w:q.w,d:q.d,hb:q.hb,z0:q.z0,t:q.hv.t};}""")
+    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',split:'none',name:'x'}); const q=s.plan(o,[30,20,30]); return {w:q.w,d:q.d,hb:q.hb,z0:q.z0,t:q.hv.t};}""")
+    app.page.select_option("#sgSplit", "none")
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=30000)
     m = app.stl()
@@ -1873,3 +1874,32 @@ def test_futeral_przycisk_przykladowej_figurki(app):
     app.page.wait_for_function("()=>document.getElementById('sgFig').innerText.includes('miś')", timeout=5000)
     app.page.click("#sgCreate")
     app.page.wait_for_function("()=>!document.getElementById('snug06')", timeout=90000)
+
+
+def test_futeral_figurka_pol_na_pol_w_korpusie_i_pokrywie(app):
+    """Wnęka musi być otwarta na brzegu korpusu (a nie zamknięta nad zaokrąglonym czubkiem figurki)."""
+    futeral_scena(app)
+    otworz_futeral(app)
+    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',split:'half',name:'x'}); const q=s.plan(o,[30,20,30]); return {w:q.w,d:q.d,hb:q.hb,hl:q.hl,Hb:q.Hb,s:q.s,t:q.hv.t,FL:window.__m3dHinge.FL};}""")
+    app.page.select_option("#sgSplit", "half")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=60000)
+    m = app.stl()
+    czesci = sorted([c for c in m.split(only_watertight=False) if c.volume > 0], key=lambda c: -c.volume)
+    korpus = czesci[0]
+    lo, hi = korpus.bounds
+    cx, cy = (lo[0] + hi[0]) / 2, lo[1] + 1.0 + (p["d"] + 2 * p["t"]) / 2
+    # na brzegu korpusu środek figurki (jej najszersze miejsce) jest wolny, głębiej jest wnęka, pod figurką materiał
+    assert not wewnatrz(korpus, [[cx, cy, p["Hb"] - 0.3]]).any(), "wnęka jest zamknięta na brzegu korpusu"
+    assert not wewnatrz(korpus, [[cx + 14.5, cy, p["Hb"] - 0.3]]).any()
+    assert wewnatrz(korpus, [[cx + 17.5, cy, p["Hb"] - 0.3]]).all()
+    assert wewnatrz(korpus, [[cx, cy, 1.0]]).all()
+    # pokrywa (leży odwrócona) ma wnękę na górną połowę: tuż przy brzegu pusto, nad nią sufit
+    pokrywa = [c for c in czesci if c is not korpus and c.bounds[1][2] - c.bounds[0][2] > 8][0]
+    plo, phi = pokrywa.bounds
+    px, py = (plo[0] + phi[0]) / 2, (plo[1] + phi[1]) / 2
+    Hl = p["FL"] + p["hl"]
+    assert not wewnatrz(pokrywa, [[px, py, Hl - 0.3]]).any(), "wnęka pokrywy jest zamknięta na brzegu"
+    assert not wewnatrz(pokrywa, [[px, py, Hl - 15.0]]).any(), "górna połowa figurki nie mieści się we wnęce pokrywy"
+    assert wewnatrz(pokrywa, [[px, py, Hl - 16.0]]).all(), "wnęka pokrywy jest głębsza niż figurka + luz"
+    assert wewnatrz(pokrywa, [[px, py, 1.0]]).all(), "brak sufitu pokrywy"

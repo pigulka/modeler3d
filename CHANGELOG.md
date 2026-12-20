@@ -1,3 +1,9 @@
+# FIX07.01
+
+Na bazie FIX07.00. Zgłoszenie właściciela (zrzut ekranu: wnęka niemal zamknięta od góry).
+
+- Kreator „Futerał na figurkę”: figurka dzielona poziomo w swoim najszerszym miejscu; dolna część ma odcisk w korpusie, górna w pokrywie (dotąd cała siedziała w korpusie i zaokrąglony czubek zamykał wnękę). Nowa lista „Podział figurki”: w najszerszym miejscu (domyślnie) / w połowie wysokości / cała w korpusie (płaska figurka). Skrzynka z zawiasem: pokrywa może dostać wnękę (bez zmian dla zwykłych skrzynek).
+
 # FIX07.00
 
 Na bazie FIX06.99. Za zgodą właściciela (prośba z 20.12).
