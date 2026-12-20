@@ -2,7 +2,7 @@
 
 Na bazie FIX07.05. Zgłoszenie właściciela (20.12): dwa własne modele dawały błędy „siatka ma dziury” i „Aborted()”.
 
-- Kreator „Futerał na figurkę”: gdy silnik nie przyjmie figurki (dziury, samoprzecięcia, zbyt złożona siatka), kreator liczy wnękę wg jej obwiedni wypukłej i ostrzega o tym po utworzeniu. Razem z FIX07.05 (pasek „Pokaż złożone” po utworzeniu, podgląd figurki w oknie).
+- Kreator „Futerał na figurkę”: gdy silnik nie przyjmie figurki (dziury, samoprzecięcia, zbyt złożona siatka), kreator sam domyka ją w bryłę zamkniętą (siatka wokselowa, ok. 1 mm; dziury do ok. 2 wokseli), a gdy się nie da, liczy wnękę wg obwiedni wypukłej. O obu przypadkach informuje po utworzeniu. Razem z FIX07.05 (pasek „Pokaż złożone” po utworzeniu, podgląd figurki w oknie).
 
 # FIX07.05
 

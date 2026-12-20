@@ -7525,9 +7525,47 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const sceneFigs = ()=>(Array.isArray(Nt) ? Nt : []).filter(okFig);
   const worldGeo = o=>{ const M = window.__m3dEdges.mesh(o), a = new Float32Array(M.T.length*9); M.T.forEach((t, i)=>t.v.forEach((v, k)=>{ const p = M.P[v]; a[i*9+k*3] = p.x; a[i*9+k*3+1] = p.y; a[i*9+k*3+2] = p.z; })); const g = new ce; g.setAttribute('position', new re(a, 3)); return g; };
   /* figura jako manifold w układzie świata: obrót wokół Z, środek XY w zerze, spód na z=0 */
+  /* FIX07.06 — „domykanie” siatki: z otwartej / dziurawej bryły robi pełną figurę (siatka woksel po wokselu, dziury do ok. 2 wokseli się zamykają) */
+  function voxelSolid(pa, maxN){
+    let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    for (let i = 0; i < pa.length; i += 3) for (let k = 0; k < 3; k++){ if (pa[i+k] < mn[k]) mn[k] = pa[i+k]; if (pa[i+k] > mx[k]) mx[k] = pa[i+k]; }
+    const ext = Math.max(mx[0]-mn[0], mx[1]-mn[1], mx[2]-mn[2]), v = Math.max(ext/maxN, 0.2), pad = 3;
+    const N = [0, 1, 2].map(k=>Math.ceil((mx[k]-mn[k])/v) + 2*pad + 1), o = [0, 1, 2].map(k=>mn[k] - pad*v);
+    const ix = (i, j, k)=>(k*N[1] + j)*N[0] + i, tot = N[0]*N[1]*N[2];
+    if (tot > 4e6) throw Error('za duża siatka');
+    const surf = new Uint8Array(tot), cell = (x, k)=>Math.min(N[k]-1, Math.max(0, Math.floor((x - o[k])/v)));
+    for (let t = 0; t < pa.length; t += 9){
+      const A = [pa[t], pa[t+1], pa[t+2]], B = [pa[t+3], pa[t+4], pa[t+5]], C = [pa[t+6], pa[t+7], pa[t+8]];
+      const L = Math.max(Math.hypot(B[0]-A[0], B[1]-A[1], B[2]-A[2]), Math.hypot(C[0]-A[0], C[1]-A[1], C[2]-A[2]), Math.hypot(C[0]-B[0], C[1]-B[1], C[2]-B[2]));
+      const n = Math.max(1, Math.min(400, Math.ceil(L/(v*0.5))));
+      for (let a = 0; a <= n; a++) for (let b = 0; a + b <= n; b++){
+        const u = a/n, w = b/n, c = 1 - u - w;
+        surf[ix(cell(c*A[0] + u*B[0] + w*C[0], 0), cell(c*A[1] + u*B[1] + w*C[1], 1), cell(c*A[2] + u*B[2] + w*C[2], 2))] = 1;
+      }
+    }
+    /* pogrubienie o 1 woksel zamyka drobne szpary */
+    const th = new Uint8Array(tot);
+    for (let k = 1; k < N[2]-1; k++) for (let j = 1; j < N[1]-1; j++) for (let i = 1; i < N[0]-1; i++) if (surf[ix(i, j, k)]){ for (let dk = -1; dk <= 1; dk++) for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) th[ix(i+di, j+dj, k+dk)] = 1; }
+    const out = new Uint8Array(tot), st = [0]; out[0] = 1;
+    while (st.length){
+      const c = st.pop(), i = c % N[0], j = Math.floor(c/N[0]) % N[1], k = Math.floor(c/(N[0]*N[1]));
+      const nb = [[i-1, j, k], [i+1, j, k], [i, j-1, k], [i, j+1, k], [i, j, k-1], [i, j, k+1]];
+      for (const [a, b, d] of nb){ if (a < 0 || b < 0 || d < 0 || a >= N[0] || b >= N[1] || d >= N[2]) continue; const q = ix(a, b, d); if (!out[q] && !th[q]){ out[q] = 1; st.push(q); } }
+    }
+    const layers = [];
+    for (let k = 0; k < N[2]; k++){
+      const polys = [];
+      for (let j = 0; j < N[1]; j++){ let i = 0; while (i < N[0]){ if (out[ix(i, j, k)]){ i++; continue; } let e = i; while (e < N[0] && !out[ix(e, j, k)]) e++; const x0 = o[0] + i*v, x1 = o[0] + e*v, y0 = o[1] + j*v, y1 = y0 + v; polys.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); i = e; } }
+      if (!polys.length) continue;
+      const cs = new Qe.CrossSection(polys, 'NonZero'); layers.push(cs.extrude(v).translate([0, 0, o[2] + k*v])); cs.delete();
+    }
+    if (!layers.length) throw Error('pusta bryła');
+    const U = Qe.Manifold.union(layers); layers.forEach(m=>{ try{ m.delete(); }catch(e){} });
+    return U;
+  }
   function loadFigure(R, list, rot, hull){
     const parts = []; let tris = 0, hullUsed = false;
-    for (const o of list){ const g = worldGeo(o); tris += g.attributes.position.count/3; if (tris > MAXTRI){ g.dispose(); throw Error('Figurka ma za dużo trójkątów ('+Math.round(tris/1000)+' tys.). Uprość ją albo zmniejsz liczbę części.'); } let A; try{ if (hull || window.__m3dSnugHull) throw 0; A = R.from(g); }catch(e){ /* siatka z dziurami albo błąd silnika: zamiast się poddać, bierzemy obwiednię wypukłą (FIX07.05) */ try{ const pa = g.attributes.position.array, pts = [], seen = new Set(); for (let i = 0; i < pa.length; i += 3){ const k = Math.round(pa[i]*100)+','+Math.round(pa[i+1]*100)+','+Math.round(pa[i+2]*100); if (!seen.has(k)){ seen.add(k); pts.push([pa[i], pa[i+1], pa[i+2]]); } } A = Qe.Manifold.hull(pts); hullUsed = true; }catch(e2){ throw Error('Nie udało się wczytać tej bryły jako zamkniętej figurki (siatka ma dziury). Spróbuj ją naprawić albo wybierz inną.'); } } finally { g.dispose(); } if (!A || A.isEmpty()) throw Error('Nie udało się wczytać tej bryły jako zamkniętej figurki (siatka ma dziury). Spróbuj ją naprawić albo wybierz inną.'); parts.push(A); }
+    for (const o of list){ const g = worldGeo(o); tris += g.attributes.position.count/3; if (tris > MAXTRI){ g.dispose(); throw Error('Figurka ma za dużo trójkątów ('+Math.round(tris/1000)+' tys.). Uprość ją albo zmniejsz liczbę części.'); } let A; try{ if (hull || window.__m3dSnugHull) throw 0; A = R.from(g); }catch(e){ /* siatka z dziurami albo błąd silnika: zamiast się poddać, bierzemy obwiednię wypukłą (FIX07.05) */ try{ const pa = g.attributes.position.array; if (hull !== 'hull' && window.__m3dSnugHull !== 'hull'){ try{ A = voxelSolid(pa, 90); if (!A || A.isEmpty()) throw 0; hullUsed = 'voxel'; }catch(ev){ A = null; } } if (!A){ const pts = [], seen = new Set(); for (let i = 0; i < pa.length; i += 3){ const k = Math.round(pa[i]*100)+','+Math.round(pa[i+1]*100)+','+Math.round(pa[i+2]*100); if (!seen.has(k)){ seen.add(k); pts.push([pa[i], pa[i+1], pa[i+2]]); } } A = Qe.Manifold.hull(pts); hullUsed = 'hull'; } }catch(e2){ throw Error('Nie udało się wczytać tej bryły jako zamkniętej figurki (siatka ma dziury). Spróbuj ją naprawić albo wybierz inną.'); } } finally { g.dispose(); } if (!A || A.isEmpty()) throw Error('Nie udało się wczytać tej bryły jako zamkniętej figurki (siatka ma dziury). Spróbuj ją naprawić albo wybierz inną.'); parts.push(A); }
     let A = parts.length > 1 ? R.union(parts) : parts[0];
     if (+rot) A = A.rotate([0, 0, +rot]);
     const b = A.boundingBox(), cx = (b.min[0]+b.max[0])/2, cy = (b.min[1]+b.max[1])/2;
@@ -7714,7 +7752,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         try{
           let res;
           try{ fg = loadFigure(R, list, valid.rot); res = build(valid, R, fg); }
-          catch(e1){ console.warn('futerał: próba z obwiednią wypukłą', e1); try{ R.dispose(); }catch(_){} R = Rc(); fg = loadFigure(R, list, valid.rot, true); res = build(valid, R, fg); fg.hull = true; }
+          catch(e1){ console.warn('futerał: próba z obwiednią wypukłą', e1); try{ R.dispose(); }catch(_){} R = Rc(); fg = loadFigure(R, list, valid.rot, 'hull'); res = build(valid, R, fg); fg.hull = fg.hull || 'hull'; }
           const parts = res.parts;
           const all = new Lt(); parts.forEach(q=>all.union(q.geo.boundingBox));
           const id = E ? E.id : 'sg'+Date.now().toString(36), raw = read();
@@ -7734,7 +7772,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
           const moved = m3dFreePlace(created); vt([]); Pt(); made = true; dlg.close();
           const fit = document.querySelector('[data-view="fit"]'); if (fit && !E) fit.click();
           setTimeout(()=>startAsm(id, true), 500);
-          if (fg && fg.hull) setTimeout(()=>et('Uwaga: siatka figurki ma dziury albo jest zbyt złożona, więc wnękę zrobiono wg jej obwiedni wypukłej (jak „gumka” naciągnięta na figurkę). Wnęka może być nieco większa niż figurka. Napraw siatkę (np. w Meshmixer), jeśli chcesz dokładny odcisk.'), 5200);
+          if (fg && fg.hull) setTimeout(()=>et(fg.hull === 'voxel' ? 'Siatka figurki była otwarta (miała dziury), więc program sam zrobił z niej bryłę zamkniętą (przybliżenie ok. 1 mm) i na niej policzył wnękę.' : 'Uwaga: siatki figurki nie dało się domknąć, więc wnękę zrobiono wg jej obwiedni wypukłej (jak „gumka” naciągnięta na figurkę). Może być nieco większa niż figurka.'), 5200);
           setTimeout(()=>et(E ? 'Zaktualizowano futerał. Dwuklik na nim (albo na figurce) znów otwiera ustawienia.' : (moved ? 'Futerał postawiono obok istniejących brył. ' : '')+'Futerał leży na stole, gotowy do druku. Pasowanie zawiasu zależy od drukarki – najpierw sprawdź zawias na próbce ze „Skrzynki z zawiasem”. Zmiany ustawień: dwuklik na futerale (albo na figurce). Na dole jest pasek „Pokaż złożone” (suwak zamykania). Zapisz plik („Eksport STL”).'), 300);
         }catch(err){ created.forEach(Rn); vt([]); busy = false; setSt(err.message || String(err), true); $('#sgCreate').disabled = false; }
         finally { try{ R.dispose(); }catch(e){} }

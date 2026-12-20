@@ -2036,7 +2036,7 @@ def test_futeral_podglad_figurki_w_oknie(app):
 
 def test_futeral_figurka_z_dziurami_uzywa_obwiedni(app):
     futeral_scena(app)
-    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")      # symuluje siatkę, której silnik nie przyjmuje
+    app.page.evaluate("()=>{window.__m3dSnugHull='hull';}")      # symuluje siatkę, której silnik nie przyjmuje
     otworz_futeral(app)
     app.page.select_option("#sgSplit", "custom")
     app.page.fill("#sgPct", "60")
@@ -2044,3 +2044,15 @@ def test_futeral_figurka_z_dziurami_uzywa_obwiedni(app):
     app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
     assert app.page.locator("span.onm").count() == 4
     app.page.wait_for_function("()=>document.body.innerText.includes('obwiedni wypukłej')", timeout=9000)
+
+
+def test_futeral_dziurawa_figurka_jest_domykana_wokselami(app):
+    futeral_scena(app)
+    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")       # silnik nie przyjmuje siatki -> domknięcie wokselami
+    otworz_futeral(app)
+    app.page.select_option("#sgSplit", "custom")
+    app.page.fill("#sgPct", "60")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
+    assert app.page.locator("span.onm").count() == 4
+    app.page.wait_for_function("()=>document.body.innerText.includes('bryłę zamkniętą')", timeout=9000)
