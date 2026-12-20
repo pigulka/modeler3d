@@ -1774,7 +1774,7 @@ def test_futeral_bez_zaznaczenia_nie_tworzy(app):
     app.load(project())
     otworz_futeral(app)
     assert app.page.is_disabled("#sgCreate")
-    assert "Nie zaznaczono" in app.page.inner_text("#sgFig")
+    assert "nie ma żadnej" in app.page.inner_text("#sgFig")
 
 
 def test_futeral_figurka_za_duza(app):
@@ -1827,3 +1827,16 @@ def test_futeral_obrot_zamienia_wymiary(app):
     set_ctl(app, "sgRot", "90")
     b = app.page.inner_text("#sgInfo")
     assert a != b and "40" not in b.split("na zewnątrz")[0].split(":")[1].split("×")[1]
+
+
+def test_futeral_lista_figur_i_czytelny_komunikat(app):
+    app.load(project(box([0, 0, 10], [20, 20, 20]), box([60, 0, 10], [30, 20, 20])))
+    app.page.wait_for_timeout(500)
+    otworz_futeral(app)
+    assert app.page.is_disabled("#sgCreate")
+    assert app.page.locator("#sgPick option").count() >= 3
+    app.page.select_option("#sgPick", index=1)
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    assert "Figurka" in app.page.inner_text("#sgFig")
+    kol = app.page.evaluate("()=>getComputedStyle(document.getElementById('sgFig')).color")
+    assert kol == "rgb(27, 39, 51)"

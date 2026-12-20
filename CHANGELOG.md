@@ -1,3 +1,10 @@
+# FIX06.99
+
+Na bazie FIX06.98. Za zgodą właściciela (wybór „Lista w oknie + auto”, 20.12).
+
+- Kreator „Futerał na figurkę”: lista brył ze sceny w oknie (bez zamykania okna); jedna bryła na scenie jest wybierana sama; zaznaczone przed otwarciem są ustawione na liście.
+- Poprawiony kolor czcionki w polu z nazwą figurki (jasny napis na jasnym tle był niewidoczny).
+
 # FIX06.98
 
 Na bazie FIX06.97. Za zgodą właściciela („tak”, 20.12; pomysł: pudełko dopasowane do figurki, wzór: 3D Snug Fit).
