@@ -1,8 +1,14 @@
+# FIX07.07
+
+Na bazie FIX07.06. Wzór: GridPocket (3D Revolution). Prośba właściciela (20.12): „najpierw zrób odcisk”.
+
+- Kreator „Futerał na figurkę”: gdy silnik nie przyjmuje siatki (dziury, otwarta obudowa), figura powstaje z mapy wysokości (dla każdej komórki z góry najniższy i najwyższy punkt, zamknięte kieszenie w przekroju wypełnione), a gdy i to zawiedzie – z obwiedni wypukłej. Suma Minkowskiego tylko dla brył wypukłych (wklęsłe zawieszały przeglądarkę).
+
 # FIX07.06
 
 Na bazie FIX07.05. Zgłoszenie właściciela (20.12): dwa własne modele dawały błędy „siatka ma dziury” i „Aborted()”.
 
-- Kreator „Futerał na figurkę”: gdy silnik nie przyjmie figurki (dziury, samoprzecięcia, zbyt złożona siatka), kreator sam domyka ją w bryłę zamkniętą (siatka wokselowa, ok. 1 mm; dziury do ok. 2 wokseli), a gdy się nie da, liczy wnękę wg obwiedni wypukłej. O obu przypadkach informuje po utworzeniu. Razem z FIX07.05 (pasek „Pokaż złożone” po utworzeniu, podgląd figurki w oknie).
+- Kreator „Futerał na figurkę”: gdy silnik nie przyjmie figurki (dziury, samoprzecięcia, zbyt złożona siatka), kreator sam ją domyka (od FIX07.07 z mapy wysokości), a gdy się nie da, liczy wnękę wg obwiedni wypukłej. O obu przypadkach informuje po utworzeniu. Razem z FIX07.05 (pasek „Pokaż złożone” po utworzeniu, podgląd figurki w oknie).
 
 # FIX07.05
 

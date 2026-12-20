@@ -2046,7 +2046,7 @@ def test_futeral_figurka_z_dziurami_uzywa_obwiedni(app):
     app.page.wait_for_function("()=>document.body.innerText.includes('obwiedni wypukłej')", timeout=9000)
 
 
-def test_futeral_dziurawa_figurka_jest_domykana_wokselami(app):
+def test_futeral_dziurawa_figurka_odcisk_z_mapy_wysokosci(app):
     futeral_scena(app)
     app.page.evaluate("()=>{window.__m3dSnugHull=true;}")       # silnik nie przyjmuje siatki -> domknięcie wokselami
     otworz_futeral(app)
@@ -2055,4 +2055,26 @@ def test_futeral_dziurawa_figurka_jest_domykana_wokselami(app):
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
     assert app.page.locator("span.onm").count() == 4
-    app.page.wait_for_function("()=>document.body.innerText.includes('bryłę zamkniętą')", timeout=9000)
+    app.page.wait_for_function("()=>document.body.innerText.includes('mapy wysokości')", timeout=9000)
+
+
+def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
+    import trimesh
+    m = trimesh.creation.box(extents=(30, 24, 26))
+    m.update_faces([i for i in range(len(m.faces)) if not (abs(m.triangles_center[i][2] - 13) < 0.01)])   # bez górnej ścianki = siatka otwarta
+    plik = tmp_path / "otwarta.stl"; m.export(str(plik))
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.wait_for_timeout(500)
+    app.page.evaluate("()=>{window.__m3dSnugHull=true;}")   # wymusza ścieżkę awaryjną (mapa wysokości)
+    otworz_futeral(app)
+    with app.page.expect_file_chooser() as fc:
+        app.page.click("#sgLoad")
+    fc.value.set_files(str(plik))
+    app.page.wait_for_selector("#dlgOk", state="visible", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_selector("#sgCreate", state="visible", timeout=8000)
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
+    app.page.wait_for_function("()=>document.body.innerText.includes('mapy wysokości')", timeout=9000)
+    assert app.page.locator("span.onm").count() >= 4

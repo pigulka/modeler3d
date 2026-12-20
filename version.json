@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.06",
+  "version": "FIX07.07",
   "date": "2026-12-19",
-  "notes": "Futerał: modele z dziurami (obwiednia), pasek Pokaż złożone, podgląd figurki",
+  "notes": "Futerał: odcisk z mapy wysokości (modele otwarte), pasek Pokaż złożone, podgląd figurki",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_06.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_07.zip"
 }
