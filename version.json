@@ -1,7 +1,7 @@
 {
-  "version": "FIX06.99",
+  "version": "FIX07.00",
   "date": "2026-12-19",
-  "notes": "Futerał: lista figur w oknie, czytelne napisy",
+  "notes": "Futerał: przykładowa figurka i wczytanie własnego modelu",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX06_99.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_00.zip"
 }

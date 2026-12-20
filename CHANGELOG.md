@@ -1,3 +1,9 @@
+# FIX07.00
+
+Na bazie FIX06.99. Za zgodą właściciela (prośba z 20.12).
+
+- Kreator „Futerał na figurkę”: przy pustej scenie sam wstawia przykładową figurkę (miś leżący na plecach); „Anuluj” ją usuwa. Przyciski w oknie: „Wstaw przykładową figurkę” i „Wczytaj swój model (STL/OBJ)…” (okno kreatora zamyka się na czas wyboru jednostek i otwiera ponownie z wczytanym modelem).
+
 # FIX06.99
 
 Na bazie FIX06.98. Za zgodą właściciela (wybór „Lista w oknie + auto”, 20.12).

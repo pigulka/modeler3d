@@ -1772,9 +1772,14 @@ def test_futeral_wyszukiwarka_i_karta(app):
 
 def test_futeral_bez_zaznaczenia_nie_tworzy(app):
     app.load(project())
+    app.page.wait_for_timeout(500)
     otworz_futeral(app)
-    assert app.page.is_disabled("#sgCreate")
-    assert "nie ma żadnej" in app.page.inner_text("#sgFig")
+    # pusta scena: kreator sam wstawia przykładową figurkę, a Anuluj ją usuwa
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    assert app.page.locator("span.onm").count() == 1
+    app.page.click("#sgCancel")
+    app.page.wait_for_timeout(300)
+    assert app.page.locator("span.onm").count() == 0
 
 
 def test_futeral_figurka_za_duza(app):
@@ -1840,3 +1845,31 @@ def test_futeral_lista_figur_i_czytelny_komunikat(app):
     assert "Figurka" in app.page.inner_text("#sgFig")
     kol = app.page.evaluate("()=>getComputedStyle(document.getElementById('sgFig')).color")
     assert kol == "rgb(27, 39, 51)"
+
+
+def test_futeral_wczytaj_wlasny_model_z_okna(app, tmp_path):
+    import trimesh
+    plik = tmp_path / "wlasna.stl"
+    trimesh.creation.box(extents=(20, 15, 12)).export(str(plik))
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.wait_for_timeout(500)
+    otworz_futeral(app)
+    with app.page.expect_file_chooser() as fc:
+        app.page.click("#sgLoad")
+    fc.value.set_files(str(plik))
+    app.page.wait_for_selector("#dlgOk", state="visible", timeout=5000)
+    app.page.click("#dlgOk")
+    app.page.wait_for_selector("#sgCreate", state="visible", timeout=8000)
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    assert "wlasna" in app.page.inner_text("#sgPick") or "Bryła" in app.page.inner_text("#sgPick")
+    assert "20 × 15 × 12" in app.page.inner_text("#sgFig")
+
+
+def test_futeral_przycisk_przykladowej_figurki(app):
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.wait_for_timeout(500)
+    otworz_futeral(app)
+    app.page.click("#sgDemo")
+    app.page.wait_for_function("()=>document.getElementById('sgFig').innerText.includes('miś')", timeout=5000)
+    app.page.click("#sgCreate")
+    app.page.wait_for_function("()=>!document.getElementById('snug06')", timeout=90000)
