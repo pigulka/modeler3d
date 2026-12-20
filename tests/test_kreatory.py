@@ -1832,7 +1832,12 @@ def test_futeral_obrot_zamienia_wymiary(app):
     a = app.page.inner_text("#sgInfo")
     set_ctl(app, "sgRot", "90")
     b = app.page.inner_text("#sgInfo")
-    assert a != b and "40" not in b.split("na zewnątrz")[0].split(":")[1].split("×")[1]
+    def wymiary(txt):
+        w, d = txt.split("Pudełko")[1].split("mm")[0].split("×")[:2]
+        return float(w.replace(",", ".")), float(d.replace(",", "."))
+    wa, da = wymiary(a)
+    wb, db = wymiary(b)
+    assert a != b and wa > da and wb < db      # figurka 40 × 20: po obrocie o 90° pudełko jest węższe niż głębokie
 
 
 def test_futeral_lista_figur_i_czytelny_komunikat(app):
@@ -2004,7 +2009,11 @@ def test_futeral_pokaz_zlozone_podglad(app):
     app.page.wait_for_selector("#snAsm", state="visible", timeout=3000)
     app.page.fill("#snAsmR", "100")
     app.page.dispatch_event("#snAsmR", "input")
-    zl = app.page.evaluate(JS)
+    JSC = JS.replace("l=all.find(o=>o.userData.wz&&o.userData.wz.kind==='snug'&&o.userData.wz.role==='lid')", "l=window.__m3dSnug.asm().lid").replace("f=all.find(o=>o.userData.wz&&o.userData.wz.kind==='snugfig')", "f=window.__m3dSnug.asm().copies.find(c=>c.source.userData.wz&&c.source.userData.wz.kind==='snugfig').copy")
+    assert JSC != JS
+    during = app.page.evaluate(JS)           # oryginały (układ do druku) nie ruszają się podczas podglądu
+    assert during["fig"] == prz["fig"] and during["lid"] == prz["lid"]
+    zl = app.page.evaluate(JSC)              # kopie pokazują stan złożony
     # figurka w środku: środek w osi wnęki, spód na poziomie z podziału
     fx = (zl["fig"]["mn"][0] + zl["fig"]["mx"][0]) / 2
     fy = (zl["fig"]["mn"][1] + zl["fig"]["mx"][1]) / 2
@@ -2029,10 +2038,12 @@ def test_futeral_podglad_figurki_w_oknie(app):
     futeral_scena(app)
     otworz_futeral(app)
     app.page.wait_for_selector("#sgPrev", state="visible", timeout=5000)
-    JS = """()=>{const c=document.getElementById('sgPrev'), d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=0;i<d.length;i+=4) if(d[i+3]>0) n++; return n;}"""
-    assert app.page.evaluate(JS) > 3000
-    app.page.screenshot(path="/tmp/sg_prev.png")
-
+    app.page.wait_for_timeout(800)
+    import io
+    from PIL import Image
+    img = Image.open(io.BytesIO(app.page.locator("#sgPrev").screenshot())).convert("RGB")
+    kolory = img.getcolors(maxcolors=200000)
+    assert kolory is not None and len(kolory) > 20          # podgląd nie jest pustym tłem
 
 def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
     import trimesh

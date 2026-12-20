@@ -230,12 +230,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <div>
-    <span class="ver"><i aria-hidden="true"></i>wersja FIX07.10 · grudzień 2026</span>
+    <span class="ver"><i aria-hidden="true"></i>wersja FIX07.13 · grudzień 2026</span>
     <h1>Projektuj do druku 3D <span>w przeglądarce</span></h1>
     <p class="lead">Bryły, otwory, gwinty i obudowy dla elektroniki. Wymiary wpisujesz w milimetrach, wynik zapisujesz jako STL.</p>
     <div class="cta">
       <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_10.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+      <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_13.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
     </div>
     <ul class="facts">
       <li>bez instalacji</li>
@@ -408,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <p style="margin:0 0 18px;color:var(--muted)">Wersja online działa od razu. Wersja z pliku ZIP działa bez internetu: rozpakuj ją i otwórz plik <span class="mono">Modeler3D.html</span> w przeglądarce.</p>
         <div class="cta">
           <a class="btn btn-main" href="program/Modeler3D.html" target="_blank" rel="noopener">Uruchom online</a>
-          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_10.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
+          <a class="btn btn-alt" href="pobierz/Modeler3D_FIX07_13.zip" download>Pobierz ZIP <small>1,6 MB</small></a>
         </div>
         <ol class="steps">
           <li>Rozpakuj ZIP do dowolnego folderu.</li>
@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <button type="button" id="copy">Kopiuj adres</button>
       </div>
       <p id="copied" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
-      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX07.10) i, jeśli możesz, dołącz plik projektu.</p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">Przy zgłoszeniu błędu dopisz wersję programu (teraz FIX07.13) i, jeśli możesz, dołącz plik projektu.</p>
     </div>
   </div>
 </section>
@@ -470,7 +470,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <p class="fhint">Na GitHubie kliknij <b>Watch</b> → <b>Custom</b> → zaznacz <b>Releases</b> → <b>Apply</b>. Dostaniesz e-mail przy każdej nowej wersji. Bez konta GitHub dodaj kanał RSS do swojego czytnika.</p>
     <ol class="log">
-      <li class="cur"><div class="lv"><span class="mono">FIX07.10</span><time datetime="2026-12-20">20.12.2026</time><span class="new">najnowsza</span></div>
+      <li class="cur"><div class="lv"><span class="mono">FIX07.13</span><time datetime="2026-12-20">20.12.2026</time><span class="new">najnowsza</span></div>
+        <ul><li>Kreator futerału: podgląd 3D w oknie (obrót myszą, kółko = powiększenie, „Z góry · przesuń” do ustawiania figurki albo pola X i Y), wymiary zewnętrzne pudełka wpisywane ręcznie (puste = automat, min. 1,5 mm materiału wokół wnęki), „Podgląd odcisku” z suwakiem przekroju, pokrywa pełna przy 100% zagłębienia. Gdy przeglądarka blokuje wątek roboczy z dysku, liczenie idzie w głównym wątku.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.12</span><time datetime="2026-12-20">20.12.2026</time></div>
+        <ul><li>Kreator futerału liczy przekroje, wnęki i bryły w osobnym wątku przeglądarki (lokalna biblioteka Manifold). Dolny pasek pokazuje etapy i numer warstwy; „Przerwij” lub Esc zatrzymuje obliczenia bez zamykania kreatora.</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.11</span><time datetime="2026-12-20">20.12.2026</time></div>
+        <ul><li>Poprawki kreatora futerału (zob. historia zmian w pliku CHANGELOG.md).</li></ul></li>
+      <li><div class="lv"><span class="mono">FIX07.10</span><time datetime="2026-12-20">20.12.2026</time></div>
         <ul><li>Futerał na figurkę: po zamknięciu pokrywy w podglądzie „Pokaż złożone” klamry nasuwają się na zaczepy. Zakończenie podglądu przywraca układ do druku.</li></ul></li>
       <li><div class="lv"><span class="mono">FIX07.09</span><time datetime="2026-12-20">20.12.2026</time></div>
         <ul><li>Podgląd figurki w kreatorze futerału pokazuje wszystkie trójkąty z buforem głębokości, w wyższej rozdzielczości.</li></ul></li>

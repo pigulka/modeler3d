@@ -1,3 +1,29 @@
+# FIX07.13
+
+- Otwórz Modeler3D.html po rozpakowaniu całego katalogu. Zostaw folder biblioteka obok pliku HTML.
+- W kreatorze futerału przeciągnij widok 3D, aby go obrócić. Kółko myszy zmienia powiększenie. Wybierz „Z góry · przesuń”, aby ustawić figurkę, lub wpisz przesunięcia X i Y. Przeciąganie zachowuje bieżącą szerokość i głębokość pudełka.
+- Pola X, Y, Z określają wymiary zewnętrzne bez dodatkowych występów. Puste pola oznaczają dobór automatyczny. Przy ręcznym ustawieniu szerokości lub głębokości program pozostawia co najmniej 1,5 mm materiału wokół wnęki wewnątrz ścian. Podział wysokości korpusu i pokrywy wynika z konstrukcji zawiasowej.
+- Przy 100% zagłębienia pokrywa jest pełna. Poniżej 100% dostępna jest pokrywa z odciskiem albo wydrążona. W starym projekcie zaktualizuj futerał, żeby przeliczyć pokrywę.
+- „Podgląd odcisku” wylicza właściwe bryły korpusu i pokrywy. Suwak przekroju odsłania wnętrze od przodu. Odznacz „Figurka”, żeby obejrzeć samą wnękę. Zmiana parametrów przywraca widok orientacyjny.
+- Zmieniono uruchamianie wątku roboczego z dysku. Gdy przeglądarka go blokuje, program oblicza futerał w głównym wątku. W tym czasie interfejs i przerywanie mogą chwilowo nie działać.
+
+# FIX07.12
+
+- Kreator futerału oblicza przekroje, wnęki i bryły w osobnym wątku przeglądarki. Program korzysta z lokalnej biblioteki Manifold.
+- Dolny pasek pokazuje postęp etapów i numer warstwy. Procent określa etap pracy, a nie czas pozostały do końca.
+- Przycisk „Przerwij” lub Esc zatrzymuje obliczenia bez zamykania kreatora. Ponownie wybierz „Utwórz” albo „Zaktualizuj”, aby spróbować jeszcze raz.
+- Kolejne identyczne przekroje nie wymagają ponownego budowania konturu.
+- Do pracy zalecana jest aktualna wersja Chrome lub Edge z obsługą modułowych Web Workers.
+
+# FIX07.11
+
+- Animacja futerału korzysta z osobnych kopii. Autozapis zachowuje układ do druku.
+- W przeglądarkach z Web Locks aktywne karty otrzymują oddzielne miejsca autozapisu. Kliknij wskaźnik zapisu obok nazwy projektu, aby pobrać ostatnią kopię wybranej karty. Numer może zostać użyty ponownie po zamknięciu karty. Ważne projekty zapisuj też do pliku.
+- Nowe futerały zapamiętują wszystkie wskazane części. Wcześniejsze wersje przechowywały tylko jedno powiązanie. Dla dawnego zestawu zaznacz ponownie wszystkie części i utwórz nowy futerał.
+- Automatyczny podział korzysta z tych samych przekrojów podczas planowania i tworzenia. Przy równych powierzchniach preferuje niższy wykonalny wariant.
+- Podgląd nie rysuje ponownie modelu przy zmianie samej nazwy lub luzu.
+- Automatyczne rozmieszczanie uwzględnia wymiary stołu i ostrzega, gdy zestaw wykracza poza jego granice.
+
 # FIX07.10
 
 Po zamknięciu pokrywy w podglądzie futerału klamry nasuwają się na zaczepy. Zakończenie podglądu przywraca układ do druku.
