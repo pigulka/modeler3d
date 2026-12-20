@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.15",
+  "version": "FIX07.20",
   "date": "2026-12-19",
-  "notes": "Futerał: wiele figurek, dokładność, luzy XY/Z, kontrola przecięć pokrywy",
+  "notes": "Futerał: zawiasy, zamknięcie języczkowe, napis/logo, próbki i eksport STL",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_15.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_20.zip"
 }

@@ -1,3 +1,30 @@
+# FIX07.20
+
+- Po obliczeniu odcisku w kreatorze futerału można pobrać korpus, pokrywę, osobne klamry lub cały komplet jako binarny STL. Każdy plik zachowuje położenie części na stole. Figurka jest pomijana.
+- Kąt otwarcia, przekrój i widoczność części dotyczą podglądu. Po zmianie wymiarów lub innych parametrów ponownie oblicz odcisk. Przed drukiem sprawdź komunikaty o kolizjach i rozmiar stołu.
+
+# FIX07.19
+
+- Pod wyborem zawiasu w kreatorze futerału można pobrać próbkę STL. Zawiera obie części jednego zawiasu o długości i liczbie segmentów wynikających z projektu. Przy dwóch zawiasach wystarczy sprawdzić jeden.
+- Kreator wyświetla średnice otworów i odstęp między segmentami. Drukuj w zapisanej orientacji z docelowego materiału. Zestaw uszy na wspólnej osi i wsuń prosty odcinek filamentu 1,75 mm. Sprawdź obrót przed wydrukiem futerału.
+
+# FIX07.18
+
+- W kreatorze futerału pasowanie zamknięcia i zawiasów można regulować niezależnie. Starsze projekty przejmują poprzednie ustawienie dla obu pól.
+- Wybierz „Języczek wpuszczany z przodu”, ustaw szerokość pudełka i pobierz próbkę STL. Zawiera dwa fragmenty z profilem wybranego zamknięcia. Wydrukuj je w orientacji z pliku i z materiału docelowego. Po obróceniu części z języczkiem o 180° wokół osi X zsuń ją z góry na gniazdo. Próbka pozwala porównać pasowania, ale nie odtwarza ruchu na zawiasach.
+
+# FIX07.17
+
+- W kreatorze futerału wybierz Zamknięcie → Języczek wpuszczany z przodu. Pokrywa ma sprężysty języczek, a korpus gniazdo z rowkiem. Do otwarcia lekko odciągnij końcówkę języczka na zewnątrz.
+- Pasowanie zmienia jednocześnie zawias i głębokość zaczepienia. Zacznij od ustawienia Normalnie. Zalecany PETG. Przed drukiem serii sprawdź pasowanie na jednym egzemplarzu.
+- Podgląd pokazuje ruch pokrywy bez symulacji sprężystego ugięcia języczka.
+
+# FIX07.16
+
+- Nowe futerały i skrzynki mają domyślnie dwa krótkie zawiasy na wspólnej osi. Wsuń osobny odcinek filamentu 1,75 mm od każdej strony. Długość podaje kreator. Starsze projekty zachowują jeden zawias środkowy.
+- W futerale można ustawić promień narożników i fazę 45° na obwodzie dna i wierzchu.
+- W sekcji „Napis i logo na pokrywie” można dodać tekst i jednobarwny znak z PNG lub JPG. Wybierz grawer albo wypukłość. Przy wypukłości sprawdź podpory pod pokrywą. Drobne detale sprawdź w podglądzie warstw przed drukiem.
+
 # FIX07.15
 
 - Kreator futerału oferuje dokładność szybką, standardową i wysoką. Gęstsza siatka i większa liczba warstw wydłużają obliczenia. Podgląd podaje przybliżony krok obliczeń, a nie gwarantowaną tolerancję wydruku.

@@ -5644,7 +5644,7 @@ function m3dRoom(b,rot,W,D_,bx,by){
 function np(){let o=yi[D("#eBoard").value];if(!o){D("#wzNote").textContent="Wybierz p\u0142ytk\u0119 z listy.";return}let t=+D("#eBRot").value,e=Math.max(.5,+D("#wzClr").value||1.5),n=.3,i=t===90||t===270,s=i?o.W:o.L,a=i?o.L:o.W,r=Math.max(5,(o.pinsBelow||0)+1),c=r+1.6,h=o.holes.map(([d,p,C])=>({x:d,y:p,d:C})),A=h.length>0&&D("#wzPegs").checked,l=Math.ceil((s+2*e)*2)/2,I=Math.ceil((a+2*e)*2)/2;A&&h.forEach(d=>{let p=Ar(d.x,d.y,t);l=Math.max(l,2*Math.abs(p[0])+8.5),I=Math.max(I,2*Math.abs(p[1])+8.5)});if(D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,sc=D("#eScrew").value,zz=({m2:3,m25:3.25,m3:3.5})[sc]||3.5;for(let k=0;k<3;k++){let pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:sc});l=Math.max(l,Math.ceil((s+2*(pq+zz+.6))*2)/2),D("#ePmid").checked&&l>=I&&(I=Math.max(I,Math.ceil((a+2*(pq+zz+.6))*2)/2))}}if(A&&D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,ps=h.map(d=>Ar(d.x,d.y,t));for(let k=0;k<80;k++){let zz2=({m2:3,m25:3.25,m3:3.5})[D("#eScrew").value]||3.5,pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:D("#eScrew").value});if(!ps.some(p=>[[1,1],[-1,1],[1,-1],[-1,-1]].some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)||D("#ePmid").checked&&(l>=I?[[0,1],[0,-1]]:[[1,0],[-1,0]]).some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)))break;k%2?I+=.5:l+=.5}}let g=Math.ceil(r+$U(o)+4);if(D("#eJoin").value==="snap"){l=Math.max(l,40),I=Math.max(I,30),g=Math.max(g,14)}[l,I]=m3dRoom(o,t,l,I,s,a);let disp=m3dDisp(o,l,I,g,r);[l,I,g]=disp;D("#eGrip").checked=o.holes.length===0,D("#eMode").value="lid",D("#eW").value=l,D("#eD").value=I,D("#eH").value=g,D("#ePh").value=r,Math.min(l,I)<50&&(D("#eFeet").checked=!1),D("#ePcb").checked=A,D("#ePGrp").checked=!1,D("#ePd").value=A?Math.max(1.6,Math.min(3,Math.round((h[0].d-.2)*10)/10)):2.5,Cs=A?h.map(d=>{let p=Ar(d.x,d.y,t);return{x:+p[0].toFixed(2),y:+p[1].toFixed(2)}}):[];let y=[],m={front:0,right:0,back:0,left:0},B=.6;if(D("#wzConn").checked&&(o.c||[]).forEach(d=>{let p=vU(d.wall,t);m[p]++;let C=d.wall==="front"?[d.at,-o.W/2]:d.wall==="back"?[d.at,o.W/2]:d.wall==="left"?[-o.L/2,d.at]:[o.L/2,d.at],f=Ar(C[0],C[1],t);y.push({name:d.n,wall:p,shape:d.shape,u:+_U(p,f[0],f[1]).toFixed(1),v:+(c+d.z0).toFixed(1),w:+(d.w+B).toFixed(1),h:+(d.shape==="round"?d.w+B:d.h+B).toFixed(1),rot:0})}),(o.lidCuts||[]).filter(d=>d.always||D("#wzLid").checked).forEach(d=>{let p=Ar(d.x,d.y,t),C=i&&!d.always||!1;y.push({name:d.n,wall:"lid",shape:d.shape,u:+p[0].toFixed(1),v:+p[1].toFixed(1),w:i?d.h:d.w,h:i?d.w:d.h,rot:0})}),D("#wzVent").checked&&!D("#wzDisp").value&&o.hot&&o.hot[2]>0){let d=Ar(o.hot[0],o.hot[1],t);y.push({name:"Kratka nad procesorem",wall:"lid",shape:"vslots",u:+d[0].toFixed(1),v:+d[1].toFixed(1),w:i?o.hot[3]:o.hot[2],h:i?o.hot[2]:o.hot[3],rot:0,s:2,gap:2.5})}if((D("#wzLeds").value||"").split(`
 `).forEach(d=>{let p=d.split(/[;,\s]+/).map(Number).filter(C=>isFinite(C));if(p.length>=2){let C=Ar(p[0],p[1],t),f=p[2]>0?p[2]:3;y.push({name:"\u015Awiat\u0142ow\xF3d LED",wall:"lid",shape:"round",u:+C[0].toFixed(1),v:+C[1].toFixed(1),w:f+.4,h:f+.4,rot:0})}}),D("#wzCable").checked){let d=["back","left","right","front"].reduce((p,C)=>m[C]<m[p]?C:p,"back");y.push({name:"Wyj\u015Bcie na przewody",wall:d,shape:"pill",u:0,v:+Math.max(3.5,Math.min(c+4,g-3.6)).toFixed(1),w:Math.min(14,(["left","right"].includes(d)?I:l)-8),h:6,rot:0})}let auto=m3dAuto(y,o,l,I,g,s,a);Wi=y,Fr(),zl(),Ph(),Jl(),Xn(),Yi(),D("#wzNote").innerHTML="Wn\u0119trze "+l+"\xD7"+I+"\xD7"+g+" mm, otwor\xF3w: "+y.length+(A?", ko\u0142k\xF3w: "+h.length:"")+auto+(D("#wzDisp").value?"<br>Ekran: wymiary są przykładowe, egzemplarze się różnią – zmierz swój i popraw w części „Wyświetlacze”.":"")+(o.holes.length===0?"<br>P\u0142ytka nie ma otwor\xF3w monta\u017Cowych \u2013 dodaj\u0119 podp\xF3rki, naro\u017Cniki i docisk w pokrywie.":"")+"<br>Wymiary i pozycje s\u0105 orientacyjne \u2013 sprawd\u017A je na podgl\u0105dzie p\u0142ytki (przezroczysta ziele\u0144) i skoryguj."}D("#wzApply").addEventListener("click",np);D("#eBoard").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eGrip").addEventListener("change",()=>{let g=D("#eGrip"),b=yi[D("#eBoard").value];if(g.checked&&(!b||b.holes.length)){g.checked=!1,et(b?"Ta p\u0142ytka ma otwory monta\u017Cowe \u2013 trzymaj\u0105 j\u0105 ko\u0142ki (\u201EKo\u0142ki pod p\u0142ytk\u0119\u201D).":"Najpierw wybierz p\u0142ytk\u0119 z listy."),g.dispatchEvent(new Event("input",{bubbles:!0}))}});D("#eBRot").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eBoard").addEventListener("change",m3dRot);D("#eJoin").addEventListener("change",()=>{if(D("#eJoin").value!=="snap")return;const bad=Wi.filter(c=>c.name==="Kratka na powietrze"&&(c.wall==="front"||c.wall==="back"));for(const c of bad){const q=m3dVentSpot(Wi.filter(x=>x!==c),+D("#eW").value,+D("#eD").value,+D("#eH").value);q&&Object.assign(c,q)}bad.length&&(Fr(),Xn(),Yi())});D("#wzDisp").addEventListener("change",()=>{if(D("#eBoard").value)np();else{m3dDispPick(),zl(),Xn(),Yi()}});D("#tfts").addEventListener("click",m3dDispSync);function bw(o,t){let e=yi[t.eBoard],n=new wn;n.name="boardGhost";let i=+t.eBRot||0,s=i===90||i===270,a=+t.ePh||5,r=+t.eB||3,c=(h,A,l,I,g,y,m,B)=>{let E=Ar(I,g,i),d=new Ot(new to(s?A:h,s?h:A,l),new Uo({color:m,transparent:!0,opacity:B,depthWrite:!1}));d.position.set(E[0],E[1],y+l/2),d.raycast=()=>{},d.renderOrder=30;let p=new On(new Ws(d.geometry),new Yo({color:671007,transparent:!0,opacity:.6}));p.raycast=()=>{},d.add(p),n.add(d)};return c(e.L,e.W,1.6,0,0,0,3121242,.5),(e.x||[]).forEach(h=>c(h.sx,h.sy,h.sz,h.cx,h.cy,1.6+h.z0,h.col||4473924,.7)),(e.c||[]).forEach(h=>{let A=h.dep,l=h.h,I=h.w,g,y,m,B;h.wall==="front"||h.wall==="back"?(m=I,B=A,g=h.at,y=(h.wall==="front"?-1:1)*(e.W/2-A/2+.8)):(m=A,B=I,y=h.at,g=(h.wall==="left"?-1:1)*(e.L/2-A/2+.8)),c(m,B,l,g,y,1.6+h.z0-l/2,13226458,.75)}),e.pinsBelow&&(e.x||[]).filter(h=>h.n==="Z\u0142\u0105cza").forEach(h=>c(h.sx,.7,e.pinsBelow,h.cx,h.cy,-e.pinsBelow,13938487,.8)),n.position.set(...(C=>[-C[0],-C[1],r+a-C[2]])(o.userData.enc&&o.userData.enc.c||[0,0,o.userData.base.z/2])),n.userData.ghost=!0,o.add(n),n}function Kw(){for(let o of Nt){let t=o.userData.enc,e=t&&t.role==="body"?t.ui:null,n=e&&e.eBoard&&yi[e.eBoard]&&e.eBGhost?[e.eBoard,e.eBRot,e.eB,e.ePh,t.c].join("|"):"";(o.userData.ghostKey||"")!==n&&(o.userData.ghostKey=n,o.children.filter(i=>i.name==="boardGhost").forEach(i=>{o.remove(i),i.traverse(s=>{s.geometry&&s.geometry.dispose(),s.material&&s.material.dispose()})}),n&&bw(o,e))}}D("#encCancel").addEventListener("click",qE);function Yi(){!Sn||!D("#eLive").checked||(clearTimeout(HE),HE=setTimeout(()=>Tl(!0),450))}Ks.addEventListener("input",()=>{Jl(),Xn(),Yi()});Ks.addEventListener("change",()=>{Jl(),Xn(),Yi()});function Xh(o,t){let e=pi(o),__ob=(o.userData.base&&o.userData.base.x!==void 0)?o.userData.base.clone():e.clone(),n=o.rotation.x===0&&o.rotation.y===0,i=o.position.z-e.z/2;t.computeBoundingBox();let s=t.boundingBox.getCenter(new u),a=t.boundingBox.getSize(new u);t.translate(-s.x,-s.y,-s.z),t.computeBoundingBox();let r="baked"+ ++Io;return xe.set(r,t),o.geometry=t,o.userData.type=r,o.userData.base=a,o.userData.edges.geometry.dispose(),o.userData.edges.geometry=new ce,o.scale.set(1,1,1),n&&(o.position.z=i+a.z/2),(window.__encRegen&&o.userData.enc&&o.userData.enc.role==="body"&&window.__encRegen(o,__ob,a),{sz:a,c:[s.x,s.y,s.z]})}function Cl(o,t,e,n){let __g=__gbox(o);let i=o.boundingBox.getCenter(new u),s=o.boundingBox.getSize(new u);o.translate(-i.x,-i.y,-i.z),o.computeBoundingBox();let a="baked"+ ++Io;xe.set(a,o);let r=Ao(a,o,t,!1);return r.position.set(e*(s.x/2+6),0,s.z/2),r.userData.enc={...n,c:[i.x,i.y,i.z],gb:__g},r}function ys(o){let t=Nt.filter(e=>e.userData.enc&&e.userData.enc.id===o);return{body:t.find(e=>e.userData.enc.role==="body"),lid:t.find(e=>e.userData.enc.role==="lid")}}function dE(o,t){let{body:e,lid:n}=ys(o);if(!e||!n)return!1;if(e.userData.enc.kind==="profile")return xE(o,t);if(Math.abs(e.rotation.x)+Math.abs(e.rotation.y)+Math.abs(e.rotation.z)>1e-6||Math.abs(e.scale.x-1)>1e-6)return et("Ustaw korpus bez obrotu i skalowania, aby z\u0142o\u017Cy\u0107 lub rozsun\u0105\u0107."),!1;let i=e.userData.enc.ui,s=parseFloat(i.eB),a=parseFloat(i.eH),r=e.userData.enc.c,c=n.userData.enc.c,h=pi(e),A=pi(n);if(t==="print"){n.rotation.set(0,0,0);let l=8,I=wo-6,g=e.position.z-h.z/2+A.z/2;if(h.x+A.x+l<=I||h.y+A.y+l>I){let y=h.x+l+A.x;e.position.x=-y/2+h.x/2,e.position.y=0,n.position.set(y/2-A.x/2,0,g)}else{let y=h.y+l+A.y;e.position.x=0,e.position.y=-y/2+h.y/2,n.position.set(0,y/2-A.y/2,g)}e.updateMatrixWorld(!0),(Math.max(h.x,A.x)>I||Math.max(h.y,A.y)>I||h.x+A.x+l>I&&h.y+A.y+l>I)&&et("Elementy nie mieszcz\u0105 si\u0119 w ca\u0142o\u015Bci na siatce 200\xD7200 mm.")}else{let l=t==="exploded"?25:0,I=e.position.x-r[0],g=e.position.y-r[1],y=e.position.z-r[2];n.rotation.set(Math.PI,0,0),n.position.set(I+c[0],g-c[1],y+s+a+l-c[2])}return n.updateMatrixWorld(!0),e.userData.enc.layout=n.userData.enc.layout=t,!0}function tx(){Di[mi]=vE(),mr(),Wn()}function ex(o){o&&wl?tx():(Pt(),wl=!0)}function Tl(o){let t=tp();if(ep(t).length)return;if(mE){Ad=!0;return}mE=!0;let e=D("#encInfo");e.dataset.busy="1",setTimeout(()=>{try{Rr();let n=ZU(t);n.body=qi(n.body),n.lid&&(n.lid=qi(n.lid));let i=bU();if(Sn){let{body:s,lid:a}=ys(Sn);if(!s){et("Nie znaleziono korpusu do edycji.");return}let r=a&&a.userData.enc.layout||s.userData.enc.layout||"print",c=s.userData.enc.extras||[],h=a?a.userData.enc.extras||[]:[];let k5=m3dBoxOf(a?[s,a]:[s]).getCenter(new u);let __gbB=__gbox(n.body),__gbL=n.lid?__gbox(n.lid):void 0;c=__exMove(c,__gbB),n.lid&&(h=__exMove(h,__gbL));c.length&&(n.body=Kh(n.body,c)),h.length&&n.lid&&(n.lid=Kh(n.lid,h));let A=Xh(s,n.body);s.userData.enc={id:Sn,role:"body",ui:i,c:A.c,layout:r,extras:c,gb:__gbB};let l=[s];if(n.lid)if(a){let I=Xh(a,n.lid);a.userData.enc={id:Sn,role:"lid",ui:i,c:I.c,layout:r,extras:h,gb:__gbL},l.push(a),dE(Sn,r)}else{let I=Cl(n.lid,"#1a7fd4",0,{id:Sn,role:"lid",ui:i,layout:"print"});l.push(I),dE(Sn,"print")}else a&&Rn(a);if(r==="print"&&n.lid){let q5=l.filter(I=>Nt.includes(I)),c5=m3dBoxOf(q5).getCenter(new u);m3dShiftXY(q5,k5.x-c5.x,k5.y-c5.y)}vt(l.filter(I=>Nt.includes(I))),ex(o),o||et("Zaktualizowano obudow\u0119."+(c.length+h.length?" Odtworzono r\u0119cznie dodane elementy: "+(c.length+h.length)+".":""))}else{let s="enc"+ ++Jw+"_"+Date.now().toString(36),a=[Cl(n.body,"#5b6b7c",n.lid?-1:0,{id:s,role:"body",ui:i,layout:"print"})];n.lid&&a.push(Cl(n.lid,"#1a7fd4",1,{id:s,role:"lid",ui:i,layout:"print"})),n.lid&&(a.forEach(r=>r.updateMatrixWorld(!0)),dE(s,"print"));let m5=m3dFreePlace(a);Sn=s,D("#encTitle").textContent="Edycja obudowy",D("#encOk").textContent="Zastosuj zmiany",vt(a),Pt(),wl=!0,Pn("fit"),et((m5?"Obudow\u0119 postawiono obok istniej\u0105cych bry\u0142. ":"")+"Utworzono obudow\u0119. Panel zostaje otwarty: zmiany wida\u0107 na \u017Cywo.")}}catch(n){console.error(n),et("Nie uda\u0142o si\u0119 wygenerowa\u0107 obudowy.")}finally{D("#encBox").classList.contains("simple")&&setTimeout(()=>Ks.classList.contains("show")&&m3dFrame(),30);if(mE=!1,delete e.dataset.busy,Qa&&Sn&&Ks.classList.contains("show"))try{Pw(Qa)}catch{}Ad&&(Ad=!1,Tl(o))}},20)}var Yd=[],ox=new Uo({color:16098596,transparent:!0,opacity:.55,depthTest:!1});function Rr(){Yd.forEach(o=>{Te.remove(o),o.geometry.dispose()}),Yd=[]}function Pw(o){if(Rr(),!Sn)return;let{body:t,lid:e}=ys(Sn);if(!t)return;let n=t.userData.enc.ui,i=p=>parseFloat(n[p]),s=p=>!!n[p],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eL"),I=3.5,g=(p,C,f,M,w)=>{let H=new ve(f,f,w,24);return H.rotateX(Math.PI/2),H.translate(p,C,M+w/2),H},y=[],m=[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]];if(o.f==="pcb"){let p=i("ePh");Ll(n.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,n.pegs).forEach(([C,f],M)=>{(o.i==null||o.i===M)&&y.push(g(C,f,3.4,A,p+3.2))})}else if(o.f==="posts")B.forEach(([p,C])=>y.push(g(p,C,I+.2,A,n.eScr==="bottom"?c-6:c)));else if(o.f==="feet"){let p=a/2+h-15,C=r/2+h-15,f=i("eFd"),M=i("eFh");[[p,C],[-p,C],[p,-C],[-p,-C]].forEach(([w,H])=>y.push(g(w,H,f/2+.2,0,M+.3)))}else if(o.f==="floor")y.push(new to(a,r,A).translate(0,0,A/2));else if(o.f==="cut"){let p=(n.cuts||[])[o.i];if(p){let C=yE(p,{W:a,D:r,t:h,tb:A,lt:l});(p.wall==="lid"?m:y).push(C)}}let E=(p,C,f)=>{C&&(C.updateMatrixWorld(!0),p.forEach(M=>{f(M);let w=new Ot(M,ox);w.raycast=()=>{},w.renderOrder=999,w.matrixAutoUpdate=!1,w.matrix.copy(C.matrixWorld),w.matrixWorldNeedsUpdate=!0,Te.add(w),Yd.push(w)}))},d=t.userData.enc.c;if(E(y,t,p=>p.translate(-d[0],-d[1],-d[2])),e){let p=e.userData.enc.c;E(m,e,C=>{C.scale(1,-1,-1),C.translate(-p[0],-p[1],-p[2])})}}function ip(o,t){if(o.userData.enc.kind==="profile")return EL(o);let e=o.userData.enc,n=e.ui,i={...n,cuts:(n.cuts||[]).map(I=>({...I})),tfts:(n.tfts||[]).map(I=>({...I}))},s=I=>parseFloat(n[I]),a=I=>String(Math.round(I*10)/10),r=s("eT"),c=s("eB"),h=s("eL"),A=s("eC");e.role==="body"?(i.eW=a(t.x-2*r),i.eD=a(t.y-2*r),i.eH=a(t.z-c-h)):n.eJoin==="inset"||n.eJoin==="snap"?(i.eW=a(t.x+2*A),i.eD=a(t.y+2*A),i.eL=a(t.z)):(i.eW=a(t.x-r+2*A),i.eD=a(t.y-r+2*A),i.eL=a(t.z)),Rd(i);let l=ep(tp());if(l.length){Rd(n),o.scale.set(1,1,1),et("Wymiar poza zakresem: "+l[0]),Wn();return}Sn=e.id,wl=!1,Tl(!1)}function nx(o,t,e,n){let i=H=>parseFloat(o[H]),s=H=>!!o[H],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eR"),I=3.5,g=a+2*h,y=r+2*h,m=o.cuts||[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]],E=(H,F,Q,k)=>H.some(([S,O])=>Math.hypot(F-S,Q-O)<k),d=H=>Hd(H)[1],p=H=>Hd(H)[0];if(t==="lid"){let H=n.x+e[0],F=-(n.y+e[1]);for(let Q=0;Q<m.length;Q++){let k=m[Q];if(k.wall==="lid"&&Math.abs(H-k.u)<=p(k)/2+2&&Math.abs(F-k.v)<=d(k)/2+2)return{f:"cut",i:Q}}return s("eP")&&E(B,H,F,4.2)?{f:"posts"}:{f:"lid"}}let C=n.x+e[0],f=n.y+e[1],M=n.z+e[2];if(s("ePcb")){let H=i("ePh"),F=Ll(o.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,o.pegs);if(E(F,C,f,3.4)&&M>A-.2&&M<=A+H+3.2){if(o.ePGrp===!1){let Q=0,k=1e9;return F.forEach(([S,O],U)=>{let z=Math.hypot(S-C,O-f);z<k&&(k=z,Q=U)}),{f:"pcb",i:Q}}return{f:"pcb"}}}if(s("eP")&&E(B,C,f,4)&&(M>A-.2||M<2.3))return{f:"posts"};if(s("eFeet")){let H=g/2-15,F=y/2-15;if(M<i("eFh")+.6&&E([[H,F],[-H,F],[H,-F],[-H,-F]],C,f,i("eFd")/2+1.2))return{f:"feet"}}for(let H=0;H<m.length;H++){let F=m[H];if(F.wall==="lid")continue;let Q,k,S,O=h;switch(F.wall){case"front":Q=C,k=M-A,S=-f-r/2;break;case"back":Q=-C,k=M-A,S=f-r/2;break;case"left":Q=-f,k=M-A,S=-C-a/2;break;case"right":Q=f,k=M-A,S=C-a/2;break;default:Q=-C,k=f,S=A-M,O=A}if(S>=-1&&S<=O+1&&Math.abs(Q-F.u)<=p(F)/2+2&&Math.abs(k-F.v)<=d(F)/2+2)return{f:"cut",i:H}}if(M>A+c-.15)return{f:"lid"};let w=i("eE");return o.eEs!=="none"&&M<w+.8&&(Math.abs(C)>g/2-w-1.2||Math.abs(f)>y/2-w-1.2)?{f:"edge"}:Math.abs(C)>g/2-l-.3&&Math.abs(f)>y/2-l-.3?{f:"corners"}:M<A+.15?{f:"floor"}:{f:"walls"}}var ix={pcb:["ePcb","ePGrp","ePx","ePy","ePox","ePoy","ePh","ePd"],posts:["eP","eScr"],feet:["eFeet","eFd","eFh"],corners:["eCs","eR"],edge:["eEs","eE"],walls:["eT"],floor:["eB"],lid:["eLid","eL","eC"]},sx={pcb:"Ko\u0142ki PCB",posts:"S\u0142upki pod \u015Bruby",feet:"Gumowe n\u00F3\u017Cki",corners:"Naro\u017Cniki pionowe",edge:"Dolna kraw\u0119d\u017A",walls:"Grubo\u015B\u0107 \u015Bcianek",floor:"Grubo\u015B\u0107 dna",lid:"Pokrywa / wr\u0119g",cut:"Otw\xF3r"};var Qa=null;function ax(o){document.querySelectorAll("#encModal .hl").forEach(i=>i.classList.remove("hl"));let e=null;if(o.f==="pcb"&&o.i!=null){let i=document.querySelectorAll("#pegs .ccard")[o.i];i&&(i.classList.add("hl"),e=i),["ePcb","ePGrp"].forEach(s=>{D("#"+s)?.closest(".erow")?.classList.add("hl")})}else if(o.f==="cut"){let i=document.querySelectorAll("#cuts .ccard")[o.i];i&&(i.classList.add("hl"),e=i)}else(ix[o.f]||[]).forEach(i=>{let s=D("#"+i)?.closest(".erow");s&&(s.classList.add("hl"),e||(e=s))});e?.scrollIntoView({block:"center",behavior:"smooth"}),Pw(o),Qa=o;let n=o.f==="pcb"&&o.i!=null?"Ko\u0142ek PCB #"+(o.i+1):o.f==="cut"?Wi[o.i]?.name||"Otw\xF3r "+(o.i+1):sx[o.f];et("Wskazano: "+n)}function jw(o,t){let e=o.userData.enc;if(e.kind==="profile"){bl(o);return}let n=nx(e.ui,e.role,e.c,o.worldToLocal(t.clone())),i=Ks.classList.contains("show")&&Sn===e.id;i||Ol(o),setTimeout(()=>ax(n),i?0:80)}function Xw(o){let t=String(o.userData.type||"").replace(/^board_/,""),e=yi[t];if(!e)return!1;let n=Nt.filter(p=>p.userData.enc&&p.userData.enc.role==="body"&&p.userData.enc.kind!=="profile");if(!n.length)return et(Nt.some(p=>p.userData.enc)?"Osadzanie dzia\u0142a dla obudowy prostok\u0105tnej z generatora (nie dla obudowy z profilu).":"Najpierw wygeneruj obudow\u0119 (zak\u0142adka Wstaw \u2192 Obudowa), potem kliknij dwukrotnie p\u0142ytk\u0119."),!0;let i=new Lt().setFromObject(o).getCenter(new u),s=n[0],a=1/0;for(let p of n){let C=new Lt().setFromObject(p).getCenter(new u).distanceTo(i);C<a&&(a=C,s=p)}let r=Object.assign({},s.userData.enc.ui||{},{eBoard:t}),c=+r.eBRot||0,h=bw(s,r);s.updateMatrixWorld(!0),h.updateMatrixWorld(!0);let A=h.matrixWorld.clone();s.remove(h),h.traverse(p=>{p.geometry&&p.geometry.dispose(),p.material&&p.material.dispose()});let l=new Lt;for(let p of Zw(e))l.expandByPoint(new u(p.cx-p.sx/2,p.cy-p.sy/2,p.z)).expandByPoint(new u(p.cx+p.sx/2,p.cy+p.sy/2,p.z+p.sz));let I=l.getCenter(new u),g=Ar(1,0,c),y=Math.atan2(g[1],g[0]),m=A.multiply(new ne().makeRotationZ(y)).multiply(new ne().makeTranslation(I.x,I.y,I.z)),B=new u,E=new Ve,d=new u;return m.decompose(B,E,d),o.quaternion.copy(E),o.position.copy(B),o.updateMatrixWorld(!0),vt([o]),Pt(),Wn?.(),et("P\u0142ytka osadzona w obudowie (na ko\u0142kach, wg ustawie\u0144 kreatora p\u0142ytek). Poprawisz po\u0142o\u017Cenie strza\u0142kami lub polami X/Y/Z."),!0}se.addEventListener("dblclick",o=>{if(Ci)return;let t=Hc(o);if(t&&String(t.object.userData.type||"").startsWith("board_")&&!t.object.userData.enc){Xw(t.object);return}t&&t.object.userData.enc&&(vt([t.object]),jw(t.object,t.point))});D("#encOk").addEventListener("click",()=>{clearTimeout(HE),Tl(!1)});var RE=D("#alignpop");RE.innerHTML='<div class="row"><span style="color:var(--muted);font-size:12px">Wzgl\u0119dem:</span><select id="alignRef"><option value="sel">zaznaczenia (razem)</option><option value="first">pierwszego zaznaczonego</option><option value="plate">p\u0142yty roboczej</option></select></div>'+["x","y","z"].map(o=>'<div class="row"><b>'+o.toUpperCase()+"</b>"+[["min","\u21E4 min"],["mid","\u21D4 \u015Brodek"],["max","max \u21E5"]].map(([t,e])=>'<button class="btn" data-a="'+o+'" data-w="'+t+'">'+e+"</button>").join("")+'<button class="btn" data-a="'+o+'" data-w="dist" title="Rozmie\u015B\u0107 r\xF3wnomiernie (min. 3 obiekty)">\u2194 r\xF3wno</button></div>').join("")+'<div class="row" style="color:var(--muted);font-size:11px;max-width:290px">Z wzgl\u0119dem p\u0142yty: tylko \u201Emin\u201D (opuszcza na p\u0142yt\u0119). \u201E\u2194 r\xF3wno\u201D = r\xF3wne odst\u0119py mi\u0119dzy bry\u0142ami.</div>';D("#bAlign").addEventListener("click",()=>{RE.style.display=RE.style.display==="flex"?"none":"flex"});RE.addEventListener("click",o=>{let t=o.target.closest("button");if(!t||!Mt.length)return;let e=t.dataset.a,n=t.dataset.w,i=Mt.map(a=>(a.updateMatrixWorld(!0),new Lt().setFromObject(a,!0))),s=D("#alignRef").value;if(Mt.length<2&&(s="plate"),n==="dist"){if(Mt.length<3){et("Rozmieszczenie r\xF3wno wymaga co najmniej 3 obiekt\xF3w.");return}let a=Mt.map((l,I)=>({m:l,bb:i[I]})).sort((l,I)=>l.bb.min[e]+l.bb.max[e]-(I.bb.min[e]+I.bb.max[e])),r=Math.min(...a.map(l=>l.bb.min[e])),h=(Math.max(...a.map(l=>l.bb.max[e]))-r-a.reduce((l,I)=>l+(I.bb.max[e]-I.bb.min[e]),0))/(a.length-1),A=r;a.forEach(l=>{l.m.position[e]+=A-l.bb.min[e],A+=l.bb.max[e]-l.bb.min[e]+h})}else{let a=new Lt;if(s==="plate"){if(a.min.set(-wo/2,-wo/2,0),a.max.set(wo/2,wo/2,0),e==="z"&&n!=="min"){et("Wzgl\u0119dem p\u0142yty dla osi Z dost\u0119pne jest tylko \u201Emin\u201D.");return}}else s==="first"?a=i[0].clone():i.forEach(r=>a.union(r));Mt.forEach((r,c)=>{if(s==="first"&&c===0)return;let h=i[c],A=n==="min"?a.min[e]:n==="max"?a.max[e]:(a.min[e]+a.max[e])/2,l=n==="min"?h.min[e]:n==="max"?h.max[e]:(h.min[e]+h.max[e])/2;r.position[e]+=A-l})}Mt.forEach(vs),Pt()});var Di=[],mi=-1,kd=!1;function vE(){return Nt.filter(n=>!n.userData.txtPrev).map(qw)}function qw(o){return{type:o.userData.type,color:o.userData.color,hole:o.userData.hole,p:o.position.toArray(),q:o.quaternion.toArray(),s:o.scale.toArray(),sel:Mt.includes(o),enc:o.userData.enc||null,hidden:!o.visible,locked:!!o.userData.locked,name:o.userData.name||void 0,sk:o.userData.sk||void 0,t3:o.userData.t3||void 0,gid:o.userData.gid||void 0,gname:o.userData.gname||void 0,src:o.userData.src||void 0,wz:o.userData.wz||void 0,sid:o.userData.sid||void 0,dock:o.userData.dock||void 0,plock:o.userData.plock||void 0,trial:o.userData.trial||void 0,anchor:o.userData.anchor||void 0,aj:o.userData.aj||void 0,fs:o.userData.fs&&o.userData.fs.res===o.userData.type?o.userData.fs:void 0}}function Ps(){return JSON.stringify(vE())}function Pt(){CU(),!kd&&(nB(),Di=Di.slice(0,mi+1),Di.push(vE()),mi=Di.length-1,Di.length>101&&(Di.shift(),mi--),Ai||(Ai=!0,bs()),mr(),Wn())}function _E(o){kd=!0,nB(),Fo.detach(),Mt=[],[...Nt].forEach(Rn);let t=[];o.forEach(e=>{let n=Ao(e.type,ds(e.type),e.color,e.hole);n.position.fromArray(e.p),n.quaternion.fromArray(e.q),n.scale.fromArray(e.s),e.enc&&(n.userData.enc=e.enc),e.hidden&&(n.visible=!1),e.locked&&(n.userData.locked=!0),e.name&&(n.userData.name=e.name),e.sk&&(n.userData.sk=e.sk),e.t3&&(n.userData.t3=e.t3),e.gid&&(n.userData.gid=e.gid,n.userData.gname=e.gname),e.src&&(n.userData.src=e.src),e.wz&&(n.userData.wz=e.wz),e.sid&&(n.userData.sid=e.sid),e.dock&&(n.userData.dock=e.dock),e.trial&&(n.userData.trial=!0),e.anchor&&(n.userData.anchor=!0),e.aj&&(n.userData.aj=e.aj),e.fs&&(n.userData.fs=e.fs),e.plock&&(n.userData.plock=e.plock),e.sel&&!e.hidden&&t.push(n)}),kd=!1,vt(t)}/* FIX01: zmiana historii jest zmianą projektu i musi trafić do autozapisu. */
 function vw(){if(mi>0){_E(Di[--mi]);Ai=!0;bs();mr();CU()}}
-function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.15"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
+function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.20"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
 function validateProjectFIX01(t){
  const fail=(message)=>{throw new Error(message)};
  const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -5756,7 +5756,7 @@ function multiPackageFIX032(parts){
  }
  // Jeden element build zawiera wszystkie części, aby slicer nie rozstawiał ich niezależnie.
  const assembly=parts.length+2, d='<?xml version="1.0" encoding="UTF-8"?>\n', enc=new TextEncoder();
- const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.15</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
+ const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.20</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
  return {bytes:px([{name:'[Content_Types].xml',data:enc.encode(d+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')},{name:'_rels/.rels',data:enc.encode(d+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')},{name:'3D/3dmodel.model',data:enc.encode(model)}]),parts:parts.length,colors:colors.length};
 }
 function multiGeometryFIX032(solids,holes,table){
@@ -7300,24 +7300,29 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const RC = 4, FL = 2, ZB = 7, ZL = 5;     // zaokrąglenie narożników, dno/wierzch, wysokość zaczepów od brzegu (korpus / pokrywa)
   const CW = 8;                             // szerokość przejścia na kable
   const COL = {body:'#4685bf', lid:'#2f966a', clip:'#e0913a'};
-  const defaults = ()=>({name:'Skrzynka', w:100, d:70, h:35, t:2, lock:'clips', fit:'normal', cable:false, test:false});
+  const defaults = ()=>({name:'Skrzynka', w:100, d:70, h:35, t:2, hinge:'pair',lock:'clips', fit:'normal', cable:false, test:false});
   const num = v=>{ const s = String(v).trim().replace(',','.'); return s === '' ? NaN : Number(s); };
   const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
   function validate(P){
     const o = {name:String(P.name||'').trim().slice(0,60) || 'Skrzynka', w:num(P.w), d:num(P.d), h:num(P.h), t:num(P.t),
-      lock:LOCKS[P.lock] ? P.lock : 'clips', fit:FITS[P.fit] ? P.fit : 'normal', cable:!!P.cable, test:!!P.test};
+      hinge:P.hinge==='pair'?'pair':'single',corner:P.corner??RC,lock:P.lock==='tab'?'tab':LOCKS[P.lock] ? P.lock : 'clips', fit:FITS[P.fit] ? P.fit : 'normal', cable:!!P.cable, test:!!P.test};
     if (!(o.w >= 30 && o.w <= 250)) throw Error('Szerokość wnętrza: wpisz od 30 do 250 mm.');
     if (!(o.d >= 25 && o.d <= 200)) throw Error('Głębokość wnętrza: wpisz od 25 do 200 mm.');
     if (!(o.h >= 16 && o.h <= 150)) throw Error('Wysokość wnętrza: wpisz od 16 do 150 mm.');
     if (!(o.t >= 1.6 && o.t <= 4)) throw Error('Grubość ścianki: wpisz od 1,6 do 4 mm.');
+    if(o.hinge==='pair'&&!o.test&&geom(o).hinges[0][1]<8)throw Error('Za mało miejsca na dwa zawiasy. Zwiększ szerokość albo wybierz zawias środkowy.');
     return o;
   }
   /* wymiary pochodne; układ zamkniętej skrzynki: dno na z=0, przód = −Y, tył (zawias) = +Y */
   function geom(o){
     const hl = o.snugLidHeight ?? Math.max(6, Math.round(o.h*2/7)), hb = o.h - hl, Wo = o.w + 2*o.t, Do = o.d + 2*o.t, Hb = FL + hb, Hl = FL + hl;
-    const flat = Wo - 2*RC, nL = flat >= 90 ? 2 : 1, wl = Math.min(14, flat - 4), xl = nL === 1 ? [0] : [-1,1].map(s=>s*(flat/2 - wl/2 - 8));
+    const flat = Wo - 2*(o.corner??RC), nL = flat >= 90 ? 2 : 1, wl = Math.min(14, flat - 4), xl = nL === 1 ? [0] : [-1,1].map(s=>s*(flat/2 - wl/2 - 8));
     const xa = -flat/2 + (o.cable ? CW + 3 : 0), xb = flat/2, A = xb - xa, Lh = Math.min(A, Math.max(30, Math.min(150, 0.75*A)));
-    return {hl, hb, Wo, Do, Hb, Hl, nL, wl, xl, Lh, xh:(xa+xb)/2 - Lh/2, n:Lh >= 40 ? 5 : 3};
+    const pairLength=Math.min(24,Math.max(9,Math.floor(A*.32)),(A-5)/2);
+    const hinges=o.hinge==='pair'&&!o.test
+      ? [[xa+1,pairLength,3],[xb-1-pairLength,pairLength,3]]
+      : [[(xa+xb-Lh)/2,Lh,Lh>=40?5:3]];
+    return {hl,hb,Wo,Do,Hb,Hl,nL,wl,xl,Lh,hinges};
   }
   /* zaczep na ściance (przekrój: odległość od ścianki, wysokość od środka zaczepu) – skosy 45°, więc bez podpór */
   const RIDGE = [[-0.3,1.3],[0,1.3],[1,0.3],[1,-0.3],[0,-1.3],[-0.3,-1.3]];
@@ -7339,7 +7344,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const CLIP_L = ZL + ZB + 6;
   /* gdzie położyć pokrywę (za korpusem albo obok) i klamry (z prawej albo z przodu), żeby wszystko zmieściło się naraz */
   function layout(o){
-    const g = geom(o), [bx, by] = bed(), ext = YA + R, f = o.lock === 'snap' ? 2.9 : 1, n = o.lock === 'clips' ? g.nL : 0, cw = 2.7 - (1 - FITS[o.fit].clip);
+    const g = geom(o), [bx, by] = bed(), ext = YA + R, f = o.lock === 'snap' ? 2.9 : 1, n = o.lock === 'clips' ? g.nL : 0, cw = 2.7 - (1 - FITS[o.lockFit||o.fit].clip);
     const list = [];
     for (const front of [false, true]) for (const side of [false, true]){
       const dx = side ? g.Wo + 8 : 0, dy = side ? 0 : g.Do + 2*ext + 6;
@@ -7368,7 +7373,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const box = (x0,x1,y0,y1,z0,z1)=>prismZ([[x0,y0],[x1,y0],[x1,y1],[x0,y1]], z0, z1);
     const add = list=>own(M.union(list)), cut = (a, b)=>own(a.subtract(b));
     try{
-      const g = geom(o), F = FITS[o.fit], {Wo, Do, Hb, Hl} = g, t = o.t, top = Hb + Hl, parts = [], base = o.name.slice(0, 22);
+      const g = geom(o), F = FITS[o.fit], fastener=FITS[o.lockFit||o.fit], {Wo, Do, Hb, Hl} = g, t = o.t, top = Hb + Hl, parts = [], base = o.name.slice(0, 22);
       /* uszy zawiasu: parzyste segmenty należą do korpusu, nieparzyste do pokrywy; pod spodem (w druku) skos 45° */
       const knuckles = (lid, xh, Lh, n, back)=>{
         const s = lid ? 1 : -1, seg = (Lh - (n-1)*F.gap)/n, yc = back + YA, k = R*Math.SQRT1_2, list = [];
@@ -7380,51 +7385,98 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       const pin = (d, x0, x1, back)=>prismX(circle(back + YA, Hb, d/2), x0 - 1, x1 + 1);
       if (o.test){
         /* próbny kawałek zawiasu: dwie krótkie ścianki z uszami, dokładnie jak w skrzynce */
-        const L = 24, stub = lid=>{
+        const L=o.probe?.[1]??24, segments=o.probe?.[2]??3, stub = lid=>{
           const h = lid ? 10 : 14, z0 = lid ? Hb - R : Hb - h, z1 = lid ? Hb + h : Hb;   /* ucho pokrywy sięga R poniżej brzegu – bez tego zostawała połowa ucha */
-          const list = [box(-L/2, L/2, -t, 0, lid ? Hb : z0, z1), box(-L/2, L/2, -10, 0, lid ? z1 - 2 : z0, lid ? z1 : z0 + 2), ...knuckles(lid, -L/2, L, 3, 0)];
+          const list = [box(-L/2, L/2, -t, 0, lid ? Hb : z0, z1), box(-L/2, L/2, -10, 0, lid ? z1 - 2 : z0, lid ? z1 : z0 + 2), ...knuckles(lid, -L/2, L, segments, 0)];
           let m = own(add(list).intersect(box(-L, L, -20, 20, z0, z1 + (lid ? 0 : R))));
           return cut(m, pin(lid ? F.dlid : F.dbody, -L/2, L/2, 0));
         };
         parts.push({m:own(stub(false).translate([0,0,14 - Hb])), role:'body', name:base+' – próbka korpusu'});
         parts.push({m:own(own(stub(true).rotate([180,0,0])).translate([0, 24, Hb + 10])), role:'lid', name:base+' – próbka pokrywy'});
+        if(o.probe){
+          const both=own(add(parts.map(p=>p.m)).simplify(0.0001));
+          parts.splice(0,2,{m:both,name:'Próbka zawiasu',role:'body'});
+        }
       } else {
-        const ri = Math.max(0.5, RC - t), outer = rrect(Wo, Do, RC), inner = rrect(o.w, o.d, ri);
+        const corner=o.corner??RC, ri=Math.max(.5,corner-t),outer=rrect(Wo,Do,corner),inner=rrect(o.w,o.d,ri);
+        const ears=lid=>g.hinges.flatMap(([x,len,n])=>knuckles(lid,x,len,n,Do/2));
+        const bores=(m,d)=>g.hinges.reduce((solid,[x,len])=>cut(solid,pin(d,x,x+len,Do/2)),m);
+        // Faza wyłącznie na obwodzie dna i wierzchu. Płaszczyzna styku pozostaje płaska.
+        function blank(lid){
+          const z0=lid?Hb:0,z1=lid?top:Hb,b=o.bevel||0;
+          if(!b)return prismZ(outer,z0,z1);
+          const edge=lid?z1:z0, shoulder=edge+(lid?-b:b), opposite=lid?z0:z1;
+          const inset=rrect(Wo-2*b,Do-2*b,Math.max(.05,corner-b));
+          return own(M.hull([...outer.map(p=>[...p,opposite]),...outer.map(p=>[...p,shoulder]),...inset.map(p=>[...p,edge])]));
+        }
         const front = prof=>prof.map(q=>[-Do/2 - q[0], q[1]]);
         const ridge = zc=>g.xl.map(x=>prismX(front(RIDGE.map(q=>[q[0], zc + q[1]])), x - g.wl/2 - 1, x + g.wl/2 + 1));
         const cable = (z0, z1)=>box(-Wo/2 + RC, -Wo/2 + RC + CW, Do/2 - t - 1.5, Do/2 + 1.5, z0, z1);
         const clipZ = (m, z0, z1)=>own(m.intersect(box(-Wo, Wo, -Do, Do, z0, z1)));
-        let body = add([cut(prismZ(outer, 0, Hb), prismZ(inner, FL, Hb + 1)), ...knuckles(false, g.xh, g.Lh, g.n, Do/2), ...ridge(Hb - ZB)]);
-        body = cut(clipZ(body, 0, top), pin(F.dbody, g.xh, g.xh + g.Lh, Do/2));
+        let body = add([cut(blank(false), prismZ(inner, FL, Hb + 1)), ...ears(false), ...(o.lock==="tab"?[]:ridge(Hb - ZB))]);
+        body = bores(clipZ(body,0,top),F.dbody);
         /* FIX06.98 (futerał na figurkę): wnętrze korpusu wypełnione i wycięte wnęką o kształcie figurki */
         if (o.snug) body = cut(add([body, prismZ(rrect(o.w + 0.2, o.d + 0.2, ri), FL - 0.2, Hb)]), o.snug.cavity);
         const extra = [];
         if (o.lock === 'clips') extra.push(...ridge(Hb + ZL));
+        else if(o.lock==='tab'){
+          // Odległość od zewnętrznej powierzchni frontu i wysokość od linii podziału.
+          const half=Math.min(12,g.Wo*.13,(g.Wo-2*corner-2)/2);
+          const profile=(points,w)=>prismX(front(points.map(([y,z])=>[y,Hb+z])),-w,w);
+          const tip={tight:1.13,normal:1.02,loose:.92}[o.lockFit||o.fit];
+          if(o.sample){
+            const w=half+3,y=-Do/2;
+            body=box(-w,w,y,y+6,Hb-12,Hb);
+            extra.push(box(-w,w,y,y+6,Hb,Hb+5));
+          }
+          body=cut(body,profile([[2,1],[-.72,1],[-.72,-5.7],[-1.42,-6.4],
+            [-1.42,-7.2],[-.72,-7.9],[-.72,-9.6],[2,-9.6]],half+.45));
+          const spring=profile([[-.4,2.4],[.88,1.12],[.88,-8],[.45,-8.43],
+            [-.4,-8.43],[-.4,-7.43],[-tip,-6.81],[-tip,-6.54],[-.4,-5.92]],half);
+          // Skosy na dolnych rogach języczka.
+          const limit=own(M.hull([-2,2].flatMap(y=>[-1,1].flatMap(sign=>[
+            [sign*half,y-Do/2,Hb+3],[sign*half,y-Do/2,Hb-7.15],
+            [sign*(half-1.4),y-Do/2,Hb-8.55]]))));
+          extra.push(own(spring.intersect(limit)));
+        }
         else for (const x of g.xl){
-          extra.push(prismX(front(tongueProfile(F.snap).map(q=>[q[0], Hb + q[1]])), x - g.wl/2, x + g.wl/2));
+          extra.push(prismX(front(tongueProfile(fastener.snap).map(q=>[q[0], Hb + q[1]])), x - g.wl/2, x + g.wl/2));
           extra.push(prismX(front([[-0.3,0.2],[2.9,0.2],[2.9,1.2],[-0.3,4.4]].map(q=>[q[0], Hb + q[1]])), x - g.wl/2, x + g.wl/2));
         }
-        let lid = add([o.snug?.full ? prismZ(outer,Hb,top) : cut(prismZ(outer, Hb, top), prismZ(inner, Hb - 1, Hb + g.hl)), ...knuckles(true, g.xh, g.Lh, g.n, Do/2), ...extra]);
+        let lid = o.sample?add(extra):add([o.snug?.full ? blank(true) : cut(blank(true), prismZ(inner, Hb - 1, Hb + g.hl)), ...ears(true), ...extra]);
         /* od góry przycinamy do płaskiego wierzchu (leży na stole w druku); zatrzask schodzi poniżej brzegu */
-        lid = cut(clipZ(lid, -Hb, top), pin(F.dlid, g.xh, g.xh + g.Lh, Do/2));
+        lid = bores(clipZ(lid,-Hb,top),F.dlid);
         /* FIX07.01 (futerał): górna część figurki leży we wnęce pokrywy – wnętrze pokrywy wypełnione i wycięte tą samą wnęką */
         if (o.snug && o.snug.lid) lid = cut(add([lid, prismZ(rrect(o.w + 0.2, o.d + 0.2, ri), Hb, Hb + g.hl + 0.2)]), o.snug.cavityLid || o.snug.cavity);
+        let lift=0;
+        if(o.mark?.paths?.length){
+          const {paths,depth,raised,step}=o.mark;
+          const cs=own(new CS(paths,'NonZero')),outline=own(cs.simplify(step*.6));
+          if(outline.isEmpty())throw Error('Nie udało się odczytać znaku na pokrywie.');
+          const tool=own(own(outline.extrude(depth+.15)).translate([0,0,top-(raised ? .15 : depth)]));
+          lid=raised?add([lid,tool]):cut(lid,tool);
+          if(raised)lift=depth;
+        }
         if (o.cable){ body = cut(body, cable(Hb - 3, Hb + 1)); lid = cut(lid, cable(Hb - 1, Hb + 3)); }
         /* układ na stole: oba otworami do góry, zawias pokrywy od strony korpusu */
         const lay = layout(o);
         /* FIX07.04: środki brył w układzie „złożonym” i oś zawiasu – z tego liczy się podgląd „Pokaż złożone” */
         const bc = m=>{ const b = m.boundingBox(); return [(b.min[0]+b.max[0])/2, (b.min[1]+b.max[1])/2, (b.min[2]+b.max[2])/2]; };
-        parts.push({m:body, role:'body', name:base+' – korpus', cc:bc(body)});
-        parts.push({m:own(own(lid.rotate([180,0,0])).translate([lay.dx, lay.dy, top])), role:'lid', name:base+' – pokrywa', cc:bc(lid), ax:{y:Do/2 + YA, z:Hb}});
+        if(o.sample){
+          const a=own(body.translate([0,Do/2,12-Hb]));
+          const b=own(own(lid.rotate([180,0,0])).translate([0,16-Do/2,Hb+5]));
+          parts.push({m:add([a,b]),role:'body',name:'Próbka'});
+        }else parts.push({m:body, role:'body', name:base+' – korpus', cc:bc(body)});
+        if(!o.sample)parts.push({m:own(own(lid.rotate([180,0,0])).translate([lay.dx, lay.dy, top+lift])), role:'lid', name:base+' – pokrywa', cc:bc(lid), ax:{y:Do/2 + YA, z:Hb}});
         if (o.lock === 'clips'){
-          const prof = clipProfile(F.clip), tip = 1 - F.clip;
+          const prof = clipProfile(fastener.clip), tip = 1 - fastener.clip;
           lay.clips.forEach((c, i)=>{
             const pts = prof.map(q=>{ const x = q[0] - tip, y = q[1] + ZB + 3; return c.turn ? [c.x + CLIP_L - y, c.y + x] : [c.x + x, c.y + y]; });
             parts.push({m:prismZ(pts, 0, g.wl), role:'clip', name:base+' – klamra'+(g.nL > 1 ? ' '+(i+1) : '')});
           });
         }
       }
-      return parts.map(p=>{ if (p.m.status() !== 'NoError') throw Error('Błąd geometrii: '+p.m.status()); const geo = convert(p.m); return {geo, color:COL[p.role], name:p.name, role:p.role, cc:p.cc, ax:p.ax}; });
+      return parts.map(p=>{ if (p.m.status() !== 'NoError') throw Error('Błąd geometrii: '+p.m.status()); const geo = convert(o.snug ? own(p.m.simplify(0.001)) : p.m); return {geo, color:COL[p.role], name:p.name, role:p.role, cc:p.cc, ax:p.ax}; });
     } finally { owned.forEach(m=>{ try{ m.delete(); }catch(e){} }); }
   }
     return {LOCKS,FITS,R,YA,ZB,ZL,FL,COL,defaults,pl,validate,geom,clipProfile,tongueProfile,bedNote,TOL,build};
@@ -7437,6 +7489,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if (EDIT && !(EDIT.objs && EDIT.objs.length)) EDIT = null;
     const P = Object.assign(defaults(), PRE ? JSON.parse(JSON.stringify(PRE)) : {});
     let valid = null;
+    if(PRE&&!PRE.hinge)P.hinge='single';
     const dlg = document.createElement('dialog'); dlg.id = 'hbox06';
     dlg.innerHTML = `<style>#hbox06 .hbg{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}#hbox06 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;justify-content:flex-end;margin-top:4px}#hbox06 input:not([type=checkbox]),#hbox06 select{width:100%;min-width:0}#hbox06 label.hbc{flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;margin-top:8px}#hbox06 .hbr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#hbox06 .hbr2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#hbox06 .hbtol{font-size:12px;margin:6px 0;padding:6px 8px;border-radius:6px;border-left:3px solid #e0913a;background:#fff7ed;color:#7a4a12}@media(max-width:720px){#hbox06 .hbg{grid-template-columns:1fr}}</style>
 <h2>Kreator skrzynki z zawiasem</h2>
@@ -7445,6 +7498,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
 <div class="hbg"><div>
  <b style="font-size:12px">Wymiary w środku (mm)</b>
  <div class="hbr"><label>Szerokość<input id="hbWi" inputmode="decimal"></label><label>Głębokość<input id="hbDi" inputmode="decimal"></label><label>Wysokość<input id="hbHi" inputmode="decimal"></label></div>
+ <label>Zawiasy<select id="hbHinge"><option value="pair">Dwa krótkie przy narożnikach</option><option value="single">Jeden środkowy</option></select></label>
  <label>Jak ma się zamykać?<select id="hbLock">${Object.entries(LOCKS).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
  <div class="hbr2"><label>Pasowanie<select id="hbFit">${Object.entries(FITS).map(([v,f])=>`<option value="${v}">${f.t}</option>`).join('')}</select></label><label>Grubość ścianki [mm]<input id="hbT" inputmode="decimal"></label></div>
  <label class="hbc"><input type="checkbox" id="hbCable">Przejście na kable z tyłu (między korpusem a pokrywą)</label>
@@ -7455,7 +7509,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
 <div><button class="btn primary" type="button" id="hbCreate">Utwórz</button><button class="btn" type="button" id="hbCancel">Anuluj</button></div>`;
     const $ = s=>dlg.querySelector(s);
     const setSt = (t, bad)=>{ const s = $('#hbStatus'); s.textContent = t; s.style.color = bad ? '#b42318' : '#167347'; };
-    const IDS = {w:'hbWi', d:'hbDi', h:'hbHi', lock:'hbLock', fit:'hbFit', t:'hbT', name:'hbName'};
+    const IDS = {w:'hbWi', d:'hbDi', h:'hbHi', hinge:'hbHinge',lock:'hbLock', fit:'hbFit', t:'hbT', name:'hbName'};
     function fill(p){ for (const [k, id] of Object.entries(IDS)) $('#'+id).value = p[k]; $('#hbCable').checked = !!p.cable; $('#hbTest').checked = !!p.test; }
     const read = ()=>{ const p = {cable:$('#hbCable').checked, test:$('#hbTest').checked}; for (const [k, id] of Object.entries(IDS)) p[k] = $('#'+id).value; return p; };
     /* widok z boku zamkniętej skrzynki: gdzie jest zawias, gdzie zapięcie */
@@ -7476,7 +7530,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     function refresh(){
       try{
         valid = validate(read()); const g = geom(valid);
-        setSt('Gotowe do utworzenia. Zawias: włóż kawałek filamentu 1,75 mm, długość '+Math.floor(valid.test ? 24 : g.Lh)+' mm. Drukuj tak jak leży na stole, bez podpór.'
+        setSt('Gotowe do utworzenia. Filament 1,75 mm na oś: '+(valid.test?'1 × 24':g.hinges.length+' × '+Math.floor(g.hinges[0][1]))+' mm. Drukuj tak jak leży na stole, bez podpór.'
           +(!valid.test && valid.lock === 'snap' ? ' Zatrzask najlepiej z PETG – z PLA może pęknąć.' : '')
           +(!valid.test && valid.lock === 'clips' ? ' Klamry: najlepiej z PETG.' : '')
           +(!valid.test ? ' Zalecamy najpierw wydrukować próbkę zawiasu.' : '')
@@ -7541,25 +7595,32 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     return true;
   };
   // Położenie klamer wynika z tych samych wymiarów co zaczepy i profil do druku.
-  function clipSeats(width,ax,fit){
-    const g=geom({w:width-4.8,t:2.4,d:2*(ax.y-YA)-4.8,h:35});
+  function clipSeats(width,ax,fit,corner=4){
+    const g=geom({w:width-4.8,t:2.4,d:2*(ax.y-YA)-4.8,h:35,corner});
     const profile=clipProfile((FITS[fit]||FITS.normal).clip);
     const xs=profile.map(p=>p[0]), offset=(Math.min(...xs)+Math.max(...xs))/2;
     return g.xl.map(x=>[x,-g.Do/2-offset,ax.z+(ZL-ZB)/2]);
   }
-  window.__m3dHinge = {FL,hingeKernel,clipSeats, open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'hbox'); return o ? __wzEdit(o) : false; }};
+  window.__m3dHinge = {FL,FITS,hingeKernel,geom,clipSeats, open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'hbox'); return o ? __wzEdit(o) : false; }};
 }catch(err){ console.error('FIX06.55 skrzynka', err); } })();
 
 /* ===== FIX06.98 — kreator „Futerał na figurkę”: skrzynka z zawiasem z wnęką o kształcie zaznaczonej bryły (z luzem) ===== */
 (function(){ try{
   const RC = 2, DEG = Math.PI/180, MAXTRI = 150000;
   const ROTS = {0:'bez obrotu', 90:'o 90°', 180:'o 180°', 270:'o 270°'};
-  const defaults = ()=>({name:'Futerał na figurkę', gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
+  const defaults = ()=>({name:'Futerał na figurkę',hinge:'pair',corner:5,bevel:.6,caption:'',markMode:'engrave',markDepth:.5,markWidth:70, gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
   const num = v=>{ const s = String(v).trim().replace(',','.'); return s === '' ? NaN : Number(s); };
   const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
-  const IDS = {gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
+  const IDS = {lockFit:'sgLockFit',hinge:'sgHinge',corner:'sgCorner',bevel:'sgBevel',caption:'sgCaption',markMode:'sgMarkMode',markDepth:'sgMarkDepth',markWidth:'sgMarkWidth',gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
   function validate(P){
-    const o = {name:String(P.name||'').trim().slice(0,60) || 'Futerał na figurkę', gap:num(P.gap), wall:num(P.wall), bt:num(P.bt), rot:String(P.rot) in ROTS ? String(P.rot) : '0', lock:P.lock === 'snap' ? 'snap' : 'clips', fit:['tight','normal','loose'].includes(P.fit) ? P.fit : 'normal', split:['auto','half','none','custom'].includes(P.split) ? P.split : 'auto', pct:num(P.pct), lidm:P.lidm === 'empty' ? 'empty' : 'imprint'};
+    const o = {name:String(P.name||'').trim().slice(0,60) || 'Futerał na figurkę', gap:num(P.gap), wall:num(P.wall), bt:num(P.bt), rot:String(P.rot) in ROTS ? String(P.rot) : '0', lock:P.lock==='tab'?'tab':P.lock === 'snap' ? 'snap' : 'clips', fit:['tight','normal','loose'].includes(P.fit) ? P.fit : 'normal', split:['auto','half','none','custom'].includes(P.split) ? P.split : 'auto', pct:num(P.pct), lidm:P.lidm === 'empty' ? 'empty' : 'imprint'};
+    o.hinge=P.hinge==='pair'?'pair':'single';
+    o.lockFit=['tight','normal','loose'].includes(P.lockFit)?P.lockFit:o.fit;
+    o.corner=num(P.corner??4);o.bevel=num(P.bevel??0);
+    if(!(o.corner>=1&&o.corner<=20))throw Error('Promień narożników od 1 do 20 mm.');
+    if(!(o.bevel>=0&&o.bevel<=1.5&&o.bevel<o.corner))throw Error('Faza od 0 do 1,5 mm, mniejsza od promienia narożnika.');
+    o.caption=String(P.caption||'').trim().slice(0,40);
+    o.raised=P.markMode==='raised';o.markDepth=num(P.markDepth);o.markWidth=num(P.markWidth);
     o.gapZ=num(P.gapZ??P.gap);
     o.quality=['fast','high'].includes(P.quality)?P.quality:'standard';
     o.lidH=String(P.lidH??'').trim()===''?null:num(P.lidH);
@@ -7727,8 +7788,11 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if (w > 250 || d > 200) throw Error('Figurka jest za duża: wnętrze futerału wyszłoby '+pl(w)+' × '+pl(d)+' mm (do 250 × 200).');
     const hl=fixed??Math.max(6,Math.round(h*2/7)),hb=h-hl;
     if(hb<needBody-1e-5 || hl<needLid-1e-5)throw Error('Pudełko za niskie. Zwiększ wysokość Z lub wyczyść pole.');
-    const hv = H.validate({name:o.name, w:Math.max(30,w), d:Math.max(25,d), h, t:2.4, lock:o.lock, fit:o.fit, cable:false, test:false});
-    hv.snugLidHeight=hl;
+    if(o.corner>Math.min((w+4.8-20)/2,(d+4.8)/2-1))throw Error('Zmniejsz promień narożników lub powiększ pudełko.');
+    const rx=Math.max(0,minW/2-(w/2+2.4-o.corner)),ry=Math.max(0,minD/2-(d/2+2.4-o.corner));
+    if((rx||ry)&&Math.hypot(rx,ry)>o.corner-1.5)throw Error('Wnęka za blisko narożnika. Zmniejsz promień albo powiększ pudełko.');
+    const hv = H.validate({name:o.name,hinge:o.hinge,corner:o.corner, w:Math.max(30,w), d:Math.max(25,d), h, t:2.4, lock:o.lock, fit:o.fit, cable:false, test:false});
+    hv.lockFit=o.lockFit;hv.snugLidHeight=hl;hv.bevel=o.bevel;hv.mark=o.mark;
     return {hv, gapZ, seat:FL+hb-sp-(up<=1e-7?gapZ:0), quality:o.quality, w, d, h, hb, hl, s:sp, fh, Hb:FL + hb, z0:hb - sp};
   }
   function build(o, fig,report){
@@ -7981,6 +8045,9 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     let list = E ? sel : (sel.length ? sel : (scene.length === 1 ? scene : []));
     const P = Object.assign(defaults(), E ? E.params : (lastRaw || {}));
     if(E && E.params.gapZ==null)P.gapZ=P.gap;
+    if(E&&!E.params.hinge)Object.assign(P,{hinge:'single',corner:4,bevel:0});
+    P.lockFit??=P.fit;
+    let logo=P.logo||null;
     let valid = null, busy = false, fig = null;
     const dlg = document.createElement('dialog'); dlg.id = 'snug06';
     if (E) dlg.__hist = E.hist || [];   /* wspólny wygląd kreatorów pokaże „Edycja istniejącego elementu” i „Zaktualizuj” */
@@ -8004,7 +8071,22 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <div class="adr"><label>Luz poziomy XY [mm]<input id="sgGap" inputmode="decimal"></label>
  <label>Luz pionowy Z [mm]<input id="sgGapZ" inputmode="decimal"></label>
  <label>Dokładność odcisku<select id="sgQuality"><option value="fast">Szybka</option><option value="standard">Standardowa</option><option value="high">Wysoka</option></select></label>
- <label>Wysokość pokrywy [mm]<input id="sgLidH" inputmode="decimal" title="Od styku z korpusem do wierzchu. Puste pole oznacza dobór automatyczny."></label><label>Margines przy automatycznym rozmiarze [mm]<input id="sgWall" inputmode="decimal"></label><label>Dno pod figurką [mm]<input id="sgBt" inputmode="decimal"></label><label>Obrót figurki w pudełku<select id="sgRot">${Object.entries(ROTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Zamknięcie<select id="sgLock"><option value="clips">Osobne klamry</option><option value="snap">Zatrzask w pokrywie</option></select></label><label>Pasowanie zawiasu<select id="sgFit"><option value="tight">Ciasno</option><option value="normal">Normalnie</option><option value="loose">Luźno</option></select></label></div>
+ <label>Wysokość pokrywy [mm]<input id="sgLidH" inputmode="decimal" title="Od styku z korpusem do wierzchu. Puste pole oznacza dobór automatyczny."></label><label>Margines przy automatycznym rozmiarze [mm]<input id="sgWall" inputmode="decimal"></label><label>Dno pod figurką [mm]<input id="sgBt" inputmode="decimal"></label><label>Obrót figurki w pudełku<select id="sgRot">${Object.entries(ROTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Zamknięcie<select id="sgLock"><option value="tab">Języczek wpuszczany z przodu</option><option value="clips">Osobne klamry</option><option value="snap">Zatrzask w pokrywie</option></select></label><label>Pasowanie zamknięcia<select id="sgLockFit"><option value="tight">Ciasno</option><option value="normal">Normalnie</option><option value="loose">Luźno</option></select></label>
+ <div id="sgSampleBox" style="grid-column:1/-1" hidden><button type="button" class="btn" id="sgSample">Pobierz próbkę języczka STL</button><br><small>Dwie części. Po wydruku obróć część z języczkiem o 180° wokół osi X i połącz z rowkiem. Zalecany PETG.</small></div>
+ <label>Pasowanie zawiasu<select id="sgFit"><option value="tight">Ciasno</option><option value="normal">Normalnie</option><option value="loose">Luźno</option></select></label></div>
+ <label>Zawiasy<select id="sgHinge"><option value="pair">Dwa krótkie przy narożnikach</option><option value="single">Jeden środkowy</option></select></label>
+ <div style="margin:5px 0 10px"><button type="button" class="btn" disabled id="sgPinSample">Pobierz próbkę zawiasu STL</button>
+ <small id="sgPinInfo" style="display:block;margin-top:4px"></small></div>
+ <div class="adr"><label>Promień narożników [mm]<input id="sgCorner" inputmode="decimal"></label><label>Faza 45° [mm]<input id="sgBevel" inputmode="decimal"></label></div>
+ <details style="border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:6px 0"><summary style="cursor:pointer;font-weight:600">Napis i logo na pokrywie</summary>
+ <label>Napis<input id="sgCaption" maxlength="40" placeholder="np. StackChan"></label>
+ <div class="sgLine"><button class="btn" type="button" id="sgLogo">Wczytaj logo</button><button type="button" class="btn" id="sgClearLogo">Usuń logo</button></div>
+ <small>PNG lub JPG. Ciemny znak na jasnym lub przezroczystym tle.</small>
+ <div class="adr"><label>Rodzaj<select id="sgMarkMode"><option value="engrave">Grawer</option><option value="raised">Wypukły</option></select></label>
+ <label>Głębokość / wysokość [mm]<input id="sgMarkDepth" inputmode="decimal"></label>
+ <label>Szerokość [% pola]<input id="sgMarkWidth" inputmode="decimal"></label></div>
+ <canvas id="sgStamp" width="360" height="90" style="width:100%;background:#eef2f6;border-radius:6px;margin-top:6px"></canvas>
+ <small>Na pokrywie z wypukłym znakiem sprawdź podpory w slicerze.</small></details>
  <label>Podział figurki między korpus i pokrywę<select id="sgSplit"><option value="auto">W najszerszym miejscu</option><option value="half">W połowie wysokości</option><option value="none">Cała w korpusie (pełny odcisk)</option><option value="custom">Własne zagłębienie (suwak poniżej)</option></select></label>
  <label>Zagłębienie w korpusie [% wysokości figurki]<span style="display:flex;gap:8px;align-items:center"><input type="range" id="sgPctR" min="10" max="100" step="1" style="flex:1"><input id="sgPct" inputmode="decimal" style="width:64px"></span></label>
  <label>Pokrywa<select id="sgLidMode"><option value="full" disabled>Pełna, bez wnęki (100% w korpusie)</option><option value="imprint">Z odciskiem górnej części figurki</option><option value="empty">Wydrążona, bez odcisku</option></select></label>
@@ -8021,6 +8103,13 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  </div>
  <div id="sgNote"></div><div id="sgInfo"></div>
  <div id="sgResolution" style="font-size:12px;color:#516378;margin:6px 0"></div>
+ <div id="sgExports" hidden style="background:#edf5f2;padding:8px;border-radius:8px;color:#163d34">
+ <div class="sgLine"><strong>Pobierz STL</strong>
+ <button type="button" class="btn" data-part="body">Korpus</button>
+ <button type="button" class="btn" data-part="lid">Pokrywa</button>
+ <span id="sgClips"><button type="button" class="btn" data-part="clip">Klamry</button></span>
+ <button type="button" class="btn" data-part="all">Cały futerał</button></div>
+ <small>Pełne części w układzie do druku, bez figurki. Przekrój i kąt otwarcia dotyczą tylko podglądu.</small></div>
  <div id="sgCheck" hidden role="status" style="padding:8px;border-radius:6px;font-size:13px"></div>
  <div style="padding:10px;background:#f1f5f9;border-radius:8px;margin-top:8px">
  <b>Wymiary zewnętrzne [mm]</b> · bez zawiasu i zaczepów
@@ -8122,8 +8211,112 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         dlg.close(); aw(f).then(()=>dialog()).catch(()=>dialog()); };
       inp.click();
     };
-    const read = ()=>Object.fromEntries(Object.entries(IDS).map(([k, id])=>[k, $('#'+id).value]));
+    const read = ()=>({...Object.fromEntries(Object.entries(IDS).map(([k,id])=>[k,$('#'+id).value])),logo});
     const fill = p=>{ for (const [k, id] of Object.entries(IDS)) $('#'+id).value = typeof p[k] === 'number' ? String(p[k]).replace('.', ',') : p[k]; };
+    $('#sgSample').onclick=()=>saveSample(false);
+    $('#sgPinSample').onclick=()=>saveSample(true);
+    function writeSTL(geos,file){
+      const count=geos.reduce((sum,g)=>sum+(g.index||g.attributes.position).count/3,0);
+      const data=new DataView(new ArrayBuffer(84+50*count));
+      let written=0;
+      for(const geo of geos){
+        const pos=geo.attributes.position,idx=geo.index,n=(idx||pos).count/3;
+
+        const point=i=>{const j=idx?idx.getX(i):i;return [pos.getX(j),pos.getY(j),pos.getZ(j)]};
+        // A collapsed face may encode a subdivision of the neighbouring edge.
+        const splits=new Map(),key=(a,b)=>a.join(',')+'|'+b.join(',');
+        for(let i=0;i<n;i++){
+          const a=point(3*i),b=point(3*i+1),c=point(3*i+2);
+          const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],r=c[0]-a[0],s=c[1]-a[1],t=c[2]-a[2];
+          if(y*t!==z*s||z*r!==x*t||x*s!==y*r)continue;
+          for(const [p,q,m] of [[a,b,c],[b,c,a],[c,a,b]]){
+            if(m.some((v,j)=>(v-p[j])*(v-q[j])<0)){
+              splits.set(key(p,q),m);splits.set(key(q,p),m);break;
+            }
+          }
+        }
+        function emit(a,b,c){
+          const u=b.map((x,j)=>x-a[j]),v=c.map((x,j)=>x-a[j]);
+          const norm=u.map((_,j)=>u[(j+1)%3]*v[(j+2)%3]-u[(j+2)%3]*v[(j+1)%3]);
+          const len=Math.hypot(...norm);if(!len)return;
+          if(splits.size)for(const [p,q,r] of [[a,b,c],[b,c,a],[c,a,b]]){
+            const m=splits.get(key(p,q));
+            if(m){emit(p,m,r);emit(m,q,r);return}
+          }
+          [...norm.map(x=>x/len),...a,...b,...c].forEach((x,j)=>data.setFloat32(84+50*written+4*j,x,true));written++;
+        }
+        for(let i=0;i<n;i++)emit(point(3*i),point(3*i+1),point(3*i+2));
+      }
+        if(!written)throw Error('Brak trójkątów do zapisania.');
+        data.setUint32(80,written,true);
+        const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data.buffer.slice(0,84+50*written)],{type:'model/stl'}));
+        link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    }
+    function exportParts(role){
+      if(!result||job)return;
+      try{
+        const selected=result.parts.filter(p=>role==='all'||role===p.role);
+        const title=({all:'komplet',body:'korpus',lid:'pokrywa',clip:'klamry'})[role];
+        const prefix=valid.name.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_-]+/g,'_');
+        writeSTL(selected.map(p=>p.geo),prefix+'_'+title+'.stl');
+      }catch(e){setSt('Błąd eksportu STL. '+e.message,true)}
+    }
+    for(const button of $('#sgExports').querySelectorAll('button'))button.onclick=()=>exportParts(button.dataset.part);
+    function saveSample(pin){
+      if(!lastPlan||(!pin&&lastPlan.hv.lock!=='tab'))return;
+      let geo;
+      try{
+        const o={...lastPlan.hv,sample:!pin,mark:null,snug:null};
+        if(pin){o.probe=window.__m3dHinge.geom(o).hinges[0];o.test=true;o.h=22;o.snugLidHeight=10}
+        geo=window.__m3dHinge.build(o)[0].geo;
+        writeSTL([geo],pin?'Zawias_'+o.fit+'_'+Number(o.probe[1].toFixed(3))+'mm_'+o.probe[2]+'seg.stl':'Jezyczek_'+o.lockFit+'_'+(o.w+4.8).toFixed(1)+'mm.stl');
+      }catch(e){setSt('Błąd próbki: '+e.message,true)}finally{geo?.dispose()}
+    };
+    $('#sgClearLogo').onclick=()=>{logo=null;refresh()};
+    $('#sgLogo').onclick=()=>{
+      const f=document.createElement('input');f.type='file';f.accept='image/png,image/jpeg';
+      f.onchange=async()=>{
+        if(!f.files.length)return;
+        try{
+          const im=await createImageBitmap(f.files[0]),k=160/Math.max(im.width,im.height);
+          const c=document.createElement('canvas'),w=c.width=Math.max(1,Math.round(im.width*k)),h=c.height=Math.max(1,Math.round(im.height*k));
+          const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);im.close();
+          const a=ctx.getImageData(0,0,w,h).data;let bits='';
+          for(let i=0;i<a.length;i+=4)bits+=a[i]+a[i+1]+a[i+2]<405?'1':'0';
+          if(!bits.includes('1'))throw Error();
+          logo={w,h,bits};refresh();
+        }catch(e){setSt('Wybierz PNG lub JPG z ciemnym znakiem.',true)}
+      };f.click();
+    };
+    function makeMark(o,p){
+      const prev=$('#sgStamp'),v=prev.getContext('2d');v.clearRect(0,0,360,90);
+      $('#sgClearLogo').disabled=!logo;
+      if(!logo&&!o.caption)return null;
+      if(!(o.markDepth>=.2&&o.markDepth<=(o.raised?2:1)&&o.markWidth>=10&&o.markWidth<=100))throw Error('Szerokość 10–100%, grawer 0,2–1 mm, wypukłość 0,2–2 mm.');
+      const c=document.createElement('canvas');c.width=480;c.height=250;
+      const ctx=c.getContext('2d');ctx.fillStyle='#153650';
+      if(logo){
+        const {w,h,bits}=logo;
+        if(![w,h].every(n=>Number.isInteger(n)&&n>0&&n<=160)||typeof bits!=='string'||bits.length!==w*h)throw Error('Wczytaj logo ponownie.');
+        for(let i=0;i<bits.length;i++)if(bits[i]==='1')ctx.fillRect(240-Math.floor(w/2)+i%w,Math.floor(i/w),1,1);
+      }
+      if(o.caption){
+        ctx.font='bold 60px sans-serif';ctx.textAlign='center';ctx.fillText(o.caption,240,(logo?.h||0)+64,470);
+      }
+      const a=ctx.getImageData(0,0,480,250).data, runs=[];let l=480,r=0,t=250,b=0;
+      for(let y=0;y<250;y++)for(let x=0;x<480;x++){
+        if(a[(y*480+x)*4+3]<128)continue;
+        let start=x;while(x<480&&a[(y*480+x)*4+3]>=128)x++;
+        runs.push([start,x,y]);l=Math.min(l,start);r=Math.max(r,x);t=Math.min(t,y);b=y+1;
+      }
+      if(!runs.length||runs.length>6500)throw Error('Wybierz prostszy znak.');
+      const w=r-l,h=b-t,k=Math.min(350/w,80/h),margin=2*(o.corner+o.bevel+1);
+      v.drawImage(c,l,t,w,h,180-w*k/2,45-h*k/2,w*k,h*k);
+      const step=Math.min((p.w+4.8-margin)/w,(p.d+4.8-margin)/h)*o.markWidth/100;
+      if(step<=0)throw Error('Za mało miejsca na znak.');
+      const X=x=>(x-(l+r)/2)*step,Y=y=>((b+t)/2-y)*step;
+      return {step,depth:o.markDepth,raised:o.raised,paths:runs.map(([x,z,y])=>[[X(x),Y(y+1)],[X(z),Y(y+1)],[X(z),Y(y)],[X(x),Y(y)]])};
+    }
     let previewKey='', cached=null, result=null, lastPlan=null, previousLid=P.lidm==='empty'?'empty':'imprint';
     const txt=n=>String(Math.round(n*100)/100).replace('.',',');
     const view=caseView($('#sgPrev'),$,(x,y)=>{
@@ -8248,6 +8441,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
               $('#sgAngle').value=hits[0];$('#sgShowLid').checked=true;$('#sgShowFig').checked=true;
             }
             result=res;finishJob();display();
+            $('#sgClips').hidden=!res.parts.some(p=>p.role==='clip');
+            $('#sgExports').hidden=false;
             setSt(warn?'Sprawdź ostrzeżenie o pokrywie. Ponowne zatwierdzenie utworzy futerał mimo ostrzeżenia.':'Odcisk gotowy. Ustaw przekrój lub ukryj pokrywę.',warn);
             if(warn)panel.scrollIntoView({block:'nearest'});
           }else commit(res);
@@ -8323,7 +8518,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       if(job)return;
       $('#sgAngle').disabled=true;$('#sgAngle').value=0;
       $('#sgCheck').hidden=true;$('#sgResolution').textContent='';$('#sgLidH').placeholder='Auto';
-      result=null;lastPlan=null;$('#sgRender').disabled=true;$('#sgCut').disabled=true;$('#sgCut').value=0;
+      $('#sgSampleBox').hidden=$('#sgLock').value!=='tab';$('#sgSample').disabled=true;$('#sgPinSample').disabled=true;$('#sgPinInfo').textContent='';
+      $('#sgExports').hidden=true;result=null;lastPlan=null;$('#sgRender').disabled=true;$('#sgCut').disabled=true;$('#sgCut').value=0;
       const split=$('#sgSplit').value, lid=$('#sgLidMode');
       if(split==='none'||split==='half')$('#sgPctR').value=$('#sgPct').value=split==='none'?100:50;
       const full=split==='none'||(split==='custom'&&num($('#sgPct').value)===100);
@@ -8344,7 +8540,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         valid = validate(read());configure(valid,items);
         if(valid.split==='auto' && !cached){ $('#sgInfo').textContent='';launch(true);return; }
         const p = valid.split==='auto' ? figurePlan(valid,cached) : plan(valid,sz);
-        lastPlan=p;
+        lastPlan=p;valid.mark=makeMark(valid,p);$('#sgSample').disabled=false;
         $('#sgLidH').placeholder='Auto · '+txt(p.hl+2);
         const [minStep,cells,stepZ,cap]=precision(valid.quality);
         const xy=Math.max(minStep,sz[0]/cells,sz[1]/cells);
@@ -8353,7 +8549,13 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         if(valid.split==='auto')$('#sgPct').value=$('#sgPctR').value=Math.round(p.s/p.fh*100);
         $('#sgW').placeholder=txt(p.w+4.8);$('#sgD').placeholder=txt(p.d+4.8);$('#sgH').placeholder=txt(p.h+4);
         display();
-        setSt('Gotowe do utworzenia (liczenie wnęki może potrwać kilkanaście sekund). Zawias: włóż kawałek filamentu 1,75 mm. Drukuj tak jak leży na stole, bez podpór.', false);
+        const hinges=window.__m3dHinge.geom(p.hv).hinges;
+        const fit=window.__m3dHinge.FITS[p.hv.fit],len=hinges[0][1];
+        const mm=n=>Number(n.toFixed(3)).toLocaleString('pl-PL')+' mm';
+        $('#sgPinInfo').textContent='Jeden zawias · '+mm(len)+' · '+(hinges[0][2]===3?'3 segmenty':'5 segmentów')+'. Otwory Ø '+mm(fit.dbody)+' w korpusie i Ø '+mm(fit.dlid)+' w pokrywie. Odstęp '+mm(fit.gap)+'. Połącz obie części filamentem 1,75 mm.';
+        $('#sgPinSample').disabled=false;
+        $('#sgResolution').textContent+=' Zawiasy · '+hinges.length+' × '+Math.floor(hinges[0][1])+' mm filamentu 1,75 mm.';
+        setSt((valid.lock==='tab'?'Języczek jest częścią pokrywy. Zalecany PETG. Otwieraj, lekko odciągając języczek.':'Gotowe do obliczenia odcisku.')+(valid.mark?.raised?' Wypukły znak wymaga sprawdzenia podpór w slicerze.':''),false);
         $('#sgInfo').textContent = 'Pudełko '+txt(p.w+4.8)+' × '+txt(p.d+4.8)+' × '+txt(p.h+4)+' mm. '+(p.s < p.fh - 1e-7 ? 'Figurka siedzi w korpusie na '+pl(p.s)+' z '+pl(p.fh)+' mm, reszta '+(valid.lidm === 'empty' ? 'wchodzi do pustej pokrywy.' : 'ma odcisk w pokrywie.') : 'Cała figurka w korpusie. Pokrywa pełna, bez wnęki.');
         if(items.some((a,i)=>items.slice(i+1).some(b=>Math.abs(a.x-b.x)<(a.w+b.w)/2+2*valid.gap && Math.abs(a.y-b.y)<(a.h+b.h)/2+2*valid.gap)))
           setSt('Uwaga! Obrysy z luzem mogą się nakładać. Sprawdź odcisk albo wybierz „Ułóż w rzędzie”.',true);
@@ -8467,7 +8669,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         })};
     }
     const size=obj=>{ obj.geometry.computeBoundingBox(); return obj.geometry.boundingBox.getSize(new u); };
-    const seats=window.__m3dHinge.clipSeats(size(body).x,ax,bw.params.fit);
+    const seats=window.__m3dHinge.clipSeats(size(body).x,ax,bw.params.lockFit||bw.params.fit,num(bw.params.corner)||4);
     const Qz=a=>body.quaternion.clone().setFromAxisAngle(new u(0,0,1),a);
     const clips=all.filter(o=>o.userData.wz.id===id && o.userData.wz.role==='clip')
       .sort((a,b)=>a.position.distanceTo(body.position)-b.position.distanceTo(body.position))
@@ -15864,7 +16066,7 @@ three/build/three.module.js:
 /* FIX05.75 — informacja o nowej wersji. Przy starcie pobiera mały plik version.json ze strony programu.
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
-  var CUR = 'FIX07.15', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  var CUR = 'FIX07.20', URL = 'https://pigulka.github.io/modeler3d/version.json';
   /* FIX06.73: klik w logo otwiera stronę programu w nowej karcie */
   try{ var br = document.querySelector('#top .brand'); if (br){ var goHome = function(){ window.open('https://pigulka.github.io/modeler3d/', '_blank', 'noopener'); }; br.addEventListener('click', goHome); br.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } }); } }catch(e){}
   try{ var mv = document.getElementById('m3Ver'); if (mv) mv.textContent = CUR; }catch(e){}   /* numer wersji przy logo: z CUR, nie na sztywno */
