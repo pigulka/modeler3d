@@ -308,8 +308,9 @@ def test_skrzynka_domyslna_z_klamrami(app):
         assert kolizja(k, otwarte(w, kat)) < 0.2, f"pokrywa zahacza o korpus przy {kat}°"
     # kołek z filamentu 1,75 mm przechodzi przez cały zawias, a zawias ma materiał po obu stronach
     for m in (k, w):
-        assert kolizja(m, kolek(1.75)) < 0.05, "filament 1,75 nie wejdzie"
-        assert kolizja(m, kolek(4.0)) > 20, "brak uszu zawiasu"
+        # od FIX07.16 domyślnie dwa krótkie zawiasy przy bokach – kołek sięga całej szerokości skrzynki
+        assert kolizja(m, kolek(1.75, 140)) < 0.05, "filament 1,75 nie wejdzie"
+        assert kolizja(m, kolek(4.0, 140)) > 20, "brak uszu zawiasu"
     # klamra zatrzaśnięta nie przenika, a przytrzymuje pokrywę przed uniesieniem
     kl = klamra_na_miejscu(klamry[0])
     assert kolizja(k, kl) < 0.05 and kolizja(w, kl) < 0.05
