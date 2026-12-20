@@ -1,3 +1,9 @@
+# FIX07.08
+
+Na bazie FIX07.07. Prośba właściciela (20.12): wysokie pudełko i „poszarpany” podgląd.
+
+- Kreator „Futerał na figurkę”: korpus i pokrywa mają tyle wysokości, ile potrzeba (zawias przyjmuje opcjonalną wysokość pokrywy `hl`; domyślnie bez zmian 2/7). Podgląd figurki w oknie: widok z góry z mapy wysokości. Klamra bez zmian.
+
 # FIX07.07
 
 Na bazie FIX07.06. Wzór: GridPocket (3D Revolution). Prośba właściciela (20.12): „najpierw zrób odcisk”.
