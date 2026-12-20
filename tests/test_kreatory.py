@@ -5,7 +5,7 @@ import numpy as np
 import pymeshlab
 import pytest
 import trimesh
-from helpers import assert_solid, project
+from helpers import assert_solid, box, project
 
 
 def set_ctl(app, ident, value):
@@ -1726,3 +1726,104 @@ def test_nozki_edycja_i_esc(app):
     app.page.evaluate("()=>window.__m3dFeet.open()")
     app.page.wait_for_selector("#nfCreate", state="visible")
     assert app.page.input_value("#nfH") == "15"
+
+
+def wewnatrz(mesh, punkty):
+    """Czy punkty leżą w bryle (zliczanie przecięć promienia z trójkątami; bez zależności od rtree)."""
+    tri = mesh.triangles
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    e1, e2 = b - a, c - a
+    wynik = []
+    for p in np.asarray(punkty, dtype=float):
+        d = np.array([0.123, 0.456, 0.882]); d /= np.linalg.norm(d)   # promień w „nieprzypadkowym” kierunku
+        h = np.cross(d, e2)
+        det = np.einsum("ij,ij->i", e1, h)
+        ok = np.abs(det) > 1e-12
+        inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
+        s = p - a
+        u = inv * np.einsum("ij,ij->i", s, h)
+        q = np.cross(s, e1)
+        v = inv * (q @ d)
+        tt = inv * np.einsum("ij,ij->i", e2, q)
+        wynik.append(int(np.sum(ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 1e-9)) % 2 == 1))
+    return np.array(wynik, dtype=bool)
+
+
+# ===== FIX06.98: kreator „Futerał na figurkę” =====
+def otworz_futeral(app):
+    app.page.evaluate("()=>window.__m3dSnug.open()")
+    app.page.wait_for_selector("#sgCreate", state="visible", timeout=5000)
+
+
+def futeral_scena(app, rozmiar=(30, 20, 30)):
+    app.load(project(box([0, 0, rozmiar[2] / 2], list(rozmiar), type="sphere")))
+    app.page.wait_for_timeout(500)
+    app.select(0)
+
+
+def test_futeral_wyszukiwarka_i_karta(app):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", "futerał na figurkę")[:1] == ["wzSnug"]
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", "etui")[:1] == ["wzSnug"]
+    app.page.click("[data-start=models]")
+    app.page.click("[data-start=snug]")
+    app.page.wait_for_selector("#sgCreate", state="visible", timeout=5000)
+
+
+def test_futeral_bez_zaznaczenia_nie_tworzy(app):
+    app.load(project())
+    otworz_futeral(app)
+    assert app.page.is_disabled("#sgCreate")
+    assert "Nie zaznaczono" in app.page.inner_text("#sgFig")
+
+
+def test_futeral_figurka_za_duza(app):
+    futeral_scena(app, (300, 20, 30))
+    otworz_futeral(app)
+    assert app.page.is_disabled("#sgCreate")
+    assert "za duża" in app.page.inner_text("#sgStatus")
+
+
+def test_futeral_zle_wartosci(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    for pole, wart, tekst, dom in [("sgGap", "5", "Luz", "0,5"), ("sgWall", "1", "Ścianka", "6"), ("sgBt", "0", "Dno", "3")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#sgCreate"), pole
+        assert tekst in app.page.inner_text("#sgStatus")
+        set_ctl(app, pole, dom)
+    assert not app.page.is_disabled("#sgCreate")
+
+
+def test_futeral_wneka_ma_ksztalt_figurki_z_luzem(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    p = app.page.evaluate("""()=>{const s=window.__m3dSnug, o=s.validate({gap:'0,5',wall:'6',bt:'3',rot:'0',lock:'clips',fit:'normal',name:'x'}); const q=s.plan(o,[30,20,30]); return {w:q.w,d:q.d,hb:q.hb,z0:q.z0,t:q.hv.t};}""")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=30000)
+    m = app.stl()
+    czesci = [c for c in m.split(only_watertight=False) if c.volume > 0]
+    assert len(czesci) >= 4          # figurka, korpus, pokrywa, klamra
+    korpus = max(czesci, key=lambda c: c.volume)
+    assert korpus.is_watertight
+    lo, hi = korpus.bounds
+    assert lo[2] == pytest.approx(0, abs=0.05)
+    # front korpusu ma żeberko na klamry wystające o 1 mm przed ściankę
+    cx, cy, zc = (lo[0] + hi[0]) / 2, lo[1] + 1.0 + (p["d"] + 2 * p["t"]) / 2, 2 + p["z0"] + 15
+    cz = zc
+    # elipsoida 15 x 10 x 15: punkty tuż przy figurce leżą we wnęce (luz 0,5), dalej jest materiał
+    bliskie = [[cx + 15.3, cy, cz], [cx - 15.3, cy, cz], [cx, cy + 10.3, cz], [cx, cy - 10.3, cz], [cx, cy, cz - 15.3]]
+    dalekie = [[cx + 16.2, cy, cz], [cx - 16.2, cy, cz], [cx, cy + 11.2, cz], [cx, cy - 11.2, cz], [cx, cy, cz - 16.2]]
+    assert not wewnatrz(korpus, bliskie).any(), "wnęka jest ciaśniejsza niż figurka + luz"
+    assert wewnatrz(korpus, dalekie).all(), "wnęka jest luźniejsza niż figurka + luz"
+    # wnęka jest otwarta od góry: nad czubkiem figurki nie ma materiału
+    assert not wewnatrz(korpus, [[cx, cy, hi[2] - 0.01]]).any()
+
+
+def test_futeral_obrot_zamienia_wymiary(app):
+    futeral_scena(app, (40, 20, 30))
+    otworz_futeral(app)
+    a = app.page.inner_text("#sgInfo")
+    set_ctl(app, "sgRot", "90")
+    b = app.page.inner_text("#sgInfo")
+    assert a != b and "40" not in b.split("na zewnątrz")[0].split(":")[1].split("×")[1]

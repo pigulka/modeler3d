@@ -1,3 +1,10 @@
+# FIX06.98
+
+Na bazie FIX06.97. Za zgodą właściciela („tak”, 20.12; pomysł: pudełko dopasowane do figurki, wzór: 3D Snug Fit).
+
+- Kreator „Futerał na figurkę”: kafelek w „Gotowe modele 3D”, hasła w wyszukiwarce (futerał, etui, figurka, wnęka…). Zaznaczasz figurkę 3D (jedną lub kilka brył), a program buduje skrzynkę z zawiasem (korpus, pokrywa, klamry albo zatrzask) z wnęką o kształcie figurki powiększonej o luz (0,1–2 mm, domyślnie 0,5). Do ustawienia: ścianka wokół wnęki, dno pod figurką, obrót figurki w pudełku (0/90/180/270°), zamknięcie i pasowanie zawiasu. Figurka leży w korpusie, wnęka jest otwarta od góry; pokrywa tylko ją przykrywa. Figurka powinna być zamkniętą bryłą (do ok. 150 tys. trójkątów); wnętrze do 250 × 200 × 150 mm.
+- Zmiana w kreatorze „Skrzynka z zawiasem” (bez zmiany wyglądu i działania): wewnętrzny haczyk pozwalający wypełnić korpus i wyciąć wnękę.
+
 # FIX06.97
 
 Na bazie FIX06.95; łączy nocne wydania FIX06.96 i FIX06.97 (nie publikowano ich osobno). Za zgodą właściciela (stała zgoda na publikację po zielonych testach).
