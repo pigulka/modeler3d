@@ -1,3 +1,9 @@
+# FIX07.05
+
+Na bazie FIX07.04. Prośby właściciela (20.12): „Pokaż złożone” ma być od razu dostępne; w wolnym miejscu kreatora pokazać figurkę.
+
+- Futerał na figurkę: pasek „Pokaż złożone” otwiera się sam po utworzeniu/aktualizacji futerału (działa dla każdej figurki, nie tylko dla misia). W oknie kreatora jest podgląd wybranej figurki (z obrotem).
+
 # FIX07.04
 
 Na bazie FIX07.03. Pomysł właściciela (20.12): „pokaż złożone” – animacja na suwaku.

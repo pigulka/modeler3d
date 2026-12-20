@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.04",
+  "version": "FIX07.05",
   "date": "2026-12-19",
-  "notes": "Futerał: Pokaż złożone (animacja zamykania)",
+  "notes": "Futerał: pasek Pokaż złożone od razu, podgląd figurki w kreatorze",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_04.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_05.zip"
 }

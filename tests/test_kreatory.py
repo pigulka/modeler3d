@@ -1999,6 +1999,7 @@ def test_futeral_pokaz_zlozone_podglad(app):
       const a=b.userData.wz.asm, O=[b.position.x-a.cc[0], b.position.y-a.cc[1], b.position.z-a.cc[2]];
       return {O, fz:a.fz, body:bb(b), lid:bb(l), fig:bb(f), lq:[l.quaternion.x,l.quaternion.y,l.quaternion.z,l.quaternion.w]};}"""
     prz = app.page.evaluate(JS)
+    app.page.wait_for_selector("#snAsm", state="visible", timeout=5000)   # pasek pojawia się sam po utworzeniu
     assert app.page.evaluate("()=>window.__m3dSnug.assemble()") is True
     app.page.wait_for_selector("#snAsm", state="visible", timeout=3000)
     app.page.fill("#snAsmR", "100")
@@ -2022,3 +2023,12 @@ def test_futeral_pokaz_zlozone_podglad(app):
     assert app.page.locator("#snAsm").count() == 0
     for k in ("fig", "lid"):
         assert po[k] == prz[k]
+
+
+def test_futeral_podglad_figurki_w_oknie(app):
+    futeral_scena(app)
+    otworz_futeral(app)
+    app.page.wait_for_selector("#sgPrev", state="visible", timeout=5000)
+    JS = """()=>{const c=document.getElementById('sgPrev'), d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=0;i<d.length;i+=4) if(d[i+3]>0) n++; return n;}"""
+    assert app.page.evaluate(JS) > 3000
+    app.page.screenshot(path="/tmp/sg_prev.png")
