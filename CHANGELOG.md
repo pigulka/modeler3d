@@ -1,3 +1,23 @@
+# FIX07.38
+
+Historia • Porównuj etapy A i B, nazywaj punkty historii i wracaj do wcześniejszego stanu. Nazwy dotyczą bieżącego stosu Cofnij. Po zmianie wcześniejszego etapu dalsze kroki znikają. Na trwały punkt przywracania pobierz bieżący projekt JSON. Porównanie obejmuje bryły, bez notatek i podkładów.
+
+# FIX07.37
+
+Kontrola druku • Wybierz Kontrola druku. Po analizie możesz podświetlić osobne powłoki siatki i zapisać raport TXT. Osobna powierzchnia może oznaczać również wnętrze pustej bryły. Limit analizy połączeń wynosi 600 tys. trójkątów.
+
+# FIX07.36
+
+Prawy przycisk na scenie otwiera polecenia dla wskazanego obiektu lub zaznaczenia. Przeciąganie nadal przesuwa widok. Shift + prawy przycisk otwiera menu kołowe. Zmień jego zawartość w „Ustaw koło”.
+
+# FIX07.35
+
+Drzewo • Przeciągaj elementy na foldery. Ścieżka np. Robot/Głowa tworzy podfolder. Folder zapisuje się z obiektem w projekcie. Puste foldery pozostają do zamknięcia drzewa. Izolację odwrócisz przez Cofnij lub Pokaż wszystkie.
+
+# FIX07.34
+
+Prowadnice w prawym panelu przyciągają pojedynczą bryłę podczas przesuwania uchwytem XYZ. Ctrl chwilowo uwalnia ruch. Odległość dotyczy obwiedni. Zmienione symbole importu, eksportu, stołów i rzutowania. Anulowanie futerału od razu usuwa przykład i odświeża listę.
+
 # FIX07.33 HF1
 
 Statyczne obrazki mechanizmów zachowują kolejność płócien. W Ctrl+K odróżniono podstawkę pod kubek i podkładkę pod śrubę.
