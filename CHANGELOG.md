@@ -1,3 +1,27 @@
+# FIX07.58
+
+CAD → Parametry projektu → Warianty projektu. Nazwane zestawy zmiennych i przykładowe rozmiary M4, M6, M8 i M10. Zastosuj zapisuje zestawy w projekcie.
+
+# FIX07.57
+
+Przekrój podglądu w osiach XYZ z suwakiem i zmianą strony. Nie zmienia geometrii ani eksportu.
+
+# FIX07.56
+
+Przyciąganie do środków, osi i granic obwiedni sąsiednich części podczas przesuwania. Alt wyłącza przyciąganie.
+
+# FIX07.55
+
+Dodawanie brył biblioteki i wycinaków do grupy aktywnego składnika.
+
+# FIX07.54
+
+Przesuwanie składnika strzałkami XYZ w podglądzie. Wybierz krok od 0,1 do 5 mm.
+
+# FIX07.53
+
+Edycja powiązanych średnic w formularzu składnika. Podświetlenie powiązań, przeliczanie luzu i ścianki, odłączenie zależności oraz walidacja przed zapisem.
+
 # FIX07.52
 
 Edycja wymiarów powiązanych w podglądzie i na scenie. Wpisz wymiar docelowy, aby przeliczyć ściankę lub luz. Zaznacz „Odłącz pasowanie”, by zmienić wymiar niezależnie.
