@@ -1,3 +1,11 @@
+# FIX07.65
+
+Biblioteka. Duże miniatury, filtr kategorii, licznik i nawigacja po wynikach.
+
+# FIX07.64
+
+Tryby brył, kolory HEX i szacowanie masy.
+
 # FIX07.63
 
 Panel właściwości. Oznaczenia osi, proporcje i obrót o własny kąt.

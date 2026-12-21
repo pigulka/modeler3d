@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.63",
+  "version": "FIX07.65",
   "date": "2026-12-21",
-  "notes": "Panel właściwości, prawy panel, logo amlet3D",
+  "notes": "Biblioteka, tryby brył, masa, panel właściwości",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_63.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_65.zip"
 }
