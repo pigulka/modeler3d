@@ -1,3 +1,27 @@
+# FIX07.44
+
+Stałe powiązania w ramach grupy, centrowanie i styk powierzchni według obwiedni. Wymiary lokalne całego złożenia. Wykrywanie pętli.
+
+# FIX07.43
+
+Edycja parametrów tekstu, nowych kół zębatych i elementów złącznych oraz parametrów wybranych kreatorów jednoczęściowych.
+
+# FIX07.42
+
+Składniki brył i wycinaki. Wspólne wymiary, wyrównanie, średnica góry stożka, promień narożników XY oraz ścianka rury.
+
+# FIX07.41
+
+Podkładka z otworem – niezależna średnica otworu i grubość. Opcjonalne przesuwanie współosiowej rury spoczywającej na podkładce.
+
+# FIX07.40
+
+Edycja części • Zaznacz wynik Grupuj lub Wytnij i wybierz „Edytuj składniki” w prawym panelu. Na liście możesz wybrać także wycinak lub składnik zagnieżdżony. Ustaw wymiary, położenie, obrót i rodzaj operacji. Pozycje są w układzie z chwili łączenia. W polach wymiarów możesz wpisać zmienne projektu. Podgląd nie zmienia sceny. Zastosuj zapisuje jeden krok historii.
+
+# FIX07.39
+
+CAD → Parametry projektu. Definiuj zmienne i wiąż lokalne wymiary X/Y/Z brył. Zmiana liczbowa poza tabelą odłącza zmieniony wymiar. Kreatory specjalne zachowują własne reguły wymiarowania.
+
 # FIX07.38
 
 Historia • Porównuj etapy A i B, nazywaj punkty historii i wracaj do wcześniejszego stanu. Nazwy dotyczą bieżącego stosu Cofnij. Po zmianie wcześniejszego etapu dalsze kroki znikają. Na trwały punkt przywracania pobierz bieżący projekt JSON. Porównanie obejmuje bryły, bez notatek i podkładów.
