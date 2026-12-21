@@ -1,3 +1,35 @@
+# FIX07.52
+
+Edycja wymiarów powiązanych w podglądzie i na scenie. Wpisz wymiar docelowy, aby przeliczyć ściankę lub luz. Zaznacz „Odłącz pasowanie”, by zmienić wymiar niezależnie.
+
+# FIX07.51
+
+Naprawa edycji klikanych wymiarów w oknie Edytuj składniki. Enter lub ✓ zatwierdza, Escape lub × anuluje. Obsługa stałej ścianki.
+
+# FIX07.50
+
+Wymiary na scenie. W panelu zaznaczonego złożenia wybierz składnik, kliknij wartość na modelu i zatwierdź Enterem. Esc anuluje. Wymiary są lokalne, przed skalowaniem złożenia.
+
+# FIX07.49
+
+Kontrola siatki wyniku, rozłącznych powierzchni i cienkich pierścieni. Sprawdzenie kolizji z widocznymi bryłami na żądanie. Przed eksportem użyj też funkcji Kontrola druku.
+
+# FIX07.48
+
+Wzajemne pasowanie średnic i otworów, średnica nominalna śruby, luz na średnicy i stała grubość ścianki.
+
+# FIX07.47
+
+Drzewo operacji, wyłączanie, usuwanie i zmiana kolejności. Tryb sekwencyjny jest opcjonalny dla każdej grupy.
+
+# FIX07.46
+
+Klikane linie wymiarowe w podglądzie składników. Wartości w lokalnych osiach części przed skalowaniem złożenia.
+
+# FIX07.45
+
+Dwuklik złożenia i wybór części w podglądzie, także przez przezroczyste powierzchnie.
+
 # FIX07.44
 
 Stałe powiązania w ramach grupy, centrowanie i styk powierzchni według obwiedni. Wymiary lokalne całego złożenia. Wykrywanie pętli.

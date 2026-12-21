@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.44",
+  "version": "FIX07.52",
   "date": "2026-12-21",
-  "notes": "Edycja składników, powiązania w grupie, parametry kreatorów",
+  "notes": "Edycja wymiarów składników, drzewo operacji, kontrola siatki",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_44.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_52.zip"
 }
