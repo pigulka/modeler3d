@@ -1,3 +1,7 @@
+# FIX07.61
+
+Nowe logo amlet3D (nagłówek programu, ikona karty, strona) oraz ikony w menu Projekt i podpowiedzi przycisków Drzewo, Kontrola druku, Historia i CAD w prawym panelu.
+
 # FIX07.60
 
 Przegląd interfejsu: nowe ikony (Dosuń do bryły, Rzutuj na płaszczyznę, Stół 2, Na stół 1/2, Lista skrótów), jednoznaczne nazwy (Lista skrótów / Własne skróty, Zmierz / Pokaż wymiary) i pełna nazwa „Prostopadłościan” w bibliotece.
