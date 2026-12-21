@@ -466,13 +466,13 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
 </div>
 <div id="main">
   <aside id="lib">
-    <div id="libTabs"><select id="libCat" title="Kategoria kształtów"><option value="shapes">Podstawowe</option><option value="shapes2">Elektronika</option><option value="shapes4">Otwory</option><option value="shapes5">Płytki</option><option value="splitModels">Podział modeli</option><option value="fasteners">Elementy złączne</option><option value="mechanisms">Mechanizmy</option><option value="shapes3" id="libCatMy">Moje kształty</option></select><button class="on" data-tab="shapes">Bryły</button><button data-tab="shapes2">Elektronika</button><button data-tab="shapes4">Otwory</button><button data-tab="shapes5">Płytki</button><button data-tab="splitModels">Podział modeli</button><button data-tab="fasteners">Elementy złączne</button><button data-tab="mechanisms">Mechanizmy</button><button data-tab="shapes3" id="libTabMy">Moje</button><button id="libHelp" title="Wskazówki">?</button></div>
+    <div id="libTabs"><select id="libCat" title="Kategoria kształtów"><option value="shapes">Podstawowe</option><option value="shapes2">Elektronika</option><option value="shapes4">Otwory</option><option value="shapes5">Płytki</option><option value="gfLibrary">Gridfinity</option><option value="splitModels">Podział modeli</option><option value="fasteners">Elementy złączne</option><option value="mechanisms">Mechanizmy</option><option value="shapes3" id="libCatMy">Moje kształty</option></select><button class="on" data-tab="shapes">Bryły</button><button data-tab="shapes2">Elektronika</button><button data-tab="shapes4">Otwory</button><button data-tab="shapes5">Płytki</button><button data-tab="gfLibrary">Gridfinity</button><button data-tab="splitModels">Podział modeli</button><button data-tab="fasteners">Elementy złączne</button><button data-tab="mechanisms">Mechanizmy</button><button data-tab="shapes3" id="libTabMy">Moje</button><button id="libHelp" title="Wskazówki">?</button></div>
     <div id="libSearchRow"><input id="libQ" type="search" placeholder="Szukaj kształtu…" autocomplete="off"></div>
     <div class="libTab on" data-tab="shapes"><div class="shapes" id="shapes"></div></div>
     <div class="libTab" data-tab="shapes2"><div class="shapes" id="shapes2"></div></div>
     <div class="libTab" data-tab="shapes5"><div class="shapes" id="shapes5"></div><div style="font-size:11.5px;color:var(--muted);padding:6px 4px;line-height:1.4">Modele płytek z elementami (złącza, GPIO, procesor) do sprawdzenia, czy płytka mieści się w obudowie i czy złącza trafiają w otwory. Są półprzezroczyste i <b>nie trafiają do eksportu STL</b>. Wymiary orientacyjne – porównaj z własną płytką.</div></div>
     <div class="libTab" data-tab="shapes4"><div class="shapes" id="shapes4"></div><div style="font-size:11.5px;color:var(--muted);padding:6px 4px;line-height:1.4">Wzorce wycięć (z luzem ok. 0,3 mm). Każdy jest otworem o głębokości 10 mm, ustawionym do przedniej ścianki (oś Y) – przesuń go na ściankę, a po bokach obróć o 90°. Rozmiar możesz zmienić w panelu Właściwości. Zaznacz obudowę + otwór i kliknij Grupuj (lub „Wytnij bryłą”).</div></div>
-    <div class="libTab" data-tab="splitModels"><div class="shapes" id="splitModels" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="fasteners"><div class="shapes" id="fasteners" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="mechanisms"><div class="shapes" id="mechanisms" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="shapes3">
+    <div class="libTab" data-tab="gfLibrary"><div class="shapes" id="gfLibrary" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="splitModels"><div class="shapes" id="splitModels" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="fasteners"><div class="shapes" id="fasteners" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="mechanisms"><div class="shapes" id="mechanisms" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="shapes3">
       <div class="libtools"><button type="button" class="btn" id="libExp" title="Zapisz bibliotekę własnych kształtów do pliku (kopia zapasowa / przeniesienie na inny komputer)">⬇ Do pliku</button><button type="button" class="btn" id="libImp" title="Wczytaj bibliotekę kształtów z pliku">⬆ Z pliku</button></div>
       <div class="shapes" id="shapes3"></div>
       <div class="empty" id="libEmpty">Zaznacz bryłę (lub zgrupuj kilka) i kliknij „Zapisz kształt” w menu Narzędzia – pojawi się tutaj do wielokrotnego użycia.</div>
@@ -890,7 +890,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
   // zakładki biblioteki
   document.querySelectorAll('#libTabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#libTabs [data-tab]').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.libTab').forEach(t=>t.classList.toggle('on',t.dataset.tab===b.dataset.tab)); try{ localStorage.setItem('m3d.tab',b.dataset.tab);}catch(e){} const cs=$('#libCat'); if(cs) cs.value=b.dataset.tab; }));
   $('#libCat').addEventListener('change',()=>{ const bt=document.querySelector('#libTabs button[data-tab="'+$('#libCat').value+'"]'); if(bt) bt.click(); });
-  $('#libQ').addEventListener('input',()=>{ const q=$('#libQ').value.trim().toLowerCase(); $('#lib').classList.toggle('searching', !!q); document.querySelectorAll('#lib .shape').forEach(t=>{ const n=(t.querySelector('span')?.textContent||'').toLowerCase(); t.style.display = (!q || n.includes(q)) ? '' : 'none'; }); });
+
   $('#libQ').addEventListener('keydown',e=>e.stopPropagation());
   $('#libHelp').addEventListener('click',()=>{ const t=$('#libTips'); t.style.display=t.style.display==='none'?'':'none'; });
   try{ const t=localStorage.getItem('m3d.tab'); const bt=t&&document.querySelector('#libTabs [data-tab="'+t+'"]'); if(bt) bt.click(); }catch(e){}
@@ -5080,7 +5080,7 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
       lbox.addEventListener('mousedown',e=>e.stopPropagation());lbox.addEventListener('dblclick',e=>e.stopPropagation());
       lbox.addEventListener('click',e=>{e.stopPropagation();let r=e.target.closest('[data-ul]');if(!r)return;let m=UL.find(x=>x.uuid===r.dataset.ul);if(!m)return;
         if(e.target.closest('.oeye')){m.userData.hidden=!m.userData.hidden;m.visible=!m.userData.hidden;dirty()}
-        else{UL.filter(x=>x.userData.pending).forEach(rem);mode='';se.style.cursor='';vt([]);act=picked=m;ui()}listSync()})}
+        else{loadingImage=null;UL.filter(x=>x.userData.pending).forEach(rem);mode='';se.style.cursor='';vt([]);act=picked=m;ui()}listSync()})}
     if(lbox.parentNode!==o)o.appendChild(lbox);
     if(sig===lsig)return;lsig=sig;lbox.textContent='';
     L.forEach((m,i)=>{let h=!!m.userData.hidden,r=mk('div');r.className='orow'+(m===picked?' sel':'')+(h?' off':'');r.dataset.ul=m.uuid;r.title='Obraz do przerysowania (nie drukuje się). Klik – zaznacz, Delete – usuń.';
@@ -5093,7 +5093,7 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
   const KEYS=['n','U0','v0','U','v','P'],vec=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
   function dumpOne(m){let d=m.userData,o={img:d.url,w:d.w,asp:d.asp,rot:d.rot||0,op:m.material.opacity,att:!!d.att,body:d.body?Nt.indexOf(d.body):-1};if(d.hidden)o.hidden=!0;KEYS.forEach(k=>o[k]=d[k].toArray());return o}
   function dump(){return UL.filter(m=>!m.userData.pending).map(dumpOne)}
-  function clear(){[...UL].forEach(rem);act=null;drag=null;picked=null;trash=[];bound=[];if(panel)ui()}
+  function clear(){loadingImage=null;[...UL].forEach(rem);act=null;drag=null;picked=null;trash=[];bound=[];if(panel)ui()}
   function restore(list){
     clear();if(!Array.isArray(list))return;
     list.forEach(revive);
@@ -5114,20 +5114,36 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
     let m=make(tex);m.userData={underlay:!0,url:cv.toDataURL('image/webp',.92),asp:cv.height/cv.width,w:50,rot:0,pending:!0,att:!0};act=m;
     mode='pick';se.style.cursor='crosshair';ui();et('Kliknij ściankę, na której ma leżeć obraz.')
   }
-  function load(file){if(!file)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>addImg(im);im.onerror=()=>et('Nie udało się odczytać obrazu.');im.src=r.result};r.readAsDataURL(file)}
+  let loadingImage=null;
+  function load(file){
+    if(!file)return;
+    const job=loadingImage={hit:null},im=new Image(),url=URL.createObjectURL(file);
+    im.onload=()=>{
+      URL.revokeObjectURL(url);
+      if(loadingImage!==job)return;
+      loadingImage=null;addImg(im);
+      if(job.hit&&Nt.includes(job.hit.object))applyImageHit(job.hit)
+    };
+    im.onerror=()=>{URL.revokeObjectURL(url);if(loadingImage===job){loadingImage=null;et('Nie udało się odczytać obrazu.')}};
+    im.src=url
+  }
   function pickFile(){if(!fileIn){fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='image/*';fileIn.style.display='none';fileIn.onchange=()=>{load(fileIn.files[0]);fileIn.value=''};document.body.appendChild(fileIn)}fileIn.click()}
   function rem(m){let i=UL.indexOf(m);if(i<0)return;UL.splice(i,1);Te.remove(m);m.geometry.dispose();m.material.map&&m.material.map.dispose();m.material.dispose();if(act===m)act=UL[UL.length-1]||null;if(!UL.some(x=>x.userData.pending))mode='',se.style.cursor=''}
   function ray(e){let r=se.getBoundingClientRect();Yn.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);uo.setFromCamera(Yn,ee);return uo.ray}
   function onPlane(e,m){let R=ray(e),n=m.userData.n,d=R.direction.dot(n);if(Math.abs(d)<1e-6)return null;let t=m.userData.P.clone().sub(R.origin).dot(n)/d;return R.origin.clone().addScaledVector(R.direction,t)}
+  function applyImageHit(h){
+      let n=h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize(),v=Math.abs(n.z)>.9?new u(0,1,0):new u(0,0,1);v.addScaledVector(n,-v.dot(n)).normalize();let U=v.clone().cross(n).normalize();
+      let m=act;m.userData.n=n;m.userData.U0=U.clone();m.userData.v0=v.clone();m.userData.P=h.point.clone();m.userData.pending=!1;m.userData.body=h.object;m.visible=!0;fit(m,h);place(m);picked=m;vt([]);mode='';se.style.cursor='';dirty();ui();listSync();dock();et('Podkład położony. Przeciągnij go, żeby przesunąć; rozmiar i obrót ustawisz w panelu. Szkic na ścianie rysuje po nim.');return}
   function hitUnder(e){if(!act||act.userData.pending||!act.visible)return null;let R=ray(e),p=onPlane(e,act);if(!p)return null;let d=p.clone().sub(act.userData.P),a=d.dot(act.userData.U),b=d.dot(act.userData.v);return Math.abs(a)<=act.userData.w/2&&Math.abs(b)<=act.userData.w*act.userData.asp/2?p:null}
   se.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
     if(mode!=='pick')picked=null;
-    if(mode==='pick'&&act&&act.userData.pending){
+    if(loadingImage||(mode==='pick'&&act&&act.userData.pending)){
       let h=Hc(e);if(!h||h.object.userData.hole)return;
       e.stopImmediatePropagation();e.preventDefault();eatUp=true;trash=[];
-      let n=h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize(),v=Math.abs(n.z)>.9?new u(0,1,0):new u(0,0,1);v.addScaledVector(n,-v.dot(n)).normalize();let U=v.clone().cross(n).normalize();
-      let m=act;m.userData.n=n;m.userData.U0=U.clone();m.userData.v0=v.clone();m.userData.P=h.point.clone();m.userData.pending=!1;m.userData.body=h.object;m.visible=!0;fit(m,h);place(m);picked=m;vt([]);mode='';se.style.cursor='';dirty();ui();et('Podkład położony. Przeciągnij go, żeby przesunąć; rozmiar i obrót ustawisz w panelu. Szkic na ścianie rysuje po nim.');return}
+      if(loadingImage)loadingImage.hit=h;else applyImageHit(h);
+      return
+    }
     if(panel&&!window.__fsOn&&act&&!act.userData.pending){let p=hitUnder(e);if(p){e.stopImmediatePropagation();e.preventDefault();eatUp=true;picked=act;vt([]);drag={off:p.clone().sub(act.userData.P)};se.setPointerCapture&&se.setPointerCapture(e.pointerId)}}
   },true);
   se.addEventListener('pointermove',e=>{if(!drag||!act)return;e.stopImmediatePropagation();let p=onPlane(e,act);if(!p)return;act.userData.P.copy(p.sub(drag.off));setPlane(act);cap(act);syncVals()},true);
@@ -5154,14 +5170,15 @@ var ro={box:{name:"Prostopad\u0142o\u015Bcian",make:()=>ho(new to(1,1,1)),color:
     let ctl=panel.querySelector('#ulCtl');ctl.style.display=act&&!act.userData.pending?'flex':'none';syncVals()
   }
   function open(){if(panel){close();return}ui();et('Podkład: wybierz obraz albo wklej go (Ctrl+V).')}
-  function close(){if(panel){panel.remove();panel=null}picked=null;mode='';se.style.cursor='';UL.filter(m=>m.userData.pending).forEach(rem)}
+  function close(){loadingImage=null;if(panel){panel.remove();panel=null}picked=null;mode='';se.style.cursor='';UL.filter(m=>m.userData.pending).forEach(rem)}
   document.addEventListener('paste',e=>{if(!panel)return;let t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName))return;let it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();load(it.getAsFile())}});
-  addEventListener('keydown',e=>{if(!panel)return;let t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(e.key==='Escape'){if(mode==='pick'){UL.filter(m=>m.userData.pending).forEach(rem);mode='';se.style.cursor='';ui()}}},true);
+  addEventListener('keydown',e=>{if(!panel)return;let t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(e.key==='Escape'){loadingImage=null;if(mode==='pick'){UL.filter(m=>m.userData.pending).forEach(rem);mode='';se.style.cursor='';ui()}}},true);
   addEventListener('keydown',e=>{let t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;
     if(!['Delete','Backspace','Control','Meta','Shift'].includes(e.key)&&!e.ctrlKey&&!e.metaKey)picked=null;
     /* w innym oknie albo narzędziu klawisze należą do niego */
     if(window.__fsOn||['__m3dThread','__m3dHole','__m3dTrim','__m3dShell','__m3dEdges','__m3dPush'].some(k=>window[k]&&window[k].on)||document.querySelector('#profModal.show, .modal.show, .overlay.show, dialog[open], #dlg.show, #bkOv, #lmOv, #pkOv, #memOv, #csgOv, #pcOv, #m3dHkDlg'))return;
     let eat=()=>{e.preventDefault();e.stopImmediatePropagation()};
+    if((e.key==='Delete'||e.key==='Backspace')&&(loadingImage||mode==='pick')){eat();et('Najpierw połóż podkład lub anuluj klawiszem Esc.');return}
     if((e.key==='Delete'||e.key==='Backspace')&&picked&&!Mt.length&&UL.includes(picked)){eat();del(picked)}
     else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&canBack()){eat();back()}},true);
   document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('button, select, a');if(b&&!b.closest('#ulPanel, #ulList'))picked=null},true);
@@ -5644,7 +5661,7 @@ function m3dRoom(b,rot,W,D_,bx,by){
 function np(){let o=yi[D("#eBoard").value];if(!o){D("#wzNote").textContent="Wybierz p\u0142ytk\u0119 z listy.";return}let t=+D("#eBRot").value,e=Math.max(.5,+D("#wzClr").value||1.5),n=.3,i=t===90||t===270,s=i?o.W:o.L,a=i?o.L:o.W,r=Math.max(5,(o.pinsBelow||0)+1),c=r+1.6,h=o.holes.map(([d,p,C])=>({x:d,y:p,d:C})),A=h.length>0&&D("#wzPegs").checked,l=Math.ceil((s+2*e)*2)/2,I=Math.ceil((a+2*e)*2)/2;A&&h.forEach(d=>{let p=Ar(d.x,d.y,t);l=Math.max(l,2*Math.abs(p[0])+8.5),I=Math.max(I,2*Math.abs(p[1])+8.5)});if(D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,sc=D("#eScrew").value,zz=({m2:3,m25:3.25,m3:3.5})[sc]||3.5;for(let k=0;k<3;k++){let pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:sc});l=Math.max(l,Math.ceil((s+2*(pq+zz+.6))*2)/2),D("#ePmid").checked&&l>=I&&(I=Math.max(I,Math.ceil((a+2*(pq+zz+.6))*2)/2))}}if(A&&D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,ps=h.map(d=>Ar(d.x,d.y,t));for(let k=0;k<80;k++){let zz2=({m2:3,m25:3.25,m3:3.5})[D("#eScrew").value]||3.5,pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:D("#eScrew").value});if(!ps.some(p=>[[1,1],[-1,1],[1,-1],[-1,-1]].some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)||D("#ePmid").checked&&(l>=I?[[0,1],[0,-1]]:[[1,0],[-1,0]]).some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)))break;k%2?I+=.5:l+=.5}}let g=Math.ceil(r+$U(o)+4);if(D("#eJoin").value==="snap"){l=Math.max(l,40),I=Math.max(I,30),g=Math.max(g,14)}[l,I]=m3dRoom(o,t,l,I,s,a);let disp=m3dDisp(o,l,I,g,r);[l,I,g]=disp;D("#eGrip").checked=o.holes.length===0,D("#eMode").value="lid",D("#eW").value=l,D("#eD").value=I,D("#eH").value=g,D("#ePh").value=r,Math.min(l,I)<50&&(D("#eFeet").checked=!1),D("#ePcb").checked=A,D("#ePGrp").checked=!1,D("#ePd").value=A?Math.max(1.6,Math.min(3,Math.round((h[0].d-.2)*10)/10)):2.5,Cs=A?h.map(d=>{let p=Ar(d.x,d.y,t);return{x:+p[0].toFixed(2),y:+p[1].toFixed(2)}}):[];let y=[],m={front:0,right:0,back:0,left:0},B=.6;if(D("#wzConn").checked&&(o.c||[]).forEach(d=>{let p=vU(d.wall,t);m[p]++;let C=d.wall==="front"?[d.at,-o.W/2]:d.wall==="back"?[d.at,o.W/2]:d.wall==="left"?[-o.L/2,d.at]:[o.L/2,d.at],f=Ar(C[0],C[1],t);y.push({name:d.n,wall:p,shape:d.shape,u:+_U(p,f[0],f[1]).toFixed(1),v:+(c+d.z0).toFixed(1),w:+(d.w+B).toFixed(1),h:+(d.shape==="round"?d.w+B:d.h+B).toFixed(1),rot:0})}),(o.lidCuts||[]).filter(d=>d.always||D("#wzLid").checked).forEach(d=>{let p=Ar(d.x,d.y,t),C=i&&!d.always||!1;y.push({name:d.n,wall:"lid",shape:d.shape,u:+p[0].toFixed(1),v:+p[1].toFixed(1),w:i?d.h:d.w,h:i?d.w:d.h,rot:0})}),D("#wzVent").checked&&!D("#wzDisp").value&&o.hot&&o.hot[2]>0){let d=Ar(o.hot[0],o.hot[1],t);y.push({name:"Kratka nad procesorem",wall:"lid",shape:"vslots",u:+d[0].toFixed(1),v:+d[1].toFixed(1),w:i?o.hot[3]:o.hot[2],h:i?o.hot[2]:o.hot[3],rot:0,s:2,gap:2.5})}if((D("#wzLeds").value||"").split(`
 `).forEach(d=>{let p=d.split(/[;,\s]+/).map(Number).filter(C=>isFinite(C));if(p.length>=2){let C=Ar(p[0],p[1],t),f=p[2]>0?p[2]:3;y.push({name:"\u015Awiat\u0142ow\xF3d LED",wall:"lid",shape:"round",u:+C[0].toFixed(1),v:+C[1].toFixed(1),w:f+.4,h:f+.4,rot:0})}}),D("#wzCable").checked){let d=["back","left","right","front"].reduce((p,C)=>m[C]<m[p]?C:p,"back");y.push({name:"Wyj\u015Bcie na przewody",wall:d,shape:"pill",u:0,v:+Math.max(3.5,Math.min(c+4,g-3.6)).toFixed(1),w:Math.min(14,(["left","right"].includes(d)?I:l)-8),h:6,rot:0})}let auto=m3dAuto(y,o,l,I,g,s,a);Wi=y,Fr(),zl(),Ph(),Jl(),Xn(),Yi(),D("#wzNote").innerHTML="Wn\u0119trze "+l+"\xD7"+I+"\xD7"+g+" mm, otwor\xF3w: "+y.length+(A?", ko\u0142k\xF3w: "+h.length:"")+auto+(D("#wzDisp").value?"<br>Ekran: wymiary są przykładowe, egzemplarze się różnią – zmierz swój i popraw w części „Wyświetlacze”.":"")+(o.holes.length===0?"<br>P\u0142ytka nie ma otwor\xF3w monta\u017Cowych \u2013 dodaj\u0119 podp\xF3rki, naro\u017Cniki i docisk w pokrywie.":"")+"<br>Wymiary i pozycje s\u0105 orientacyjne \u2013 sprawd\u017A je na podgl\u0105dzie p\u0142ytki (przezroczysta ziele\u0144) i skoryguj."}D("#wzApply").addEventListener("click",np);D("#eBoard").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eGrip").addEventListener("change",()=>{let g=D("#eGrip"),b=yi[D("#eBoard").value];if(g.checked&&(!b||b.holes.length)){g.checked=!1,et(b?"Ta p\u0142ytka ma otwory monta\u017Cowe \u2013 trzymaj\u0105 j\u0105 ko\u0142ki (\u201EKo\u0142ki pod p\u0142ytk\u0119\u201D).":"Najpierw wybierz p\u0142ytk\u0119 z listy."),g.dispatchEvent(new Event("input",{bubbles:!0}))}});D("#eBRot").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eBoard").addEventListener("change",m3dRot);D("#eJoin").addEventListener("change",()=>{if(D("#eJoin").value!=="snap")return;const bad=Wi.filter(c=>c.name==="Kratka na powietrze"&&(c.wall==="front"||c.wall==="back"));for(const c of bad){const q=m3dVentSpot(Wi.filter(x=>x!==c),+D("#eW").value,+D("#eD").value,+D("#eH").value);q&&Object.assign(c,q)}bad.length&&(Fr(),Xn(),Yi())});D("#wzDisp").addEventListener("change",()=>{if(D("#eBoard").value)np();else{m3dDispPick(),zl(),Xn(),Yi()}});D("#tfts").addEventListener("click",m3dDispSync);function bw(o,t){let e=yi[t.eBoard],n=new wn;n.name="boardGhost";let i=+t.eBRot||0,s=i===90||i===270,a=+t.ePh||5,r=+t.eB||3,c=(h,A,l,I,g,y,m,B)=>{let E=Ar(I,g,i),d=new Ot(new to(s?A:h,s?h:A,l),new Uo({color:m,transparent:!0,opacity:B,depthWrite:!1}));d.position.set(E[0],E[1],y+l/2),d.raycast=()=>{},d.renderOrder=30;let p=new On(new Ws(d.geometry),new Yo({color:671007,transparent:!0,opacity:.6}));p.raycast=()=>{},d.add(p),n.add(d)};return c(e.L,e.W,1.6,0,0,0,3121242,.5),(e.x||[]).forEach(h=>c(h.sx,h.sy,h.sz,h.cx,h.cy,1.6+h.z0,h.col||4473924,.7)),(e.c||[]).forEach(h=>{let A=h.dep,l=h.h,I=h.w,g,y,m,B;h.wall==="front"||h.wall==="back"?(m=I,B=A,g=h.at,y=(h.wall==="front"?-1:1)*(e.W/2-A/2+.8)):(m=A,B=I,y=h.at,g=(h.wall==="left"?-1:1)*(e.L/2-A/2+.8)),c(m,B,l,g,y,1.6+h.z0-l/2,13226458,.75)}),e.pinsBelow&&(e.x||[]).filter(h=>h.n==="Z\u0142\u0105cza").forEach(h=>c(h.sx,.7,e.pinsBelow,h.cx,h.cy,-e.pinsBelow,13938487,.8)),n.position.set(...(C=>[-C[0],-C[1],r+a-C[2]])(o.userData.enc&&o.userData.enc.c||[0,0,o.userData.base.z/2])),n.userData.ghost=!0,o.add(n),n}function Kw(){for(let o of Nt){let t=o.userData.enc,e=t&&t.role==="body"?t.ui:null,n=e&&e.eBoard&&yi[e.eBoard]&&e.eBGhost?[e.eBoard,e.eBRot,e.eB,e.ePh,t.c].join("|"):"";(o.userData.ghostKey||"")!==n&&(o.userData.ghostKey=n,o.children.filter(i=>i.name==="boardGhost").forEach(i=>{o.remove(i),i.traverse(s=>{s.geometry&&s.geometry.dispose(),s.material&&s.material.dispose()})}),n&&bw(o,e))}}D("#encCancel").addEventListener("click",qE);function Yi(){!Sn||!D("#eLive").checked||(clearTimeout(HE),HE=setTimeout(()=>Tl(!0),450))}Ks.addEventListener("input",()=>{Jl(),Xn(),Yi()});Ks.addEventListener("change",()=>{Jl(),Xn(),Yi()});function Xh(o,t){let e=pi(o),__ob=(o.userData.base&&o.userData.base.x!==void 0)?o.userData.base.clone():e.clone(),n=o.rotation.x===0&&o.rotation.y===0,i=o.position.z-e.z/2;t.computeBoundingBox();let s=t.boundingBox.getCenter(new u),a=t.boundingBox.getSize(new u);t.translate(-s.x,-s.y,-s.z),t.computeBoundingBox();let r="baked"+ ++Io;return xe.set(r,t),o.geometry=t,o.userData.type=r,o.userData.base=a,o.userData.edges.geometry.dispose(),o.userData.edges.geometry=new ce,o.scale.set(1,1,1),n&&(o.position.z=i+a.z/2),(window.__encRegen&&o.userData.enc&&o.userData.enc.role==="body"&&window.__encRegen(o,__ob,a),{sz:a,c:[s.x,s.y,s.z]})}function Cl(o,t,e,n){let __g=__gbox(o);let i=o.boundingBox.getCenter(new u),s=o.boundingBox.getSize(new u);o.translate(-i.x,-i.y,-i.z),o.computeBoundingBox();let a="baked"+ ++Io;xe.set(a,o);let r=Ao(a,o,t,!1);return r.position.set(e*(s.x/2+6),0,s.z/2),r.userData.enc={...n,c:[i.x,i.y,i.z],gb:__g},r}function ys(o){let t=Nt.filter(e=>e.userData.enc&&e.userData.enc.id===o);return{body:t.find(e=>e.userData.enc.role==="body"),lid:t.find(e=>e.userData.enc.role==="lid")}}function dE(o,t){let{body:e,lid:n}=ys(o);if(!e||!n)return!1;if(e.userData.enc.kind==="profile")return xE(o,t);if(Math.abs(e.rotation.x)+Math.abs(e.rotation.y)+Math.abs(e.rotation.z)>1e-6||Math.abs(e.scale.x-1)>1e-6)return et("Ustaw korpus bez obrotu i skalowania, aby z\u0142o\u017Cy\u0107 lub rozsun\u0105\u0107."),!1;let i=e.userData.enc.ui,s=parseFloat(i.eB),a=parseFloat(i.eH),r=e.userData.enc.c,c=n.userData.enc.c,h=pi(e),A=pi(n);if(t==="print"){n.rotation.set(0,0,0);let l=8,I=wo-6,g=e.position.z-h.z/2+A.z/2;if(h.x+A.x+l<=I||h.y+A.y+l>I){let y=h.x+l+A.x;e.position.x=-y/2+h.x/2,e.position.y=0,n.position.set(y/2-A.x/2,0,g)}else{let y=h.y+l+A.y;e.position.x=0,e.position.y=-y/2+h.y/2,n.position.set(0,y/2-A.y/2,g)}e.updateMatrixWorld(!0),(Math.max(h.x,A.x)>I||Math.max(h.y,A.y)>I||h.x+A.x+l>I&&h.y+A.y+l>I)&&et("Elementy nie mieszcz\u0105 si\u0119 w ca\u0142o\u015Bci na siatce 200\xD7200 mm.")}else{let l=t==="exploded"?25:0,I=e.position.x-r[0],g=e.position.y-r[1],y=e.position.z-r[2];n.rotation.set(Math.PI,0,0),n.position.set(I+c[0],g-c[1],y+s+a+l-c[2])}return n.updateMatrixWorld(!0),e.userData.enc.layout=n.userData.enc.layout=t,!0}function tx(){Di[mi]=vE(),mr(),Wn()}function ex(o){o&&wl?tx():(Pt(),wl=!0)}function Tl(o){let t=tp();if(ep(t).length)return;if(mE){Ad=!0;return}mE=!0;let e=D("#encInfo");e.dataset.busy="1",setTimeout(()=>{try{Rr();let n=ZU(t);n.body=qi(n.body),n.lid&&(n.lid=qi(n.lid));let i=bU();if(Sn){let{body:s,lid:a}=ys(Sn);if(!s){et("Nie znaleziono korpusu do edycji.");return}let r=a&&a.userData.enc.layout||s.userData.enc.layout||"print",c=s.userData.enc.extras||[],h=a?a.userData.enc.extras||[]:[];let k5=m3dBoxOf(a?[s,a]:[s]).getCenter(new u);let __gbB=__gbox(n.body),__gbL=n.lid?__gbox(n.lid):void 0;c=__exMove(c,__gbB),n.lid&&(h=__exMove(h,__gbL));c.length&&(n.body=Kh(n.body,c)),h.length&&n.lid&&(n.lid=Kh(n.lid,h));let A=Xh(s,n.body);s.userData.enc={id:Sn,role:"body",ui:i,c:A.c,layout:r,extras:c,gb:__gbB};let l=[s];if(n.lid)if(a){let I=Xh(a,n.lid);a.userData.enc={id:Sn,role:"lid",ui:i,c:I.c,layout:r,extras:h,gb:__gbL},l.push(a),dE(Sn,r)}else{let I=Cl(n.lid,"#1a7fd4",0,{id:Sn,role:"lid",ui:i,layout:"print"});l.push(I),dE(Sn,"print")}else a&&Rn(a);if(r==="print"&&n.lid){let q5=l.filter(I=>Nt.includes(I)),c5=m3dBoxOf(q5).getCenter(new u);m3dShiftXY(q5,k5.x-c5.x,k5.y-c5.y)}vt(l.filter(I=>Nt.includes(I))),ex(o),o||et("Zaktualizowano obudow\u0119."+(c.length+h.length?" Odtworzono r\u0119cznie dodane elementy: "+(c.length+h.length)+".":""))}else{let s="enc"+ ++Jw+"_"+Date.now().toString(36),a=[Cl(n.body,"#5b6b7c",n.lid?-1:0,{id:s,role:"body",ui:i,layout:"print"})];n.lid&&a.push(Cl(n.lid,"#1a7fd4",1,{id:s,role:"lid",ui:i,layout:"print"})),n.lid&&(a.forEach(r=>r.updateMatrixWorld(!0)),dE(s,"print"));let m5=m3dFreePlace(a);Sn=s,D("#encTitle").textContent="Edycja obudowy",D("#encOk").textContent="Zastosuj zmiany",vt(a),Pt(),wl=!0,Pn("fit"),et((m5?"Obudow\u0119 postawiono obok istniej\u0105cych bry\u0142. ":"")+"Utworzono obudow\u0119. Panel zostaje otwarty: zmiany wida\u0107 na \u017Cywo.")}}catch(n){console.error(n),et("Nie uda\u0142o si\u0119 wygenerowa\u0107 obudowy.")}finally{D("#encBox").classList.contains("simple")&&setTimeout(()=>Ks.classList.contains("show")&&m3dFrame(),30);if(mE=!1,delete e.dataset.busy,Qa&&Sn&&Ks.classList.contains("show"))try{Pw(Qa)}catch{}Ad&&(Ad=!1,Tl(o))}},20)}var Yd=[],ox=new Uo({color:16098596,transparent:!0,opacity:.55,depthTest:!1});function Rr(){Yd.forEach(o=>{Te.remove(o),o.geometry.dispose()}),Yd=[]}function Pw(o){if(Rr(),!Sn)return;let{body:t,lid:e}=ys(Sn);if(!t)return;let n=t.userData.enc.ui,i=p=>parseFloat(n[p]),s=p=>!!n[p],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eL"),I=3.5,g=(p,C,f,M,w)=>{let H=new ve(f,f,w,24);return H.rotateX(Math.PI/2),H.translate(p,C,M+w/2),H},y=[],m=[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]];if(o.f==="pcb"){let p=i("ePh");Ll(n.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,n.pegs).forEach(([C,f],M)=>{(o.i==null||o.i===M)&&y.push(g(C,f,3.4,A,p+3.2))})}else if(o.f==="posts")B.forEach(([p,C])=>y.push(g(p,C,I+.2,A,n.eScr==="bottom"?c-6:c)));else if(o.f==="feet"){let p=a/2+h-15,C=r/2+h-15,f=i("eFd"),M=i("eFh");[[p,C],[-p,C],[p,-C],[-p,-C]].forEach(([w,H])=>y.push(g(w,H,f/2+.2,0,M+.3)))}else if(o.f==="floor")y.push(new to(a,r,A).translate(0,0,A/2));else if(o.f==="cut"){let p=(n.cuts||[])[o.i];if(p){let C=yE(p,{W:a,D:r,t:h,tb:A,lt:l});(p.wall==="lid"?m:y).push(C)}}let E=(p,C,f)=>{C&&(C.updateMatrixWorld(!0),p.forEach(M=>{f(M);let w=new Ot(M,ox);w.raycast=()=>{},w.renderOrder=999,w.matrixAutoUpdate=!1,w.matrix.copy(C.matrixWorld),w.matrixWorldNeedsUpdate=!0,Te.add(w),Yd.push(w)}))},d=t.userData.enc.c;if(E(y,t,p=>p.translate(-d[0],-d[1],-d[2])),e){let p=e.userData.enc.c;E(m,e,C=>{C.scale(1,-1,-1),C.translate(-p[0],-p[1],-p[2])})}}function ip(o,t){if(o.userData.enc.kind==="profile")return EL(o);let e=o.userData.enc,n=e.ui,i={...n,cuts:(n.cuts||[]).map(I=>({...I})),tfts:(n.tfts||[]).map(I=>({...I}))},s=I=>parseFloat(n[I]),a=I=>String(Math.round(I*10)/10),r=s("eT"),c=s("eB"),h=s("eL"),A=s("eC");e.role==="body"?(i.eW=a(t.x-2*r),i.eD=a(t.y-2*r),i.eH=a(t.z-c-h)):n.eJoin==="inset"||n.eJoin==="snap"?(i.eW=a(t.x+2*A),i.eD=a(t.y+2*A),i.eL=a(t.z)):(i.eW=a(t.x-r+2*A),i.eD=a(t.y-r+2*A),i.eL=a(t.z)),Rd(i);let l=ep(tp());if(l.length){Rd(n),o.scale.set(1,1,1),et("Wymiar poza zakresem: "+l[0]),Wn();return}Sn=e.id,wl=!1,Tl(!1)}function nx(o,t,e,n){let i=H=>parseFloat(o[H]),s=H=>!!o[H],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eR"),I=3.5,g=a+2*h,y=r+2*h,m=o.cuts||[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]],E=(H,F,Q,k)=>H.some(([S,O])=>Math.hypot(F-S,Q-O)<k),d=H=>Hd(H)[1],p=H=>Hd(H)[0];if(t==="lid"){let H=n.x+e[0],F=-(n.y+e[1]);for(let Q=0;Q<m.length;Q++){let k=m[Q];if(k.wall==="lid"&&Math.abs(H-k.u)<=p(k)/2+2&&Math.abs(F-k.v)<=d(k)/2+2)return{f:"cut",i:Q}}return s("eP")&&E(B,H,F,4.2)?{f:"posts"}:{f:"lid"}}let C=n.x+e[0],f=n.y+e[1],M=n.z+e[2];if(s("ePcb")){let H=i("ePh"),F=Ll(o.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,o.pegs);if(E(F,C,f,3.4)&&M>A-.2&&M<=A+H+3.2){if(o.ePGrp===!1){let Q=0,k=1e9;return F.forEach(([S,O],U)=>{let z=Math.hypot(S-C,O-f);z<k&&(k=z,Q=U)}),{f:"pcb",i:Q}}return{f:"pcb"}}}if(s("eP")&&E(B,C,f,4)&&(M>A-.2||M<2.3))return{f:"posts"};if(s("eFeet")){let H=g/2-15,F=y/2-15;if(M<i("eFh")+.6&&E([[H,F],[-H,F],[H,-F],[-H,-F]],C,f,i("eFd")/2+1.2))return{f:"feet"}}for(let H=0;H<m.length;H++){let F=m[H];if(F.wall==="lid")continue;let Q,k,S,O=h;switch(F.wall){case"front":Q=C,k=M-A,S=-f-r/2;break;case"back":Q=-C,k=M-A,S=f-r/2;break;case"left":Q=-f,k=M-A,S=-C-a/2;break;case"right":Q=f,k=M-A,S=C-a/2;break;default:Q=-C,k=f,S=A-M,O=A}if(S>=-1&&S<=O+1&&Math.abs(Q-F.u)<=p(F)/2+2&&Math.abs(k-F.v)<=d(F)/2+2)return{f:"cut",i:H}}if(M>A+c-.15)return{f:"lid"};let w=i("eE");return o.eEs!=="none"&&M<w+.8&&(Math.abs(C)>g/2-w-1.2||Math.abs(f)>y/2-w-1.2)?{f:"edge"}:Math.abs(C)>g/2-l-.3&&Math.abs(f)>y/2-l-.3?{f:"corners"}:M<A+.15?{f:"floor"}:{f:"walls"}}var ix={pcb:["ePcb","ePGrp","ePx","ePy","ePox","ePoy","ePh","ePd"],posts:["eP","eScr"],feet:["eFeet","eFd","eFh"],corners:["eCs","eR"],edge:["eEs","eE"],walls:["eT"],floor:["eB"],lid:["eLid","eL","eC"]},sx={pcb:"Ko\u0142ki PCB",posts:"S\u0142upki pod \u015Bruby",feet:"Gumowe n\u00F3\u017Cki",corners:"Naro\u017Cniki pionowe",edge:"Dolna kraw\u0119d\u017A",walls:"Grubo\u015B\u0107 \u015Bcianek",floor:"Grubo\u015B\u0107 dna",lid:"Pokrywa / wr\u0119g",cut:"Otw\xF3r"};var Qa=null;function ax(o){document.querySelectorAll("#encModal .hl").forEach(i=>i.classList.remove("hl"));let e=null;if(o.f==="pcb"&&o.i!=null){let i=document.querySelectorAll("#pegs .ccard")[o.i];i&&(i.classList.add("hl"),e=i),["ePcb","ePGrp"].forEach(s=>{D("#"+s)?.closest(".erow")?.classList.add("hl")})}else if(o.f==="cut"){let i=document.querySelectorAll("#cuts .ccard")[o.i];i&&(i.classList.add("hl"),e=i)}else(ix[o.f]||[]).forEach(i=>{let s=D("#"+i)?.closest(".erow");s&&(s.classList.add("hl"),e||(e=s))});e?.scrollIntoView({block:"center",behavior:"smooth"}),Pw(o),Qa=o;let n=o.f==="pcb"&&o.i!=null?"Ko\u0142ek PCB #"+(o.i+1):o.f==="cut"?Wi[o.i]?.name||"Otw\xF3r "+(o.i+1):sx[o.f];et("Wskazano: "+n)}function jw(o,t){let e=o.userData.enc;if(e.kind==="profile"){bl(o);return}let n=nx(e.ui,e.role,e.c,o.worldToLocal(t.clone())),i=Ks.classList.contains("show")&&Sn===e.id;i||Ol(o),setTimeout(()=>ax(n),i?0:80)}function Xw(o){let t=String(o.userData.type||"").replace(/^board_/,""),e=yi[t];if(!e)return!1;let n=Nt.filter(p=>p.userData.enc&&p.userData.enc.role==="body"&&p.userData.enc.kind!=="profile");if(!n.length)return et(Nt.some(p=>p.userData.enc)?"Osadzanie dzia\u0142a dla obudowy prostok\u0105tnej z generatora (nie dla obudowy z profilu).":"Najpierw wygeneruj obudow\u0119 (zak\u0142adka Wstaw \u2192 Obudowa), potem kliknij dwukrotnie p\u0142ytk\u0119."),!0;let i=new Lt().setFromObject(o).getCenter(new u),s=n[0],a=1/0;for(let p of n){let C=new Lt().setFromObject(p).getCenter(new u).distanceTo(i);C<a&&(a=C,s=p)}let r=Object.assign({},s.userData.enc.ui||{},{eBoard:t}),c=+r.eBRot||0,h=bw(s,r);s.updateMatrixWorld(!0),h.updateMatrixWorld(!0);let A=h.matrixWorld.clone();s.remove(h),h.traverse(p=>{p.geometry&&p.geometry.dispose(),p.material&&p.material.dispose()});let l=new Lt;for(let p of Zw(e))l.expandByPoint(new u(p.cx-p.sx/2,p.cy-p.sy/2,p.z)).expandByPoint(new u(p.cx+p.sx/2,p.cy+p.sy/2,p.z+p.sz));let I=l.getCenter(new u),g=Ar(1,0,c),y=Math.atan2(g[1],g[0]),m=A.multiply(new ne().makeRotationZ(y)).multiply(new ne().makeTranslation(I.x,I.y,I.z)),B=new u,E=new Ve,d=new u;return m.decompose(B,E,d),o.quaternion.copy(E),o.position.copy(B),o.updateMatrixWorld(!0),vt([o]),Pt(),Wn?.(),et("P\u0142ytka osadzona w obudowie (na ko\u0142kach, wg ustawie\u0144 kreatora p\u0142ytek). Poprawisz po\u0142o\u017Cenie strza\u0142kami lub polami X/Y/Z."),!0}se.addEventListener("dblclick",o=>{if(Ci)return;let t=Hc(o);if(t&&String(t.object.userData.type||"").startsWith("board_")&&!t.object.userData.enc){Xw(t.object);return}t&&t.object.userData.enc&&(vt([t.object]),jw(t.object,t.point))});D("#encOk").addEventListener("click",()=>{clearTimeout(HE),Tl(!1)});var RE=D("#alignpop");RE.innerHTML='<div class="row"><span style="color:var(--muted);font-size:12px">Wzgl\u0119dem:</span><select id="alignRef"><option value="sel">zaznaczenia (razem)</option><option value="first">pierwszego zaznaczonego</option><option value="plate">p\u0142yty roboczej</option></select></div>'+["x","y","z"].map(o=>'<div class="row"><b>'+o.toUpperCase()+"</b>"+[["min","\u21E4 min"],["mid","\u21D4 \u015Brodek"],["max","max \u21E5"]].map(([t,e])=>'<button class="btn" data-a="'+o+'" data-w="'+t+'">'+e+"</button>").join("")+'<button class="btn" data-a="'+o+'" data-w="dist" title="Rozmie\u015B\u0107 r\xF3wnomiernie (min. 3 obiekty)">\u2194 r\xF3wno</button></div>').join("")+'<div class="row" style="color:var(--muted);font-size:11px;max-width:290px">Z wzgl\u0119dem p\u0142yty: tylko \u201Emin\u201D (opuszcza na p\u0142yt\u0119). \u201E\u2194 r\xF3wno\u201D = r\xF3wne odst\u0119py mi\u0119dzy bry\u0142ami.</div>';D("#bAlign").addEventListener("click",()=>{RE.style.display=RE.style.display==="flex"?"none":"flex"});RE.addEventListener("click",o=>{let t=o.target.closest("button");if(!t||!Mt.length)return;let e=t.dataset.a,n=t.dataset.w,i=Mt.map(a=>(a.updateMatrixWorld(!0),new Lt().setFromObject(a,!0))),s=D("#alignRef").value;if(Mt.length<2&&(s="plate"),n==="dist"){if(Mt.length<3){et("Rozmieszczenie r\xF3wno wymaga co najmniej 3 obiekt\xF3w.");return}let a=Mt.map((l,I)=>({m:l,bb:i[I]})).sort((l,I)=>l.bb.min[e]+l.bb.max[e]-(I.bb.min[e]+I.bb.max[e])),r=Math.min(...a.map(l=>l.bb.min[e])),h=(Math.max(...a.map(l=>l.bb.max[e]))-r-a.reduce((l,I)=>l+(I.bb.max[e]-I.bb.min[e]),0))/(a.length-1),A=r;a.forEach(l=>{l.m.position[e]+=A-l.bb.min[e],A+=l.bb.max[e]-l.bb.min[e]+h})}else{let a=new Lt;if(s==="plate"){if(a.min.set(-wo/2,-wo/2,0),a.max.set(wo/2,wo/2,0),e==="z"&&n!=="min"){et("Wzgl\u0119dem p\u0142yty dla osi Z dost\u0119pne jest tylko \u201Emin\u201D.");return}}else s==="first"?a=i[0].clone():i.forEach(r=>a.union(r));Mt.forEach((r,c)=>{if(s==="first"&&c===0)return;let h=i[c],A=n==="min"?a.min[e]:n==="max"?a.max[e]:(a.min[e]+a.max[e])/2,l=n==="min"?h.min[e]:n==="max"?h.max[e]:(h.min[e]+h.max[e])/2;r.position[e]+=A-l})}Mt.forEach(vs),Pt()});var Di=[],mi=-1,kd=!1;function vE(){return Nt.filter(n=>!n.userData.txtPrev).map(qw)}function qw(o){return{type:o.userData.type,color:o.userData.color,hole:o.userData.hole,p:o.position.toArray(),q:o.quaternion.toArray(),s:o.scale.toArray(),sel:Mt.includes(o),enc:o.userData.enc||null,hidden:!o.visible,locked:!!o.userData.locked,name:o.userData.name||void 0,sk:o.userData.sk||void 0,t3:o.userData.t3||void 0,gid:o.userData.gid||void 0,gname:o.userData.gname||void 0,src:o.userData.src||void 0,wz:o.userData.wz||void 0,sid:o.userData.sid||void 0,dock:o.userData.dock||void 0,plock:o.userData.plock||void 0,trial:o.userData.trial||void 0,anchor:o.userData.anchor||void 0,aj:o.userData.aj||void 0,fs:o.userData.fs&&o.userData.fs.res===o.userData.type?o.userData.fs:void 0}}function Ps(){return JSON.stringify(vE())}function Pt(){CU(),!kd&&(nB(),Di=Di.slice(0,mi+1),Di.push(vE()),mi=Di.length-1,Di.length>101&&(Di.shift(),mi--),Ai||(Ai=!0,bs()),mr(),Wn())}function _E(o){kd=!0,nB(),Fo.detach(),Mt=[],[...Nt].forEach(Rn);let t=[];o.forEach(e=>{let n=Ao(e.type,ds(e.type),e.color,e.hole);n.position.fromArray(e.p),n.quaternion.fromArray(e.q),n.scale.fromArray(e.s),e.enc&&(n.userData.enc=e.enc),e.hidden&&(n.visible=!1),e.locked&&(n.userData.locked=!0),e.name&&(n.userData.name=e.name),e.sk&&(n.userData.sk=e.sk),e.t3&&(n.userData.t3=e.t3),e.gid&&(n.userData.gid=e.gid,n.userData.gname=e.gname),e.src&&(n.userData.src=e.src),e.wz&&(n.userData.wz=e.wz),e.sid&&(n.userData.sid=e.sid),e.dock&&(n.userData.dock=e.dock),e.trial&&(n.userData.trial=!0),e.anchor&&(n.userData.anchor=!0),e.aj&&(n.userData.aj=e.aj),e.fs&&(n.userData.fs=e.fs),e.plock&&(n.userData.plock=e.plock),e.sel&&!e.hidden&&t.push(n)}),kd=!1,vt(t)}/* FIX01: zmiana historii jest zmianą projektu i musi trafić do autozapisu. */
 function vw(){if(mi>0){_E(Di[--mi]);Ai=!0;bs();mr();CU()}}
-function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.26"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
+function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.33"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
 function validateProjectFIX01(t){
  const fail=(message)=>{throw new Error(message)};
  const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -5756,7 +5773,7 @@ function multiPackageFIX032(parts){
  }
  // Jeden element build zawiera wszystkie części, aby slicer nie rozstawiał ich niezależnie.
  const assembly=parts.length+2, d='<?xml version="1.0" encoding="UTF-8"?>\n', enc=new TextEncoder();
- const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.26</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
+ const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.33</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
  return {bytes:px([{name:'[Content_Types].xml',data:enc.encode(d+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')},{name:'_rels/.rels',data:enc.encode(d+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')},{name:'3D/3dmodel.model',data:enc.encode(model)}]),parts:parts.length,colors:colors.length};
 }
 function multiGeometryFIX032(solids,holes,table){
@@ -7682,7 +7699,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       end.setUint32(12,bytes,true);end.setUint32(16,offset,true);
       return new Blob([...blocks,...directory,end],{type:'application/zip'});
     }
-/* FIX07.26 – Podział modeli */
+/* FIX07.33 – Podział modeli */
 (function(){
  const names=['Kołki i gniazda','Jaskółczy ogon','Podział bez łączników'];
  const colors=['#267baf','#209478','#bb6046','#8264b5','#48789c','#659835'];
@@ -7877,7 +7894,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
      },40);
    };
    function report(){
-     return ['Modeler3D FIX07.26 · '+names[mode],$('Size').textContent,'Siatka XYZ · '+result.counts.join(' × '),'Numeracja od najmniejszego X, następnie Y i Z. Wydrukuj każdy STL raz.',...result.output.map(q=>q.name+' · '+dim(q.dims)+(q.index?' · pole XYZ '+q.index.map(i=>i+1).join(', '):'')),...result.notes,mode===1?'Wsuń klucze wzdłuż Z. Dla cięć Z wsuń wzdłuż Y.':'','Sprawdź gniazda, podpory i tolerancje przed drukiem.'].join('\r\n')
+     return ['Modeler3D FIX07.33 · '+names[mode],$('Size').textContent,'Siatka XYZ · '+result.counts.join(' × '),'Numeracja od najmniejszego X, następnie Y i Z. Wydrukuj każdy STL raz.',...result.output.map(q=>q.name+' · '+dim(q.dims)+(q.index?' · pole XYZ '+q.index.map(i=>i+1).join(', '):'')),...result.notes,mode===1?'Wsuń klucze wzdłuż Z. Dla cięć Z wsuń wzdłuż Y.':'','Sprawdź gniazda, podpory i tolerancje przed drukiem.'].join('\r\n')
    }
    $('ZIP').onclick=()=>{
      try{
@@ -8234,9 +8251,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  const panel=document.getElementById('mechanisms');
  modes.forEach((name,i)=>{
    const b=document.createElement('button');b.type='button';b.className='shape';b.title=name;
-   b.innerHTML='<canvas width="170" height="124" style="width:100%;display:block"></canvas><span style="white-space:normal">'+name+'</span>';
-   b.onclick=()=>open(i);panel.appendChild(b);
-   draw(b.firstChild,design(i,18,i===3?8:18,1,5,5,.15,18),i===2 ? .5 : 0);
+   // Statyczna miniatura. Canvas sceny pozostaje pierwszym płótnem dokumentu.
+   const preview=document.createElement('canvas');
+   preview.width=170;preview.height=124;
+   draw(preview,design(i,18,i===3?8:18,1,5,5,.15,18),i===2 ? .5 : 0);
+   const img=new Image();img.alt='';img.draggable=false;
+   img.style.cssText='width:100%;height:auto;display:block';img.src=preview.toDataURL('image/png');
+   const caption=document.createElement('span');caption.style.whiteSpace='normal';caption.textContent=name;
+   b.append(img,caption);b.onclick=()=>open(i);panel.appendChild(b);
  });
  window.__m3dMechanisms={open,modes};
 })();
@@ -8971,7 +8993,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         const archive=caseZip([
           ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
           ['_rels/.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" Target="/3D/3dmodel.model"/></Relationships>'],
-          ['3D/3dmodel.model',xml+'<model xmlns="'+core+'" unit="millimeter" xml:lang="pl-PL"><metadata name="Application">Modeler3D FIX07.26</metadata><resources>'+objects.join('')+'</resources><build>'+items.join('')+'</build></model>']
+          ['3D/3dmodel.model',xml+'<model xmlns="'+core+'" unit="millimeter" xml:lang="pl-PL"><metadata name="Application">Modeler3D FIX07.33</metadata><resources>'+objects.join('')+'</resources><build>'+items.join('')+'</build></model>']
         ]);
         const link=document.createElement('a');
         link.href=URL.createObjectURL(archive.slice(0,archive.size,'model/3mf'));
@@ -8995,7 +9017,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         files.push(['Profil.json',JSON.stringify({format:'Modeler3D.case',version:1,library:false,items:[profile]},null,2)]);
         estimate();
         const hinges=window.__m3dHinge.geom(lastPlan.hv).hinges;
-        const lines=[valid.name+' · Modeler3D FIX07.26', $('#sgInfo').textContent,
+        const lines=[valid.name+' · Modeler3D FIX07.33', $('#sgInfo').textContent,
           $('#sgCheck').hidden?'Kontrola kolizji niedostępna.':$('#sgCheck').textContent,
           '', 'Części do druku w mm',...files.slice(0,-1).map(([name])=>'• '+name),
           'Wydrukuj każdy plik STL raz. Zachowaj orientację i sprawdź warstwy w slicerze.',
@@ -9673,6 +9695,179 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     et('Edycja futerału: zmień wartości i kliknij „Zaktualizuj futerał”.' + (fig ? '' : ' Figurki nie znaleziono – wybierz ją z listy.'));
     return true;
   };
+  // Gridfinity · wspólny profil stopy i gniazda, wymiary w mm
+  (function(){
+    const labels=['Podstawa','Pojemnik','Pojemnik z przegrodami','Odcisk modelu'];
+    const fmt=n=>n.toLocaleString('pl-PL',{maximumFractionDigits:2});
+    const dim=v=>v.map(fmt).join(' × ')+' mm';
+    function buildGrid(o,obj){
+      const R=Rc(),M=Qe.Manifold,kept=[],keep=m=>(kept.push(m),m);
+      const move=(m,x,y,z)=>keep(m.translate([x,y,z]));
+      const join=a=>keep(M.union(a)),cut=(a,b)=>keep(a.subtract(b));
+      const {x,y,h,mode,mag,lip,wall,cols,rows,clear,rot}=o;
+      const W=x*42-.5,D=y*42-.5,H=h*7,base=mode===0;
+      function ring(w,d,r,z){
+        const pts=[];
+        for(let i=0;i<4;i++)for(let j=0;j<=8;j++){
+          const a=(i+j/8)*Math.PI/2;
+          pts.push([(i===0||i===3?1:-1)*(w/2-r)+r*Math.cos(a),(i<2?1:-1)*(d/2-r)+r*Math.sin(a),z]);
+        }
+        return pts;
+      }
+      const loft=(a,b)=>keep(M.hull([...a,...b]));
+      const slab=(w,d,r,z,t)=>loft(ring(w,d,r,z),ring(w,d,r,t));
+      function foot(extra,dx=0,dy=0){
+        const path=(v,r,z)=>ring(v+extra*2+dx,v+extra*2+dy,r+extra,z);
+        const a=path(35.6,.8,0),b=path(37.2,1.6,.8),c=path(37.2,1.6,2.6),d=path(41.5,3.75,4.75);
+        return join([loft(a,b),loft(b,c),loft(c,d)]);
+      }
+      try{
+        const tile=foot(base ? .25 : 0),cells=[],drills=[];
+        const hole=mag?keep(M.cylinder(2.6,3.25,3.25,48)):null;
+        for(let i=0;i<x;i++)for(let j=0;j<y;j++){
+          const a=42*(i-(x-1)/2),b=42*(j-(y-1)/2);
+          cells.push(move(tile,a,b,base?3.2:0));
+          if(mag)for(const u of [-13,13])for(const v of [-13,13])drills.push(move(hole,a+u,b+v,base ? .8 : -.2));
+        }
+        let solid,depth=0;
+        if(base){
+          solid=cut(slab(42*x,42*y,4,0,7.65),join(cells));
+        }else{
+          solid=join([...cells,slab(W,D,3.75,4.75,H+(lip?4.4:0))]);
+          if(lip){
+            const rim=move(foot(.25,W-41.5,D-41.5),0,0,H+.45);
+            solid=cut(solid,rim);
+          }
+          if(mode===3){
+            const g=worldGeo(obj);
+            let fig;
+            try{fig=loadFigure([g.attributes.position.array],rot,()=>{},'standard')}finally{g.dispose()}
+            const [w,d,z]=fig.size;
+            depth=z+.5;
+            if(w+2*clear>W-7||d+2*clear>D-7||depth>H-6.75)throw Error('Model wymaga większego pojemnika. Kliknij „Dopasuj do modelu”.');
+            const cavity=pocket(fig,{quality:'standard',s:z,gapZ:.5,Hb:H},clear,false,keep,()=>{},0,100);
+            solid=cut(solid,cavity);
+          }else{
+            const cw=(W-wall*(cols+1))/cols,cd=(D-wall*(rows+1))/rows;
+            if(Math.min(cw,cd)<6)throw Error('Zmniejsz liczbę przegród lub grubość ścianki.');
+            const bins=[];
+            for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+              const a=(cw+wall)*(i-(cols-1)/2),b=(cd+wall)*(j-(rows-1)/2);
+              const r=Math.max(.6,3.75-wall);
+              const bin=slab(cw,cd,r,6.75,lip?H-1.6:H+1);
+              if(lip){
+                const inset=Math.max(0,2.75-wall);
+                if(cw-2*inset<=2||cd-2*inset<=2)throw Error('Zbyt małe przegrody na rant.');
+                const taper=loft(ring(cw,cd,r,H-1.6),ring(cw-2*inset,cd-2*inset,Math.max(.5,r-inset),H+.46));
+                bins.push(move(join([bin,taper]),a,b,0));
+              }else bins.push(move(bin,a,b,0));
+            }
+            solid=cut(solid,join(bins));
+          }
+        }
+        if(mag)solid=cut(solid,join(drills));
+        solid=keep(solid.simplify(.0001));
+        if(solid.status()!=='NoError'||solid.isEmpty())throw Error('Błąd geometrii. Zmień ustawienia.');
+        const geo=R.geo(solid);geo.computeBoundingBox();
+        return {geo,depth,holes:drills.length,name:'Gridfinity '+labels[mode]+' '+x+'×'+y+(base?'':' '+h+'U')};
+      }finally{kept.reverse().forEach(m=>m.delete());R.dispose()}
+    }
+    function open(index){
+      const objects=Nt.filter(q=>q.geometry&&!q.userData.hole&&!q.userData.ref&&!q.userData.txtPrev);
+      const dlg=document.createElement('dialog');dlg.id='grid27';
+      dlg.innerHTML=`<style>#grid27{width:min(925px,95vw);max-height:94vh;overflow:auto;background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13px}#grid27::backdrop{background:#10233488}#grid27 h2{margin:0 0 12px}#grid27 .cols{display:grid;grid-template-columns:270px 1fr;gap:18px}#grid27 .row27{display:flex;gap:8px}#grid27 label{display:block;flex:1;min-width:0;margin:6px 0}#grid27 [hidden]{display:none!important}#grid27 input:not([type=checkbox]),#grid27 select{width:100%;margin-top:3px;padding:6px;border:1px solid #bacbd5;border-radius:6px}#grid27 canvas{display:block;width:100%;background:#eef4f7;border-radius:12px;cursor:grab;touch-action:none}#grid27 footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px}#grid27 #gfInfo{white-space:pre-line;background:#e2f2eb;color:#17624b;padding:12px;border-radius:8px;line-height:1.55}#grid27 small{line-height:1.5}@media(max-width:680px){#grid27 .cols{grid-template-columns:1fr}}</style>
+ <h2>Gridfinity · 42 mm</h2><div class="cols"><section id="gfForm">
+ <label>Rodzaj<select id="gfType">${labels.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label>
+ <div id="gfModel"><label>Model ze sceny<select id="gfObj"></select></label>
+ <div class="row27"><label>Obrót Z<select id="gfRot"><option>0</option><option>90</option><option>180</option><option>270</option></select></label><label>Luz XY [mm]<input id="gfGap" type="number" step=".1" value=".5"></label></div>
+ <button type="button" class="btn" id="gfFit">Dopasuj do modelu</button></div>
+ <div class="row27"><label>Pola X<input id="gfX" type="number" min="1" max="10" value="2"></label><label>Pola Y<input id="gfY" type="number" min="1" max="10" value="2"></label><label>Wys. U<input id="gfH" type="number" min="2" max="30" value="4"></label></div>
+ <div class="row27" id="gfDiv"><label>Kolumny<input type="number" id="gfCols" value="2"></label><label>Rzędy<input type="number" id="gfRows" value="2"></label></div>
+ <label>Ścianka [mm]<input id="gfWall" type="number" step=".1" value="1.6"></label>
+ <label><input id="gfLip" type="checkbox" checked> Rant do piętrowania (+4,4 mm)</label>
+ <label><input id="gfMag" type="checkbox" checked> Gniazda na magnesy 6 × 2 mm</label>
+ <small>4 gniazda Ø 6,5 × 2,4 mm na pole. Przed wklejeniem sprawdź biegunowość.</small>
+ <p id="gfPlan"></p><button class="btn primary" type="button" id="gfBuild">Oblicz model</button></section>
+ <section><canvas id="gfView" width="1000" height="760"></canvas>
+ <div class="row27"><button class="btn" id="gfTop">Z góry</button><button class="btn" id="gfBottom">Od spodu</button><button class="btn" id="gfIso">Izometria</button></div>
+ <p id="gfInfo" role="status"></p><small>Przeciągnij, aby obracać. Kółko myszy zmienia powiększenie.</small></section></div>
+ <footer><button class="btn" id="gfClose">Anuluj</button><button class="btn" id="gfSTL">Pobierz STL</button><button class="btn primary" id="gfAdd">Wstaw na scenę</button></footer>`;
+      const $=n=>dlg.querySelector('#gf'+n),val=n=>$(n).valueAsNumber,cv=$('View'),renderer=new vr({canvas:cv,antialias:true,alpha:true}),scene=new lh(),cam=new Xa(-1,1,1,-1,.1,5000);
+      const light=new ks(0xffffff,2.6),fill=new ks(0xffffff,1.1);light.position.set(-4,-6,9);fill.position.set(4,3,-6);scene.add(light,fill,new TA(0xffffff,1.3));
+      let mesh,res,drag,yaw=.65,pitch=.72,zoom=1,span=1,timer;
+      const object=()=>objects[$('Obj').selectedIndex];
+      objects.forEach((v,i)=>$('Obj').add(new Option((v.userData.name||'Bryła')+' ('+(i+1)+')',String(i))));
+      $('Obj').selectedIndex=objects.length?Math.max(0,objects.indexOf(Mt[0])):-1;
+      $('Type').value=index;
+      function render(){
+        const s=span/zoom;cam.left=-s*1000/1520;cam.right=-cam.left;cam.top=s/2;cam.bottom=-s/2;cam.updateProjectionMatrix();cam.up.set(0,0,1);
+        cam.position.set(Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(1200);cam.lookAt(0,0,0);renderer.render(scene,cam)
+      }
+      cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+      cv.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.012;pitch=Math.max(-1.57079,Math.min(1.57079,drag[3]+(e.clientY-drag[1])*.012));render()}};
+      cv.onpointerup=cv.onlostpointercapture=()=>drag=null;
+      cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));render()};
+      for(const [id,a,b] of [['Top',0,1.57079],['Bottom',0,-1.57079],['Iso',.65,.72]])$(id).onclick=()=>{yaw=a;pitch=b;zoom=1;render()};
+      function clear(){clearTimeout(timer);if(mesh){scene.remove(mesh);mesh.material.dispose();mesh.geometry.dispose();mesh=null}res?.geo.dispose();res=null;renderer.clear();$('STL').disabled=$('Add').disabled=true}
+      function info(text,bad=false){$('Info').textContent=text;$('Info').style.color=bad?'#a43319':'#17624b'}
+      function fit(){
+        if(object()){
+          const a=m3dBoxOf([object()]).getSize(new u).toArray(),r=+$('Rot').value%180?1:0;
+          for(const [id,i] of [['X',r],['Y',1-r]])$(id).value=Math.ceil((a[i]+7.5+2*val('Gap'))/42);
+          $('H').value=Math.max(2,Math.ceil((a[2]+7.25)/7));
+        }
+        refresh();
+      }
+      function refresh(){
+        clear();const mode=+$('Type').value,base=mode===0;
+        $('Div').hidden=mode!==2;$('Model').hidden=mode!==3;
+        $('H').parentElement.hidden=$('Lip').parentElement.hidden=base;
+        $('Wall').parentElement.hidden=base||mode===3;
+        const x=val('X'),y=val('Y'),h=base?0:val('H'),lip=!base&&$('Lip').checked,mag=$('Mag').checked;
+        const wall=val('Wall'),cols=mode===2?val('Cols'):1,rows=mode===2?val('Rows'):1,rot=+$('Rot').value,clearance=val('Gap');
+        $('Build').disabled=true;$('Plan').textContent='';
+        if(![x,y].every(n=>Number.isInteger(n)&&n>=1&&n<=10)||(!base&&!(Number.isInteger(h)&&h>=2&&h<=30)))return info('Podaj 1–10 pól na oś i wysokość 2–30 U.',true);
+        if([1,2].includes(mode)&&(!(wall>=1.2&&wall<=4)||![cols,rows].every(n=>Number.isInteger(n)&&n>=1&&n<=12)))return info('Ścianka 1,2–4 mm, liczba rzędów i kolumn od 1 do 12.',true);
+        if(mode===3&&(!object()||!(clearance>=.1&&clearance<=2)))return info('Wstaw model na scenę i ustaw luz 0,1–2 mm.',true);
+        const dims=base?[42*x,42*y,7.65]:[42*x-.5,42*y-.5,h*7+(lip?4.4:0)];
+        let bed=[220,220,250];try{const a=localStorage.getItem('m3d_bed')?.split(',').map(Number);if(a?.length===3&&a.every(v=>v>0))bed=a}catch{}
+        $('Plan').textContent=dim(dims)+(dims.some((n,i)=>n>bed[i])?' · Uwaga, przekracza rozmiar stołu.':'');
+        const options={mode,x,y,h,lip,mag,wall,cols,rows,rot,clear:clearance};
+        $('Build').disabled=false;
+        info('Kliknij „Oblicz model”, aby przygotować podgląd i plik STL.');
+        $('Build').onclick=()=>{
+          clear();$('Build').disabled=true;info('Obliczanie geometrii…');
+          timer=setTimeout(()=>{
+            try{
+              res=buildGrid(options,object());
+              const geo=res.geo.clone(),size=geo.boundingBox.getSize(new u);geo.center();span=size.length()*1.04;zoom=1;
+              mesh=new Ot(geo,new Ii({color:base?0x397cad:0xe28336,roughness:.65,flatShading:true}));scene.add(mesh);render();
+              info(res.name+' · '+dim(size.toArray())+'\nGniazda magnesów: '+res.holes+(res.depth?' · głębokość odcisku '+fmt(res.depth)+' mm':''));
+              $('STL').disabled=$('Add').disabled=false;
+            }catch(e){info(e.message,true);$('Build').disabled=false}
+          },60);
+        }
+      }
+      $('Form').oninput=e=>{if(+$('Type').value===3&&['gfType','gfObj','gfRot'].includes(e.target.id))fit();else refresh()};
+      $('Fit').onclick=fit;$('Close').onclick=()=>dlg.close();
+      $('STL').onclick=()=>{if(res)try{writeSTL([res.geo],res.name+'.stl')}catch(e){info(e.message,true)}};
+      $('Add').onclick=()=>{
+        if(!res)return;
+        const b=ll(res.geo.clone(),res.name,+$('Type').value===0?'#397cad':'#e28336');
+        m3dFreePlace([b]);vt([b]);Pt();dlg.close();document.querySelector('[data-view="fit"]')?.click();
+      };
+      dlg.onkeydown=e=>e.stopPropagation();dlg.onclose=()=>{clear();renderer.dispose();renderer.forceContextLoss();dlg.remove()};
+      document.body.appendChild(dlg);dlg.showModal();if(index===3)fit();else refresh();
+      if(index!==3)$('Build').click();
+    }
+    const panel=document.getElementById('gfLibrary');
+    labels.forEach((label,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='shape';b.title='Gridfinity · '+label;
+      b.innerHTML='<svg width="54" height="44" viewBox="0 0 54 44"><rect x="5" y="3" width="44" height="38" rx="5" fill="'+(i?'#f7d8b7':'#cedfea')+'" stroke="#354d69" stroke-width="2"/><path d="'+['M27 3v38M5 22h44M10 8h12v10H10zM32 8h12v10H32zM10 26h12v10H10zM32 26h12v10H32z','M10 8h34v28H10z','M27 3v38M5 22h44','M16 11h20v7h6v12h-9v5H20v-6h-8V17h4z'][i]+'" stroke="#354d69" fill="'+(i===3?'#ac5728':'none')+'" stroke-width="2"/></svg><span style="white-space:normal">'+label+'</span>';
+      b.onclick=()=>open(i);panel.appendChild(b);
+    });
+    window.__grid27={open,labels};
+  })();
   window.__m3dSnug = {open:dialog, validate, plan, innerHeight, assemble:startAsm, endAssemble:endAsm, asm:()=>ASM, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'snug'); return o ? __wzEdit(o) : false; }};
 }catch(err){ console.error('FIX06.98 futerał', err); } })();
 
@@ -12682,13 +12877,13 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
   const fit = ()=>{ if (busy) return; busy = true; try{
     if (!L.parentNode){ rb.insertBefore(L, rb.firstChild); rb.appendChild(R); }
     L.classList.remove('show'); R.classList.remove('show');
-    rb.classList.remove('cmp');
+    window.fitUX?.(true); rb.classList.remove('cmp');
     if (rb.scrollWidth > rb.clientWidth + 2){ rb.classList.add('cmp');
       rb.querySelectorAll('.rb').forEach(b=>{ if (!b.title){ const s = b.querySelector('span'); if (s) b.title = s.textContent.trim(); } }); }
     /* FIX06.60: grupa „Historia” (Cofnij / Ponów) zawsze na początku paska – nie znika przy przewijaniu */
     const pin = [...rb.querySelectorAll('.rg')].find(g=>{ const l = g.querySelector('.rgl'); return l && l.textContent.trim() === 'Historia'; });
     if (pin){ pin.classList.add('rpin'); if (rb.firstElementChild !== pin) rb.insertBefore(pin, rb.firstChild); L.style.left = pin.offsetWidth+'px'; }
-    arrows();
+    window.fitUX?.(false); arrows();
   } finally { busy = false; } };
   let t = null; const later = ()=>{ clearTimeout(t); t = setTimeout(fit, 80); };
   window.addEventListener('resize', later);
@@ -16256,7 +16451,7 @@ html.dark #m3MorePop{background:#1f2730;color:#e6edf3;border-color:#34404c} html
     let d, kind;
     if (hover){ d = {t: hover.name, s: [hover.title]}; kind = 'hover'; }
     else { d = active(); kind = d ? 'tool' : 'idle'; if (!d) d = idle(); }
-    const key = kind+'|'+d.t+'|'+d.s.join('|')+'|'+(d.i == null ? '' : d.i);
+    bar.dataset.kind=kind;const key = kind+'|'+d.t+'|'+d.s.join('|')+'|'+(d.i == null ? '' : d.i);
     if (key === sig) return; sig = key;
     const steps = d.s.map((x, j)=>{ const cur = d.i != null && j === d.i, done = d.i != null && j < d.i; return '<span class="st'+(cur ? ' cur' : '')+(done ? ' done' : '')+'">'+(d.i != null ? '<b>'+(done ? '✓' : (j+1))+'</b>' : '')+esc(x)+'</span>'; }).join(d.i != null ? '<i>→</i>' : '<i>·</i>');
     bar.querySelector('.hm').innerHTML = '<span class="tt'+(kind === 'tool' ? ' tool' : '')+'">'+(kind === 'hover' ? 'ⓘ ' : kind === 'tool' ? '▶ ' : '💡 ')+esc(d.t)+'</span>'+steps+(kind === 'tool' ? '<span class="ex">Esc – wyjdź</span>' : '');
@@ -16368,13 +16563,18 @@ html.dark #m3Help{background:#1f2730ee;color:#e6edf3;border-color:#34404c} html.
     if (window.__m3dPanel && !seen.has('wzPanel')){ const lb='Kreator panelu czołowego'; seen.set('wzPanel', {id:'wzPanel', o:{disabled:false, title:'Płaska płyta z otworami, napisami i emblematem – ozdoba albo front obudowy', click:()=>window.__m3dPanel.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg>', path:'Kreator', title:'Płaska płyta z otworami, napisami i emblematem', key:norm(lb), all:norm(lb+' kreator panel czolowy front plyta emblemat ozdoba otwory potencjometry potencjometr rzad rzedy korektor przyciski przycisk dziura dziury wlacznik wylacznik wylaczniki wlaczniki przelacznik gniazdo gniazda diody wyswietlacz tabliczka napis')}); }
     if (window.__m3dHinge && !seen.has('wzHinge')){ const lb='Kreator skrzynki z zawiasem', tt='Pudełko z otwieraną pokrywą na zawiasie i zapięciem'; seen.set('wzHinge', {id:'wzHinge', o:{disabled:false, title:tt, click:()=>window.__m3dHinge.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M3 11l3-7h15v7M10 15h4"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' skrzynka skrzynkę skrzyneczka zawias zawiasem zawiasie walizka walizkę walizeczka kuferek pudełko pudełka kasetka klamry klamra zatrzask zatrzaski otwierana klapka pokrywa case')}); }
     if (window.__m3dAdapter && !seen.has('wzAdapter')){ const lb='Kreator adaptera / redukcji'; seen.set('wzAdapter', {id:'wzAdapter', o:{disabled:false, title:'Łączy dwie średnice, np. wąż odkurzacza z końcówką', click:()=>window.__m3dAdapter.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v6l-3 4v8H8v-8L5 9z"/></svg>', path:'Kreator', title:'Łączy dwie średnice, np. wąż odkurzacza z końcówką', key:norm(lb), all:norm(lb+' adapter redukcja redukcję przejściówka przejściówkę złączka złączkę łącznik wąż węża odkurzacz odkurzacza rura rurka rury średnica średnice końcówka króciec polaczyc polaczenie laczenie dwie rury dwa weze przejscie')}); }
+    window.__grid27?.labels.forEach((name,i)=>{
+      const id='gf27_'+i,label='Gridfinity · '+name;
+      seen.set(id,{id,label,title:label,path:'Gridfinity',key:norm(label),all:norm(label+' magnesy moduły organizer 42 mm'),svg:'<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 3v18M3 12h18"/></svg>',o:{disabled:false,title:label,click:()=>window.__grid27.open(i)}});
+    });
     window.__split26?.names.forEach((label,i)=>{
       const id='split26_'+i,title='Podział modeli · '+label;
       seen.set(id,{id,label,title,path:'Podział modeli',key:norm(label),all:norm(title+' podziel model rozdziel duże stl cięcie segmenty stół'),svg:'<svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></svg>',o:{disabled:false,title,click:()=>window.__split26.open(i)}});
     });
     window.__fast25?.labels.forEach((label,i)=>{
       const id='fast25_'+i,title='Elementy złączne · '+label;
-      seen.set(id,{id,label,title,path:'Elementy złączne',key:norm(label),all:norm(title+' '+['gwint zewnętrzny imbus śruby','gwint wewnętrzny nakrętki','podkładki','szpilka gwint zewnętrzny','śruba nakrętka podkładka gwint','bagnet szybkozłącze'][i]),svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v5H5zM10 8v13h4V8"/></svg>',o:{disabled:false,title,click:()=>window.__fast25.open(i)}});
+      if(i===2)label='Podkładka pod śrubę';
+      seen.set(id,{id,label,title,path:'Elementy złączne',key:norm(label),all:norm(title+' '+['gwint zewnętrzny imbus śruby','gwint wewnętrzny nakrętki','podkładki pod śrubę śruba nakrętkę metalowa washer','szpilka gwint zewnętrzny','śruba nakrętka podkładka gwint','bagnet szybkozłącze'][i]),svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v5H5zM10 8v13h4V8"/></svg>',o:{disabled:false,title,click:()=>window.__fast25.open(i)}});
     });
     window.__m3dMechanisms?.modes.forEach((label,i)=>{
       const id='gear24_'+i, title='Mechanizmy · '+label;
@@ -16396,6 +16596,8 @@ html.dark #m3Help{background:#1f2730ee;color:#e6edf3;border-color:#34404c} html.
   const STOP = new Set('chce chcialbym chcialabym chcemy zrobic zrobienia zrobie stworzyc wykonac potrzebuje potrzebny potrzebna potrzeba mam moge mozna jak jakis jakas jakie na do dla w we z ze o po pod nad od przy za by sie mi nam moj moja moje to ten ta i oraz lub albo dwie dwa dwoch'.split(' '));
   const stem = w=>w.length >= 5 ? w.slice(0, Math.max(4, w.length-3)) : w;
   function score(t, q){
+    // Zachowaj starsze hasło dla podstawki. Pełne frazy nadal rozróżniają oba kreatory.
+    if(t.id==='wzCoast' && q.trim()==='podkladka')return 110;
     let words = q.split(' ').filter(Boolean); const content = words.filter(w=>!STOP.has(w)), sentence = content.length < words.length && content.length >= 2; if (content.length) words = content;
     if (!words.length) return 0; let s = 0, hit = 0;
     for (const w of words){
@@ -16986,7 +17188,7 @@ three/build/three.module.js:
 /* FIX05.75 — informacja o nowej wersji. Przy starcie pobiera mały plik version.json ze strony programu.
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
-  var CUR = 'FIX07.26', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  var CUR = 'FIX07.33', URL = 'https://pigulka.github.io/modeler3d/version.json';
   /* FIX06.73: klik w logo otwiera stronę programu w nowej karcie */
   try{ var br = document.querySelector('#top .brand'); if (br){ var goHome = function(){ window.open('https://pigulka.github.io/modeler3d/', '_blank', 'noopener'); }; br.addEventListener('click', goHome); br.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } }); } }catch(e){}
   try{ var mv = document.getElementById('m3Ver'); if (mv) mv.textContent = CUR; }catch(e){}   /* numer wersji przy logo: z CUR, nie na sztywno */
@@ -17264,5 +17466,273 @@ three/build/three.module.js:
 (function(){function off(){document.querySelectorAll('.hlParam').forEach(function(e){e.classList.remove('hlParam')})}
 document.addEventListener('focusin',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('sizeIn')||t.classList.contains('gapIn'))return;off();var a=t.dataset.a,p=document.querySelector('#insp input[data-g="s"][data-a="'+a+'"]');if(p)p.classList.add('hlParam')});
 document.addEventListener('focusout',function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains('sizeIn'))off()});})();</script>
+<script>
+window.addEventListener('load',()=>{
+const q=(x,p=document)=>p.querySelector(x),all=(x,p=document)=>Array.from(p.querySelectorAll(x)),body=document.body,
+make=(tag,par,txt='',cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=txt;par.append(e);return e},
+btn=(p,t,f)=>{let b=make('button',p,t,'btn');b.type='button';b.onclick=f;return b},
+css=t=>make('style',document.head,t),read=(k,d)=>{try{return JSON.parse(localStorage.getItem('ux.'+k))??d}catch{return d}},
+save=(k,v)=>{try{localStorage.setItem('ux.'+k,JSON.stringify(v))}catch{}};
+
+{
+const lib=q('#lib'),cat=q('#libCat'),input=q('#libQ'),tabs=q('#libTabs'),results=make('div',lib),fav=new Set(read('fav',[])),recent=read('recent',[]);
+input.placeholder='Szukaj w bibliotece';input.setAttribute('aria-label',input.placeholder);
+css(`#lib.uxResults .libTab{display:none!important}#lib .shape{position:relative}#lib .shape .star28{position:absolute;right:0;top:0;padding:0;border:0;border-radius:6px;color:var(--muted);background:var(--panel);font:17px/21px sans-serif;width:21px;cursor:pointer;opacity:0}
+#lib .shape:is(:hover,:focus-within) .star28,#lib .shape .star28[aria-pressed=true]{opacity:1}#lib .star28[aria-pressed=true]{color:#cc8000}
+#lib .uxList{display:grid;grid-template-columns:1fr 30px;gap:4px;margin:5px 0}#lib .uxList button,#lib .uxWiz{white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:12px;padding:7px 4px}#lib .uxWiz{width:100%;margin-bottom:6px}#lib .uxWiz span{white-space:normal;overflow:visible}#lib .uxHead{font-size:12px;color:var(--muted);padding:7px 0;font-weight:600}
+@media(hover:none){#lib .shape .star28{opacity:1}}`);
+for(const [id,title,items] of [['favorites','★ Ulubione',[]],['recent','Ostatnie',[]],['cases','Obudowy',[['Obudowa',()=>q('#bEnc').click()],['Panel czołowy',()=>window.__m3dPanel.open()],['Skrzynka z zawiasem',()=>window.__m3dHinge.open()]]],['storage','Futerały i organizery',[['Futerał na figurkę',()=>window.__m3dSnug.open()],['Organizer z przegrodami',()=>window.__m3dOrg.open()]]]]){
+ cat.add(new Option(title,id),q('[value=shapes3]',cat));
+ const b=make('button',tabs,title);b.dataset.tab=id;b.onclick=()=>{
+ all('[data-tab]',lib).forEach(e=>e.classList.toggle('on',e.dataset.tab===id));cat.value=id;try{localStorage.setItem('m3d.tab',id)}catch{}};
+ const box=make('div',lib,'','libTab');box.dataset.tab=id;
+ for(const [name,fn] of items){const el=make('div',box,'','shape btn uxWiz');make('span',el,name);el.onclick=fn;el.tabIndex=0;el.onkeydown=e=>{if(e.target===el&&e.key==='Enter')fn()}}
+}
+for(const id of ['recent','favorites'])cat.prepend(q('[value='+id+']',cat));
+q('[value=shapes5]',cat).text='Płytki PCB';q('[value=shapes4]',cat).text='Otwory i wycięcia';
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
+function record(el){
+ const id=el.closest('.libTab').dataset.tab,name=q('span',el)?.textContent||el.title||el.dataset.k||'Model',group=q('[value="'+id+'"]',cat)?.text||id;
+ return {el,id,name,group,key:id+'/'+(el.dataset.lib||el.dataset.k||name)}
+}
+function star(b,r){
+ const on=fav.has(r.key);b.textContent=on?'★':'☆';b.title=(on?'Usuń z ulubionych · ':'Dodaj do ulubionych · ')+r.name;b.setAttribute('aria-pressed',on);
+ b.onclick=e=>{e.stopPropagation();e.preventDefault();on?fav.delete(r.key):fav.add(r.key);save('fav',[...fav]);decorate();show()}
+}
+function decorate(){for(const el of all('.libTab .shape',lib)){
+ const r=record(el);if(!el.title)el.title=r.name;
+ let b=q('.star28',el);if(!b){b=make('i',el,'','star28');b.tabIndex=0;b.setAttribute('role','button');b.onkeydown=e=>{e.stopPropagation();if(['Enter',' '].includes(e.key)){e.preventDefault();b.click()}}}
+ star(b,r)
+}}
+function show(){
+ const term=norm(input.value.trim()),mode=cat.value,active=!!term||['favorites','recent'].includes(mode);
+ lib.classList.toggle('uxResults',active);results.replaceChildren();if(!active)return;
+ const records=all('.libTab .shape',lib).map(record);
+ const rows=term?records.filter(r=>term.split(/\s+/).every(t=>norm([r.group,r.name,r.el.title,r.id==='gfLibrary'?'magnesy 42 mm organizer':'',r.id==='storage'?'pudełko':''].join(' ')).includes(t))):
+ mode==='recent'?recent.map(k=>records.find(r=>r.key===k)).filter(Boolean):records.filter(r=>fav.has(r.key));
+ let last='';
+ for(const r of rows){
+ if(r.group!==last){make('div',results,last=r.group,'uxHead')}
+ const row=make('div',results,'','uxList');btn(row,r.name,()=>r.el.click());star(btn(row,''),r)
+ }
+ if(!rows.length)make('div',results,term?'Brak wyników. Spróbuj krótszej nazwy.':mode==='recent'?'Tu pojawią się użyte elementy.':'Najedź na kafelek i kliknij ☆.','uxHead')
+}
+lib.addEventListener('click',e=>{const el=e.target.closest('.libTab .shape');if(!el||e.target.closest('.star28,.lbtn'))return;
+ const k=record(el).key;recent.splice(0,recent.length,...[k,...recent.filter(x=>x!==k)].slice(0,16));save('recent',recent);if(cat.value==='recent')setTimeout(show)},true);
+input.oninput=show;input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';show()}});
+cat.addEventListener('change',()=>{input.value='';show();lib.scrollTop=0});
+const redraw=new MutationObserver(()=>{decorate();show()});
+all('.libTab .shapes',lib).forEach(grid=>redraw.observe(grid,{childList:true}));
+decorate();try{const id=localStorage.getItem('m3d.tab');if(['favorites','recent','cases','storage'].includes(id))q('[data-tab='+id+']',tabs).click()}catch{}show();
+}
+css('#lib .shape.mine .star28{top:26px;right:2px}#lib .shape.uxWiz{padding-right:22px;height:auto}#lib .shape span{white-space:normal;overflow-wrap:anywhere;line-height:1.2}#lib .shape{height:auto;min-width:0}#libCat{min-width:0}');
+
+const rib=q('#ribbon'),prefs=read('prefs',{}),ui=make('div',body),launch=btn(q('#top'),'☰',()=>popup(launch,settings)),more=btn(rib,'Więcej ▾',()=>popup(more,p=>tools(p,all('.uxOut',rib))));
+launch.id='uxMenu';launch.title='Menu i ustawienia interfejsu';launch.setAttribute('aria-label',launch.title);more.id='uxMore';ui.id='uxPopup';ui.setAttribute('popover','auto');
+css(`#uxPopup{position:fixed;inset:auto;margin:0;padding:12px;width:min(295px,90vw);border:1px solid var(--line);border-radius:13px;background:var(--panel);color:inherit;box-shadow:0 10px 40px #10263430;overflow:auto;overscroll-behavior:contain}
+#uxPopup h4{margin:8px 3px;color:var(--muted);font-size:12px}#uxPopup .btn,#uxPopup label{display:flex;width:100%;gap:6px;justify-content:space-between;align-items:center;margin:3px 0;padding:7px;font-size:13px;white-space:normal;text-align:left}#uxPopup select{max-width:60%;font-size:12px}
+#uxMore{align-self:center;flex:none;order:999}#uxMore[hidden],#ribbon .rg.uxOut,body.fold29 #ribbon{display:none!important}
+#ribbon .rb svg{width:var(--icon29,20px)!important;height:var(--icon29,20px)!important}#ribbon .rb{min-width:calc(var(--icon29,20px) + 10px)!important}
+body.icons29 #ribbon .rb>span{display:none!important}body.labels29 #ribbon.cmp .rb>span{display:block!important}
+#ribbon .rb.on{box-shadow:inset 0 -3px #25965b}#uxMenu{font-size:16px;padding:4px 8px}
+@media(max-width:1150px){#top.one{gap:3px;padding:3px 6px}#top #projName{max-width:75px}#top #rtabs .rt{padding:4px}#top #m3Find input:not(:focus){width:86px}}`);
+function popup(anchor,fill){
+ ui.hidePopover();ui.replaceChildren();fill(ui);ui.showPopover();ui.scrollTop=0;
+ const r=anchor.getBoundingClientRect();ui.style.top=r.bottom+5+'px';ui.style.maxHeight=Math.max(130,innerHeight-r.bottom-15)+'px';ui.style.left=Math.max(4,Math.min(innerWidth-ui.offsetWidth-6,r.right-ui.offsetWidth))+'px'
+}
+function tools(p,groups){
+ for(const g of groups){
+ const a=all('.rb:not(.m3hide):not(.m3more)',g);if(!a.length)continue;
+ make('h4',p,q('.rgl',g)?.textContent);
+ for(const b of a){
+ const x=btn(p,(b.classList.contains('on')?'✓ ':'')+(q('span',b)?.textContent||b.title||b.dataset.for),()=>{ui.hidePopover();b.click()});
+ x.disabled=b.disabled;x.title=b.title
+ }
+ }
+}
+const extraSettings=[],applyExtra=[];
+function choose(p,label,key,values){
+ const l=make('label',p,label),s=make('select',l);s.id='ux'+key;
+ for(const [k,v] of Object.entries(values))s.add(new Option(v,k));
+ if(prefs[key]!=null)s.value=prefs[key];s.onchange=()=>{prefs[key]=s.value;applyUX()}
+}
+function settings(p){
+ make('h4',p,'Skróty');
+ for(const [label,names] of [['Narzędzia',['Mierz','Siatka','Kształtuj']],['Druk 3D',['Druk','Plik']],['Pomoc',['Pomoc']]]){
+ btn(p,label+'  ›',()=>{p.replaceChildren();btn(p,'‹ Menu',()=>popup(launch,settings));tools(p,all('.rg:not(.ctx)',rib).filter(g=>names.includes(q('.rgl',g)?.textContent.trim())));p.scrollTop=0})
+ }
+ btn(p,prefs.fold?'Rozwiń wstążkę':'Zwiń wstążkę',()=>{prefs.fold=!prefs.fold;applyUX();ui.hidePopover()});
+ btn(p,'Ustaw Mój pasek…',()=>{ui.hidePopover();window.__m3dMyTools.openCfg()});
+ make('h4',p,'Wygląd');
+ choose(p,'Ikony','size',{normal:'Średnie',small:'Małe',large:'Duże'});
+ choose(p,'Podpisy','labels',{auto:'Automatyczne',labels:'Zawsze',icons:'Bez podpisów'});
+ extraSettings.forEach(f=>f(p))
+}
+function applyUX(){
+ save('prefs',prefs);body.classList.toggle('fold29',!!prefs.fold);
+ for(const k of ['icons','labels'])body.classList.toggle(k+'29',prefs.labels===k);
+ rib.style.setProperty('--icon29',({small:16,large:26}[prefs.size]||20)+'px');
+ applyExtra.forEach(f=>f());window.dispatchEvent(new Event('resize'))
+}
+more.hidden=true;
+window.fitUX=reset=>{
+ if(reset){more.hidden=true;all('.uxOut',rib).forEach(g=>g.classList.remove('uxOut'));return}
+ if(!rib.clientWidth||rib.scrollWidth<=rib.clientWidth+2)return;
+ more.hidden=false;
+ const groups=all('.rg:not(.rpin)',rib).filter(g=>g.offsetWidth).reverse();
+ for(const g of groups){if(rib.scrollWidth<=rib.clientWidth+2)break;g.classList.add('uxOut')}
+ rib.scrollLeft=0
+};
+let dragId='';
+function dragTools(){all('.rb[data-for]',rib).forEach(b=>{b.draggable=true})}
+dragTools();new MutationObserver(dragTools).observe(rib,{childList:true,subtree:true});
+rib.addEventListener('dragstart',e=>{dragId=e.target.closest('.rb')?.dataset.for||'';if(dragId)e.dataTransfer.setData('application/x-tool',dragId)});
+document.addEventListener('dragend',()=>dragId='');
+for(const event of ['dragover','drop'])document.addEventListener(event,e=>{
+ if(!dragId||!e.target.closest('#myTools,#myFloat'))return;e.preventDefault();e.stopPropagation();
+ if(event==='drop'){const mt=window.__m3dMyTools,ids=mt.cfg.ids.filter(id=>id!==dragId),at=ids.indexOf(e.target.closest('.rb')?.dataset.for);ids.splice(at<0?ids.length:at,0,dragId);mt.cfg.ids=ids;mt.save();mt.render();dragId=''}
+},true);
+q('#rtabs').addEventListener('click',()=>{if(prefs.fold){prefs.fold=false;applyUX()}});
+applyUX();
+css(`#uxPopup .btn:focus-visible,#lib .star28:focus-visible{outline:2px solid #228d5a}#uxPopup .btn:hover{border-color:#25965b}#uxPopup .btn:disabled{opacity:.55}
+@media(min-width:901px) and (max-width:1180px){#top.one>.brand .m3word,#top.one>#saveChip,#top.one>label,#top.one>.sep,#top.one #rtabs small{display:none!important}#top.one #bColl{font-size:0;min-width:28px}#top.one #bColl:before{content:'⚠';font-size:14px}#top.one #rtabs .rt{padding:4px}#top.one #m3Find input:not(:focus){width:90px}}
+`);
+
+const main=q('#main'),sides=[['lib','#lib','left','Biblioteka',184],['insp','#rcol','right','Właściwości',250]];
+css(`#main{position:relative}
+.grip30{position:absolute;top:0;bottom:0;width:6px;touch-action:none;cursor:ew-resize;z-index:15}
+.grip30:hover{background:#269b642b}.grip30 button{position:absolute;top:48%;font-size:20px;line-height:1;width:18px;height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:0}
+body.focus30 #main{grid-template-columns:0 1fr 0}body.focus30 :is(#lib,#rcol,.grip30,#ribbon,#m3Help,#m3Tool,#m3dCtxHint){display:none!important}
+@media(max-width:900px){.grip30{display:none}}
+@media(min-width:901px){#main #lib:not([hidden]) .shapes:not([style]){grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}}
+`);
+const updatePanels=[];
+for(const [id,sel,edge,name,base] of sides){
+ const panel=q(sel),handle=make('div',main,'','grip30'),left=edge==='left',closed=()=>body.classList.contains('no'+id),auto=()=>prefs[id+'Auto']==='yes';
+ let timer,peek=false,drag=false;
+ const toggle=()=>{window.__togPanel(id);sync()};
+ const arrow=btn(handle,'',()=>{if(peek){peek=false;sync()}else toggle()});
+ arrow.style[edge]='0';handle.title='Przeciągnij, aby zmienić szerokość';
+ function sync(){
+ const width=Math.min(prefs[id+'W']||base,Math.max(base,innerWidth*.31));
+ main.style.setProperty('--'+id+'w',closed()?'0px':width+'px');
+ handle.style[edge]=(closed()?0:width-3)+'px';
+ arrow.textContent=peek?'◆':left!==closed()?'‹':'›';
+ arrow.title=(peek?'Przypnij':closed()?'Pokaż':'Ukryj')+' · '+name;arrow.setAttribute('aria-label',arrow.title);
+ }
+ updatePanels.push(sync);
+ handle.onpointerdown=e=>{if(e.target!==handle||closed())return;drag=true;peek=false;handle.setPointerCapture(e.pointerId)};
+ handle.onpointermove=e=>{if(!drag)return;prefs[id+'W']=Math.round(Math.max(base,Math.min(innerWidth*.31,left?e.clientX:innerWidth-e.clientX)));sync()};
+ handle.onlostpointercapture=()=>{drag=false;save('prefs',prefs)};
+ function leave(){clearTimeout(timer);timer=setTimeout(()=>{if(peek&&!drag&&!panel.matches(':hover,:focus-within')&&!handle.matches(':hover')){peek=false;if(!closed())toggle()}},430)}
+ handle.onpointerenter=()=>{clearTimeout(timer);if(auto()&&closed())timer=setTimeout(()=>{if(closed()&&handle.matches(':hover')){peek=true;toggle();leave()}},320)};
+ panel.addEventListener('pointerenter',()=>clearTimeout(timer));panel.addEventListener('focusout',leave);panel.addEventListener('pointerleave',leave);handle.onpointerleave=leave;
+ new MutationObserver(()=>{if(closed())peek=false;sync()}).observe(body,{attributes:true,attributeFilter:['class']});
+ sync()
+}
+function restore(){for(const [id] of sides){delete prefs[id+'W'];delete prefs[id+'Auto'];if(body.classList.contains('no'+id))window.__togPanel(id)}
+ body.classList.remove('focus30');prefs.fold=false;applyUX();ui.hidePopover()}
+extraSettings.push(p=>{
+ make('h4',p,'Panele po zwinięciu');
+ for(const [id,,,label] of sides)choose(p,label,id+'Auto',{no:'Na kliknięcie',yes:'Po najechaniu'});
+ btn(p,body.classList.contains('focus30')?'Zakończ skupienie':'Tryb skupienia',()=>{body.classList.toggle('focus30');ui.hidePopover()});
+ btn(p,'Przywróć układ paneli',restore)
+});
+addEventListener('resize',()=>updatePanels.forEach(f=>f()));
+css('body.focus30 #view{grid-column:2;grid-row:1}body.focus30 #miniV{display:none!important}@media(max-width:900px){body.focus30 #main{grid-template-columns:0 1fr 0!important;grid-template-rows:1fr!important}}');
+
+css(`body #m3Tool,body #m3dCtxHint,body #hint{display:none!important}
+body:not(.learn31) #m3Help:not(:has(.st.cur)),body.pro31 #m3Help,body:has(#uxTip:popover-open) #m3Help{display:none!important}
+#uxTip{position:fixed;inset:auto;margin:0;pointer-events:none;background:#172b40;color:white;font:13px/1.45 system-ui;padding:9px 13px;border-radius:9px;max-width:min(330px,90vw);border:0;box-shadow:0 4px 16px #132a4029}
+#ribbon .rb:disabled{pointer-events:auto!important}`);
+const tip=make('div',body);tip.id='uxTip';tip.popover='manual';tip.setAttribute('role','tooltip');
+let current=null,delay;
+function untip(){
+ clearTimeout(delay);if(current&&current.dataset.uxTitle!=null){if(!current.title)current.title=current.dataset.uxTitle;delete current.dataset.uxTitle}current=null;tip.hidePopover()
+}
+function explain(e){
+ const b=e.target.closest?.('#ribbon .rb,#uxPopup .btn,#myFloat .rb');if(!b||current===b)return;
+ untip();current=b;
+ const id=b.dataset.for||b.id,title=b.title||document.getElementById(id)?.title||'',name=q('span',b)?.textContent||b.innerText||title;
+ if(!title&&!name)return;
+ b.dataset.uxTitle=b.title;b.removeAttribute('title');b.setAttribute('aria-label',name||title);
+ delay=setTimeout(()=>{
+ if(!b.isConnected||!b.offsetWidth)return;
+ const n=window.__m3dSelInfo?.()?.sel?.length||0;
+ let reason='';
+ if(b.disabled){
+ if(['bGroup','bAlign','bLink','bFuse','bNear','bPutTo','bDrop'].includes(id)&&n<2)reason='Zaznacz co najmniej dwie bryły z klawiszem Shift.';
+ else if(id==='bUndo'||id==='bRedo')reason=id==='bUndo'?'Brak zmian do cofnięcia.':'Brak zmian do ponowienia.';
+ else if(id==='bPaste')reason='Najpierw skopiuj element.';
+ else if(!n&&/b(Dup|Del|Rot|Shell|Push|Mir|Cut|Array|Stretch|Smooth|Edge|Face|Hole|Thread|Move|Round|Fix|Copy)/.test(id))reason='Najpierw zaznacz bryłę na scenie.';
+ else reason='Polecenie niedostępne przy obecnym zaznaczeniu.'
+ }
+ const shortcut=title.match(/\((?:Ctrl|Alt|Shift|F\d|[A-Z]\))[^()]*(?:\)|$)/)?.[0]||'';
+ tip.textContent=reason?name+' · '+reason:prefs.help==='pro'?name+' '+shortcut:prefs.help==='learn'?name+' · '+(title||'Wybierz to narzędzie.'):(title||name).split('\n')[0];
+ tip.showPopover();const r=b.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-5,r.left))+'px';tip.style.top=(r.bottom+tip.offsetHeight+10<innerHeight?r.bottom+6:Math.max(4,r.top-tip.offsetHeight-6))+'px'
+ },300)
+}
+for(const ev of ['pointerover','focusin'])document.addEventListener(ev,explain,true);
+for(const ev of ['pointerout','focusout'])document.addEventListener(ev,e=>{if(current&&!current.contains(e.relatedTarget instanceof Node?e.relatedTarget:null))untip()},true);
+for(const ev of ['pointerdown','keydown','scroll'])document.addEventListener(ev,untip,true);
+extraSettings.push(p=>choose(p,'Pomoc','help',{std:'Standardowa',learn:'Początkujący',pro:'Zaawansowany'}));
+function helpMode(){body.classList.toggle('learn31',prefs.help==='learn');body.classList.toggle('pro31',prefs.help==='pro')}
+applyExtra.push(helpMode);helpMode()
+
+const profiles={Nauka:{size:'large',labels:'labels',help:'learn',mini:'small'},Standard:{size:'normal',labels:'auto',help:'std'},Ekspert:{size:'small',labels:'icons',help:'pro',mini:'off',libAuto:'yes',inspAuto:'yes'}};
+css('body.miniSmall #miniV{transform:scale(.72);transform-origin:top right}body.miniOff #miniV{display:none!important}');
+function miniature(){body.classList.toggle('miniSmall',prefs.mini==='small');body.classList.toggle('miniOff',prefs.mini==='off')}
+miniature();applyExtra.push(miniature);
+q('#bMini')?.addEventListener('click',e=>{if(prefs.mini==='off'){prefs.mini='normal';applyUX();if(q('#miniV').style.display!=='none')e.stopImmediatePropagation()}},true);
+extraSettings.unshift(p=>{
+ const custom=read('profiles',[]);
+ make('h4',p,'Tryb pracy');
+ const line=make('div',p);line.style.cssText='display:flex;gap:4px';
+ function load(data){
+ Object.keys(prefs).forEach(k=>delete prefs[k]);Object.assign(prefs,data);
+ for(const [id] of sides)if(body.classList.contains('no'+id)!==!!data['hide'+id])window.__togPanel(id);
+ if(prefs.help==='learn')window.__m3dHelp?.setShown(true);
+ applyUX();ui.hidePopover()
+ }
+ for(const [label,data] of Object.entries(profiles))btn(line,label,()=>load(data));
+ for(const [name,data] of custom){
+ const row=make('div',p);row.style.display='flex';btn(row,name,()=>load(data));const del=btn(row,'×',()=>{save('profiles',custom.filter(x=>x[0]!==name));popup(launch,settings)});del.style.width='32px';del.title='Usuń profil '+name
+ }
+ btn(p,'Zapisz własny profil…',()=>{
+ const name=prompt('Nazwa profilu')?.trim();if(!name)return;
+ save('profiles',[[name,{...prefs,hidelib:body.classList.contains('nolib'),hideinsp:body.classList.contains('noinsp')}],...custom.filter(x=>x[0]!==name)]);popup(launch,settings)
+ })
+});
+extraSettings.push(p=>choose(p,'Miniatura','mini',{normal:'Zwykła',small:'Pomniejszona',off:'Ukryta'}))
+css('#uxPopup h4{margin:5px 3px}#uxPopup .btn,#uxPopup label{padding:5px 7px;margin:2px 0;min-height:29px}#uxPopup select{padding-block:3px}#uxPopup{scrollbar-width:thin}');
+
+{
+const kinds=['grid27','mech24','fast25','split26'];
+css(`body dialog[id]:not(.sgLarge){border-radius:15px!important;border:1px solid var(--line)!important;box-shadow:0 18px 65px #0e233a44!important;max-width:96vw!important;max-height:94dvh!important;overscroll-behavior:contain}
+body dialog[id]::backdrop{background:#12283c85!important}
+body dialog[id] :is(.wzhead h2,h2){font:700 18px/1.35 system-ui!important;letter-spacing:-.3px}
+body dialog[id] :is(input:not([type=checkbox],[type=range],[type=color],[type=radio],[type=file]),select){min-height:31px;border:1px solid #bacbd8!important;border-radius:6px!important;padding:4px 7px!important;min-width:0;max-width:100%}
+body dialog[id] :is(button,input,select):focus-visible{outline:2px solid #299e68!important;outline-offset:1px}
+body dialog[id] :is(.wzfoot,footer){display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky!important;bottom:-16px!important;background:var(--panel)!important;border-top:1px solid var(--line);z-index:6;padding:10px 0!important}
+body dialog[id] :is(.wzfoot,footer) button{min-height:34px!important;border-radius:8px!important;font-weight:600;white-space:normal}
+body dialog[id] footer button:first-child{margin-right:auto}
+body dialog[id] :is(.wzgo,footer .primary){background:#228852!important;color:white!important;border-color:#228852!important}
+body dialog[id] :is(.wzgo,footer .primary):disabled{opacity:.48}
+body dialog[id]>.wzfoot{margin-inline:0!important}
+html.dark body dialog[id]:not(.sgLarge),html.dark body dialog[id] :is(input,textarea,select){background:var(--panel)!important;color:var(--text)!important}
+html.dark body dialog[id] :is(label,.wzhead h2,h2){color:var(--text)!important}
+html.dark body dialog[id] .wzst{color:#193648}
+@media(max-width:820px){body dialog[id] :is(.adg,.mg,.fg,.columns,.cols){grid-template-columns:minmax(0,1fr)!important}body dialog[id] :is(.wzfoot,footer){bottom:-12px!important}body dialog[id] canvas{max-width:100%}}
+`);
+function setup(d){
+ if(!kinds.includes(d.id))return;
+ const h=q('h2',d),go=q('footer .primary',d);
+ if(h){h.id=d.id+'Heading';d.setAttribute('aria-labelledby',h.id)}
+ if(go){go.title=go.textContent+' (Ctrl+Enter)';d.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.repeat&&!go.disabled){e.preventDefault();e.stopPropagation();go.click()}})}
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(d=>{if(d.tagName==='DIALOG')setup(d)}))).observe(body,{childList:true})
+}
+
+});</script>
 </body>
 </html>

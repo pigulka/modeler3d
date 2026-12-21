@@ -1,3 +1,39 @@
+# FIX07.33 HF1
+
+Statyczne obrazki mechanizmów zachowują kolejność płócien. W Ctrl+K odróżniono podstawkę pod kubek i podkładkę pod śrubę.
+
+# FIX07.33
+
+Kreatory • Ujednolicony wygląd okien, kontrast, przewijanie, przyciski i obsługa Ctrl+Enter w kreatorach Gridfinity, mechanizmów, elementów złącznych oraz podziału modeli.
+
+# FIX07.32
+
+Profile • Wybierz gotowy tryb pracy lub zapisz własny zestaw opcji. Profil obejmuje ikony, podpisy, poziom pomocy, miniaturę, szerokość i stan paneli.
+
+# FIX07.31
+
+Podpowiedzi • Wybierz poziom pomocy w ☰. Pasek H prowadzi przez etapy narzędzia. Najedź na nieaktywne polecenie, aby sprawdzić wymagania.
+
+# FIX07.30
+
+Panele • Przeciągnij krawędź, aby zmienić szerokość. Strzałka zwija panel. Opcje wysuwania, skupienia i przywracania układu są w ☰.
+
+# FIX07.29
+
+Wstążka • Przycisk ☰ otwiera ustawienia, skróty do grup i opcje zwijania. Przeciągnij ikonę na Mój pasek. Więcej zbiera grupy poza ekranem.
+
+# FIX07.28
+
+Biblioteka • Wpisz nazwę elementu albo kategorii. Gwiazdka zapisuje ulubione, Ostatnie pamięta 16 wyborów. Esc czyści filtr.
+
+# FIX07.27 · Gridfinity
+
+Rozpakuj cały folder i otwórz Modeler3D.html. W lewej bibliotece wybierz kategorię Gridfinity lub wyszukaj ją przez Ctrl+K. Dostępne są podstawa, pojemnik, pojemnik z przegrodami i odcisk modelu. Wynik można dodać do sceny lub pobrać jako STL.
+
+Aby wykonać odcisk, najpierw umieść model na scenie w pozycji do przechowywania. Wybierz Gridfinity → Odcisk modelu, wskaż bryłę, ustaw obrót i luz XY, kliknij Dopasuj do modelu, następnie Oblicz model. Sprawdź podgląd od spodu i z góry.
+
+Siatka ma skok 42 mm, a 1U to 7 mm. Opcjonalny rant dodaje 4,4 mm. Przykładowe pliki STL zawierają podstawę i trzy alternatywne pojemniki 2 × 2. Każda część ma 16 gniazd Ø 6,5 mm o głębokości 2,4 mm na magnesy 6 × 2 mm. Magnesy są opcjonalne. Sprawdź biegunowość przed klejeniem. Przed większym wydrukiem warto wykonać próbę pasowania 1 × 1 na swojej drukarce.
+
 # FIX07.26 · Podział modeli
 
 Wybierz bryłę, a następnie kategorię Podział modeli w lewym panelu. Możesz też wyszukać „podziel” przez Ctrl+K. Sprawdź wymiary stołu, margines XY i typ połączenia. Jeśli model mieści się na stole, wybierz podział ręczny. Kliknij Oblicz podział. Przeciągnij widok, by obracać, i przesuń suwak do zera, by zobaczyć złożenie.
