@@ -428,7 +428,7 @@ def test_podpisy_wymiarow_na_scenie(app):
 
 
 def test_cofnij_zawsze_na_poczatku_paska(app):
-    """FIX06.60: przycisk Cofnij jest pierwszy na pasku, widoczny także bez historii i po przewinięciu paska."""
+    """FIX07.29+: Cofnij pozostaje pierwszy i widoczny przy obsłudze menu Więcej."""
     app.page.set_viewport_size({"width": 760, "height": 800})
     app.page.wait_for_timeout(1500)
     js = """()=>{const rib=document.getElementById('ribbon'), rb=rib.getBoundingClientRect(),
@@ -439,11 +439,18 @@ def test_cofnij_zawsze_na_poczatku_paska(app):
               vis: !!top && (top===b || b.contains(top)), first: first.contains(b)}}"""
     r = app.page.evaluate(js)
     assert r["vis"] and r["first"] and r["w"] > 0, r
-    app.page.evaluate("()=>{const r=document.getElementById('ribbon'); r.scrollLeft=r.scrollWidth}")
-    app.page.wait_for_timeout(400)
+    assert 0 <= r["dx"] < 40 and not r["over"], r
+    more = app.page.locator("#ribbon #uxMore")
+    assert more.is_visible()
+    more.click()
+    popup = app.page.locator("#uxPopup")
+    assert popup.is_visible()
+    assert popup.locator("button:enabled:visible").count() > 0
+    assert not popup.locator("button", has_text="Cofnij").count()
+    app.page.keyboard.press("Escape")
+    popup.wait_for(state="hidden")
     r = app.page.evaluate(js)
-    assert r["over"], "pasek powinien się przewijać przy tej szerokości"
-    assert r["vis"] and r["dx"] < 40, r
+    assert r["vis"] and r["first"] and r["w"] > 0 and 0 <= r["dx"] < 40, r
 
 
 # ---------- FIX06.63: zmiana wymiaru nie odrywa bryły od stołu ----------
