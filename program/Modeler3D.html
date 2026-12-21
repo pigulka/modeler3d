@@ -466,13 +466,13 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
 </div>
 <div id="main">
   <aside id="lib">
-    <div id="libTabs"><select id="libCat" title="Kategoria kształtów"><option value="shapes">Podstawowe</option><option value="shapes2">Elektronika</option><option value="shapes4">Otwory</option><option value="shapes5">Płytki</option><option value="shapes3" id="libCatMy">Moje kształty</option></select><button class="on" data-tab="shapes">Bryły</button><button data-tab="shapes2">Elektronika</button><button data-tab="shapes4">Otwory</button><button data-tab="shapes5">Płytki</button><button data-tab="shapes3" id="libTabMy">Moje</button><button id="libHelp" title="Wskazówki">?</button></div>
+    <div id="libTabs"><select id="libCat" title="Kategoria kształtów"><option value="shapes">Podstawowe</option><option value="shapes2">Elektronika</option><option value="shapes4">Otwory</option><option value="shapes5">Płytki</option><option value="splitModels">Podział modeli</option><option value="fasteners">Elementy złączne</option><option value="mechanisms">Mechanizmy</option><option value="shapes3" id="libCatMy">Moje kształty</option></select><button class="on" data-tab="shapes">Bryły</button><button data-tab="shapes2">Elektronika</button><button data-tab="shapes4">Otwory</button><button data-tab="shapes5">Płytki</button><button data-tab="splitModels">Podział modeli</button><button data-tab="fasteners">Elementy złączne</button><button data-tab="mechanisms">Mechanizmy</button><button data-tab="shapes3" id="libTabMy">Moje</button><button id="libHelp" title="Wskazówki">?</button></div>
     <div id="libSearchRow"><input id="libQ" type="search" placeholder="Szukaj kształtu…" autocomplete="off"></div>
     <div class="libTab on" data-tab="shapes"><div class="shapes" id="shapes"></div></div>
     <div class="libTab" data-tab="shapes2"><div class="shapes" id="shapes2"></div></div>
     <div class="libTab" data-tab="shapes5"><div class="shapes" id="shapes5"></div><div style="font-size:11.5px;color:var(--muted);padding:6px 4px;line-height:1.4">Modele płytek z elementami (złącza, GPIO, procesor) do sprawdzenia, czy płytka mieści się w obudowie i czy złącza trafiają w otwory. Są półprzezroczyste i <b>nie trafiają do eksportu STL</b>. Wymiary orientacyjne – porównaj z własną płytką.</div></div>
     <div class="libTab" data-tab="shapes4"><div class="shapes" id="shapes4"></div><div style="font-size:11.5px;color:var(--muted);padding:6px 4px;line-height:1.4">Wzorce wycięć (z luzem ok. 0,3 mm). Każdy jest otworem o głębokości 10 mm, ustawionym do przedniej ścianki (oś Y) – przesuń go na ściankę, a po bokach obróć o 90°. Rozmiar możesz zmienić w panelu Właściwości. Zaznacz obudowę + otwór i kliknij Grupuj (lub „Wytnij bryłą”).</div></div>
-    <div class="libTab" data-tab="shapes3">
+    <div class="libTab" data-tab="splitModels"><div class="shapes" id="splitModels" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="fasteners"><div class="shapes" id="fasteners" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="mechanisms"><div class="shapes" id="mechanisms" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div><div class="libTab" data-tab="shapes3">
       <div class="libtools"><button type="button" class="btn" id="libExp" title="Zapisz bibliotekę własnych kształtów do pliku (kopia zapasowa / przeniesienie na inny komputer)">⬇ Do pliku</button><button type="button" class="btn" id="libImp" title="Wczytaj bibliotekę kształtów z pliku">⬆ Z pliku</button></div>
       <div class="shapes" id="shapes3"></div>
       <div class="empty" id="libEmpty">Zaznacz bryłę (lub zgrupuj kilka) i kliknij „Zapisz kształt” w menu Narzędzia – pojawi się tutaj do wielokrotnego użycia.</div>
@@ -5644,7 +5644,7 @@ function m3dRoom(b,rot,W,D_,bx,by){
 function np(){let o=yi[D("#eBoard").value];if(!o){D("#wzNote").textContent="Wybierz p\u0142ytk\u0119 z listy.";return}let t=+D("#eBRot").value,e=Math.max(.5,+D("#wzClr").value||1.5),n=.3,i=t===90||t===270,s=i?o.W:o.L,a=i?o.L:o.W,r=Math.max(5,(o.pinsBelow||0)+1),c=r+1.6,h=o.holes.map(([d,p,C])=>({x:d,y:p,d:C})),A=h.length>0&&D("#wzPegs").checked,l=Math.ceil((s+2*e)*2)/2,I=Math.ceil((a+2*e)*2)/2;A&&h.forEach(d=>{let p=Ar(d.x,d.y,t);l=Math.max(l,2*Math.abs(p[0])+8.5),I=Math.max(I,2*Math.abs(p[1])+8.5)});if(D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,sc=D("#eScrew").value,zz=({m2:3,m25:3.25,m3:3.5})[sc]||3.5;for(let k=0;k<3;k++){let pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:sc});l=Math.max(l,Math.ceil((s+2*(pq+zz+.6))*2)/2),D("#ePmid").checked&&l>=I&&(I=Math.max(I,Math.ceil((a+2*(pq+zz+.6))*2)/2))}}if(A&&D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,ps=h.map(d=>Ar(d.x,d.y,t));for(let k=0;k<80;k++){let zz2=({m2:3,m25:3.25,m3:3.5})[D("#eScrew").value]||3.5,pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:D("#eScrew").value});if(!ps.some(p=>[[1,1],[-1,1],[1,-1],[-1,-1]].some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)||D("#ePmid").checked&&(l>=I?[[0,1],[0,-1]]:[[1,0],[-1,0]]).some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)))break;k%2?I+=.5:l+=.5}}let g=Math.ceil(r+$U(o)+4);if(D("#eJoin").value==="snap"){l=Math.max(l,40),I=Math.max(I,30),g=Math.max(g,14)}[l,I]=m3dRoom(o,t,l,I,s,a);let disp=m3dDisp(o,l,I,g,r);[l,I,g]=disp;D("#eGrip").checked=o.holes.length===0,D("#eMode").value="lid",D("#eW").value=l,D("#eD").value=I,D("#eH").value=g,D("#ePh").value=r,Math.min(l,I)<50&&(D("#eFeet").checked=!1),D("#ePcb").checked=A,D("#ePGrp").checked=!1,D("#ePd").value=A?Math.max(1.6,Math.min(3,Math.round((h[0].d-.2)*10)/10)):2.5,Cs=A?h.map(d=>{let p=Ar(d.x,d.y,t);return{x:+p[0].toFixed(2),y:+p[1].toFixed(2)}}):[];let y=[],m={front:0,right:0,back:0,left:0},B=.6;if(D("#wzConn").checked&&(o.c||[]).forEach(d=>{let p=vU(d.wall,t);m[p]++;let C=d.wall==="front"?[d.at,-o.W/2]:d.wall==="back"?[d.at,o.W/2]:d.wall==="left"?[-o.L/2,d.at]:[o.L/2,d.at],f=Ar(C[0],C[1],t);y.push({name:d.n,wall:p,shape:d.shape,u:+_U(p,f[0],f[1]).toFixed(1),v:+(c+d.z0).toFixed(1),w:+(d.w+B).toFixed(1),h:+(d.shape==="round"?d.w+B:d.h+B).toFixed(1),rot:0})}),(o.lidCuts||[]).filter(d=>d.always||D("#wzLid").checked).forEach(d=>{let p=Ar(d.x,d.y,t),C=i&&!d.always||!1;y.push({name:d.n,wall:"lid",shape:d.shape,u:+p[0].toFixed(1),v:+p[1].toFixed(1),w:i?d.h:d.w,h:i?d.w:d.h,rot:0})}),D("#wzVent").checked&&!D("#wzDisp").value&&o.hot&&o.hot[2]>0){let d=Ar(o.hot[0],o.hot[1],t);y.push({name:"Kratka nad procesorem",wall:"lid",shape:"vslots",u:+d[0].toFixed(1),v:+d[1].toFixed(1),w:i?o.hot[3]:o.hot[2],h:i?o.hot[2]:o.hot[3],rot:0,s:2,gap:2.5})}if((D("#wzLeds").value||"").split(`
 `).forEach(d=>{let p=d.split(/[;,\s]+/).map(Number).filter(C=>isFinite(C));if(p.length>=2){let C=Ar(p[0],p[1],t),f=p[2]>0?p[2]:3;y.push({name:"\u015Awiat\u0142ow\xF3d LED",wall:"lid",shape:"round",u:+C[0].toFixed(1),v:+C[1].toFixed(1),w:f+.4,h:f+.4,rot:0})}}),D("#wzCable").checked){let d=["back","left","right","front"].reduce((p,C)=>m[C]<m[p]?C:p,"back");y.push({name:"Wyj\u015Bcie na przewody",wall:d,shape:"pill",u:0,v:+Math.max(3.5,Math.min(c+4,g-3.6)).toFixed(1),w:Math.min(14,(["left","right"].includes(d)?I:l)-8),h:6,rot:0})}let auto=m3dAuto(y,o,l,I,g,s,a);Wi=y,Fr(),zl(),Ph(),Jl(),Xn(),Yi(),D("#wzNote").innerHTML="Wn\u0119trze "+l+"\xD7"+I+"\xD7"+g+" mm, otwor\xF3w: "+y.length+(A?", ko\u0142k\xF3w: "+h.length:"")+auto+(D("#wzDisp").value?"<br>Ekran: wymiary są przykładowe, egzemplarze się różnią – zmierz swój i popraw w części „Wyświetlacze”.":"")+(o.holes.length===0?"<br>P\u0142ytka nie ma otwor\xF3w monta\u017Cowych \u2013 dodaj\u0119 podp\xF3rki, naro\u017Cniki i docisk w pokrywie.":"")+"<br>Wymiary i pozycje s\u0105 orientacyjne \u2013 sprawd\u017A je na podgl\u0105dzie p\u0142ytki (przezroczysta ziele\u0144) i skoryguj."}D("#wzApply").addEventListener("click",np);D("#eBoard").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eGrip").addEventListener("change",()=>{let g=D("#eGrip"),b=yi[D("#eBoard").value];if(g.checked&&(!b||b.holes.length)){g.checked=!1,et(b?"Ta p\u0142ytka ma otwory monta\u017Cowe \u2013 trzymaj\u0105 j\u0105 ko\u0142ki (\u201EKo\u0142ki pod p\u0142ytk\u0119\u201D).":"Najpierw wybierz p\u0142ytk\u0119 z listy."),g.dispatchEvent(new Event("input",{bubbles:!0}))}});D("#eBRot").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eBoard").addEventListener("change",m3dRot);D("#eJoin").addEventListener("change",()=>{if(D("#eJoin").value!=="snap")return;const bad=Wi.filter(c=>c.name==="Kratka na powietrze"&&(c.wall==="front"||c.wall==="back"));for(const c of bad){const q=m3dVentSpot(Wi.filter(x=>x!==c),+D("#eW").value,+D("#eD").value,+D("#eH").value);q&&Object.assign(c,q)}bad.length&&(Fr(),Xn(),Yi())});D("#wzDisp").addEventListener("change",()=>{if(D("#eBoard").value)np();else{m3dDispPick(),zl(),Xn(),Yi()}});D("#tfts").addEventListener("click",m3dDispSync);function bw(o,t){let e=yi[t.eBoard],n=new wn;n.name="boardGhost";let i=+t.eBRot||0,s=i===90||i===270,a=+t.ePh||5,r=+t.eB||3,c=(h,A,l,I,g,y,m,B)=>{let E=Ar(I,g,i),d=new Ot(new to(s?A:h,s?h:A,l),new Uo({color:m,transparent:!0,opacity:B,depthWrite:!1}));d.position.set(E[0],E[1],y+l/2),d.raycast=()=>{},d.renderOrder=30;let p=new On(new Ws(d.geometry),new Yo({color:671007,transparent:!0,opacity:.6}));p.raycast=()=>{},d.add(p),n.add(d)};return c(e.L,e.W,1.6,0,0,0,3121242,.5),(e.x||[]).forEach(h=>c(h.sx,h.sy,h.sz,h.cx,h.cy,1.6+h.z0,h.col||4473924,.7)),(e.c||[]).forEach(h=>{let A=h.dep,l=h.h,I=h.w,g,y,m,B;h.wall==="front"||h.wall==="back"?(m=I,B=A,g=h.at,y=(h.wall==="front"?-1:1)*(e.W/2-A/2+.8)):(m=A,B=I,y=h.at,g=(h.wall==="left"?-1:1)*(e.L/2-A/2+.8)),c(m,B,l,g,y,1.6+h.z0-l/2,13226458,.75)}),e.pinsBelow&&(e.x||[]).filter(h=>h.n==="Z\u0142\u0105cza").forEach(h=>c(h.sx,.7,e.pinsBelow,h.cx,h.cy,-e.pinsBelow,13938487,.8)),n.position.set(...(C=>[-C[0],-C[1],r+a-C[2]])(o.userData.enc&&o.userData.enc.c||[0,0,o.userData.base.z/2])),n.userData.ghost=!0,o.add(n),n}function Kw(){for(let o of Nt){let t=o.userData.enc,e=t&&t.role==="body"?t.ui:null,n=e&&e.eBoard&&yi[e.eBoard]&&e.eBGhost?[e.eBoard,e.eBRot,e.eB,e.ePh,t.c].join("|"):"";(o.userData.ghostKey||"")!==n&&(o.userData.ghostKey=n,o.children.filter(i=>i.name==="boardGhost").forEach(i=>{o.remove(i),i.traverse(s=>{s.geometry&&s.geometry.dispose(),s.material&&s.material.dispose()})}),n&&bw(o,e))}}D("#encCancel").addEventListener("click",qE);function Yi(){!Sn||!D("#eLive").checked||(clearTimeout(HE),HE=setTimeout(()=>Tl(!0),450))}Ks.addEventListener("input",()=>{Jl(),Xn(),Yi()});Ks.addEventListener("change",()=>{Jl(),Xn(),Yi()});function Xh(o,t){let e=pi(o),__ob=(o.userData.base&&o.userData.base.x!==void 0)?o.userData.base.clone():e.clone(),n=o.rotation.x===0&&o.rotation.y===0,i=o.position.z-e.z/2;t.computeBoundingBox();let s=t.boundingBox.getCenter(new u),a=t.boundingBox.getSize(new u);t.translate(-s.x,-s.y,-s.z),t.computeBoundingBox();let r="baked"+ ++Io;return xe.set(r,t),o.geometry=t,o.userData.type=r,o.userData.base=a,o.userData.edges.geometry.dispose(),o.userData.edges.geometry=new ce,o.scale.set(1,1,1),n&&(o.position.z=i+a.z/2),(window.__encRegen&&o.userData.enc&&o.userData.enc.role==="body"&&window.__encRegen(o,__ob,a),{sz:a,c:[s.x,s.y,s.z]})}function Cl(o,t,e,n){let __g=__gbox(o);let i=o.boundingBox.getCenter(new u),s=o.boundingBox.getSize(new u);o.translate(-i.x,-i.y,-i.z),o.computeBoundingBox();let a="baked"+ ++Io;xe.set(a,o);let r=Ao(a,o,t,!1);return r.position.set(e*(s.x/2+6),0,s.z/2),r.userData.enc={...n,c:[i.x,i.y,i.z],gb:__g},r}function ys(o){let t=Nt.filter(e=>e.userData.enc&&e.userData.enc.id===o);return{body:t.find(e=>e.userData.enc.role==="body"),lid:t.find(e=>e.userData.enc.role==="lid")}}function dE(o,t){let{body:e,lid:n}=ys(o);if(!e||!n)return!1;if(e.userData.enc.kind==="profile")return xE(o,t);if(Math.abs(e.rotation.x)+Math.abs(e.rotation.y)+Math.abs(e.rotation.z)>1e-6||Math.abs(e.scale.x-1)>1e-6)return et("Ustaw korpus bez obrotu i skalowania, aby z\u0142o\u017Cy\u0107 lub rozsun\u0105\u0107."),!1;let i=e.userData.enc.ui,s=parseFloat(i.eB),a=parseFloat(i.eH),r=e.userData.enc.c,c=n.userData.enc.c,h=pi(e),A=pi(n);if(t==="print"){n.rotation.set(0,0,0);let l=8,I=wo-6,g=e.position.z-h.z/2+A.z/2;if(h.x+A.x+l<=I||h.y+A.y+l>I){let y=h.x+l+A.x;e.position.x=-y/2+h.x/2,e.position.y=0,n.position.set(y/2-A.x/2,0,g)}else{let y=h.y+l+A.y;e.position.x=0,e.position.y=-y/2+h.y/2,n.position.set(0,y/2-A.y/2,g)}e.updateMatrixWorld(!0),(Math.max(h.x,A.x)>I||Math.max(h.y,A.y)>I||h.x+A.x+l>I&&h.y+A.y+l>I)&&et("Elementy nie mieszcz\u0105 si\u0119 w ca\u0142o\u015Bci na siatce 200\xD7200 mm.")}else{let l=t==="exploded"?25:0,I=e.position.x-r[0],g=e.position.y-r[1],y=e.position.z-r[2];n.rotation.set(Math.PI,0,0),n.position.set(I+c[0],g-c[1],y+s+a+l-c[2])}return n.updateMatrixWorld(!0),e.userData.enc.layout=n.userData.enc.layout=t,!0}function tx(){Di[mi]=vE(),mr(),Wn()}function ex(o){o&&wl?tx():(Pt(),wl=!0)}function Tl(o){let t=tp();if(ep(t).length)return;if(mE){Ad=!0;return}mE=!0;let e=D("#encInfo");e.dataset.busy="1",setTimeout(()=>{try{Rr();let n=ZU(t);n.body=qi(n.body),n.lid&&(n.lid=qi(n.lid));let i=bU();if(Sn){let{body:s,lid:a}=ys(Sn);if(!s){et("Nie znaleziono korpusu do edycji.");return}let r=a&&a.userData.enc.layout||s.userData.enc.layout||"print",c=s.userData.enc.extras||[],h=a?a.userData.enc.extras||[]:[];let k5=m3dBoxOf(a?[s,a]:[s]).getCenter(new u);let __gbB=__gbox(n.body),__gbL=n.lid?__gbox(n.lid):void 0;c=__exMove(c,__gbB),n.lid&&(h=__exMove(h,__gbL));c.length&&(n.body=Kh(n.body,c)),h.length&&n.lid&&(n.lid=Kh(n.lid,h));let A=Xh(s,n.body);s.userData.enc={id:Sn,role:"body",ui:i,c:A.c,layout:r,extras:c,gb:__gbB};let l=[s];if(n.lid)if(a){let I=Xh(a,n.lid);a.userData.enc={id:Sn,role:"lid",ui:i,c:I.c,layout:r,extras:h,gb:__gbL},l.push(a),dE(Sn,r)}else{let I=Cl(n.lid,"#1a7fd4",0,{id:Sn,role:"lid",ui:i,layout:"print"});l.push(I),dE(Sn,"print")}else a&&Rn(a);if(r==="print"&&n.lid){let q5=l.filter(I=>Nt.includes(I)),c5=m3dBoxOf(q5).getCenter(new u);m3dShiftXY(q5,k5.x-c5.x,k5.y-c5.y)}vt(l.filter(I=>Nt.includes(I))),ex(o),o||et("Zaktualizowano obudow\u0119."+(c.length+h.length?" Odtworzono r\u0119cznie dodane elementy: "+(c.length+h.length)+".":""))}else{let s="enc"+ ++Jw+"_"+Date.now().toString(36),a=[Cl(n.body,"#5b6b7c",n.lid?-1:0,{id:s,role:"body",ui:i,layout:"print"})];n.lid&&a.push(Cl(n.lid,"#1a7fd4",1,{id:s,role:"lid",ui:i,layout:"print"})),n.lid&&(a.forEach(r=>r.updateMatrixWorld(!0)),dE(s,"print"));let m5=m3dFreePlace(a);Sn=s,D("#encTitle").textContent="Edycja obudowy",D("#encOk").textContent="Zastosuj zmiany",vt(a),Pt(),wl=!0,Pn("fit"),et((m5?"Obudow\u0119 postawiono obok istniej\u0105cych bry\u0142. ":"")+"Utworzono obudow\u0119. Panel zostaje otwarty: zmiany wida\u0107 na \u017Cywo.")}}catch(n){console.error(n),et("Nie uda\u0142o si\u0119 wygenerowa\u0107 obudowy.")}finally{D("#encBox").classList.contains("simple")&&setTimeout(()=>Ks.classList.contains("show")&&m3dFrame(),30);if(mE=!1,delete e.dataset.busy,Qa&&Sn&&Ks.classList.contains("show"))try{Pw(Qa)}catch{}Ad&&(Ad=!1,Tl(o))}},20)}var Yd=[],ox=new Uo({color:16098596,transparent:!0,opacity:.55,depthTest:!1});function Rr(){Yd.forEach(o=>{Te.remove(o),o.geometry.dispose()}),Yd=[]}function Pw(o){if(Rr(),!Sn)return;let{body:t,lid:e}=ys(Sn);if(!t)return;let n=t.userData.enc.ui,i=p=>parseFloat(n[p]),s=p=>!!n[p],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eL"),I=3.5,g=(p,C,f,M,w)=>{let H=new ve(f,f,w,24);return H.rotateX(Math.PI/2),H.translate(p,C,M+w/2),H},y=[],m=[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]];if(o.f==="pcb"){let p=i("ePh");Ll(n.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,n.pegs).forEach(([C,f],M)=>{(o.i==null||o.i===M)&&y.push(g(C,f,3.4,A,p+3.2))})}else if(o.f==="posts")B.forEach(([p,C])=>y.push(g(p,C,I+.2,A,n.eScr==="bottom"?c-6:c)));else if(o.f==="feet"){let p=a/2+h-15,C=r/2+h-15,f=i("eFd"),M=i("eFh");[[p,C],[-p,C],[p,-C],[-p,-C]].forEach(([w,H])=>y.push(g(w,H,f/2+.2,0,M+.3)))}else if(o.f==="floor")y.push(new to(a,r,A).translate(0,0,A/2));else if(o.f==="cut"){let p=(n.cuts||[])[o.i];if(p){let C=yE(p,{W:a,D:r,t:h,tb:A,lt:l});(p.wall==="lid"?m:y).push(C)}}let E=(p,C,f)=>{C&&(C.updateMatrixWorld(!0),p.forEach(M=>{f(M);let w=new Ot(M,ox);w.raycast=()=>{},w.renderOrder=999,w.matrixAutoUpdate=!1,w.matrix.copy(C.matrixWorld),w.matrixWorldNeedsUpdate=!0,Te.add(w),Yd.push(w)}))},d=t.userData.enc.c;if(E(y,t,p=>p.translate(-d[0],-d[1],-d[2])),e){let p=e.userData.enc.c;E(m,e,C=>{C.scale(1,-1,-1),C.translate(-p[0],-p[1],-p[2])})}}function ip(o,t){if(o.userData.enc.kind==="profile")return EL(o);let e=o.userData.enc,n=e.ui,i={...n,cuts:(n.cuts||[]).map(I=>({...I})),tfts:(n.tfts||[]).map(I=>({...I}))},s=I=>parseFloat(n[I]),a=I=>String(Math.round(I*10)/10),r=s("eT"),c=s("eB"),h=s("eL"),A=s("eC");e.role==="body"?(i.eW=a(t.x-2*r),i.eD=a(t.y-2*r),i.eH=a(t.z-c-h)):n.eJoin==="inset"||n.eJoin==="snap"?(i.eW=a(t.x+2*A),i.eD=a(t.y+2*A),i.eL=a(t.z)):(i.eW=a(t.x-r+2*A),i.eD=a(t.y-r+2*A),i.eL=a(t.z)),Rd(i);let l=ep(tp());if(l.length){Rd(n),o.scale.set(1,1,1),et("Wymiar poza zakresem: "+l[0]),Wn();return}Sn=e.id,wl=!1,Tl(!1)}function nx(o,t,e,n){let i=H=>parseFloat(o[H]),s=H=>!!o[H],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eR"),I=3.5,g=a+2*h,y=r+2*h,m=o.cuts||[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]],E=(H,F,Q,k)=>H.some(([S,O])=>Math.hypot(F-S,Q-O)<k),d=H=>Hd(H)[1],p=H=>Hd(H)[0];if(t==="lid"){let H=n.x+e[0],F=-(n.y+e[1]);for(let Q=0;Q<m.length;Q++){let k=m[Q];if(k.wall==="lid"&&Math.abs(H-k.u)<=p(k)/2+2&&Math.abs(F-k.v)<=d(k)/2+2)return{f:"cut",i:Q}}return s("eP")&&E(B,H,F,4.2)?{f:"posts"}:{f:"lid"}}let C=n.x+e[0],f=n.y+e[1],M=n.z+e[2];if(s("ePcb")){let H=i("ePh"),F=Ll(o.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,o.pegs);if(E(F,C,f,3.4)&&M>A-.2&&M<=A+H+3.2){if(o.ePGrp===!1){let Q=0,k=1e9;return F.forEach(([S,O],U)=>{let z=Math.hypot(S-C,O-f);z<k&&(k=z,Q=U)}),{f:"pcb",i:Q}}return{f:"pcb"}}}if(s("eP")&&E(B,C,f,4)&&(M>A-.2||M<2.3))return{f:"posts"};if(s("eFeet")){let H=g/2-15,F=y/2-15;if(M<i("eFh")+.6&&E([[H,F],[-H,F],[H,-F],[-H,-F]],C,f,i("eFd")/2+1.2))return{f:"feet"}}for(let H=0;H<m.length;H++){let F=m[H];if(F.wall==="lid")continue;let Q,k,S,O=h;switch(F.wall){case"front":Q=C,k=M-A,S=-f-r/2;break;case"back":Q=-C,k=M-A,S=f-r/2;break;case"left":Q=-f,k=M-A,S=-C-a/2;break;case"right":Q=f,k=M-A,S=C-a/2;break;default:Q=-C,k=f,S=A-M,O=A}if(S>=-1&&S<=O+1&&Math.abs(Q-F.u)<=p(F)/2+2&&Math.abs(k-F.v)<=d(F)/2+2)return{f:"cut",i:H}}if(M>A+c-.15)return{f:"lid"};let w=i("eE");return o.eEs!=="none"&&M<w+.8&&(Math.abs(C)>g/2-w-1.2||Math.abs(f)>y/2-w-1.2)?{f:"edge"}:Math.abs(C)>g/2-l-.3&&Math.abs(f)>y/2-l-.3?{f:"corners"}:M<A+.15?{f:"floor"}:{f:"walls"}}var ix={pcb:["ePcb","ePGrp","ePx","ePy","ePox","ePoy","ePh","ePd"],posts:["eP","eScr"],feet:["eFeet","eFd","eFh"],corners:["eCs","eR"],edge:["eEs","eE"],walls:["eT"],floor:["eB"],lid:["eLid","eL","eC"]},sx={pcb:"Ko\u0142ki PCB",posts:"S\u0142upki pod \u015Bruby",feet:"Gumowe n\u00F3\u017Cki",corners:"Naro\u017Cniki pionowe",edge:"Dolna kraw\u0119d\u017A",walls:"Grubo\u015B\u0107 \u015Bcianek",floor:"Grubo\u015B\u0107 dna",lid:"Pokrywa / wr\u0119g",cut:"Otw\xF3r"};var Qa=null;function ax(o){document.querySelectorAll("#encModal .hl").forEach(i=>i.classList.remove("hl"));let e=null;if(o.f==="pcb"&&o.i!=null){let i=document.querySelectorAll("#pegs .ccard")[o.i];i&&(i.classList.add("hl"),e=i),["ePcb","ePGrp"].forEach(s=>{D("#"+s)?.closest(".erow")?.classList.add("hl")})}else if(o.f==="cut"){let i=document.querySelectorAll("#cuts .ccard")[o.i];i&&(i.classList.add("hl"),e=i)}else(ix[o.f]||[]).forEach(i=>{let s=D("#"+i)?.closest(".erow");s&&(s.classList.add("hl"),e||(e=s))});e?.scrollIntoView({block:"center",behavior:"smooth"}),Pw(o),Qa=o;let n=o.f==="pcb"&&o.i!=null?"Ko\u0142ek PCB #"+(o.i+1):o.f==="cut"?Wi[o.i]?.name||"Otw\xF3r "+(o.i+1):sx[o.f];et("Wskazano: "+n)}function jw(o,t){let e=o.userData.enc;if(e.kind==="profile"){bl(o);return}let n=nx(e.ui,e.role,e.c,o.worldToLocal(t.clone())),i=Ks.classList.contains("show")&&Sn===e.id;i||Ol(o),setTimeout(()=>ax(n),i?0:80)}function Xw(o){let t=String(o.userData.type||"").replace(/^board_/,""),e=yi[t];if(!e)return!1;let n=Nt.filter(p=>p.userData.enc&&p.userData.enc.role==="body"&&p.userData.enc.kind!=="profile");if(!n.length)return et(Nt.some(p=>p.userData.enc)?"Osadzanie dzia\u0142a dla obudowy prostok\u0105tnej z generatora (nie dla obudowy z profilu).":"Najpierw wygeneruj obudow\u0119 (zak\u0142adka Wstaw \u2192 Obudowa), potem kliknij dwukrotnie p\u0142ytk\u0119."),!0;let i=new Lt().setFromObject(o).getCenter(new u),s=n[0],a=1/0;for(let p of n){let C=new Lt().setFromObject(p).getCenter(new u).distanceTo(i);C<a&&(a=C,s=p)}let r=Object.assign({},s.userData.enc.ui||{},{eBoard:t}),c=+r.eBRot||0,h=bw(s,r);s.updateMatrixWorld(!0),h.updateMatrixWorld(!0);let A=h.matrixWorld.clone();s.remove(h),h.traverse(p=>{p.geometry&&p.geometry.dispose(),p.material&&p.material.dispose()});let l=new Lt;for(let p of Zw(e))l.expandByPoint(new u(p.cx-p.sx/2,p.cy-p.sy/2,p.z)).expandByPoint(new u(p.cx+p.sx/2,p.cy+p.sy/2,p.z+p.sz));let I=l.getCenter(new u),g=Ar(1,0,c),y=Math.atan2(g[1],g[0]),m=A.multiply(new ne().makeRotationZ(y)).multiply(new ne().makeTranslation(I.x,I.y,I.z)),B=new u,E=new Ve,d=new u;return m.decompose(B,E,d),o.quaternion.copy(E),o.position.copy(B),o.updateMatrixWorld(!0),vt([o]),Pt(),Wn?.(),et("P\u0142ytka osadzona w obudowie (na ko\u0142kach, wg ustawie\u0144 kreatora p\u0142ytek). Poprawisz po\u0142o\u017Cenie strza\u0142kami lub polami X/Y/Z."),!0}se.addEventListener("dblclick",o=>{if(Ci)return;let t=Hc(o);if(t&&String(t.object.userData.type||"").startsWith("board_")&&!t.object.userData.enc){Xw(t.object);return}t&&t.object.userData.enc&&(vt([t.object]),jw(t.object,t.point))});D("#encOk").addEventListener("click",()=>{clearTimeout(HE),Tl(!1)});var RE=D("#alignpop");RE.innerHTML='<div class="row"><span style="color:var(--muted);font-size:12px">Wzgl\u0119dem:</span><select id="alignRef"><option value="sel">zaznaczenia (razem)</option><option value="first">pierwszego zaznaczonego</option><option value="plate">p\u0142yty roboczej</option></select></div>'+["x","y","z"].map(o=>'<div class="row"><b>'+o.toUpperCase()+"</b>"+[["min","\u21E4 min"],["mid","\u21D4 \u015Brodek"],["max","max \u21E5"]].map(([t,e])=>'<button class="btn" data-a="'+o+'" data-w="'+t+'">'+e+"</button>").join("")+'<button class="btn" data-a="'+o+'" data-w="dist" title="Rozmie\u015B\u0107 r\xF3wnomiernie (min. 3 obiekty)">\u2194 r\xF3wno</button></div>').join("")+'<div class="row" style="color:var(--muted);font-size:11px;max-width:290px">Z wzgl\u0119dem p\u0142yty: tylko \u201Emin\u201D (opuszcza na p\u0142yt\u0119). \u201E\u2194 r\xF3wno\u201D = r\xF3wne odst\u0119py mi\u0119dzy bry\u0142ami.</div>';D("#bAlign").addEventListener("click",()=>{RE.style.display=RE.style.display==="flex"?"none":"flex"});RE.addEventListener("click",o=>{let t=o.target.closest("button");if(!t||!Mt.length)return;let e=t.dataset.a,n=t.dataset.w,i=Mt.map(a=>(a.updateMatrixWorld(!0),new Lt().setFromObject(a,!0))),s=D("#alignRef").value;if(Mt.length<2&&(s="plate"),n==="dist"){if(Mt.length<3){et("Rozmieszczenie r\xF3wno wymaga co najmniej 3 obiekt\xF3w.");return}let a=Mt.map((l,I)=>({m:l,bb:i[I]})).sort((l,I)=>l.bb.min[e]+l.bb.max[e]-(I.bb.min[e]+I.bb.max[e])),r=Math.min(...a.map(l=>l.bb.min[e])),h=(Math.max(...a.map(l=>l.bb.max[e]))-r-a.reduce((l,I)=>l+(I.bb.max[e]-I.bb.min[e]),0))/(a.length-1),A=r;a.forEach(l=>{l.m.position[e]+=A-l.bb.min[e],A+=l.bb.max[e]-l.bb.min[e]+h})}else{let a=new Lt;if(s==="plate"){if(a.min.set(-wo/2,-wo/2,0),a.max.set(wo/2,wo/2,0),e==="z"&&n!=="min"){et("Wzgl\u0119dem p\u0142yty dla osi Z dost\u0119pne jest tylko \u201Emin\u201D.");return}}else s==="first"?a=i[0].clone():i.forEach(r=>a.union(r));Mt.forEach((r,c)=>{if(s==="first"&&c===0)return;let h=i[c],A=n==="min"?a.min[e]:n==="max"?a.max[e]:(a.min[e]+a.max[e])/2,l=n==="min"?h.min[e]:n==="max"?h.max[e]:(h.min[e]+h.max[e])/2;r.position[e]+=A-l})}Mt.forEach(vs),Pt()});var Di=[],mi=-1,kd=!1;function vE(){return Nt.filter(n=>!n.userData.txtPrev).map(qw)}function qw(o){return{type:o.userData.type,color:o.userData.color,hole:o.userData.hole,p:o.position.toArray(),q:o.quaternion.toArray(),s:o.scale.toArray(),sel:Mt.includes(o),enc:o.userData.enc||null,hidden:!o.visible,locked:!!o.userData.locked,name:o.userData.name||void 0,sk:o.userData.sk||void 0,t3:o.userData.t3||void 0,gid:o.userData.gid||void 0,gname:o.userData.gname||void 0,src:o.userData.src||void 0,wz:o.userData.wz||void 0,sid:o.userData.sid||void 0,dock:o.userData.dock||void 0,plock:o.userData.plock||void 0,trial:o.userData.trial||void 0,anchor:o.userData.anchor||void 0,aj:o.userData.aj||void 0,fs:o.userData.fs&&o.userData.fs.res===o.userData.type?o.userData.fs:void 0}}function Ps(){return JSON.stringify(vE())}function Pt(){CU(),!kd&&(nB(),Di=Di.slice(0,mi+1),Di.push(vE()),mi=Di.length-1,Di.length>101&&(Di.shift(),mi--),Ai||(Ai=!0,bs()),mr(),Wn())}function _E(o){kd=!0,nB(),Fo.detach(),Mt=[],[...Nt].forEach(Rn);let t=[];o.forEach(e=>{let n=Ao(e.type,ds(e.type),e.color,e.hole);n.position.fromArray(e.p),n.quaternion.fromArray(e.q),n.scale.fromArray(e.s),e.enc&&(n.userData.enc=e.enc),e.hidden&&(n.visible=!1),e.locked&&(n.userData.locked=!0),e.name&&(n.userData.name=e.name),e.sk&&(n.userData.sk=e.sk),e.t3&&(n.userData.t3=e.t3),e.gid&&(n.userData.gid=e.gid,n.userData.gname=e.gname),e.src&&(n.userData.src=e.src),e.wz&&(n.userData.wz=e.wz),e.sid&&(n.userData.sid=e.sid),e.dock&&(n.userData.dock=e.dock),e.trial&&(n.userData.trial=!0),e.anchor&&(n.userData.anchor=!0),e.aj&&(n.userData.aj=e.aj),e.fs&&(n.userData.fs=e.fs),e.plock&&(n.userData.plock=e.plock),e.sel&&!e.hidden&&t.push(n)}),kd=!1,vt(t)}/* FIX01: zmiana historii jest zmianą projektu i musi trafić do autozapisu. */
 function vw(){if(mi>0){_E(Di[--mi]);Ai=!0;bs();mr();CU()}}
-function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.21"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
+function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.26"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
 function validateProjectFIX01(t){
  const fail=(message)=>{throw new Error(message)};
  const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -5756,7 +5756,7 @@ function multiPackageFIX032(parts){
  }
  // Jeden element build zawiera wszystkie części, aby slicer nie rozstawiał ich niezależnie.
  const assembly=parts.length+2, d='<?xml version="1.0" encoding="UTF-8"?>\n', enc=new TextEncoder();
- const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.21</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
+ const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.26</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
  return {bytes:px([{name:'[Content_Types].xml',data:enc.encode(d+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')},{name:'_rels/.rels',data:enc.encode(d+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')},{name:'3D/3dmodel.model',data:enc.encode(model)}]),parts:parts.length,colors:colors.length};
 }
 function multiGeometryFIX032(solids,holes,table){
@@ -7299,7 +7299,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const R = 3.2, CL = 0.4, YA = R + CL;      // ucho zawiasu: promień i odstęp od ścianki; oś leży YA mm za tylną ścianką
   const RC = 4, FL = 2, ZB = 7, ZL = 5;     // zaokrąglenie narożników, dno/wierzch, wysokość zaczepów od brzegu (korpus / pokrywa)
   const CW = 8;                             // szerokość przejścia na kable
-  const COL = {body:'#4685bf', lid:'#2f966a', clip:'#e0913a'};
+  const COL = {insert:'#df963c',body:'#4685bf', lid:'#2f966a', clip:'#e0913a'};
   const defaults = ()=>({name:'Skrzynka', w:100, d:70, h:35, t:2, hinge:'pair',lock:'clips', fit:'normal', cable:false, test:false});
   const num = v=>{ const s = String(v).trim().replace(',','.'); return s === '' ? NaN : Number(s); };
   const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
@@ -7416,7 +7416,12 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         let body = add([cut(blank(false), prismZ(inner, FL, Hb + 1)), ...ears(false), ...(o.lock==="tab"?[]:ridge(Hb - ZB))]);
         body = bores(clipZ(body,0,top),F.dbody);
         /* FIX06.98 (futerał na figurkę): wnętrze korpusu wypełnione i wycięte wnęką o kształcie figurki */
-        if (o.snug) body = cut(add([body, prismZ(rrect(o.w + 0.2, o.d + 0.2, ri), FL - 0.2, Hb)]), o.snug.cavity);
+        let insert=null;
+        if(o.snug&&o.insert){
+          const c=o.clearance;
+          const pad=prismZ(rrect(o.w-2*c,o.d-2*c,Math.max(.15,ri-c)),FL,Hb);
+          insert=cut(pad,o.snug.cavity);
+        }else if (o.snug) body = cut(add([body, prismZ(rrect(o.w + 0.2, o.d + 0.2, ri), FL - 0.2, Hb)]), o.snug.cavity);
         const extra = [];
         if (o.lock === 'clips') extra.push(...ridge(Hb + ZL));
         else if(o.lock==='tab'){
@@ -7468,6 +7473,10 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
           parts.push({m:add([a,b]),role:'body',name:'Próbka'});
         }else parts.push({m:body, role:'body', name:base+' – korpus', cc:bc(body)});
         if(!o.sample)parts.push({m:own(own(lid.rotate([180,0,0])).translate([lay.dx, lay.dy, top+lift])), role:'lid', name:base+' – pokrywa', cc:bc(lid), ax:{y:Do/2 + YA, z:Hb}});
+        if(insert){
+          const shifted=own(insert.translate([-Wo-6,0,-FL]));
+          parts.push({m:shifted,role:'insert',name:base+' – wkład '+o.insert,cc:bc(insert)});
+        }
         if (o.lock === 'clips'){
           const prof = clipProfile(fastener.clip), tip = 1 - fastener.clip;
           lay.clips.forEach((c, i)=>{
@@ -7476,7 +7485,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
           });
         }
       }
-      return parts.map(p=>{ if (p.m.status() !== 'NoError') throw Error('Błąd geometrii: '+p.m.status()); const geo = convert(o.snug ? own(p.m.simplify(0.001)) : p.m); return {geo, color:COL[p.role], name:p.name, role:p.role, cc:p.cc, ax:p.ax}; });
+      return parts.map(p=>{ if (p.m.status() !== 'NoError') throw Error('Błąd geometrii: '+p.m.status()); const geo = convert(o.snug ? own(p.m.simplify(0.001)) : p.m); return {geo,volume:p.m.volume(),color:COL[p.role], name:p.name, role:p.role, cc:p.cc, ax:p.ax}; });
     } finally { owned.forEach(m=>{ try{ m.delete(); }catch(e){} }); }
   }
     return {LOCKS,FITS,R,YA,ZB,ZL,FL,COL,defaults,pl,validate,geom,clipProfile,tongueProfile,bedNote,TOL,build};
@@ -7604,18 +7613,649 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   window.__m3dHinge = {FL,FITS,hingeKernel,geom,clipSeats, open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'hbox'); return o ? __wzEdit(o) : false; }};
 }catch(err){ console.error('FIX06.55 skrzynka', err); } })();
 
+  const metricProfile = (x, P, rMaj, rMin)=>{ const f = x/P-Math.floor(x/P), d = Math.abs(f-.5)*P, a = P/16, b = 3*P/8; return d <= a ? rMaj : d >= b ? rMin : rMaj-(d-a)/(b-a)*(rMaj-rMin); };
+    function writeSTL(geos,file){
+      const count=geos.reduce((sum,g)=>sum+(g.index||g.attributes.position).count/3,0);
+      const data=new DataView(new ArrayBuffer(84+50*count));
+      let written=0;
+      for(const geo of geos){
+        const pos=geo.attributes.position,idx=geo.index,n=(idx||pos).count/3;
+
+        const point=i=>{const j=idx?idx.getX(i):i;return [pos.getX(j),pos.getY(j),pos.getZ(j)]};
+        // A collapsed face may encode a subdivision of the neighbouring edge.
+        const splits=new Map(),key=(a,b)=>a.join(',')+'|'+b.join(',');
+        for(let i=0;i<n;i++){
+          const a=point(3*i),b=point(3*i+1),c=point(3*i+2);
+          const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],r=c[0]-a[0],s=c[1]-a[1],t=c[2]-a[2];
+          if(y*t!==z*s||z*r!==x*t||x*s!==y*r)continue;
+          for(const [p,q,m] of [[a,b,c],[b,c,a],[c,a,b]]){
+            if(m.some((v,j)=>(v-p[j])*(v-q[j])<0)){
+              splits.set(key(p,q),m);splits.set(key(q,p),m);break;
+            }
+          }
+        }
+        function emit(a,b,c){
+          const u=b.map((x,j)=>x-a[j]),v=c.map((x,j)=>x-a[j]);
+          const norm=u.map((_,j)=>u[(j+1)%3]*v[(j+2)%3]-u[(j+2)%3]*v[(j+1)%3]);
+          const len=Math.hypot(...norm);if(!len)return;
+          if(splits.size)for(const [p,q,r] of [[a,b,c],[b,c,a],[c,a,b]]){
+            const m=splits.get(key(p,q));
+            if(m){emit(p,m,r);emit(m,q,r);return}
+          }
+          [...norm.map(x=>x/len),...a,...b,...c].forEach((x,j)=>data.setFloat32(84+50*written+4*j,x,true));written++;
+        }
+        for(let i=0;i<n;i++)emit(point(3*i),point(3*i+1),point(3*i+2));
+      }
+        if(!written)throw Error('Brak trójkątów do zapisania.');
+        data.setUint32(80,written,true);
+        if(file===null)return new Uint8Array(data.buffer,0,84+50*written);
+        const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data.buffer.slice(0,84+50*written)],{type:'model/stl'}));
+        link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    }
+    function caseZip(files){
+      const encoder=new TextEncoder(),table=new Uint32Array(256);
+      for(let i=0;i<256;i++){
+        let n=i;for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0);
+        table[i]=n;
+      }
+      const blocks=[],directory=[];
+      let offset=0,bytes=0;
+      const date=new Date(),day=((date.getFullYear()-1980)<<9)|((date.getMonth()+1)<<5)|date.getDate();
+      const time=(date.getHours()<<11)|(date.getMinutes()<<5)|(date.getSeconds()>>1);
+      for(const [name,content] of files){
+        const path=encoder.encode(name),data=typeof content==='string'?encoder.encode(content):content;
+        if(offset+data.length>0xfffe0000)throw Error('Paczka za duża. Pobierz części oddzielnie.');
+        let crc=0xffffffff;
+        for(let i=0;i<data.length;i++)crc=(crc>>>8)^table[(crc^data[i])&255];
+        const local=new DataView(new ArrayBuffer(30)),entry=new DataView(new ArrayBuffer(46));
+        local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,2048,true);
+        local.setUint16(10,time,true);local.setUint16(12,day,true);local.setUint32(14,~crc,true);
+        local.setUint32(18,data.length,true);local.setUint32(22,data.length,true);local.setUint16(26,path.length,true);
+        entry.setUint32(0,0x02014b50,true);entry.setUint16(4,20,true);
+        new Uint8Array(entry.buffer).set(new Uint8Array(local.buffer,4),6);
+        entry.setUint32(42,offset,true);
+        blocks.push(local,path,data);directory.push(entry,path);
+        offset+=30+path.length+data.length;bytes+=46+path.length;
+      }
+      const end=new DataView(new ArrayBuffer(22));
+      end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+      end.setUint32(12,bytes,true);end.setUint32(16,offset,true);
+      return new Blob([...blocks,...directory,end],{type:'application/zip'});
+    }
+/* FIX07.26 – Podział modeli */
+(function(){
+ const names=['Kołki i gniazda','Jaskółczy ogon','Podział bez łączników'];
+ const colors=['#267baf','#209478','#bb6046','#8264b5','#48789c','#659835'];
+ const fmt=n=>Number(n.toFixed(2)).toLocaleString('pl-PL'),dim=v=>v.map(fmt).join(' × ')+' mm';
+ const number=i=>String(i).padStart(2,'0');
+ function sourceGeo(obj){
+   obj.updateMatrixWorld(true);
+   const g=obj.geometry.clone();g.applyMatrix4(obj.matrixWorld);
+   if(obj.matrixWorld.determinant()<0){
+     if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i));
+     const a=g.index.array;for(let i=0;i<a.length;i+=3)[a[i],a[i+1]]=[a[i+1],a[i]];
+   }
+   g.computeBoundingBox();g.translate(...g.boundingBox.getCenter(new u).negate().toArray());g.computeBoundingBox();return g;
+ }
+ function split(src,counts,mode,d,l,gap,bed){
+   const R=Rc(),M=Qe.Manifold,tmp=[],keep=m=>(tmp.push(m),m),parts=[],pins=[],notes=[],occupied=[],output=[];
+   const box=(lo,hi)=>keep(keep(M.cube(hi.map((x,i)=>x-lo[i]))).translate(lo));
+   const material=1.2,step=(a,b)=>a.map((v,i)=>v-b[i]);
+   try{
+     const raw=R.from(src),shells=raw.decompose().map(keep);
+     const original=shells.length>1&&shells.every(m=>m.volume()>0)?keep(M.union(shells)):raw;
+     if(original.status()!=='NoError'||original.isEmpty()||original.volume()<=0)throw Error('Sprawdź bryłę narzędziem Napraw siatkę.');
+     const {min,max}=original.boundingBox(),size=step(max,min),pitch=size.map((x,i)=>x/counts[i]);
+     const cells=new Map();
+     for(let z=0;z<counts[2];z++)for(let y=0;y<counts[1];y++)for(let x=0;x<counts[0];x++){
+       const index=[x,y,z],lo=index.map((v,i)=>min[i]+v*pitch[i]-(v===0?1:0)),hi=index.map((v,i)=>min[i]+(v+1)*pitch[i]+(v+1===counts[i]?1:0));
+       const solid=keep(original.intersect(box(lo,hi)));
+       if(solid.isEmpty()||solid.volume()<1e-6)continue;
+       const item={solid,index,lo:lo.map((q,i)=>Math.max(q,min[i])),hi:hi.map((q,i)=>Math.min(q,max[i])),name:'C'+number(parts.length+1),color:colors[parts.length%colors.length]};
+       cells.set(index.join(),item);parts.push(item);
+     }
+     if(parts.length<2)throw Error('Cięcie nie rozdziela modelu. Zmień liczbę części.');
+     const before=parts.reduce((s,q)=>s+q.solid.volume(),0);
+     if(Math.abs(before-original.volume())>Math.max(.001,original.volume()*1e-5))throw Error('Błąd objętości po cięciu. Sprawdź siatkę.');
+     const centerAxis=(m,axis,point)=>keep(keep(m.rotate(axis===0?[0,90,0]:axis===1?[-90,0,0]:[0,0,0])).translate(point));
+     function joint(a,b,axis){
+       const key=mode===1,up=axis===2?1:2,side=3-axis-up;
+       const ba=a.solid.boundingBox(),bb=b.solid.boundingBox(),plane=a.hi[axis];
+       if(ba.max[axis]<plane-1e-5||bb.min[axis]>plane+1e-5)return;
+       const low=ba.min.map((x,i)=>Math.max(x,bb.min[i])),high=ba.max.map((x,i)=>Math.min(x,bb.max[i]));
+       const radius=(d+gap)/2,depth=l/2+gap,margin=radius+material;
+       const id=a.name+' ↔ '+b.name+' / '+'XYZ'[axis],found=[];
+       const range=high[up]-low[up];
+       const locs=[];
+       if(Math.min(plane-a.lo[axis],b.hi[axis]-plane)>depth+material&&high[side]-low[side]>=2*margin&&range>=(key?3:2*margin)){
+         const coords=(i)=>[.25,.75,.5,.1,.9,0,1].map(f=>low[i]+margin+f*(high[i]-low[i]-2*margin));
+         const levels=key?[(low[up]+high[up])/2]:coords(up);
+         for(const v of levels)for(const w of coords(side)){
+           const pt=[0,0,0];pt[axis]=plane;pt[up]=v;pt[side]=w;
+           locs.push(pt);
+         }
+       }
+       // Cała obwiednia gniazda wraz z zapasem musi leżeć w materiale.
+       for(const pt of locs){
+         if(found.length===2)break;
+         const ext=pt.map((_,i)=>i===axis?depth+material:key&&i===up?range/2-.002:margin);
+         const lower=step(pt,ext),upper=pt.map((v,i)=>v+ext[i]);
+         if(occupied.some(o=>lower.every((x,i)=>x<o.hi[i]&&upper[i]>o.lo[i])))continue;
+         const guard=box(lower,upper),outside=guard.subtract(original);
+         const safe=outside.status()==='NoError'&&(outside.isEmpty()||outside.volume()<1e-6);outside.delete();
+         if(!safe)continue;
+         let tool,plug;
+         if(!key){
+           const socket=keep(M.cylinder(2*depth,radius,radius,48,true));
+           tool=centerAxis(socket,axis,pt);plug=keep(M.cylinder(l,d/2,d/2,48,true));
+         }else{
+           // Przelotowy klucz typu motylek, wsuwany od górnej krawędzi.
+           if(Math.abs(ba.max[up]-bb.max[up])>.001||Math.abs(ba.min[up]-bb.min[up])>.001)continue;
+           function butterfly(c,h){
+             const e=l/2+c,r=d/2+c,t=d*.26+c;
+             const path=[[-e,-r],[0,-t],[e,-r],[e,r],[0,t],[-e,r]];
+             const cs=keep(Qe.CrossSection.ofPolygons([path],'EvenOdd'));
+             return keep(keep(cs.extrude(h)).translate([0,0,-h/2]));
+           }
+           const raw=butterfly(gap/2,range+2);
+           tool=keep(keep(raw.rotate(axis===0?[0,0,0]:axis===1?[0,0,90]:[0,-90,90])).translate(pt));
+           plug=butterfly(0,range-gap);
+         }
+         const nextA=keep(a.solid.subtract(tool)),nextB=keep(b.solid.subtract(tool));
+         if(nextA.status()!=='NoError'||nextB.status()!=='NoError'||a.solid.volume()-nextA.volume()<.001||b.solid.volume()-nextB.volume()<.001)continue;
+         a.solid=nextA;b.solid=nextB;occupied.push({lo:lower,hi:upper});
+         const name=(key?'J':'K')+number(pins.length+1);
+         found.push(name);pins.push({solid:plug,name,color:'#e49922',pt,axis,key});
+       }
+       notes.push(id+' · '+(found.length?found.join(', '):'bez łącznika'));
+     }
+     if(mode!==2)for(const a of parts)for(let axis=0;axis<3;axis++){
+       const i=a.index.slice();i[axis]++;const b=cells.get(i.join());if(b)joint(a,b,axis);
+     }
+     for(const q of parts.concat(pins)){
+       if(q.solid.status()!=='NoError'||q.solid.isEmpty())throw Error('Błąd geometrii '+q.name);
+       const geo=R.geo(q.solid);geo.computeBoundingBox();
+       const center=geo.boundingBox.getCenter(new u),dims=geo.boundingBox.getSize(new u).toArray();
+       geo.center();
+       output.push({...q,solid:null,geo,dims,center});
+       if(dims.some((v,i)=>v>bed[i]+.001))throw Error(q.name+' przekracza stół. Zmień podział lub wymiary łącznika.');
+     }
+     return {output,notes,count:parts.length,pins:pins.length,size,counts};
+   }catch(e){output.forEach(p=>p.geo.dispose());throw e}
+   finally{tmp.reverse().forEach(m=>m.delete());R.dispose()}
+ }
+ function open(mode){
+   const objects=Nt.filter(o=>o.geometry&&!o.userData.hole&&!o.userData.ref&&!o.userData.txtPrev);
+   if(!objects.length){et('Wstaw bryłę lub wczytaj STL przed podziałem.');return}
+   const el=document.createElement('dialog');el.id='split26';
+   el.innerHTML=`<style>#split26{width:min(980px,95vw);max-height:94vh;overflow:auto;background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13px}#split26::backdrop{background:#10233488}#split26 h2{margin:0 0 12px}#split26 .columns{display:grid;grid-template-columns:280px 1fr;gap:16px}#split26 label{display:block;min-width:0;margin:6px 0}#split26 input,#split26 select{width:100%;margin-top:4px;padding:6px;border:1px solid #bacbd5;border-radius:6px}#split26 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#split26 canvas{width:100%;display:block;background:#edf3f7;border-radius:10px;touch-action:none;cursor:grab}#split26 footer{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:12px}#split26 #spStatus{padding:10px;white-space:pre-line;background:#e1f3eb;color:#186649;border-radius:8px}#spMap{max-height:110px;overflow:auto;font-size:12px;white-space:pre-line;line-height:1.55}#split26 small{line-height:1.55}@media(max-width:700px){#split26 .columns{grid-template-columns:1fr}}</style>
+ <h2>Podział modeli</h2><div class="columns"><section id="spForm">
+ <label>Bryła<select id="spObject"></select></label><div id="spSize"></div>
+ <label>Łączenie<select id="spMode">${names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label>
+ <b>Pole robocze [mm]</b><div class="three">${['X','Y','Z'].map(a=>'<label>'+a+'<input type="number" id="sp'+a+'"></label>').join('')}</div>
+ <label>Margines przy krawędzi stołu XY [mm]<input id="spBorder" type="number" min="0" value="3"></label>
+ <label>Podział<select id="spAuto"><option value="auto">Automatycznie według stołu</option><option value="manual">Ręczna liczba części</option></select></label>
+ <div class="three">${['X','Y','Z'].map(a=>'<label>'+a+'<input type="number" id="spN'+a+'" min="1" value="1"></label>').join('')}</div>
+ <div id="spDims"><div class="three"><label id="spWidth"><span>Ø [mm]</span><input id="spD" type="number" value="4"></label><label>Dł. [mm]<input id="spL" type="number" value="12"></label><label>Luz [mm]<input id="spG" type="number" step=".05" value="0.3"></label></div><small id="spHint"></small></div>
+ <button type="button" class="btn primary" id="spBuild">Oblicz podział</button></section>
+ <section><canvas id="spView" width="1000" height="660"></canvas><label>Rozsunięcie części · przeciągnij widok, aby obrócić<input type="range" min="0" max="100" value="55" id="spSpread"></label>
+ <div id="spStatus" role="status"></div><div id="spMap"></div></section></div>
+ <footer><button class="btn" id="spClose">Zamknij</button><button class="btn" id="spZIP">Pobierz STL w ZIP</button><button class="btn primary" id="spAdd">Wstaw kopie na scenę</button></footer>`;
+   const $=n=>el.querySelector('#sp'+n),axes=['X','Y','Z'],cv=$('View'),renderer=new vr({canvas:cv,antialias:true,alpha:true}),scene=new lh(),cam=new Xa(-1,1,1,-1,.1,10000);
+   const light=new ks(0xffffff,2.4);light.position.set(-4,-6,9);scene.add(light,new TA(0xffffff,1.7));
+   let src,result,meshes=[],yaw=.55,pitch=.5,drag,params;
+   const bed=(()=>{try{const a=localStorage.getItem('m3d_bed')?.split(',').map(Number);if(a?.length===3&&a.every(v=>v>0))return a}catch{}return [220,220,250]})();
+   axes.forEach((v,i)=>$(v).value=bed[i]);
+   objects.forEach((o,i)=>$('Object').add(new Option((o.userData.name||'Bryła')+' ('+(i+1)+')',String(i))));
+   $('Object').selectedIndex=Math.max(0,objects.indexOf(Mt[0]));$('Mode').value=mode;
+   function clear(){
+     for(const m of meshes){scene.remove(m);m.material.dispose()}
+     meshes=[];result?.output.forEach(p=>p.geo.dispose());result=null;
+   }
+   function mesh(geo,color){
+     const m=new Ot(geo,new Ii({color,roughness:.7,flatShading:true,side:2}));scene.add(m);meshes.push(m);return m;
+   }
+   function render(){
+     if(!src)return;
+     const size=src.boundingBox.getSize(new u).toArray(),spread=result?+$('Spread').value/100:0;
+     const separation=Math.max(...size)*.26*spread;
+     if(result)result.output.forEach((part,i)=>{
+       const m=meshes[i];
+       if(part.pt){
+         m.position.set(...part.pt);
+         if(part.key)m.rotation.set(...(part.axis===0?[0,0,0]:part.axis===1?[0,0,Math.PI/2]:[0,-Math.PI/2,Math.PI/2]),'ZYX');
+         else if(part.axis===0)m.rotation.y=Math.PI/2;else if(part.axis===1)m.rotation.x=-Math.PI/2;
+         part.pt.forEach((v,j)=>{const a=result.counts[j],t=(v/size[j]+.5)*a;
+           m.position.setComponent(j,v+((j===part.axis?Math.round(t)-.5:Math.min(a-1,Math.floor(t)))-(a-1)/2)*separation)});
+       }else{
+         m.position.copy(part.center);
+         part.index.forEach((n,j)=>m.position.setComponent(j,m.position.getComponent(j)+(n-(result.counts[j]-1)/2)*separation));
+       }
+     });
+     const span=Math.hypot(...size.map((v,j)=>v+separation*((result?.counts[j]||1)-1)));
+     cam.left=-span*.72;cam.right=-cam.left;cam.top=span*.475;cam.bottom=-cam.top;cam.updateProjectionMatrix();cam.up.set(0,0,1);
+     cam.position.set(Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(span*2);cam.far=span*5+10;cam.updateProjectionMatrix();cam.lookAt(0,0,0);renderer.render(scene,cam);
+   }
+   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+   cv.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.012;pitch=Math.max(-1.56,Math.min(1.56,drag[3]+(e.clientY-drag[1])*.012));render()}};
+   cv.onpointerup=cv.onlostpointercapture=()=>drag=null;$('Spread').oninput=render;
+   function status(text,bad=false){$('Status').style.color=bad?'#a43319':'#186649';$('Status').textContent=text}
+   function refresh(e){
+     clear();params=null;$('Map').textContent='';$('Build').disabled=$('Add').disabled=$('ZIP').disabled=$('Spread').disabled=true;
+     if(!src||e?.target===$('Object')){src?.dispose();src=sourceGeo(objects[+$('Object').value])}
+     mesh(src,'#397eab');render();
+     const size=src.boundingBox.getSize(new u).toArray(),num=n=>$(n).valueAsNumber,auto=$('Auto').value==='auto';
+     mode=+$('Mode').value;$('Dims').hidden=mode===2;
+     $('Width').firstElementChild.textContent=mode?'Szer. [mm]':'Ø [mm]';
+     $('Hint').textContent=mode?'Klucz motylkowy wsuwany w przelotowy rowek. Potrzebny pełny przekrój. Luz to różnica szerokości.':'Osobne kołki. Luz oznacza różnicę średnic. Zapas ścianki 1,2 mm.';
+     $('Size').textContent=dim(size);
+     const border=num('Border'),limits=axes.map((a,j)=>num(a)-(j===2?0:2*border));
+     if(!(border>=0&&limits.every(x=>x>=2)))return status('Sprawdź pole robocze i margines.',true);
+     const counts=axes.map((a,i)=>{const field=$('N'+a);field.disabled=auto;if(auto)field.value=Math.max(1,Math.ceil((size[i]-.00001)/limits[i]));return field.valueAsNumber});
+     const n=counts.reduce((p,x)=>p*x,1);
+     if(!counts.every(x=>Number.isInteger(x)&&x>=1)||n>48)return status('Ustaw dodatnie liczby całkowite. Maksymalnie 48 pól na jeden podział.',true);
+     if(n===1)return status('Model mieści się w całości. Aby go przeciąć, wybierz podział ręczny i zwiększ liczbę części na jednej z osi.');
+     if(size.some((x,i)=>x/counts[i]>limits[i]+.0001))return status('Segment przekracza pole robocze. Zwiększ liczbę części.',true);
+     const d=num('D'),l=num('L'),gap=num('G');
+     if(mode!==2&&!(d>=1&&d<=30&&l>=3&&l<=100&&gap>=0&&gap<=Math.min(d*.45,2)))return status('Szerokość 1–30 mm, długość 3–100 mm, luz do 2 mm i maks. 45% szerokości.',true);
+     params=[counts,mode,d,l,gap,limits];$('Build').disabled=false;
+     status('Plan · '+counts.join(' × ')+' pól. Maksymalny segment '+dim(size.map((x,i)=>x/counts[i]))+'.');
+   }
+   $('Form').oninput=refresh;
+   $('Build').onclick=()=>{
+     if(!params)return;
+     $('Build').disabled=true;status('Trwa cięcie i kontrola gniazd…');
+     const snapshot=params;
+     setTimeout(()=>{
+       if(!el.open||params!==snapshot)return;
+       try{
+         clear();result=split(src,...params);result.output.forEach(p=>mesh(p.geo,p.color));render();
+         const missing=result.notes.filter(s=>s.includes('bez łącznika')).length;
+         status('Części: '+result.count+' · łączniki: '+result.pins+'.'+(missing?' Pominięte styki: '+missing+'. Spróbuj mniejszych łączników.':'')+' Sprawdź każdy segment w slicerze. Oryginał pozostaje na scenie.',!!missing);
+         $('Map').textContent=result.notes.join('\n');$('Spread').disabled=$('ZIP').disabled=$('Add').disabled=false;
+       }catch(e){refresh();status('Nie udało się podzielić modelu. '+e.message,true)}
+     },40);
+   };
+   function report(){
+     return ['Modeler3D FIX07.26 · '+names[mode],$('Size').textContent,'Siatka XYZ · '+result.counts.join(' × '),'Numeracja od najmniejszego X, następnie Y i Z. Wydrukuj każdy STL raz.',...result.output.map(q=>q.name+' · '+dim(q.dims)+(q.index?' · pole XYZ '+q.index.map(i=>i+1).join(', '):'')),...result.notes,mode===1?'Wsuń klucze wzdłuż Z. Dla cięć Z wsuń wzdłuż Y.':'','Sprawdź gniazda, podpory i tolerancje przed drukiem.'].join('\r\n')
+   }
+   $('ZIP').onclick=()=>{
+     try{
+       const files=result.output.map(q=>{
+         const geo=q.geo.clone();try{geo.translate(0,0,q.dims[2]/2);return [q.name+'.stl',writeSTL([geo],null)]}finally{geo.dispose()}
+       });
+       files.push(['Montaz.txt','\uFEFF'+report()]);
+       const a=document.createElement('a');a.href=URL.createObjectURL(caseZip(files));a.download='Podzial_modelu.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+     }catch(e){status(e.message,true)}
+   };
+   $('Add').onclick=()=>{
+     const created=[];
+     try{
+       const box=m3dBoxOf(objects),start=box.max.x+10;let x=start,y=box.min.y,row=0;
+       for(const q of result.output){
+         const [w,d,h]=q.dims;
+         if(x>start&&x+w>start+params[5][0]){x=start;y+=row+6;row=0}
+         const o=ll(q.geo.clone(),q.name+' · '+(q.key?'klucz':q.pt?'kołek':'segment'),q.color);created.push(o);
+         o.position.set(x+w/2,y+d/2,h/2);o.updateMatrixWorld(true);x+=w+6;row=Math.max(row,d);
+       }
+       vt(created);Pt();el.close();document.querySelector('[data-view="fit"]')?.click();et('Dodano kopie obok oryginału. Drukuj części osobno.');
+     }catch(e){created.forEach(o=>Rn(o));status(e.message,true)}
+   };
+   $('Close').onclick=()=>el.close();el.onkeydown=e=>e.stopPropagation();
+   el.onclose=()=>{clear();src?.dispose();renderer.dispose();renderer.forceContextLoss();el.remove()};
+   document.body.appendChild(el);el.showModal();refresh();
+ }
+ const panel=document.getElementById('splitModels');
+ names.forEach((label,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='shape';b.title=label;
+   b.innerHTML='<svg width="54" height="44" viewBox="0 0 54 44"><rect x="2" y="6" width="20" height="32" fill="#337cad" rx="3"/><rect x="32" y="6" width="20" height="32" fill="#209478" rx="3"/><path fill="#f3ac42" d="'+['M15 13h24v5H15zM15 26h24v5H15z','M14 12l13 6 13-6v20l-13-6-13 6z','M26 2h2v40h-2z'][i]+'"/></svg><span style="white-space:normal">'+label+'</span>';
+   b.onclick=()=>open(i);panel.appendChild(b);
+ });
+ window.__split26={open,names};
+})();
+
+/* FIX07.25 – Elementy złączne */
+(function(){
+ const labels=['Śruba','Nakrętka','Podkładka','Pręt gwintowany','Zestaw śrubowy','Złącze bagnetowe'];
+ // Skok, rozmiar klucza, wysokość łba i nakrętki, średnica i grubość podkładki
+ const sizes={3:[.5,5.5,2,2.4,7,.5],4:[.7,7,2.8,3.2,9,.8],5:[.8,8,3.5,4,10,1],6:[1,10,4,5,12,1.6],8:[1.25,13,5.3,6.5,16,1.6],10:[1.5,17,6.4,8,20,2],12:[1.75,19,7.5,10,24,2.5],16:[2,24,10,13,30,3],20:[2.5,30,12.5,16,37,3]};
+ const tau=Math.PI*2;
+ function make({k,d,p,L,g,hand,head}){
+   if(!Qe)throw Error('Poczekaj na załadowanie silnika brył.');
+   const bay=k===5,rod=k===3,bolt=k===0||k===4,nut=k===1||k===4;
+   if(!(g>=0&&g<=Math.min(1,d*.2)))throw Error('Sprawdź luz na średnicy (0–1 mm, do 20% średnicy).');
+   if((bolt||rod||bay)&&!(L>=(bay?12:2)&&L<=120))throw Error(bay?'Długość tulei 12–120 mm.':'Długość gwintu 2–120 mm.');
+   if((bolt||rod||nut)&&!(p>=.4&&p<=Math.min(4,d*.28)))throw Error('Skok od 0,4 do '+Math.min(4,d*.28).toFixed(2)+' mm.');
+   if((bolt||rod)&&L/p>60)throw Error('Maksymalnie 60 zwojów. Zmniejsz długość lub zwiększ skok.');
+   const M=Qe.Manifold,R=Rc(),tmp=[],own=m=>(tmp.push(m),m),out=[];
+   const move=(m,z)=>own(m.translate([0,0,z])),cyl=(r,h,z=0,n=96)=>move(own(M.cylinder(h,r,r,n)),z);
+   const add=(...ms)=>own(M.union(ms)),cut=(a,b)=>own(a.subtract(b));
+   function piece(m,name,color){
+     if(m.status()!=='NoError'||m.isEmpty())throw Error('Nie udało się utworzyć części '+name);
+     const geo=R.geo(m);geo.computeBoundingBox();
+     out.push({geo,name,color,size:geo.boundingBox.getSize(new u)});
+   }
+   function extr(points,h,z,turns=0){
+     const cs=own(Qe.CrossSection.ofPolygons([points],'EvenOdd'));
+     return move(own(M.extrude(cs,h,turns?Math.ceil(turns*36)-1:0,turns*hand*360)),z);
+   }
+   function thread(h,z,clear){
+     const r=(d+clear)/2,root=r-1.25*Math.sqrt(3)*p/4;
+     const pts=Array.from({length:80},(_,i)=>{
+       const a=tau*i/80,v=metricProfile(i*p/80,p,r,root);
+       return [v*Math.cos(a),v*Math.sin(a)];
+     });
+     return extr(pts,h,z,h/p);
+   }
+   try{
+     if(bay){
+       if(!(d>=10&&d<=60&&g>=.1))throw Error('Bagnet wymaga średnicy 10–60 mm i luzu 0,1–1 mm.');
+       const r=d/2,outer=r+3.4,th=2.6,angle=Math.PI/3,da=1.6/r,pad=g/(2*r);
+       const slot=(a,b,h,z)=>extr([[0,0],...Array.from({length:33},(_,i)=>{
+         const t=a+(b-a)*i/32;return [(outer+2)*Math.cos(t),(outer+2)*Math.sin(t)]})],h,z);
+       let sleeve=cut(cyl(outer,L),cyl(r+g/2,L+2,-1));
+       const pins=[cyl(r,L+1,2),cyl(outer,2.2)];
+       for(const a of [0,Math.PI]){
+         const boss=slot(a-da,a+da,th,6.2);
+         pins.push(own(boss.intersect(cyl(outer-.25,th+2,5))));
+         sleeve=cut(sleeve,slot(a-da-pad,a+da+pad,6+th+g/2,-1));
+         sleeve=cut(sleeve,slot(a-da-pad,a+angle+da+pad,th+g,4-g/2));
+       }
+       piece(cut(add(...pins),cyl(r-2,L+6,-1)),'Bagnet · trzpień','#147f76');
+       piece(own(own(sleeve.rotate([180,0,0])).translate([0,0,L])),'Bagnet · tuleja','#ca7524');
+     }else{
+       const [,key,hh,nh,wd,wh]=sizes[d],tag=' M'+d+' × '+p+(hand<0?' LH':'');
+       if(nut&&g>=1.08253*p)throw Error('Luz zbyt duży względem skoku. Zmniejsz go, aby gwinty się zazębiały.');
+       if(bolt){
+         const top=head==='socket'?d:hh;
+         let cap=head==='hex'?cyl(key/Math.sqrt(3),top,0,6):cyl(d*.83,top);
+         if(head==='socket')cap=cut(cap,cyl(d*.59/Math.sqrt(3),top*.55+1,-1,6));
+         if(head==='slot')cap=cut(cap,own(own(M.cube([d*2,Math.max(.8,d*.16),top*.42+1])).translate([-d,-Math.max(.8,d*.16)/2,-1])));
+         piece(add(cap,thread(L+.05,top-.05,0)),'Śruba'+tag,'#167b72');
+       }
+       if(rod)piece(thread(L,0,0),'Pręt'+tag,'#167b72');
+       if(nut)piece(cut(cyl(key/Math.sqrt(3),nh,0,6),thread(nh+2*p,-p,g)),'Nakrętka'+tag,'#3375aa');
+       if(k===2||k===4)piece(cut(cyl(wd/2,wh),cyl((d+g)/2,wh+2,-1)),'Podkładka M'+d,'#cb7626');
+     }
+     return out;
+   }catch(e){out.forEach(q=>q.geo.dispose());throw e}
+   finally{tmp.reverse().forEach(m=>m.delete());R.dispose()}
+ }
+ function open(initial){
+   const el=document.createElement('dialog');el.id='fast25';
+   el.innerHTML=`<style>#fast25{width:min(860px,94vw);max-height:94vh;border:1px solid var(--line);border-radius:16px;background:var(--panel,#fff);color:var(--text);padding:20px;overflow:auto}#fast25::backdrop{background:#10233488}#fast25 h2{margin:0 0 14px}#fast25 .fg{display:grid;grid-template-columns:235px 1fr;gap:18px}#fast25 label{display:block;font-size:13px;margin:0 0 9px}#fast25 label[hidden]{display:none}#fast25 input,#fast25 select{display:block;width:100%;margin-top:3px;padding:6px;border:1px solid #b5c5ce;border-radius:6px}#fast25 canvas{width:100%;background:#eef4f7;border-radius:12px;touch-action:none;cursor:grab}#fast25 footer{display:flex;justify-content:flex-end;gap:8px}#fast25 p{font-size:13px;line-height:1.5}#ftInfo{background:#e2f2eb;color:#145539;padding:10px;border-radius:8px;white-space:pre-line}@media(max-width:670px){#fast25 .fg{grid-template-columns:1fr}}</style>
+ <h2>Elementy złączne</h2><div class="fg"><section>
+ <label>Rodzaj<select id="ftMode">${labels.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label>
+ <label>Rozmiar<select id="ftSize">${Object.keys(sizes).map(n=>'<option value="'+n+'">M'+n+'</option>').join('')}</select></label>
+ <label>Średnica trzpienia [mm]<input type="number" id="ftBay" value="20" min="10" max="60"></label>
+ <label>Łeb śruby<select id="ftHead"><option value="hex">Sześciokątny</option><option value="socket">Walcowy z imbusem</option><option value="slot">Walcowy z rowkiem</option></select></label>
+ <label><span>Długość gwintu [mm]</span><input id="ftLen" type="number" value="16" step=".5"></label>
+ <label>Skok [mm]<input id="ftPitch" type="number" value="1.25" step=".05"></label>
+ <label>Kierunek<select id="ftHand"><option value="1">Prawy</option><option value="-1">Lewy</option></select></label>
+ <label>Luz na średnicy [mm]<input type="number" id="ftGap" value="0.35" step=".05"></label>
+ </section><section><canvas id="ftView" width="1000" height="650"></canvas><small>Przeciągnij, aby obrócić widok.</small>
+ <p id="ftInfo" role="status"></p><p id="ftNote"></p></section></div>
+ <footer><button class="btn" id="ftClose">Anuluj</button><button class="btn primary" id="ftAdd">Wstaw do druku</button></footer>`;
+   const $=n=>el.querySelector('#ft'+n),cv=$('View'),renderer=new vr({canvas:cv,antialias:true,alpha:true}),scene=new lh(),cam=new Xa(-1,1,1,-1,.1,2000);
+   const light=new ks(0xffffff,2.6);light.position.set(-4,-6,8);scene.add(light,new TA(0xffffff,1.6));
+   let meshes=[],angle=.35,pitch=.55,span=1,drag,timer;
+   function render(){
+     cam.left=-span*10/13;cam.right=-cam.left;cam.top=span/2;cam.bottom=-cam.top;cam.updateProjectionMatrix();
+     cam.position.set(500*Math.cos(pitch)*Math.sin(angle),-500*Math.cos(pitch)*Math.cos(angle),500*Math.sin(pitch));cam.up.set(0,0,1);cam.lookAt(0,0,0);renderer.render(scene,cam);
+   }
+   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,pitch]};
+   cv.onpointermove=e=>{if(drag){angle=drag[2]-(e.clientX-drag[0])*.012;pitch=Math.max(-1.56,Math.min(1.56,drag[3]+(e.clientY-drag[1])*.012));render()}};
+   cv.onlostpointercapture=cv.onpointerup=()=>drag=null;
+   function clear(){for(const q of meshes){scene.remove(q.mesh);q.mesh.material.dispose();q.geo.dispose()}meshes=[]}
+   function update(e){
+     clearTimeout(timer);
+     const k=+$('Mode').value,bay=k===5,bolt=k===0||k===4;
+     if(e?.target===$('Size'))$('Pitch').value=sizes[$('Size').value][0];
+     for(const [id,on] of Object.entries({Size:!bay,Bay:bay,Head:bolt,Len:bolt||bay||k===3,Pitch:!bay&&k!==2,Hand:!bay&&k!==2,Gap:![0,3].includes(k)}))$(id).parentElement.hidden=!on;
+     $('Len').previousElementSibling.textContent=bay?'Długość tulei [mm]':'Długość gwintu [mm]';
+     $('Add').disabled=true;$('Info').textContent='Obliczanie geometrii…';
+     $('Note').textContent=bay?'Wsuń wypusty do końca prowadnic i obróć o 60°. Złącze bez blokady przed obrotem wstecznym. Sprawdź podpory pod wypustami.':'Profil 60°. Wymiary do prototypów. Przy małych gwintach wykonaj próbę wydruku. Luz zwiększa średnicę otworu nakrętki i podkładki.';
+     timer=setTimeout(()=>{
+       clear();
+       try{
+         const d=bay?$('Bay').valueAsNumber:+$('Size').value,p=$('Pitch').valueAsNumber,L=$('Len').valueAsNumber,g=$('Gap').parentElement.hidden?0:$('Gap').valueAsNumber;
+         meshes=make({k,d,p,L,g,head:$('Head').value,hand:+$('Hand').value});
+         const w=meshes.reduce((v,q)=>v+q.size.x+4,-4),h=Math.max(...meshes.map(q=>q.size.z)),depth=Math.max(...meshes.map(q=>q.size.y));
+         span=Math.max(Math.hypot(w,depth)*.78,Math.hypot(h,depth)*1.25);let x=-w/2;
+         for(const q of meshes){
+           q.geo.center();q.mesh=new Ot(q.geo,new Ii({color:q.color,roughness:.65,flatShading:true}));
+           q.x=x+q.size.x/2;x+=q.size.x+4;q.mesh.position.set(q.x,0,(q.size.z-h)/2);scene.add(q.mesh);
+         }
+         render();$('Info').style.color='';$('Info').textContent=meshes.map(q=>q.name+'   ·   '+q.size.toArray().map(n=>n.toLocaleString('pl-PL',{maximumFractionDigits:2})).join(' × ')+' mm').join('\n');
+         $('Add').disabled=false;
+       }catch(err){renderer.clear();$('Info').style.color='#b42318';$('Info').textContent=err.message}
+     },160);
+   }
+   $('Mode').value=initial;$('Size').value=8;
+   el.oninput=update;el.onkeydown=e=>e.stopPropagation();
+   $('Add').onclick=()=>{
+     const created=[];
+     try{
+       for(const q of meshes){
+         const obj=ll(q.geo.clone(),q.name,q.color);created.push(obj);
+         obj.position.set(q.x,0,q.size.z/2);obj.updateMatrixWorld(true);
+       }
+       m3dFreePlace(created);vt(created);Pt();el.close();document.querySelector('[data-view="fit"]')?.click();
+     }catch(e){created.forEach(obj=>Rn(obj));$('Info').textContent=e.message}
+   };
+   $('Close').onclick=()=>el.close();el.onclose=()=>{clearTimeout(timer);clear();renderer.dispose();renderer.forceContextLoss();el.remove()};
+   document.body.appendChild(el);el.showModal();update();
+ }
+ const panel=document.getElementById('fasteners');
+ const icons=['M15 5h14v6H15zM20 11v24h4V11M18 16l8-2m-8 7 8-2m-8 7 8-2m-8 7 8-2','M6 22l8-14h16l8 14-8 14H14zM15 22a7 7 0 1 0 14 0 7 7 0 1 0-14 0','M5 22a17 12 0 1 0 34 0 17 12 0 1 0-34 0M14 22a8 5 0 1 0 16 0 8 5 0 1 0-16 0','M17 5h10v34H17zM15 12l14-4m-14 10 14-4m-14 10 14-4m-14 10 14-4m-14 10 14-4','M5 8h14v5H5zM10 13v23h4V13M8 19l8-2m-8 8 8-2m-8 8 8-2M22 22l4-8h8l5 8-5 8h-8z','M8 9v26h28V9h-8v10h-8v-4h4V9z'];
+ labels.forEach((name,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='shape';b.title=name;
+   b.innerHTML='<svg viewBox="0 0 44 44" width="50" height="46"><path fill="#d2eee6" fill-rule="evenodd" stroke="#14685b" stroke-width="2" stroke-linejoin="round" d="'+icons[i]+'"/></svg><span style="white-space:normal">'+name+'</span>';
+   b.onclick=()=>open(i);panel.appendChild(b);
+ });
+ window.__fast25={open,labels};
+})();
+
+/* FIX07.24 – Mechanizmy */
+(function(){
+ const pi=Math.PI,tau=2*pi,rad=pi/180,alpha=20*rad;
+ const modes=['Koło zębate','Para kół prostych','Koła skośne','Listwa zębata','Przekładnia planetarna'];
+ const colors=['#12786a','#d47a22','#3874ae','#905ba4','#495e75'];
+ const xy=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+ const circle=r=>Array.from({length:120},(_,i)=>xy(r,i*tau/120));
+ const fmt=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:3});
+ // Zarys ewolwentowy w przekroju poprzecznym. Poniżej koła zasadniczego odcinek promieniowy.
+ function profile(n,m,g,internal=false){
+   const R=n*m/2,base=R*Math.cos(alpha),root=R-m*(internal?1:1.25),tip=R+m*(internal?1.25:1);
+   const inner=Math.max(root,base),pts=[],half=pi/(2*n)+(internal?1:-1)*g/(4*R);
+   function flank(r){
+     const u=Math.sqrt(Math.max(0,(r/base)**2-1));
+     return half+Math.tan(alpha)-alpha-u+Math.atan(u);
+   }
+   if(flank(tip)*tip<.08||flank(inner)>=pi/n)throw Error('Zbyt cienki ząb. Zwiększ moduł lub zmniejsz luz.');
+   for(let i=0;i<n;i++){
+     const a=i*tau/n;
+     if(root<inner)pts.push(xy(root,a-flank(inner)));
+     for(let j=0;j<=10;j++){const r=inner+(tip-inner)*j/10;pts.push(xy(r,a-flank(r)))}
+     pts.push(xy(tip,a));
+     for(let j=10;j>=0;j--){const r=inner+(tip-inner)*j/10;pts.push(xy(r,a+flank(r)))}
+     if(root<inner)pts.push(xy(root,a+flank(inner)));
+     pts.push(xy(root,a+pi/n));
+   }
+   return pts;
+ }
+ function design(k,z,b,m,h,d,g,beta){
+   if(!Number.isInteger(z)||z<18||z>120||!Number.isInteger(b)||b<2||b>120||(k!==3&&b<18))throw Error('Koła wymagają 18–120 zębów, listwa 2–120.');
+   if(!(m>=.5&&m<=5&&h>=1&&h<=50&&g>=0&&g<=.45*m&&d>=0&&d<=100))throw Error('Moduł 0,5–5 mm, grubość 1–50 mm, otwór 0–100 mm i luz do 0,45 modułu.');
+   if(k===2&&!(Math.abs(beta)>=1&&Math.abs(beta)<=35))throw Error('Wybierz pochylenie od 1° do 35° w lewo lub w prawo.');
+   const R=z*m/2,S=b*m/2,A=R+S,parts=[],ring=z+2*b;
+   const wheel=(n,x,y,a,spin,idx,tag,slope=0)=>{
+     const r=m*n/2;
+     if(d/2>r-1.25*m-1)throw Error('Zmniejsz otwór osi. Pod zębami zostaw co najmniej 1 mm materiału.');
+     const twist=h*Math.tan(slope*rad)/r;
+     if(Math.abs(twist)>tau||Math.abs(twist)*n>140)throw Error('Zbyt duży skręt dla tej liczby zębów. Zmniejsz grubość lub pochylenie.');
+     parts.push({paths:[profile(n,m,g),...(d?[circle(d/2)]:[])],x,y,a,spin,r,w:2*(r+m),color:colors[idx],name:tag+' · '+n+' z.',twist});
+   };
+   const pitch=pi*m;
+   let info='Ø podziałowa '+fmt(2*R)+' mm · Ø zewnętrzna '+fmt(2*(R+m))+' mm',width=2*(R+m),height=width,cx=0,cy=0;
+   wheel(z,0,0,k===3?-pi/2+(b%2?pi/z:0):0,1,0,k===4?'Słońce':'Koło napędowe',k===2?beta:0);
+   if(k===1||k===2){
+     wheel(b,A,0,pi-pi/b,-z/b,1,'Koło napędzane',k===2?-beta:0);
+     width=2*(A+m);height=2*(Math.max(R,S)+m);cx=S;
+     info='Przełożenie '+fmt(b/z)+' : 1 · osie '+fmt(A)+' mm · średnice podziałowe '+fmt(2*R)+' i '+fmt(2*S)+' mm';
+   }else if(k===3){
+     const length=b*pitch,base=-1.25*m,low=base-Math.max(3,2*m),p=[[-length/2,low],[-length/2,base]];
+     const half=pitch/4-g/4,foot=half-base*Math.tan(alpha),tip=half-m*Math.tan(alpha);
+     for(let i=0;i<b;i++){
+       const x=(i+.5)*pitch-length/2;
+       p.push([x-foot,base],[x-tip,m],[x+tip,m],[x+foot,base]);
+     }
+     p.push([length/2,base],[length/2,low]);
+     parts.push({paths:[p],x:0,y:-R,a:0,spin:0,w:length,color:colors[1],name:'Listwa · '+b+' z.',rack:true});
+     width=Math.max(width,length+4*pitch);height=2*R+m-low;cy=(m+low)/2;
+     info='Długość '+fmt(length)+' mm · przesuw na obrót '+fmt(tau*R)+' mm · oś nad spodem '+fmt(R-low)+' mm';
+   }else if(k===4){
+     if((ring+z)%3)throw Error('Suma zębów słońca i jednego satelity musi być podzielna przez 3. Spróbuj '+(b+((3-(z+b)%3)%3))+' zębów satelity.');
+     if(A*Math.sqrt(3)<=2*(S+m)+g)throw Error('Satelity nachodzą na siebie. Zwiększ liczbę zębów słońca.');
+     const outer=ring*m/2+1.25*m+Math.max(3,2*m);
+     for(let j=0;j<3;j++){
+       const t=tau*j/3;
+       wheel(b,...xy(A,t),t+pi-pi/b+t*z/b,-z/b,j+1,'Satelita '+(j+1));
+       parts.at(-1).planet=true;
+     }
+     parts.push({paths:[circle(outer),profile(ring,m,g,true)],x:0,y:0,a:b%2?0:pi/ring,spin:0,w:2*outer,color:colors[4],name:'Wieniec · '+ring+' z.'});
+     width=height=2*outer;
+     info='Wieniec nieruchomy · '+ring+' z. · przełożenie na jarzmo '+fmt(1+ring/z)+' : 1 · promień orbit '+fmt(A)+' mm · Ø '+fmt(width)+' mm';
+   }
+   return {parts,info,width,height,cx,cy,R,z,b,ring,h,k,pitch};
+ }
+ function draw(cv,o,t){
+   const c=cv.getContext('2d'),scale=.9*Math.min(cv.width/o.width,cv.height/o.height);
+   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+   c.translate(cv.width/2,cv.height/2);c.scale(scale,-scale);c.translate(-o.cx,-o.cy);
+   for(const p of o.parts){
+     c.save();
+     const orbit=p.planet?t*o.z/(o.z+o.ring):0;
+     if(orbit)c.rotate(orbit);
+     if(p.rack){
+       const travel=Math.min(o.pitch*1.6,(o.b-1)*o.pitch/2);
+       c.translate(t*o.R+(o.b%2?o.pitch/2:0),p.y);
+     }else c.translate(p.x,p.y);
+     c.rotate(p.a+p.spin*(t-orbit));c.beginPath();
+     for(const path of p.paths){path.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
+     c.fillStyle=p.color;c.fill('evenodd');c.strokeStyle='#19374c';c.lineWidth=1/scale;c.stroke();
+     if(p.r){
+       c.beginPath();c.arc(0,0,p.r,0,tau);c.setLineDash([5/scale,5/scale]);c.strokeStyle='#ffffffaa';c.stroke();c.setLineDash([]);
+       c.beginPath();c.arc(p.r,0,2.4/scale,0,tau);c.fillStyle='#fff';c.fill();
+     }
+     c.restore();
+   }
+ }
+ function insert(o){
+   if(!Qe)throw Error('Poczekaj na załadowanie silnika brył.');
+   const own=[],keep=m=>(own.push(m),m),created=[],R=Rc(),CS=Qe.CrossSection;
+   try{
+     const models=o.parts.map(p=>{
+       const a=p.twist||0;
+       const section=keep(CS.ofPolygons(p.paths,'EvenOdd'));
+       const solid=keep(section.extrude(o.h,Math.ceil(Math.abs(a)/(.5*rad)),a/rad));
+       if(solid.status()!=='NoError'||solid.isEmpty())throw Error('Nie udało się utworzyć części '+p.name);
+       const geo=R.geo(solid);geo.computeBoundingBox();return {geo,p,size:geo.boundingBox.getSize(new u)};
+     });
+     // Porównaj podziały na rzędy, zachowując kolejność części w panelu.
+     let bed=[220,220,250];try{const dims=localStorage.getItem('m3d_bed')?.split(',').map(Number);if(dims?.length===3&&dims.every(n=>n>0))bed=dims}catch{}
+     const sorted=models.slice().sort((a,b)=>b.size.y-a.size.y);
+     let best;
+     for(let mask=0;mask<2**(models.length-1);mask++){
+       const rows=[];
+       sorted.forEach((q,i)=>{
+         if(!i||(mask&(1<<(i-1))))rows.push({parts:[],width:0,height:q.size.y});
+         const row=rows.at(-1);row.width+=q.size.x+(row.parts.length?5:0);row.parts.push(q);
+       });
+       const width=Math.max(...rows.map(r=>r.width)),height=rows.reduce((n,r)=>n+5+r.height,-5);
+       const score=Math.max(width/bed[0],height/bed[1]);
+       if(!best||best.score>score)best={rows,width,height,score};
+     }
+     let y=-best.height/2;
+     for(const row of best.rows){
+       let x=-row.width/2;
+       for(const q of row.parts){q.p.px=x+q.size.x/2;q.p.py=y+q.size.y/2;x+=q.size.x+5}
+       y+=row.height+5;
+     }
+
+     for(const {geo,p,size} of models){
+       const obj=ll(geo,p.name,p.color);created.push(obj);
+       obj.position.set(p.px,p.py,size.z/2);obj.updateMatrixWorld(true);
+     }
+     m3dFreePlace(created);vt(created);Pt();document.querySelector('[data-view="fit"]')?.click();
+     et('Mechanizmy · dodano części: '+created.length+'. Sprawdź rozmieszczenie na stole przed drukiem.');
+   }catch(e){created.forEach(obj=>Rn(obj));throw e}
+   finally{for(const m of own.reverse())m.delete();R.dispose()}
+ }
+ function open(k){
+   const el=document.createElement('dialog');el.id='mech24';
+   el.innerHTML=`<style>#mech24{width:min(920px,94vw);max-height:94vh;background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:auto}#mech24::backdrop{background:#10233488}#mech24 h2{margin:0 0 14px}#mech24 .mg{display:grid;grid-template-columns: minmax(240px,32%) 1fr;gap:20px}#mech24 label{display:block;font-size:13px;margin:0 0 9px}#mech24 label[hidden]{display:none}#mech24 input,#mech24 select{display:block;margin-top:3px;width:100%;border:1px solid #b5c5ce;padding:6px;border-radius:6px}#mech24 canvas{background:#eff5f8;width:100%;border-radius:12px}#mech24 footer{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}#mech24 p{font-size:13px;line-height:1.45}#mech24 #mgInfo{background:#e2f2eb;color:#145539;padding:12px;border-radius:9px;font-weight:600}@media(max-width:680px){#mech24 .mg{grid-template-columns:1fr}}</style>
+ <h2>Mechanizmy</h2><div class="mg"><section><label>Rodzaj<select id="mgMode">${modes.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label>
+ ${[['Z','Zęby koła napędowego',18,18,120,1],['B','Zęby drugiego koła',36,1,120,1],['M','Moduł poprzeczny [mm]',1.5,.5,5,.1],['H','Grubość [mm]',8,1,50,.5],['D','Otwór osi Ø [mm] · 0 = pełne',5,0,100,.1],['G','Luz obwodowy pary [mm]',.2,0,2,.05],['A','Pochylenie zębów [°]',15,-35,35,1]].map(([id,t,v,min,max,step])=>'<label><span>'+t+'</span><input id="mg'+id+'" type="number" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('')}</section>
+ <section><canvas id="mgCv" width="1000" height="650"></canvas><button type="button" class="btn" id="mgPlay">▶ Uruchom</button> <small>Rzut podziałowy · kąt przyporu 20°</small><p id="mgInfo" role="status"></p><p id="mgNote"></p></section></div>
+ <footer><button class="btn" id="mgClose">Anuluj</button><button class="btn primary" id="mgAdd">Wstaw do druku</button></footer>`;
+   const get=id=>el.querySelector('#mg'+id);
+   let state,angle=0,playing=false,frame=0,last=0;
+   function paint(){
+     if(!state)return;
+     const travel=Math.min(state.pitch*1.6,(state.b-1)*state.pitch/2);
+     draw(get('Cv'),state,state.k===3?travel*Math.sin(angle*2)/state.R:angle);
+   }
+   function tick(now){
+     angle+=Math.min(.06,(now-last)/1000)*.55;last=now;paint();
+     if(playing)frame=requestAnimationFrame(tick);
+   }
+   function stop(){playing=false;cancelAnimationFrame(frame);get('Play').textContent='▶ Uruchom'}
+   function update(){
+     stop();angle=0;k=+get('Mode').value;
+     get('B').parentElement.hidden=k===0;get('B').min=k===3?2:18;get('A').parentElement.hidden=k!==2;
+     get('B').previousElementSibling.textContent=k===3?'Liczba zębów listwy':k===4?'Zęby jednego satelity':'Zęby drugiego koła';
+     get('Z').previousElementSibling.textContent=k===4?'Zęby słońca':'Zęby koła napędowego';
+     get('Note').textContent=['Profil ewolwentowy. Przy otworze 0 mm środek pozostaje pełny.','Koła obracają się w przeciwnych kierunkach.','Koła mają przeciwne kierunki skrętu. Rzut pokazuje dolny przekrój.','Listwa porusza się w obie strony.','Słońce napędza trzy satelity. Osie i jarzmo nie są generowane.'][k]+' Części trafiają na scenę osobno. Przed drukiem sprawdź luz i wielkość stołu.';
+     try{
+       const val=id=>get(id).valueAsNumber;
+       state=design(k,val('Z'),k?val('B'):18,...['M','H','D','G','A'].map(val));
+       get('Info').textContent=state.info;get('Info').style.color='';paint();
+     }catch(e){state=null;get('Cv').getContext('2d').reset();get('Info').textContent=e.message;get('Info').style.color='#b42318'}
+     get('Add').disabled=get('Play').disabled=!state;
+   }
+   get('Play').onclick=()=>{if(playing)return stop();playing=true;last=performance.now();get('Play').textContent='Ⅱ Pauza';frame=requestAnimationFrame(tick)};
+   get('Close').onclick=()=>el.close();
+   get('Add').onclick=()=>{try{insert(state);el.close()}catch(e){get('Info').textContent=e.message;get('Info').style.color='#b42318'}};
+   el.addEventListener('keydown',e=>e.stopPropagation());
+   el.addEventListener('close',()=>{stop();el.remove()});
+   el.oninput=update;get('Mode').value=k;document.body.appendChild(el);el.showModal();update();
+ }
+ const panel=document.getElementById('mechanisms');
+ modes.forEach((name,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='shape';b.title=name;
+   b.innerHTML='<canvas width="170" height="124" style="width:100%;display:block"></canvas><span style="white-space:normal">'+name+'</span>';
+   b.onclick=()=>open(i);panel.appendChild(b);
+   draw(b.firstChild,design(i,18,i===3?8:18,1,5,5,.15,18),i===2 ? .5 : 0);
+ });
+ window.__m3dMechanisms={open,modes};
+})();
+
 /* ===== FIX06.98 — kreator „Futerał na figurkę”: skrzynka z zawiasem z wnęką o kształcie zaznaczonej bryły (z luzem) ===== */
 (function(){ try{
   const RC = 2, DEG = Math.PI/180, MAXTRI = 150000;
   const ROTS = {0:'bez obrotu', 90:'o 90°', 180:'o 180°', 270:'o 270°'};
-  const defaults = ()=>({name:'Futerał na figurkę',hinge:'pair',corner:5,bevel:.6,caption:'',markMode:'engrave',markDepth:.5,markWidth:70, gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
+  const defaults = ()=>({name:'Futerał na figurkę',liner:'none',clearance:.35,price:80,padPrice:120,density:1.24,fraction:100,hinge:'pair',corner:5,bevel:.6,caption:'',markMode:'engrave',markDepth:.5,markWidth:70, gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
   const num = v=>{ const s = String(v).trim().replace(',','.'); return s === '' ? NaN : Number(s); };
   const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
-  const IDS = {lockFit:'sgLockFit',hinge:'sgHinge',corner:'sgCorner',bevel:'sgBevel',caption:'sgCaption',markMode:'sgMarkMode',markDepth:'sgMarkDepth',markWidth:'sgMarkWidth',gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
+  const IDS = {liner:'sgLiner',clearance:'sgClearance',price:'sgPrice',padPrice:'sgPadPrice',density:'sgDensity',fraction:'sgFraction',lockFit:'sgLockFit',hinge:'sgHinge',corner:'sgCorner',bevel:'sgBevel',caption:'sgCaption',markMode:'sgMarkMode',markDepth:'sgMarkDepth',markWidth:'sgMarkWidth',gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
   function validate(P){
     const o = {name:String(P.name||'').trim().slice(0,60) || 'Futerał na figurkę', gap:num(P.gap), wall:num(P.wall), bt:num(P.bt), rot:String(P.rot) in ROTS ? String(P.rot) : '0', lock:P.lock==='tab'?'tab':P.lock === 'snap' ? 'snap' : 'clips', fit:['tight','normal','loose'].includes(P.fit) ? P.fit : 'normal', split:['auto','half','none','custom'].includes(P.split) ? P.split : 'auto', pct:num(P.pct), lidm:P.lidm === 'empty' ? 'empty' : 'imprint'};
     o.hinge=P.hinge==='pair'?'pair':'single';
     o.lockFit=['tight','normal','loose'].includes(P.lockFit)?P.lockFit:o.fit;
+    o.insert=['TPU','PLA','PETG'].includes(P.liner)?P.liner:null;
+    o.clearance=num(P.clearance);
+    if(o.insert&&!(o.clearance>=.15&&o.clearance<=1.2))throw Error('Luz montażowy wkładu od 0,15 do 1,2 mm na stronę.');
     o.corner=num(P.corner??4);o.bevel=num(P.bevel??0);
     if(!(o.corner>=1&&o.corner<=20))throw Error('Promień narożników od 1 do 20 mm.');
     if(!(o.bevel>=0&&o.bevel<=1.5&&o.bevel<o.corner))throw Error('Faza od 0 do 1,5 mm, mniejsza od promienia narożnika.');
@@ -7792,6 +8432,13 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const rx=Math.max(0,minW/2-(w/2+2.4-o.corner)),ry=Math.max(0,minD/2-(d/2+2.4-o.corner));
     if((rx||ry)&&Math.hypot(rx,ry)>o.corner-1.5)throw Error('Wnęka za blisko narożnika. Zmniejsz promień albo powiększ pudełko.');
     const hv = H.validate({name:o.name,hinge:o.hinge,corner:o.corner, w:Math.max(30,w), d:Math.max(25,d), h, t:2.4, lock:o.lock, fit:o.fit, cable:false, test:false});
+    if(o.insert){
+      const edge=o.clearance+1.2,rad=Math.max(.5,o.corner-2.4);
+      const ix=Math.max(0,rad-(w-minW)/2),iy=Math.max(0,rad-(d-minD)/2);
+      if(Math.min(w-minW,d-minD)<2*edge || (ix&&iy&&Math.hypot(ix,iy)>rad-edge))
+        throw Error('Za mało miejsca na ściankę wkładu. Powiększ pudełko lub zmniejsz promień narożników.');
+      hv.insert=o.insert;hv.clearance=o.clearance;
+    }
     hv.lockFit=o.lockFit;hv.snugLidHeight=hl;hv.bevel=o.bevel;hv.mark=o.mark;
     return {hv, gapZ, seat:FL+hb-sp-(up<=1e-7?gapZ:0), quality:o.quality, w, d, h, hb, hl, s:sp, fh, Hb:FL + hb, z0:hb - sp};
   }
@@ -7996,7 +8643,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
             geo.computeBoundingBox();const c=geo.boundingBox.getCenter(new u);
             geo.translate(-c.x,-c.y,-c.z);
             if(q.role==='lid')geo.rotateX(Math.PI);
-            add(shell,geo,q.role==='lid'?0x299969:0x4384bd,q.role).position.set(...q.cc);
+            add(shell,geo,q.role==='lid'?0x299969:q.role==='insert'?0xdf963c:0x4384bd,q.role).position.set(...q.cc);
           }
         }else{
           const upper=plan.h+4-plan.Hb;
@@ -8033,7 +8680,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     $('#sgTools').oninput=e=>{e.stopPropagation();if(e.target.id==='sgCut' && +e.target.value)$('#sgGhost').checked=false;redraw();};
     $('#sgTools').onchange=e=>e.stopPropagation();
     orient(false);
-    return {update,reset(){clear(shell);clear(figures);p=null;key='';exact=null;redraw();},
+    return {update,large(on){renderer.setSize(on?1760:880,on?1440:720,false);redraw()},reset(){clear(shell);clear(figures);p=null;key='';exact=null;redraw();},
       dispose(){cancelAnimationFrame(frame);clear(shell);clear(figures);renderer.dispose();renderer.forceContextLoss();}};
   }
   function dialog(EDIT){
@@ -8051,10 +8698,26 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     let valid = null, busy = false, fig = null;
     const dlg = document.createElement('dialog'); dlg.id = 'snug06';
     if (E) dlg.__hist = E.hist || [];   /* wspólny wygląd kreatorów pokaże „Edycja istniejącego elementu” i „Zaktualizuj” */
-    dlg.innerHTML = `<style>#snug06 .sgLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;font-size:12px}#snug06 .sgLine label{flex-direction:row;align-items:center;gap:5px;margin:0}#snug06 .sgLine input[type=checkbox]{width:auto}#snug06 #sgHint,#snug06 #sgInfo,#snug06 #sgNote{font-size:12px;color:#516378;margin:5px 0}#snug06 #sgNote{color:#176547}#snug06 .adg{display:grid;grid-template-columns:minmax(340px,43%) 1fr;gap:12px;align-items:start}#snug06 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;justify-content:flex-end;margin-top:4px}#snug06 input,#snug06 select{width:100%;min-width:0}#snug06 .adr{display:grid;grid-template-columns:1fr 1fr;gap:6px}#snug06 #sgFig{margin:6px 0;padding:6px 8px;border-radius:6px;background:#eef3f8;color:#1b2733;font-size:13px}@media(max-width:720px){#snug06 .adg{grid-template-columns:1fr}}</style>
+    dlg.innerHTML = `<style>
+#snug06.sgLarge{position:fixed!important;inset:0!important;margin:0!important;padding:10px!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;overflow:auto!important}
+#snug06.sgLarge .adg{display:block!important;overflow:visible!important;max-height:none!important}
+#snug06.sgLarge .adg>div:first-child,#snug06.sgLarge>h2,#snug06.sgLarge>p,#snug06.sgLarge .adg>div:last-child>:not(#sgTools),#snug06.sgLarge>div:last-child{display:none!important}
+#snug06.sgLarge #sgTools{position:fixed!important;inset:0;z-index:10000;background:#f7fafc;color:#17364a;padding:10px 3vw;overflow:auto}
+#snug06.sgLarge #sgPrev{max-width:none!important;width:min(93vw,calc((100dvh - 185px)*11/9))!important;margin:auto}
+#snug06.sgLarge #sgTools>.sgLine{justify-content:center}
+#snug06 .sgLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;font-size:12px}#snug06 .sgLine label{flex-direction:row;align-items:center;gap:5px;margin:0}#snug06 .sgLine input[type=checkbox]{width:auto}#snug06 #sgHint,#snug06 #sgInfo,#snug06 #sgNote{font-size:12px;color:#516378;margin:5px 0}#snug06 #sgNote{color:#176547}#snug06 .adg{display:grid;grid-template-columns:minmax(340px,43%) 1fr;gap:12px;align-items:start}#snug06 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;justify-content:flex-end;margin-top:4px}#snug06 input,#snug06 select{width:100%;min-width:0}#snug06 .adr{display:grid;grid-template-columns:1fr 1fr;gap:6px}#snug06 #sgFig{margin:6px 0;padding:6px 8px;border-radius:6px;background:#eef3f8;color:#1b2733;font-size:13px}@media(max-width:720px){#snug06 .adg{grid-template-columns:1fr}}</style>
 <h2>${E ? 'Edycja futerału na figurkę' : 'Kreator futerału na figurkę'}</h2>
 <p>Ułóż model na scenie tak, jak ma leżeć w pudełku. W widoku z góry przesuń go myszką lub wpisz przesunięcia. Kliknij „Podgląd odcisku”, aby obejrzeć wnękę przed utworzeniem futerału.</p>
 <div class="adg"><div>
+ <div class="sgLine"><button type="button" class="btn" id="sgUndo">↶ Cofnij</button><button type="button" class="btn" id="sgRedo">↷ Ponów</button></div>
+ <details style="padding:8px;border:1px solid #cbd5e1;border-radius:8px"><summary style="cursor:pointer">Moje ustawienia</summary>
+ <div id="sgProfiles"><label>Nazwa profilu<input id="sgProfileName" maxlength="60" placeholder="np. TPU 95A"></label>
+ <div class="sgLine"><button type="button" class="btn" id="sgSaveProfile">Zapisz profil</button></div>
+ <label>Profile w tej przeglądarce<select id="sgProfile"></select></label>
+ <div class="sgLine"><button type="button" class="btn" id="sgApply">Wczytaj</button><button type="button" class="btn" id="sgDelete">Usuń</button></div>
+ <div class="sgLine"><button type="button" class="btn" id="sgExportProfile">Pobierz bieżące ustawienia</button><button type="button" class="btn" id="sgImportProfile">Wczytaj z pliku</button><button type="button" class="btn" id="sgBackup">Pobierz wszystkie profile</button></div>
+ <small>Plik JSON zawiera parametry i logo. Import biblioteki dodaje profile bez nadpisywania.</small><br>
+ <small id="sgProfileMsg" role="status">Parametry i logo bez modeli i ich indywidualnych położeń.</small></div></details>
  <label>Figurka<select id="sgPick"></select></label>
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0"><button class="btn" type="button" id="sgDemo">Wstaw przykładową figurkę</button><button class="btn" type="button" id="sgLoad">Wczytaj swój model (STL/OBJ)…</button></div>
  <div id="sgFig"></div>
@@ -8064,12 +8727,19 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <label>Przesuwaj w widoku z góry<select id="sgActive"></select></label>
  <div id="sgIndividual" hidden><div class="adr"><label>Środek X [mm]<input id="sgItemX" inputmode="decimal"></label><label>Środek Y [mm]<input id="sgItemY" inputmode="decimal"></label></div>
  <button class="btn" type="button" id="sgRemove">Usuń z zestawu</button></div>
- <div class="sgLine"><button type="button" id="sgRow" class="btn">Ułóż w rzędzie</button><button type="button" id="sgResetRow" class="btn">Układ ze sceny</button></div>
+ <div class="sgLine"><button type="button" class="btn" id="sgPack">Rozmieść automatycznie</button><button type="button" id="sgRow" class="btn">Ułóż w rzędzie</button><button type="button" id="sgResetRow" class="btn">Układ ze sceny</button></div>
  <label>Wycięcia na palce w korpusie<select id="sgGrip"><option value="none">Bez wycięć</option><option value="front">Od przodu</option><option value="back">Od tyłu</option><option value="fb">Przód i tył</option><option value="lr">Lewa i prawa strona</option></select></label>
  <div id="sgGripDims" hidden><div class="adr"><label>Średnica [mm]<input id="sgDia" inputmode="decimal"></label><label>Głębokość [mm]<input id="sgReach" inputmode="decimal"></label></div></div>
  </div>
  <div class="adr"><label>Luz poziomy XY [mm]<input id="sgGap" inputmode="decimal"></label>
  <label>Luz pionowy Z [mm]<input id="sgGapZ" inputmode="decimal"></label>
+ <div style="grid-column:1/-1;border:1px solid #b6c8ce;padding:9px;border-radius:8px">
+ <div class="adr"><label>Wkład z odciskiem<select id="sgLiner"><option value="none">Zintegrowany</option><option value="TPU">Wyjmowany · TPU</option><option value="PLA">Wyjmowany · PLA</option><option value="PETG">Wyjmowany · PETG</option></select></label>
+ <label>Luz na stronę [mm]<input id="sgClearance" inputmode="decimal"></label></div>
+ <details><summary style="cursor:pointer;margin-top:8px">Materiał i koszt wydruku</summary>
+ <div class="adr"><label>Obudowa [zł/kg]<input id="sgPrice"></label><label>Wkład [zł/kg]<input id="sgPadPrice"></label>
+ <label>Gęstość obudowy [g/cm³]<input id="sgDensity"></label><label>Udział materiału [%]<input id="sgFraction"></label></div>
+ <small>100% oznacza bryłę pełną. Podaj udział materiału w całej objętości razem ze ściankami i dnem. TPU 1,20, PLA 1,24, PETG 1,27 g/cm³. Bez podpór i strat.</small></details></div>
  <label>Dokładność odcisku<select id="sgQuality"><option value="fast">Szybka</option><option value="standard">Standardowa</option><option value="high">Wysoka</option></select></label>
  <label>Wysokość pokrywy [mm]<input id="sgLidH" inputmode="decimal" title="Od styku z korpusem do wierzchu. Puste pole oznacza dobór automatyczny."></label><label>Margines przy automatycznym rozmiarze [mm]<input id="sgWall" inputmode="decimal"></label><label>Dno pod figurką [mm]<input id="sgBt" inputmode="decimal"></label><label>Obrót figurki w pudełku<select id="sgRot">${Object.entries(ROTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Zamknięcie<select id="sgLock"><option value="tab">Języczek wpuszczany z przodu</option><option value="clips">Osobne klamry</option><option value="snap">Zatrzask w pokrywie</option></select></label><label>Pasowanie zamknięcia<select id="sgLockFit"><option value="tight">Ciasno</option><option value="normal">Normalnie</option><option value="loose">Luźno</option></select></label>
  <div id="sgSampleBox" style="grid-column:1/-1" hidden><button type="button" class="btn" id="sgSample">Pobierz próbkę języczka STL</button><br><small>Dwie części. Po wydruku obróć część z języczkiem o 180° wokół osi X i połącz z rowkiem. Zalecany PETG.</small></div>
@@ -8094,7 +8764,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <div id="sgStatus" role="status"></div></div>
  <div style="min-width:0">
  <div id="sgTools">
- <div class="sgLine"><button type="button" class="btn" id="sgOrbit">Widok 3D</button><button type="button" class="btn" id="sgMove">Z góry · przesuń</button><button type="button" class="btn primary" id="sgRender">Podgląd odcisku</button></div>
+ <div class="sgLine"><button type="button" class="btn" id="sgFull">Pełny ekran</button><button type="button" class="btn" id="sgOrbit">Widok 3D</button><button type="button" class="btn" id="sgMove">Z góry · przesuń</button><button type="button" class="btn primary" id="sgRender">Podgląd odcisku</button></div>
  <canvas id="sgPrev" width="880" height="720" style="width:100%;max-width:530px;aspect-ratio:11/9;background:#eef2f6;border:1px solid #cbd5e1;border-radius:8px;display:block;touch-action:none"></canvas>
  <div id="sgHint"></div>
  <div class="sgLine"><label><input id="sgGhost" type="checkbox" checked>Przezroczysty</label><label><input id="sgShowLid" type="checkbox" checked>Pokrywa</label><label><input id="sgShowFig" type="checkbox" checked>Figurka</label></div>
@@ -8107,8 +8777,11 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <div class="sgLine"><strong>Pobierz STL</strong>
  <button type="button" class="btn" data-part="body">Korpus</button>
  <button type="button" class="btn" data-part="lid">Pokrywa</button>
+ <span id="sgInsertBox"><button type="button" class="btn" data-part="insert">Wkład</button></span>
  <span id="sgClips"><button type="button" class="btn" data-part="clip">Klamry</button></span>
  <button type="button" class="btn" data-part="all">Cały futerał</button></div>
+ <div class="sgLine"><button type="button" class="btn primary" id="sg3MF" title="Osobne obiekty w jednym pliku. Przypisz filamenty w slicerze.">Pobierz 3MF</button><button type="button" class="btn" id="sgZip">Pobierz paczkę ZIP</button><small id="sgZipStatus" role="status">Osobne STL, profil i zestawienie materiałów</small></div>
+ <div id="sgEstimate" style="font-size:13px;white-space:pre-line;margin:6px 0"></div>
  <small>Pełne części w układzie do druku, bez figurki. Przekrój i kąt otwarcia dotyczą tylko podglądu.</small></div>
  <div id="sgCheck" hidden role="status" style="padding:8px;border-radius:6px;font-size:13px"></div>
  <div style="padding:10px;background:#f1f5f9;border-radius:8px;margin-top:8px">
@@ -8162,7 +8835,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       scene.forEach((o,i)=>{if(!list.includes(o))extra.add(new Option(label(o),String(i)));});
       if(!extra.length)extra.add(new Option('Brak innych brył',''));
       $('#sgAdd').disabled=!extra.value;$('#sgRemove').disabled=list.length<2;
-      $('#sgRow').disabled=list.length<2;syncItem();
+      $('#sgPack').disabled=$('#sgRow').disabled=list.length<2;syncItem();
     }
     function selectList(next,index){
       const current=layoutItems();
@@ -8184,6 +8857,39 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     $('#sgActive').oninput=e=>e.stopPropagation();
     $('#sgActive').addEventListener('change',e=>e.stopPropagation());
     for(const k of ['sgExtra','sgPick'])for(const ev of ['input','change'])$('#'+k).addEventListener(ev,e=>e.stopPropagation());
+    $('#sgPack').onclick=()=>{
+      if(job||list.length<2)return;
+      const gap=Math.max(0,num($('#sgGap').value)||0),grip=$('#sgGrip').value;
+      const radius=grip==='none'?0:(num($('#sgDia').value)||18)/2;
+      const margin=Math.max(2,gap+1.5),side=grip==='lr',extra=($('#sgLiner').value==='none'?0:num($('#sgClearance').value)||.35);
+      const items=layoutItems().map((it,i)=>({...it,i,
+        W:Math.max(it.w/2+margin,side?it.w/2+radius+2:radius+2)*2,
+        D:Math.max(it.h/2+margin,!side?it.h/2+radius+2:radius+2)*2}));
+      const maxW=Math.min(250,(num($('#sgW').value)||254.8)-4.8)-2*extra;
+      const maxD=Math.min(200,(num($('#sgD').value)||204.8)-4.8)-2*extra;
+      let best=null;
+      for(const field of ['D','W','area']){
+        const sorted=items.slice().sort((a,b)=>field==='area'?b.W*b.D-a.W*a.D:b[field]-a[field]);
+        for(let cols=1;cols<=items.length;cols++){
+          const rows=[];let row;
+          for(const it of sorted){
+            if(!row||row.items.length>=cols||row.w+it.W>maxW){row={w:0,d:0,items:[]};rows.push(row)}
+            row.items.push(it);row.w+=it.W;row.d=Math.max(row.d,it.D);
+          }
+          const w=Math.max(...rows.map(q=>q.w)),d=rows.reduce((t,q)=>t+q.d,0);
+          const score=(w+12)*(d+12)+.12*(w-d)**2;
+          if(w<=maxW&&d<=maxD&&(!best||best.score>score))best={rows,d,score};
+        }
+      }
+      if(!best){setSt('Brakuje miejsca na układ rzędów. Powiększ pudełko lub wyczyść pola X i Y wymiarów.',true);return}
+      let y=best.d/2;
+      for(const row of best.rows){
+        let x=-row.w/2;
+        for(const it of row.items){centers.set(list[it.i],[x+it.W/2,y-row.d/2]);x+=it.W}
+        y-=row.d;
+      }
+      $('#sgX').value=$('#sgY').value='0';syncItem();refresh();$('#sgMove').click();
+    };
     $('#sgRow').onclick=()=>{
       const items=layoutItems(), diameter=num($('#sgDia').value)||18;
       const distance=Math.max(6,2*(num($('#sgGap').value)||0)+3,$('#sgGrip').value==='lr'?diameter+3:$('#sgGrip').value==='none'?0:diameter+3-Math.min(...items.map(a=>a.w)));
@@ -8215,53 +8921,107 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const fill = p=>{ for (const [k, id] of Object.entries(IDS)) $('#'+id).value = typeof p[k] === 'number' ? String(p[k]).replace('.', ',') : p[k]; };
     $('#sgSample').onclick=()=>saveSample(false);
     $('#sgPinSample').onclick=()=>saveSample(true);
-    function writeSTL(geos,file){
-      const count=geos.reduce((sum,g)=>sum+(g.index||g.attributes.position).count/3,0);
-      const data=new DataView(new ArrayBuffer(84+50*count));
-      let written=0;
-      for(const geo of geos){
-        const pos=geo.attributes.position,idx=geo.index,n=(idx||pos).count/3;
-
-        const point=i=>{const j=idx?idx.getX(i):i;return [pos.getX(j),pos.getY(j),pos.getZ(j)]};
-        // A collapsed face may encode a subdivision of the neighbouring edge.
-        const splits=new Map(),key=(a,b)=>a.join(',')+'|'+b.join(',');
-        for(let i=0;i<n;i++){
-          const a=point(3*i),b=point(3*i+1),c=point(3*i+2);
-          const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],r=c[0]-a[0],s=c[1]-a[1],t=c[2]-a[2];
-          if(y*t!==z*s||z*r!==x*t||x*s!==y*r)continue;
-          for(const [p,q,m] of [[a,b,c],[b,c,a],[c,a,b]]){
-            if(m.some((v,j)=>(v-p[j])*(v-q[j])<0)){
-              splits.set(key(p,q),m);splits.set(key(q,p),m);break;
-            }
-          }
-        }
-        function emit(a,b,c){
-          const u=b.map((x,j)=>x-a[j]),v=c.map((x,j)=>x-a[j]);
-          const norm=u.map((_,j)=>u[(j+1)%3]*v[(j+2)%3]-u[(j+2)%3]*v[(j+1)%3]);
-          const len=Math.hypot(...norm);if(!len)return;
-          if(splits.size)for(const [p,q,r] of [[a,b,c],[b,c,a],[c,a,b]]){
-            const m=splits.get(key(p,q));
-            if(m){emit(p,m,r);emit(m,q,r);return}
-          }
-          [...norm.map(x=>x/len),...a,...b,...c].forEach((x,j)=>data.setFloat32(84+50*written+4*j,x,true));written++;
-        }
-        for(let i=0;i<n;i++)emit(point(3*i),point(3*i+1),point(3*i+2));
-      }
-        if(!written)throw Error('Brak trójkątów do zapisania.');
-        data.setUint32(80,written,true);
-        const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data.buffer.slice(0,84+50*written)],{type:'model/stl'}));
-        link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    function estimate(){
+      if(!result)return;
+      const cfg=read(),box=num(cfg.price),pad=num(cfg.padPrice),density=num(cfg.density),f=num(cfg.fraction)/100;
+      const node=$('#sgEstimate');
+      if(!(box>=0&&(!valid.insert||pad>=0)&&density>0&&f>0&&f<=1)){node.textContent='Sprawdź ceny, gęstość i udział materiału (1–100%).';return}
+      let grams=0,cost=0;
+      const fmt=n=>n.toFixed(2).replace('.',',');
+      const rows=result.parts.map(part=>{
+        const isPad=part.role==='insert',rho=isPad?({TPU:1.2,PLA:1.24,PETG:1.27})[valid.insert]:density;
+        const g=part.volume/1000*rho*f,z=g*(isPad?pad:box)/1000;
+        grams+=g;cost+=z;
+        return ({insert:'Wkład '+valid.insert,body:'Korpus',lid:'Pokrywa',clip:'Klamra'})[part.role]+' · '+fmt(g)+' g · '+fmt(z)+' zł';
+      });
+      node.textContent=['Szacunek przy '+fmt(100*f)+'% materiału · '+fmt(grams)+' g · '+fmt(cost)+' zł',...rows].join('\n');
     }
+    for(const id of ['sgPrice','sgPadPrice','sgDensity','sgFraction'])for(const event of ['input','change'])$('#'+id).addEventListener(event,e=>{e.stopPropagation();estimate();remember()});
+    // ZIP bez kompresji. Każdy STL zachowuje dokładnie te same dane co przy pobieraniu osobno.
+    function download3MF(){
+      if(job||!result)return;
+      const status=$('#sgZipStatus');
+      try{
+        const xml='<?xml version="1.0" encoding="UTF-8"?>';
+        const core='http://schemas.microsoft.com/3dmanufacturing/core/2015/02';
+        const objects=[],items=[];
+        let clips=0;
+        for(const [i,part] of result.parts.entries()){
+          const id=i+1,name=part.role==='clip'?'Klamra '+(++clips):({body:'Korpus',lid:'Pokrywa',insert:'Wkład '+valid.insert})[part.role];
+          // Ta sama triangulacja co przy pobieraniu pojedynczej części STL.
+          const stl=writeSTL([part.geo],null),data=new DataView(stl.buffer,stl.byteOffset,stl.byteLength);
+          const vertices=[],faces=[],ids=new Map();
+          function vertex(offset){
+            const x=data.getFloat32(offset,true),y=data.getFloat32(offset+4,true),z=data.getFloat32(offset+8,true);
+            if(!Number.isFinite(x+y+z))throw Error('Nieprawidłowe współrzędne w części '+name);
+            const key=[x,y,z].join(',');
+            if(!ids.has(key)){
+              ids.set(key,vertices.length);
+              vertices.push('<vertex x="'+x+'" y="'+y+'" z="'+z+'"/>');
+            }
+            return ids.get(key);
+          }
+          for(let offset=96;offset<stl.length;offset+=50){
+            const a=vertex(offset),b=vertex(offset+12),c=vertex(offset+24);
+            faces.push('<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>');
+          }
+          objects.push('<object id="'+id+'" type="model" name="'+name+'"><mesh><vertices>'+vertices.join('')+'</vertices><triangles>'+faces.join('')+'</triangles></mesh></object>');
+          items.push('<item objectid="'+id+'"/>');
+        }
+        const archive=caseZip([
+          ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
+          ['_rels/.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" Target="/3D/3dmodel.model"/></Relationships>'],
+          ['3D/3dmodel.model',xml+'<model xmlns="'+core+'" unit="millimeter" xml:lang="pl-PL"><metadata name="Application">Modeler3D FIX07.26</metadata><resources>'+objects.join('')+'</resources><build>'+items.join('')+'</build></model>']
+        ]);
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(archive.slice(0,archive.size,'model/3mf'));
+        link.download=valid.name.replace(/[^\p{L}\d_-]+/gu,'_')+'.3mf';
+        link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        status.textContent='3MF · liczba obiektów: '+items.length+'. Wybierz materiały w slicerze.'+(valid.insert?' Wkład: '+valid.insert+'.':'');
+      }catch(e){status.textContent='Błąd eksportu 3MF. '+e.message}
+    }
+    $('#sg3MF').onclick=download3MF;
+    function exportBundle(){
+      if(!result||job)return;
+      const status=$('#sgZipStatus');
+      try{
+        const profile=checkedProfile({name:$('#sgProfileName').value.trim()||valid.name,cfg:snap().cfg});
+        const files=[],names={body:'Korpus',lid:'Pokrywa',insert:'Wklad_'+valid.insert};
+        let clips=0;
+        for(const part of result.parts){
+          const name=part.role==='clip'?'Klamra_'+(++clips):names[part.role];
+          files.push([name+'.stl',writeSTL([part.geo],null)]);
+        }
+        files.push(['Profil.json',JSON.stringify({format:'Modeler3D.case',version:1,library:false,items:[profile]},null,2)]);
+        estimate();
+        const hinges=window.__m3dHinge.geom(lastPlan.hv).hinges;
+        const lines=[valid.name+' · Modeler3D FIX07.26', $('#sgInfo').textContent,
+          $('#sgCheck').hidden?'Kontrola kolizji niedostępna.':$('#sgCheck').textContent,
+          '', 'Części do druku w mm',...files.slice(0,-1).map(([name])=>'• '+name),
+          'Wydrukuj każdy plik STL raz. Zachowaj orientację i sprawdź warstwy w slicerze.',
+          valid.insert?'Dla wkładu wybierz profil '+valid.insert+'. Po wydruku wsuń wkład od góry.':'Odcisk jest częścią korpusu.',
+          valid.mark?.raised?'Sprawdź podpory pod pokrywą z wypukłym znakiem.':'',
+          'Osie zawiasów z filamentu 1,75 mm · '+hinges.length+' × '+Math.floor(hinges[0][1])+' mm.',
+          '', $('#sgEstimate').textContent,'Szacunek bez podpór, strat i energii. Sprawdź zużycie w slicerze.',
+          '', 'Profil.json wczytasz w sekcji Moje ustawienia. Plik nie zawiera modeli ani ich indywidualnych położeń.'];
+        files.push(['Druk.txt','\uFEFF'+lines.join('\r\n')]);
+        const a=document.createElement('a');a.href=URL.createObjectURL(caseZip(files));
+        a.download=valid.name.replace(/[^\p{L}\d_-]+/gu,'_')+'_druk.zip';
+        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        status.textContent='Przygotowano ZIP · plików STL: '+result.parts.length+' oraz profil i instrukcja.';
+      }catch(e){status.textContent='Błąd zapisu ZIP. '+e.message}
+    }
+    $('#sgZip').onclick=exportBundle;
     function exportParts(role){
       if(!result||job)return;
       try{
         const selected=result.parts.filter(p=>role==='all'||role===p.role);
-        const title=({all:'komplet',body:'korpus',lid:'pokrywa',clip:'klamry'})[role];
+        const title=({all:'komplet',body:'korpus',insert:'wklad_'+valid.insert,lid:'pokrywa',clip:'klamry'})[role];
         const prefix=valid.name.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_-]+/g,'_');
         writeSTL(selected.map(p=>p.geo),prefix+'_'+title+'.stl');
       }catch(e){setSt('Błąd eksportu STL. '+e.message,true)}
     }
-    for(const button of $('#sgExports').querySelectorAll('button'))button.onclick=()=>exportParts(button.dataset.part);
+    for(const button of $('#sgExports').querySelectorAll('button[data-part]'))button.onclick=()=>exportParts(button.dataset.part);
     function saveSample(pin){
       if(!lastPlan||(!pin&&lastPlan.hv.lock!=='tab'))return;
       let geo;
@@ -8442,7 +9202,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
             }
             result=res;finishJob();display();
             $('#sgClips').hidden=!res.parts.some(p=>p.role==='clip');
-            $('#sgExports').hidden=false;
+            $('#sgInsertBox').hidden=!valid.insert;
+            $('#sgExports').hidden=false;estimate();
             setSt(warn?'Sprawdź ostrzeżenie o pokrywie. Ponowne zatwierdzenie utworzy futerał mimo ostrzeżenia.':'Odcisk gotowy. Ustaw przekrój lub ukryj pokrywę.',warn);
             if(warn)panel.scrollIntoView({block:'nearest'});
           }else commit(res);
@@ -8516,10 +9277,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     }
     function refresh(){
       if(job)return;
+      try{refreshForm()}finally{remember()}
+    }
+    function refreshForm(){
       $('#sgAngle').disabled=true;$('#sgAngle').value=0;
       $('#sgCheck').hidden=true;$('#sgResolution').textContent='';$('#sgLidH').placeholder='Auto';
       $('#sgSampleBox').hidden=$('#sgLock').value!=='tab';$('#sgSample').disabled=true;$('#sgPinSample').disabled=true;$('#sgPinInfo').textContent='';
-      $('#sgExports').hidden=true;result=null;lastPlan=null;$('#sgRender').disabled=true;$('#sgCut').disabled=true;$('#sgCut').value=0;
+      $('#sgClearance').disabled=$('#sgPadPrice').disabled=$('#sgLiner').value==='none';
+      $('#sgZipStatus').textContent='Osobne STL, profil i zestawienie materiałów';$('#sgExports').hidden=true;result=null;lastPlan=null;$('#sgRender').disabled=true;$('#sgCut').disabled=true;$('#sgCut').value=0;
       const split=$('#sgSplit').value, lid=$('#sgLidMode');
       if(split==='none'||split==='half')$('#sgPctR').value=$('#sgPct').value=split==='none'?100:50;
       const full=split==='none'||(split==='custom'&&num($('#sgPct').value)===100);
@@ -8554,6 +9319,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         const mm=n=>Number(n.toFixed(3)).toLocaleString('pl-PL')+' mm';
         $('#sgPinInfo').textContent='Jeden zawias · '+mm(len)+' · '+(hinges[0][2]===3?'3 segmenty':'5 segmentów')+'. Otwory Ø '+mm(fit.dbody)+' w korpusie i Ø '+mm(fit.dlid)+' w pokrywie. Odstęp '+mm(fit.gap)+'. Połącz obie części filamentem 1,75 mm.';
         $('#sgPinSample').disabled=false;
+        if(valid.insert)$('#sgResolution').textContent+=' Wkład '+valid.insert+' · '+txt(p.w-2*valid.clearance)+' × '+txt(p.d-2*valid.clearance)+' × '+txt(p.hb)+' mm. Drukuj oddzielnie i wybierz profil materiału w slicerze.';
         $('#sgResolution').textContent+=' Zawiasy · '+hinges.length+' × '+Math.floor(hinges[0][1])+' mm filamentu 1,75 mm.';
         setSt((valid.lock==='tab'?'Języczek jest częścią pokrywy. Zalecany PETG. Otwieraj, lekko odciągając języczek.':'Gotowe do obliczenia odcisku.')+(valid.mark?.raised?' Wypukły znak wymaga sprawdzenia podpór w slicerze.':''),false);
         $('#sgInfo').textContent = 'Pudełko '+txt(p.w+4.8)+' × '+txt(p.d+4.8)+' × '+txt(p.h+4)+' mm. '+(p.s < p.fh - 1e-7 ? 'Figurka siedzi w korpusie na '+pl(p.s)+' z '+pl(p.fh)+' mm, reszta '+(valid.lidm === 'empty' ? 'wchodzi do pustej pokrywy.' : 'ma odcisk w pokrywie.') : 'Cała figurka w korpusie. Pokrywa pełna, bez wnęki.');
@@ -8568,6 +9334,146 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     syncR();
     $('#sgPctR').addEventListener('input', ()=>{ $('#sgPct').value = $('#sgPctR').value; $('#sgSplit').value = 'custom'; });
     $('#sgPct').addEventListener('input', ()=>{ syncR(); $('#sgSplit').value = 'custom'; });
+    const past=[],future=[];
+    let current=null,restoring=false,gesture=false,lastField='',stamp=0;
+    function snap(){
+      const cfg={...read(),lidm:previousLid};
+      const coords=list.map(obj=>centers.get(obj)?.slice()||null);
+      return {cfg,coords,objects:list.slice(),active,key:JSON.stringify([cfg,coords,list.map(obj=>obj.uuid)])}
+    }
+    function buttons(){
+      $('#sgUndo').disabled=!past.length;$('#sgRedo').disabled=!future.length;
+    }
+    function remember(){
+      if(restoring)return;
+      const next=snap(),now=performance.now(),focus=document.activeElement;
+      const field=gesture?'drag':focus?.tagName==='INPUT'?focus.id:'';
+      if(current&&next.key!==current.key){
+        if(!field||field!==lastField||(!gesture&&now-stamp>650)){
+          past.push(current);if(past.length>60)past.shift();
+        }
+        future.length=0;stamp=now;lastField=field;
+      }
+      current=next;buttons();
+    }
+    dlg.addEventListener('pointerdown',e=>{gesture=['sgPrev','sgPctR'].includes(e.target.id);lastField=''},true);
+    for(const ev of ['pointerup','pointercancel'])dlg.addEventListener(ev,()=>gesture=false,true);
+    function applySettings(cfg){
+      logo=cfg.logo||null;previousLid=cfg.lidm==='empty'?'empty':'imprint';
+      fill({...defaults(),...cfg,lidm:previousLid});syncR();
+    }
+    function step(from,to){
+      if(job||!from.length)return;
+      const state=from.pop();to.push(current);restoring=true;
+      try{
+        applySettings(state.cfg);list=sel=state.objects.slice();centers.clear();
+        list.forEach((obj,i)=>{if(state.coords[i])centers.set(obj,state.coords[i].slice())});
+        fillPick();rebuild(state.active);refresh();
+      }finally{restoring=false;lastField='';current=snap();buttons()}
+    }
+    $('#sgUndo').onclick=()=>step(past,future);$('#sgRedo').onclick=()=>step(future,past);
+    const storageKey='modeler3d.caseProfiles.1',select=$('#sgProfile'),msg=$('#sgProfileMsg');
+    let profiles=[];
+    try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(data))profiles=data.filter(p=>p&&typeof p.name==='string'&&p.cfg&&typeof p.cfg==='object')}catch{msg.textContent='Pamięć profili jest niedostępna.'}
+    function showProfiles(index=0){
+      select.replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
+      select.selectedIndex=Math.min(index,profiles.length-1);
+      $('#sgApply').disabled=$('#sgDelete').disabled=!profiles.length;
+    }
+    function saveProfiles(next,index,text){
+      try{localStorage.setItem(storageKey,JSON.stringify(next));profiles=next;showProfiles(index);msg.textContent=text}
+      catch{msg.textContent='Nie zapisano profilu. Sprawdź dostęp do pamięci przeglądarki.'}
+    }
+    showProfiles();
+    for(const ev of ['input','change'])$('#sgProfiles').addEventListener(ev,e=>e.stopPropagation());
+    function checkedProfile(p){
+      if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>60||!p.cfg)throw Error('Sprawdź nazwę profilu.');
+      const cfg={};
+      for(const [key,id] of Object.entries(IDS)){
+        const value=p.cfg[key],field=$('#'+id);
+        if(typeof value!=='string'||value.length>256||
+          (field.tagName==='SELECT'&&![...field.options].some(o=>o.value===value)))throw Error('Nieprawidłowe pole '+key+'.');
+        cfg[key]=value;
+      }
+      const art=p.cfg.logo;
+      cfg.logo=null;
+      if(art!=null){
+        const {w,h,bits}=art;
+        if(![w,h].every(n=>Number.isInteger(n)&&n>0&&n<=160)||typeof bits!=='string'||bits.length!==w*h||/[^01]/.test(bits)||!bits.includes('1'))throw Error('Nieprawidłowa bitmapa logo.');
+        cfg.logo={w,h,bits};
+      }
+      const v=validate(cfg);
+      if((cfg.logo||v.caption)&&!(v.markDepth>=.2&&v.markDepth<=(v.raised?2:1)&&v.markWidth>=10&&v.markWidth<=100))throw Error('Sprawdź rozmiar oznaczenia.');
+      return {name:p.name.trim(),cfg};
+    }
+    function downloadProfiles(library){
+      try{
+        const items=library?profiles:[{name:$('#sgProfileName').value.trim()||$('#sgName').value.trim().slice(0,60)||'Futerał',cfg:snap().cfg}];
+        if(!items.length)throw Error('Najpierw zapisz profil w przeglądarce.');
+        const data={format:'Modeler3D.case',version:1,library,items:items.map(checkedProfile)};
+        const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+        if(blob.size>8*1024*1024)throw Error('Biblioteka przekracza 8 MB. Pobierz profile osobno.');
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+        a.download=(library?'Profile_futeralow':'Futeral_'+data.items[0].name.replace(/[^\p{L}\d_-]+/gu,'_'))+'.json';
+        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        msg.textContent='Przygotowano plik. Liczba profili: '+items.length+'.';
+      }catch(e){msg.textContent=e.message}
+    }
+    $('#sgExportProfile').onclick=()=>downloadProfiles(false);
+    $('#sgBackup').onclick=()=>downloadProfiles(true);
+    $('#sgImportProfile').onclick=()=>{
+      const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+      f.onchange=async()=>{
+        const file=f.files[0];if(!file)return;
+        try{
+          if(file.size>8*1024*1024)throw Error('Plik przekracza 8 MB.');
+          const data=JSON.parse(await file.text());
+          if(!dlg.open||job)return;
+          if(data?.format!=='Modeler3D.case'||data.version!==1||typeof data.library!=='boolean'||!Array.isArray(data.items)||!data.items.length||(!data.library&&data.items.length!==1))throw Error('Wybierz plik profilu futerału Modeler3D.');
+          const items=data.items.map(checkedProfile);
+          if(!data.library){
+            const p=items[0];lastField='';applySettings(p.cfg);syncItem();refresh();
+            $('#sgProfileName').value=p.name;
+            msg.textContent='Wczytano „'+p.name+'”. Możesz cofnąć zmianę lub zapisać profil w przeglądarce.';
+          }else{
+            const next=profiles.slice(),used=new Set(next.map(p=>p.name));
+            for(const p of items){
+              let name=p.name,i=2;
+              while(used.has(name))name=p.name.slice(0,48)+' ('+(i++)+')';
+              used.add(name);next.push({name,cfg:p.cfg});
+            }
+            saveProfiles(next,profiles.length,'Dodano profili: '+items.length+'. Dotychczasowe profile zachowano.');
+          }
+        }catch(e){msg.textContent=e instanceof SyntaxError?'Plik nie jest poprawnym JSON.':e.message}
+      };
+      f.click();
+    };
+    $('#sgSaveProfile').onclick=()=>{
+      const name=$('#sgProfileName').value.trim();
+      if(!name||!valid){msg.textContent='Podaj nazwę i sprawdź ustawienia futerału.';return}
+      const i=profiles.findIndex(p=>p.name===name),next=profiles.slice(),index=i<0?next.length:i;
+      if(i>=0&&!confirm('Nadpisać profil „'+name+'”?'))return;
+      next[index]={name,cfg:snap().cfg};saveProfiles(next,index,'Zapisano profil „'+name+'”.');
+    };
+    $('#sgApply').onclick=()=>{
+      const p=profiles[select.selectedIndex];if(!p||job)return;
+      applySettings(p.cfg);$('#sgProfileName').value=p.name;syncItem();refresh();msg.textContent='Wczytano profil „'+p.name+'”.';
+    };
+    $('#sgDelete').onclick=()=>{
+      const i=select.selectedIndex;if(i<0||!confirm('Usunąć profil „'+profiles[i].name+'”?'))return;
+      saveProfiles(profiles.filter((_,j)=>j!==i),0,'Usunięto profil.');
+    };
+    function large(on){
+      dlg.classList.toggle('sgLarge',on);$('#sgFull').textContent=on?'Wróć do kreatora':'Pełny ekran';
+      view.large(on);
+    }
+    $('#sgFull').onclick=()=>large(!dlg.classList.contains('sgLarge'));
+    dlg.addEventListener('cancel',e=>{if(dlg.classList.contains('sgLarge')){e.preventDefault();e.stopImmediatePropagation();large(false)}},true);
+    dlg.addEventListener('keydown',e=>{
+      if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())&&e.target.id!=='sgProfileName'){
+        e.preventDefault();if(e.shiftKey||e.key.toLowerCase()==='y')step(future,past);else step(past,future);
+      }
+    });
     dlg.__cur = ()=>valid;
     dlg.addEventListener('input', refresh); dlg.addEventListener('change', refresh);
     dlg.addEventListener('keydown', e=>e.stopPropagation());
@@ -8648,6 +9554,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       copies.push({source,copy,masks});
       return copy;
     }
+    const pad=all.find(x=>x.userData.wz.id===id&&x.userData.wz.role==='insert');
+    if(pad)visual(pad).position.set(...pad.userData.wz.asm.cc).add(O);
     const lid=visual(sourceLid);
     const hitAngles=new Set(bw.asm.hits||[]);
     const originalMaterial=lid.material;
@@ -10038,145 +10946,6 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   window.__m3dFeet = {open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'feet'); return o ? __wzEdit(o) : false; }};
 }catch(err){ console.error('FIX06.96 nóżki', err); } })();
 
-/* ===== FIX07.21 — kreator „Klips do kabli” (na biurko; leży na boku, druk bez podpór) ===== */
-(function(){ try{
-  const PRESETS = [['Kabel do telefonu', {d:4, cnt:3, w:12}], ['Kabel laptopa', {d:6, cnt:1, w:14}], ['Gruby przewód', {d:9, cnt:1, w:16}]];
-  const COL = '#4685bf', WALL = 1.6, GAP = 1.5, FLOOR = 0.4, SCREW = 4;
-  const MODES = {tape:'Przyklejany (taśma dwustronna)', screw:'Na dwa wkręty Ø4'};
-  const defaults = ()=>Object.assign({name:'Klips do kabli', mount:'tape'}, PRESETS[0][1]);
-  const num = v=>{ const t = String(v).trim().replace(',','.'); return t === '' ? NaN : Number(t); };
-  const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
-  const FIELDS = [['d','#cbD'],['cnt','#cbCnt'],['w','#cbW'],['mount','#cbMount'],['name','#cbName']];
-  function validate(P){
-    const o = {name:String(P.name||'').trim().slice(0,60) || 'Klips do kabli', mount:MODES[P.mount] ? P.mount : 'tape', d:num(P.d), cnt:num(P.cnt), w:num(P.w)};
-    if (!(o.d >= 2 && o.d <= 15)) throw Error('Grubość kabla: wpisz od 2 do 15 mm.');
-    if (!(o.cnt >= 1 && o.cnt <= 8 && Number.isInteger(o.cnt))) throw Error('Liczba kabli: wpisz liczbę całkowitą od 1 do 8.');
-    if (!(o.w >= 6 && o.w <= 30)) throw Error('Szerokość klipsa: wpisz od 6 do 30 mm.');
-    if (o.mount === 'screw' && o.w < 2*SCREW + 3) throw Error('Szerokość klipsa: przy wkrętach wpisz co najmniej '+(2*SCREW + 3)+' mm (musi zmieścić się łeb wkręta).');
-    return o;
-  }
-  /* wymiary profilu: gniazdo ri, wejście m, środek gniazda na wysokości cy, góra top; uszy pod wkręty o długości ear */
-  function layout(o){
-    const ri = o.d/2 + 0.2, m = o.d - Math.min(2, Math.max(0.5, 0.25*o.d));
-    const base = o.mount === 'screw' ? 3 : 1.6, cy = base + FLOOR + ri, neck = cy + Math.sqrt(ri*ri - m*m/4), top = neck + 0.8;   /* prosta szyjka 0,8 mm trzyma kabel */
-    const bw = 2*(ri + WALL), ear = o.mount === 'screw' ? 2*(SCREW + 0.5) + 3 : 1.5;
-    const len = o.cnt*bw + (o.cnt - 1)*GAP + 2*ear;
-    return {ri, m, base, cy, top, bw, ear, len};
-  }
-  function profile(o, CS, keep){
-    const L = layout(o), box = (x0, x1, y0, y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
-    const xs = Array.from({length:o.cnt}, (_, i)=>L.ear + L.bw/2 + i*(L.bw + GAP));
-    let h = keep(CS.ofPolygons([box(0, L.len, 0, L.base), ...xs.map(x=>box(x - L.bw/2, x + L.bw/2, L.base - 0.1, L.top))], 'Positive'));
-    for (const x of xs){ h = keep(h.subtract(keep(keep(CS.circle(L.ri, 64)).translate([x, L.cy])))); h = keep(h.subtract(keep(CS.ofPolygons([box(x - L.m/2, x + L.m/2, L.cy, L.top + 1)], 'Positive')))); }
-    h = keep(keep(h.offset(-0.4, 'Round', 2, 32)).offset(0.4, 'Round', 2, 32));   /* łagodne krawędzie wejścia */
-    return {L, xs, cs:h};
-  }
-  function build(o){
-    if (!Qe) throw Error('Silnik Manifold niegotowy.');
-    const M = Qe.Manifold, CS = Qe.CrossSection, owned = [], keep = m=>{ owned.push(m); return m; };
-    try{
-      const {L, cs} = profile(o, CS, keep);
-      let body = keep(cs.extrude(o.w));
-      if (o.mount === 'screw'){
-        const r0 = (SCREW + 0.5)/2, r1 = SCREW + 0.5, sink = r1 - r0;
-        const cyl = (len, a, b, x, y)=>keep(keep(keep(M.cylinder(len, a, b, 40)).rotate([-90,0,0])).translate([x, y, o.w/2]));
-        for (const x of [L.ear/2, L.len - L.ear/2]){
-          body = keep(body.subtract(cyl(L.base + 2, r0, r0, x, -1)));
-          body = keep(body.subtract(cyl(sink + 0.1, r0, r1 + 0.1, x, L.base - sink)));   /* stożek pod łeb */
-        }
-      }
-      const geo = Rc().geo(body); geo.computeBoundingBox();
-      return [{geo, color:COL, name:o.name}];
-    } finally{ owned.forEach(m=>m.delete()); }
-  }
-  const bed = ()=>{ let v = null; try{ v = localStorage.getItem('m3d_bed'); }catch(e){} const a = String(v || '220,220,250').split(',').map(Number); return a.length === 3 && a.every(x=>x > 0) ? a : [220,220,250]; };
-  let lastRaw = null;   /* Esc / „Anuluj” nie gubi wpisanych wartości */
-  function dialog(EDIT){
-    const PRE = EDIT && EDIT.params;
-    if (EDIT && !(EDIT.objs && EDIT.objs.length)) EDIT = null;
-    const P = Object.assign(defaults(), PRE ? JSON.parse(JSON.stringify(PRE)) : (!EDIT && lastRaw ? lastRaw : {}));
-    let made = false, valid = null;
-    const dlg = document.createElement('dialog'); dlg.id = 'cbl07';
-    dlg.innerHTML = `<style>#cbl07 .adg{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}#cbl07 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;justify-content:flex-end;margin-top:4px}#cbl07 input,#cbl07 select{width:100%;min-width:0}#cbl07 .adr{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:720px){#cbl07 .adg{grid-template-columns:1fr}}</style>
-<h2>Kreator klipsa do kabli</h2>
-<p>Klips na biurko, który trzyma kable ładowarek i przewody, żeby nie spadały. Kabel wciskasz od góry.</p>
-<div class="adg"><div>
- <div style="font-size:12px;color:var(--muted);margin-top:4px">Jaki kabel? <span style="opacity:.8">(ustawia wymiary – potem można je zmienić)</span></div>
- <div id="cbPre" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px">${PRESETS.map((q,i)=>`<button type="button" class="btn" data-pre="${i}" style="padding:8px 4px">${q[0]}</button>`).join('')}</div>
- <label>Grubość kabla (zmierz sam przewód, nie wtyczkę) [mm]<input id="cbD" inputmode="decimal"></label>
- <div class="adr"><label>Liczba kabli<input id="cbCnt" inputmode="numeric"></label><label>Szerokość klipsa [mm]<input id="cbW" inputmode="decimal"></label></div>
- <label>Mocowanie<select id="cbMount">${Object.entries(MODES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
- <label>Nazwa<input id="cbName" maxlength="60"></label>
- <div id="cbStatus" role="status"></div></div>
- <div data-pv-host><svg id="cbSvg" viewBox="0 0 400 170" width="100%" style="max-height:170px;background:#f5f8fb"></svg><div id="cbInfo" style="font-size:12px;color:var(--muted);margin-top:4px"></div></div></div>
-<div><button class="btn primary" type="button" id="cbCreate">Utwórz</button><button class="btn" type="button" id="cbCancel">Anuluj</button></div>`;
-    const $ = s=>dlg.querySelector(s);
-    const setSt = (t, bad)=>{ const s = $('#cbStatus'); s.textContent = t; s.style.color = bad ? '#b42318' : '#167347'; };
-    function fill(p){ for (const [k, id] of FIELDS) $(id).value = typeof p[k] === 'number' ? String(p[k]).replace('.', ',') : p[k]; }
-    const read = ()=>Object.fromEntries(FIELDS.map(([k, id])=>[k, $(id).value]));
-    function draw(){   /* widok z boku: profil, kable i blat */
-      const svg = $('#cbSvg'); if (!valid){ svg.innerHTML = ''; $('#cbInfo').textContent = ''; return; }
-      const o = valid, owned = [], keep = m=>{ owned.push(m); return m; };
-      try{
-        const {L, xs, cs} = profile(o, Qe.CrossSection, keep), k = Math.min(370/L.len, 110/(L.cy + L.ri));
-        const X = x=>200 + (x - L.len/2)*k, Y = y=>138 - y*k;
-        const d = cs.toPolygons().map(p=>'M' + p.map(q=>X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L') + 'Z').join('');
-        svg.innerHTML = `<rect x="0" y="${Y(0)}" width="400" height="10" fill="#e7d3b1" stroke="#a9875a"/><path d="${d}" fill="#4685bf" stroke="#10243a" fill-rule="evenodd"/>${xs.map(x=>`<circle cx="${X(x)}" cy="${Y(L.cy)}" r="${o.d/2*k}" fill="#475569"/>`).join('')}<text x="200" y="164" font-size="11" fill="#334155" text-anchor="middle">widok z boku – ciemne koła to kable, brązowy to blat</text>`;
-        $('#cbInfo').textContent = 'Klips: '+pl(L.len)+' × '+pl(o.w)+' mm, wysokość '+pl(L.top)+' mm. Wejście '+pl(L.m)+' mm – kabel wskakuje i sam nie wypada.';
-      } finally{ owned.forEach(m=>m.delete()); }
-    }
-    function refresh(){
-      try{
-        valid = validate(read());
-        const scr = valid.mount === 'screw';
-        setSt('Gotowe do utworzenia. Na stole leży na boku – drukuj tak jak jest, bez podpór. Najlepiej z PETG (PLA może pęknąć przy częstym wyjmowaniu).'+(scr ? ' Wkręty muszą być krótsze niż grubość blatu.' : ' Od spodu przyklej piankową taśmę dwustronną.')+(layout(valid).len > Math.max(bed()[0], bed()[1]) ? ' Uwaga: klips jest dłuższy niż stół – zmniejsz liczbę kabli.' : ''), false);
-        $('#cbCreate').disabled = false;
-      }catch(e){ valid = null; setSt(e.message, true); $('#cbCreate').disabled = true; }
-      draw();
-    }
-    fill(P);
-    dlg.__pv = ()=>valid; dlg.__fill = p=>{ fill(p); refresh(); }; dlg.__cur = ()=>valid; dlg.__hist = EDIT ? EDIT.hist : null;
-    dlg.addEventListener('input', refresh); dlg.addEventListener('change', refresh);
-    dlg.addEventListener('keydown', e=>e.stopPropagation());
-    dlg.addEventListener('close', ()=>{ if (!EDIT) lastRaw = made ? null : (valid ? read() : lastRaw); dlg.remove(); });
-    dlg.querySelectorAll('#cbPre [data-pre]').forEach(b=>b.addEventListener('click', ()=>{ const q = PRESETS[+b.dataset.pre]; if (!q) return; fill(Object.assign(read(), q[1])); refresh(); }));
-    $('#cbCancel').onclick = ()=>dlg.close();
-    $('#cbCreate').onclick = ()=>{
-      if (!valid) return; const created = [];
-      try{
-        const oldZ = EDIT ? m3dBoxOf(EDIT.objs).min.z : 0;
-        const p = build(valid)[0], WZP = JSON.parse(JSON.stringify(valid)), center = p.geo.boundingBox.getCenter(new u), b = ll(p.geo, p.name, (EDIT && EDIT.color) || p.color); created.push(b);
-        b.userData.wz = {kind:'cable', id:EDIT ? EDIT.id : 'wz'+Date.now().toString(36), role:'panel', params:WZP, hist:__wzHist(EDIT, WZP), c:[center.x, center.y, center.z]};
-        __wzPlace(b, center, {x:0, y:0}, EDIT);
-        if (EDIT){
-          if (EDIT.s){ b.scale.copy(EDIT.s); b.position.copy(EDIT.O).add(center.clone().multiply(EDIT.s).applyQuaternion(EDIT.q)); }
-          Object.assign(b.userData, EDIT.keep);
-          b.updateMatrixWorld(true); b.position.z += oldZ - m3dBoxOf([b]).min.z;
-        }
-        b.updateMatrixWorld(true);
-        if (EDIT) EDIT.objs.forEach(o=>{ if (Nt.includes(o)) Rn(o); }); const moved = !EDIT && m3dFreePlace(created); vt(created);
-        Pt(); made = true; dlg.close(); et(EDIT ? 'Zaktualizowano klips do kabli.' : (moved ? 'Klips postawiono obok istniejących brył. ' : '')+'Klips do kabli gotowy do druku – zapisz plik („Eksport STL”). Dwuklik na nim zmienia wymiary.');
-      }catch(err){ created.forEach(Rn); vt([]); setSt(err.message, true); }
-    };
-    document.body.appendChild(dlg); refresh(); dlg.showModal();
-    return dlg;
-  }
-  const __orig = __wzEdit;
-  __wzEdit = function(o){
-    const wz = o && o.userData.wz;
-    if (!wz || wz.kind !== 'cable') return __orig(o);
-    const {group, id} = __wzSet(o); vt([o]); o.updateMatrixWorld(true);
-    const q = o.quaternion.clone(), s = o.scale.clone(), O = o.position.clone().sub(new u(...wz.c).multiply(s).applyQuaternion(q));
-    const keep = {}; for (const k of ['gid','gname','sid','dock','plock','locked']) if (o.userData[k] !== undefined) keep[k] = o.userData[k];
-    const params = JSON.parse(JSON.stringify(wz.params)); let note = 'Edycja klipsa: zmień wartości i kliknij „Zaktualizuj”.', s2 = s;
-    if (['x','y','z'].some(a=>Math.abs(s[a] - 1) > 0.001)){ s2 = new u(1, 1, 1); note = 'Ten klips był rozciągnięty – wracam do wpisanych wymiarów. Sprawdź je i kliknij „Zaktualizuj”.'; }
-    dialog({id, params, hist:wz.hist||[], objs:group, O, q, s:s2, keep, color:'#'+o.material.color.getHexString()});
-    et(note);
-    return true;
-  };
-  window.__m3dCable = {open:dialog, build, validate, edit:()=>{ const o = Nt.find(x=>x.userData.wz && x.userData.wz.kind === 'cable'); return o ? __wzEdit(o) : false; }};
-}catch(err){ console.error('FIX07.21 klips do kabli', err); } })();
-
 
 
 
@@ -10189,7 +10958,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const saveP = ()=>{ try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){ et('Nie udało się zapisać wpisów parametrycznych w przeglądarce – użyj eksportu.'); } libraryDiskChangedFIX021L(); };
   const allFolders = ()=>[...new Set([...folders, ...Re.map(x=>x.folder).filter(Boolean), ...presets.map(x=>x.folder).filter(Boolean), ...(window.__packPresets||[]).map(x=>x.folder)])].sort((a,b)=>a.localeCompare(b,'pl'));
   const esc = s=>String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const KINDN = {display:'Wyświetlacz/panel', pcb:'Płytka PCB', fpanel:'Panel czołowy', adapter:'Adapter / redukcja', hbox:'Skrzynka z zawiasem', knob:'Gałka na oś', org:'Organizer', hook:'Haczyk', cable:'Klips do kabli'};
+  const KINDN = {display:'Wyświetlacz/panel', pcb:'Płytka PCB', fpanel:'Panel czołowy', adapter:'Adapter / redukcja', hbox:'Skrzynka z zawiasem', knob:'Gałka na oś', org:'Organizer', hook:'Haczyk'};
   let curFolder = '*', q = '', sortBy = 'order', picked = new Set();
 
   function presetIcon(p){
@@ -10249,7 +11018,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       const f = find(id); if (!f) return; close();
       if (f.k === 's'){ mw(f.it.id, undefined, true); return; }
       const E = {id:'wz'+Date.now().toString(36), params:JSON.parse(JSON.stringify(f.p.params)), objs:[]};
-      if (f.p.kind === 'display') displayDialogFIX043(E); else if (f.p.kind === 'pcb') pcbDialogFIX044(E); else if (f.p.kind === 'fpanel') window.__m3dPanel.open(E); else if (f.p.kind === 'adapter') window.__m3dAdapter.open(E); else if (f.p.kind === 'hbox') window.__m3dHinge.open(E); else if (f.p.kind === 'knob') window.__m3dKnob.open(E); else if (f.p.kind === 'org') window.__m3dOrg.open(E); else if (f.p.kind === 'hook') window.__m3dHook.open(E); else if (f.p.kind === 'stand') window.__m3dStand.open(E); else if (f.p.kind === 'coast') window.__m3dCoast.open(E); else if (f.p.kind === 'lid') window.__m3dLid.open(E); else if (f.p.kind === 'plug') window.__m3dPlug.open(E); else if (f.p.kind === 'feet') window.__m3dFeet.open(E); else if (f.p.kind === 'cable') window.__m3dCable.open(E);
+      if (f.p.kind === 'display') displayDialogFIX043(E); else if (f.p.kind === 'pcb') pcbDialogFIX044(E); else if (f.p.kind === 'fpanel') window.__m3dPanel.open(E); else if (f.p.kind === 'adapter') window.__m3dAdapter.open(E); else if (f.p.kind === 'hbox') window.__m3dHinge.open(E); else if (f.p.kind === 'knob') window.__m3dKnob.open(E); else if (f.p.kind === 'org') window.__m3dOrg.open(E); else if (f.p.kind === 'hook') window.__m3dHook.open(E); else if (f.p.kind === 'stand') window.__m3dStand.open(E); else if (f.p.kind === 'coast') window.__m3dCoast.open(E); else if (f.p.kind === 'lid') window.__m3dLid.open(E); else if (f.p.kind === 'plug') window.__m3dPlug.open(E); else if (f.p.kind === 'feet') window.__m3dFeet.open(E);
       et('Wpis parametryczny wczytany do kreatora – popraw wartości i kliknij „Utwórz”.');
     };
     $('#lmG').addEventListener('dblclick', e=>{ const c = e.target.closest('[data-id]'); if (c) insert(c.dataset.id); });
@@ -10274,7 +11043,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     $('#lmImp').onclick = ()=>D('#libFile').click(); $('#lmPk').onclick = ()=>{ if (window.__m3dPacks) window.__m3dPacks.open(); };
     $('#lmSaveS').onclick = ()=>{ close(); D('#bSaveShape').click(); };
     $('#lmSaveP').onclick = async ()=>{
-      const o = Mt.find(x=>x.userData.wz && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet','cable'].includes(x.userData.wz.kind)); if (!o){ et('Zaznacz panel, wyświetlacz, płytkę, adapter, skrzynkę, gałkę, organizer lub haczyk utworzone kreatorem (elementy sprzed FIX05.6 nie mają zapisanych parametrów).'); return; }
+      const o = Mt.find(x=>x.userData.wz && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet'].includes(x.userData.wz.kind)); if (!o){ et('Zaznacz panel, wyświetlacz, płytkę, adapter, skrzynkę, gałkę, organizer lub haczyk utworzone kreatorem (elementy sprzed FIX05.6 nie mają zapisanych parametrów).'); return; }
       const wz = o.userData.wz, n = await $e({title:'Nazwa wpisu parametrycznego', input:String(wz.params.name||KINDN[wz.kind]).slice(0,40), ok:'Zapisz'}); if (!n || !n.trim()) return;
       presets.push({id:Math.random().toString(36).slice(2,8), name:n.trim().slice(0,40), kind:wz.kind, params:JSON.parse(JSON.stringify(wz.params)), folder:curFolder && curFolder !== '*' ? curFolder : undefined}); saveP(); render(); et('Zapisano wpis parametryczny.'); };
     $('#lmQ').value = q; $('#lmSort').value = sortBy; render();
@@ -10293,7 +11062,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   // import: obsłuż też wpisy parametryczne z pliku (kształty obsługuje istniejący kod)
   const fi = D('#libFile'); if (fi) fi.addEventListener('change', async ()=>{ const f = fi.files[0]; if (!f) return; try{ const t = JSON.parse(await f.text()); if (t && Array.isArray(t.presets)){ let n = 0; for (const p of t.presets) if (p && p.id && p.params && !presets.some(x=>x.id===p.id)){ presets.push(p); n++; } if (n){ saveP(); et('Wczytano wpisów parametrycznych: '+n); } } }catch(e){} }, true);
   /* FIX06.04: wpisy z katalogu Biblioteki; przy tym samym ID wygrywa dysk */
-  const merge = list=>{ const ok = (Array.isArray(list)?list:[]).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet','cable'].includes(p.kind) && p.params && typeof p.params === 'object'); if (!ok.length) return; const ids = new Set(ok.map(p=>p.id)); presets = [...ok, ...presets.filter(p=>!ids.has(p.id))]; try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){} };
+  const merge = list=>{ const ok = (Array.isArray(list)?list:[]).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet'].includes(p.kind) && p.params && typeof p.params === 'object'); if (!ok.length) return; const ids = new Set(ok.map(p=>p.id)); presets = [...ok, ...presets.filter(p=>!ids.has(p.id))]; try{ localStorage.setItem(PK, JSON.stringify(presets)); }catch(e){} };
   window.__m3dLib = {open, presets:()=>presets, folders:allFolders, merge};
 }catch(err){ console.error('FIX05.9', err); } })();
 
@@ -10312,7 +11081,6 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     lid06:      v=>window.__m3dLid.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1})),
     plug06:     v=>window.__m3dPlug.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1})),
     feet06:     v=>window.__m3dFeet.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1})),
-    cbl07:      v=>window.__m3dCable.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1})),
     org06:      v=>window.__m3dOrg.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1})),
     fpanel05:   v=>window.__m3dPanel.build(v).map(p=>({geo:p.geo, color:p.color, alpha:1}))
   };
@@ -10392,7 +11160,7 @@ function __wzHist(EDIT, np){
 
 /* ===== FIX05.12 — ujednolicony wygląd kreatorów (wyświetlacz/panel, PCB, panel czołowy): nagłówek, układ, stopka, komunikaty, skróty ===== */
 (function(){ try{
-  const IDS = {display043:{t:'Kreator wyświetlacza / panelu', c:'dcCreate', x:'dcCancel', s:'dcStatus'}, pcb044:{t:'Kreator płytki PCB', c:'p44create', x:'p44cancel', s:'p44status'}, fpanel05:{t:'Kreator panelu czołowego', c:'fpCreate', x:'fpCancel', s:'fpStatus'}, adapter06:{t:'Kreator adaptera / redukcji', c:'adCreate', x:'adCancel', s:'adStatus'}, hbox06:{t:'Kreator skrzynki z zawiasem', c:'hbCreate', x:'hbCancel', s:'hbStatus'}, knob06:{t:'Kreator gałki na oś', c:'knCreate', x:'knCancel', s:'knStatus'}, org06:{t:'Kreator organizera z przegródkami', c:'orCreate', x:'orCancel', s:'orStatus'}, hook06:{t:'Kreator haczyka / wieszaka', c:'hkCreate', x:'hkCancel', s:'hkStatus'}, stand06:{t:'Kreator stojaka na telefon', c:'stCreate', x:'stCancel', s:'stStatus'}, coast06:{t:'Kreator podstawki pod kubek', c:'coCreate', x:'coCancel', s:'coStatus'}, lid06:{t:'Kreator pokrywki na słoik', c:'liCreate', x:'liCancel', s:'liStatus'}, plug06:{t:'Kreator zaślepki', c:'zsCreate', x:'zsCancel', s:'zsStatus'}, feet06:{t:'Kreator nóżek do mebli', c:'nfCreate', x:'nfCancel', s:'nfStatus'}, cbl07:{t:'Kreator klipsa do kabli', c:'cbCreate', x:'cbCancel', s:'cbStatus'}, snug06:{t:'Kreator futerału na figurkę', c:'sgCreate', x:'sgCancel', s:'sgStatus'}};
+  const IDS = {display043:{t:'Kreator wyświetlacza / panelu', c:'dcCreate', x:'dcCancel', s:'dcStatus'}, pcb044:{t:'Kreator płytki PCB', c:'p44create', x:'p44cancel', s:'p44status'}, fpanel05:{t:'Kreator panelu czołowego', c:'fpCreate', x:'fpCancel', s:'fpStatus'}, adapter06:{t:'Kreator adaptera / redukcji', c:'adCreate', x:'adCancel', s:'adStatus'}, hbox06:{t:'Kreator skrzynki z zawiasem', c:'hbCreate', x:'hbCancel', s:'hbStatus'}, knob06:{t:'Kreator gałki na oś', c:'knCreate', x:'knCancel', s:'knStatus'}, org06:{t:'Kreator organizera z przegródkami', c:'orCreate', x:'orCancel', s:'orStatus'}, hook06:{t:'Kreator haczyka / wieszaka', c:'hkCreate', x:'hkCancel', s:'hkStatus'}, stand06:{t:'Kreator stojaka na telefon', c:'stCreate', x:'stCancel', s:'stStatus'}, coast06:{t:'Kreator podstawki pod kubek', c:'coCreate', x:'coCancel', s:'coStatus'}, lid06:{t:'Kreator pokrywki na słoik', c:'liCreate', x:'liCancel', s:'liStatus'}, plug06:{t:'Kreator zaślepki', c:'zsCreate', x:'zsCancel', s:'zsStatus'}, feet06:{t:'Kreator nóżek do mebli', c:'nfCreate', x:'nfCancel', s:'nfStatus'}, snug06:{t:'Kreator futerału na figurkę', c:'sgCreate', x:'sgCancel', s:'sgStatus'}};
   const sel = IDS_=>Object.keys(IDS).map(i=>'#'+i).join(',');
   const css = document.createElement('style'); css.id = 'wzUnify';
   const D_ = Object.keys(IDS).map(i=>'dialog#'+i);
@@ -10411,9 +11179,9 @@ ${each(' svg')}{border-radius:8px}
 ${each(' .wzfoot')}{position:sticky;bottom:-16px;z-index:5;background:#fff;margin:12px -16px -16px!important;padding:10px 16px!important;border-top:1px solid #d9e0e8;display:flex!important;gap:6px;align-items:center;flex-wrap:wrap}
 ${each(' .wzfoot .wzx')}{margin-left:auto}
 ${each(' .wzfoot .wzgo')}{min-width:110px;justify-content:center}
-${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus','#cbStatus'].map(s=>s+'.wzst').join(',')}{font-size:12px!important;min-height:0!important;margin:6px 0;padding:6px 8px;border-radius:6px;border-left:3px solid #94a3b8;background:#f1f5f9}
-${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus','#cbStatus'].map(s=>s+'.wzst[style*="167347"],'+s+'.wzst[style*="rgb(22, 115, 71)"]').join(',')}{background:#ecfdf3;border-left-color:#16a34a}
-${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus','#cbStatus'].map(s=>s+'.wzst[style*="b42318"],'+s+'.wzst[style*="rgb(180, 35, 24)"]').join(',')}{background:#fef3f2;border-left-color:#dc2626}
+${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus'].map(s=>s+'.wzst').join(',')}{font-size:12px!important;min-height:0!important;margin:6px 0;padding:6px 8px;border-radius:6px;border-left:3px solid #94a3b8;background:#f1f5f9}
+${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus'].map(s=>s+'.wzst[style*="167347"],'+s+'.wzst[style*="rgb(22, 115, 71)"]').join(',')}{background:#ecfdf3;border-left-color:#16a34a}
+${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus'].map(s=>s+'.wzst[style*="b42318"],'+s+'.wzst[style*="rgb(180, 35, 24)"]').join(',')}{background:#fef3f2;border-left-color:#dc2626}
 @media(max-width:720px){${each(' .wzfoot .wzx')}{margin-left:0}}`;
   document.head.appendChild(css);
   function unify(dlg){
@@ -10465,7 +11233,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
   function parse(txt, fname){
     const j = JSON.parse(txt); if (!j || typeof j !== 'object') throw Error('Niepoprawny plik pakietu.');
     const items = (Array.isArray(j.items) ? j.items : []).filter(x=>x && x.id && Array.isArray(x.pos) && Array.isArray(x.nor)).map(x=>{ const c = Object.assign({}, x); delete c.folder; delete c.pack; delete c.builtin; return c; });
-    const presets = (Array.isArray(j.presets) ? j.presets : []).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet','cable'].includes(p.kind) && p.params && typeof p.params === 'object').map(p=>({id:String(p.id), name:String(p.name).slice(0,60), kind:p.kind, params:p.params}));
+    const presets = (Array.isArray(j.presets) ? j.presets : []).filter(p=>p && p.id && p.name && ['display','pcb','fpanel','adapter','hbox','knob','org','hook','stand','coast','lid','plug','feet'].includes(p.kind) && p.params && typeof p.params === 'object').map(p=>({id:String(p.id), name:String(p.name).slice(0,60), kind:p.kind, params:p.params}));
     if (!items.length && !presets.length) throw Error('Pakiet jest pusty albo ma niepoprawny format.');
     return {name:String(j.name || fname.replace(/\.json$/i,'')).slice(0,40), version:String(j.version||''), items, presets};
   }
@@ -14758,7 +15526,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
     return {P, H, rMaj, rMin, D1: opt.d-1.25*H, depth: rMaj-rMin};
   }
   /* promień wycinaka w funkcji położenia wzdłuż osi x (okres P): trapez 60°, wierzchołek P/8, podstawa 3P/4 */
-  const prof = (x, P, rMaj, rMin)=>{ const f = x/P-Math.floor(x/P), d = Math.abs(f-.5)*P, a = P/16, b = 3*P/8; return d <= a ? rMaj : d >= b ? rMin : rMaj-(d-a)/(b-a)*(rMaj-rMin); };
+  const prof = metricProfile;
 
   /* zakres gwintu wzdłuż osi otworu (t – współrzędna wzdłuż h.ax) */
   function span(h, s){
@@ -15600,6 +16368,18 @@ html.dark #m3Help{background:#1f2730ee;color:#e6edf3;border-color:#34404c} html.
     if (window.__m3dPanel && !seen.has('wzPanel')){ const lb='Kreator panelu czołowego'; seen.set('wzPanel', {id:'wzPanel', o:{disabled:false, title:'Płaska płyta z otworami, napisami i emblematem – ozdoba albo front obudowy', click:()=>window.__m3dPanel.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg>', path:'Kreator', title:'Płaska płyta z otworami, napisami i emblematem', key:norm(lb), all:norm(lb+' kreator panel czolowy front plyta emblemat ozdoba otwory potencjometry potencjometr rzad rzedy korektor przyciski przycisk dziura dziury wlacznik wylacznik wylaczniki wlaczniki przelacznik gniazdo gniazda diody wyswietlacz tabliczka napis')}); }
     if (window.__m3dHinge && !seen.has('wzHinge')){ const lb='Kreator skrzynki z zawiasem', tt='Pudełko z otwieraną pokrywą na zawiasie i zapięciem'; seen.set('wzHinge', {id:'wzHinge', o:{disabled:false, title:tt, click:()=>window.__m3dHinge.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M3 11l3-7h15v7M10 15h4"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' skrzynka skrzynkę skrzyneczka zawias zawiasem zawiasie walizka walizkę walizeczka kuferek pudełko pudełka kasetka klamry klamra zatrzask zatrzaski otwierana klapka pokrywa case')}); }
     if (window.__m3dAdapter && !seen.has('wzAdapter')){ const lb='Kreator adaptera / redukcji'; seen.set('wzAdapter', {id:'wzAdapter', o:{disabled:false, title:'Łączy dwie średnice, np. wąż odkurzacza z końcówką', click:()=>window.__m3dAdapter.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v6l-3 4v8H8v-8L5 9z"/></svg>', path:'Kreator', title:'Łączy dwie średnice, np. wąż odkurzacza z końcówką', key:norm(lb), all:norm(lb+' adapter redukcja redukcję przejściówka przejściówkę złączka złączkę łącznik wąż węża odkurzacz odkurzacza rura rurka rury średnica średnice końcówka króciec polaczyc polaczenie laczenie dwie rury dwa weze przejscie')}); }
+    window.__split26?.names.forEach((label,i)=>{
+      const id='split26_'+i,title='Podział modeli · '+label;
+      seen.set(id,{id,label,title,path:'Podział modeli',key:norm(label),all:norm(title+' podziel model rozdziel duże stl cięcie segmenty stół'),svg:'<svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></svg>',o:{disabled:false,title,click:()=>window.__split26.open(i)}});
+    });
+    window.__fast25?.labels.forEach((label,i)=>{
+      const id='fast25_'+i,title='Elementy złączne · '+label;
+      seen.set(id,{id,label,title,path:'Elementy złączne',key:norm(label),all:norm(title+' '+['gwint zewnętrzny imbus śruby','gwint wewnętrzny nakrętki','podkładki','szpilka gwint zewnętrzny','śruba nakrętka podkładka gwint','bagnet szybkozłącze'][i]),svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v5H5zM10 8v13h4V8"/></svg>',o:{disabled:false,title,click:()=>window.__fast25.open(i)}});
+    });
+    window.__m3dMechanisms?.modes.forEach((label,i)=>{
+      const id='gear24_'+i, title='Mechanizmy · '+label;
+      seen.set(id,{id,label,title,path:'Mechanizmy',key:norm(label),all:norm(title+' zębate zębatka przekładnia koła gear '+['','para','skośne','listwa','planetarna'][i]),svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',o:{disabled:false,title,click:()=>window.__m3dMechanisms.open(i)}});
+    });
     if (window.__m3dOrg && !seen.has('wzOrg')){ const lb='Kreator organizera z przegródkami', tt='Tacka z przegródkami na biurko albo do szuflady'; seen.set('wzOrg', {id:'wzOrg', o:{disabled:false, title:tt, click:()=>window.__m3dOrg.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M3 12h18"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' organizer organizator przegródki przegródkami przegródka przegroda przegrody przybornik tacka tackę tacki sortownik szufladka wkład do szuflady biurko na biurko śrubki śrubek drobiazgi długopisy ołówki przybory pojemnik pudełko')}); }
     if (window.__m3dHook && !seen.has('wzHook')){ const lb='Kreator haczyka / wieszaka', tt='Haczyk na słuchawki, klucze albo torbę – na blat, pod blat lub na ścianę'; seen.set('wzHook', {id:'wzHook', o:{disabled:false, title:tt, click:()=>window.__m3dHook.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><path d="M4 4h12M10 4v13a3 3 0 0 0 3 3h3v-5"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' haczyk haczyki haczykiem hak wieszak wieszaki wieszaczek zawieszka uchwyt na słuchawki słuchawki słuchawek powiesić zawiesić wieszać brelok breloczek na klucze klucze torbę torba plecak kabel kurtkę ręcznik pod blat pod blatem pod biurko pod biurkiem na biurko na ścianę')}); }
     if (window.__m3dKnob && !seen.has('wzKnob')){ const lb='Kreator gałki na oś', tt='Pokrętło na oś potencjometru, enkodera albo regulatora'; seen.set('wzKnob', {id:'wzKnob', o:{disabled:false, title:tt, click:()=>window.__m3dKnob.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v5"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' gałka gałkę gałki gałek gałeczka pokrętło pokrętła potencjometr potencjometru enkoder enkodera regulator regulatora oś osi ośka kurek radio wzmacniacz kuchenka knob')}); }
@@ -15607,7 +16387,6 @@ html.dark #m3Help{background:#1f2730ee;color:#e6edf3;border-color:#34404c} html.
     if (window.__m3dLid && !seen.has('wzLid')){ const lb='Kreator pokrywki na słoik', tt='Pokrywka nakładana na słoik – podasz średnicę słoika'; seen.set('wzLid', {id:'wzLid', o:{disabled:false, title:tt, click:()=>window.__m3dLid.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="3"/><path d="M5 9v7M19 9v7"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' pokrywka pokrywkę pokrywki słoik słoika słoiku wieczko wieczka przykrywka przykrywkę zakrętka kołpak nakrywka kurz')}); }
     if (window.__m3dPlug && !seen.has('wzPlug')){ const lb='Kreator zaślepki', tt='Zaślepka do otworu albo nasadka na rurkę'; seen.set('wzPlug', {id:'wzPlug', o:{disabled:false, title:tt, click:()=>window.__m3dPlug.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="4"/><rect x="8" y="6" width="8" height="9"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' zaślepka zaślepkę zaślepki zatyczka zatyczkę korek korka kapturek nasadka nasadkę otwór dziura dziurę rurka rurki nóżka końcówka zakończenie')}); }
     if (window.__m3dFeet && !seen.has('wzFeet')){ const lb='Kreator nóżek do mebli', tt='Nóżki pod krzesło, regał albo szafkę – na wkręt albo do przyklejenia'; seen.set('wzFeet', {id:'wzFeet', o:{disabled:false, title:tt, click:()=>window.__m3dFeet.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><path d="M6 20l2-14h8l2 14z"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' nóżki nóżka nóżek nóżkę mebli mebel meblowe krzesło stół regał szafka stopki stopka wysokość')}); }
-    if (window.__m3dCable && !seen.has('wzCable')){ const lb='Kreator klipsa do kabli', tt='Klips na biurko na kable ładowarek i przewody – przyklejany albo na wkręty'; seen.set('wzCable', {id:'wzCable', o:{disabled:false, title:tt, click:()=>window.__m3dCable.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><path d="M3 20h18M6 20v-4a6 6 0 1 1 12 0v4M9 7.5V10M15 7.5V10"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' uchwyt na kabel kable kabli kabelek klips klipsy spinka organizer przewód przewody przewodu przewodów ładowarka ładowarki usb biurko na biurko przy biurku nie spadał')}); }
     if (window.__m3dSnug && !seen.has('wzSnugAsm')){ const lb='Pokaż futerał złożony', tt='Animacja: figurka wchodzi do środka, a pokrywa się zamyka (tylko podgląd)'; seen.set('wzSnugAsm', {id:'wzSnugAsm', o:{disabled:false, title:tt, click:()=>window.__m3dSnug.assemble()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M5 11l4-6h10"/></svg>', path:'Podgląd', title:tt, key:norm(lb), all:norm(lb+' pokaż złożone złożony złożenie zamknij zamknięte animacja podgląd suwak pokrywa zawias')}); }
     if (window.__m3dSnug && !seen.has('wzSnug')){ const lb='Kreator futerału na figurkę', tt='Pudełko z zawiasem z wnęką w kształcie zaznaczonej figurki 3D'; seen.set('wzSnug', {id:'wzSnug', o:{disabled:false, title:tt, click:()=>window.__m3dSnug.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="10" rx="2"/><path d="M5 9V6h14v3M10 14c0-2 4-2 4 0s-4 2-4 0z"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' futerał futerału etui figurka figurki figurkę pudełko na figurkę odcisk wnęka dopasowane dopasowany kształt miniaturka figurka 3d skan')}); }
     if (window.__m3dStand && !seen.has('wzStand')){ const lb='Kreator stojaka na telefon', tt='Stojak na biurko: telefon stoi pochylony, kabel ładowarki wchodzi od dołu'; seen.set('wzStand', {id:'wzStand', o:{disabled:false, title:tt, click:()=>window.__m3dStand.open()}, label:lb, svg:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="8" height="14" rx="1.5" transform="rotate(12 13 10)"/><path d="M4 21h16"/></svg>', path:'Kreator', title:tt, key:norm(lb), all:norm(lb+' stojak stojaka stojaki podstawka podstawkę uchwyt na telefon telefonu komórka komórkę smartfon smartfona tablet tabletu ładowarka ładowarki kabel biurko na biurko oparcie pochylony pochylić oglądać filmy')}); }
@@ -15626,7 +16405,7 @@ html.dark #m3Help{background:#1f2730ee;color:#e6edf3;border-color:#34404c} html.
       if (norm(SYN[t.id]||'').startsWith(w)) s += 12;
     }
     if (!hit) return -1;
-    return s+(t.o.disabled ? -5 : 0) - (t.id === 'wzCable' ? 0.5 : 0);   /* FIX07.21: przy remisie klips ustępuje starszym kreatorom */
+    return s+(t.o.disabled ? -5 : 0);
   }
   const esc = s=>String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function show(){
@@ -15686,7 +16465,6 @@ html.dark #m3Find input{background-color:#1f2730;color:#e6edf3;border-color:#344
   if (document.readyState === 'complete') setTimeout(init, 1700); else addEventListener('load', ()=>setTimeout(init, 1700));
   /* FIX06.69: „wkład do szuflady” to organizer, nie wkładki gwintowane */
   SYN.wzOrg = 'wklad do szuflady';
-  SYN.wzCable = 'kabel przewod klips';
   window.__m3dFind = {collect, get tools(){ return tools; }, search(q){ inp.value = q; cur = 0; show(); return res.map(t=>t.id); }, run, norm};
 }catch(e){ console.error('FIX05.66 find', e); } })();
 
@@ -16208,7 +16986,7 @@ three/build/three.module.js:
 /* FIX05.75 — informacja o nowej wersji. Przy starcie pobiera mały plik version.json ze strony programu.
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
-  var CUR = 'FIX07.21', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  var CUR = 'FIX07.26', URL = 'https://pigulka.github.io/modeler3d/version.json';
   /* FIX06.73: klik w logo otwiera stronę programu w nowej karcie */
   try{ var br = document.querySelector('#top .brand'); if (br){ var goHome = function(){ window.open('https://pigulka.github.io/modeler3d/', '_blank', 'noopener'); }; br.addEventListener('click', goHome); br.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } }); } }catch(e){}
   try{ var mv = document.getElementById('m3Ver'); if (mv) mv.textContent = CUR; }catch(e){}   /* numer wersji przy logo: z CUR, nie na sztywno */

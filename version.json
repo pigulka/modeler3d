@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.21",
+  "version": "FIX07.26",
   "date": "2026-12-19",
-  "notes": "Nowy kreator klipsa do kabli",
+  "notes": "Podział modeli, elementy złączne, mechanizmy, eksport ZIP i 3MF futerału",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_21.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_26.zip"
 }

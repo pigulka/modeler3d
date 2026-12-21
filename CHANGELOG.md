@@ -1,8 +1,61 @@
+# FIX07.26 · Podział modeli
+
+Wybierz bryłę, a następnie kategorię Podział modeli w lewym panelu. Możesz też wyszukać „podziel” przez Ctrl+K. Sprawdź wymiary stołu, margines XY i typ połączenia. Jeśli model mieści się na stole, wybierz podział ręczny. Kliknij Oblicz podział. Przeciągnij widok, by obracać, i przesuń suwak do zera, by zobaczyć złożenie.
+
+- Podział osiowy na maksymalnie 48 pól według bieżącej orientacji. Puste pola są pomijane. Kilka rozłącznych fragmentów w jednym polu pozostaje w jednym pliku.
+- Oddzielne kołki z gniazdami po obu stronach lub klucze motylkowe wsuwane w przelotowe gniazda. Luz dotyczy średnicy lub szerokości. Program szuka do dwóch miejsc na styk i pomija gniazda bez odpowiedniego zapasu materiału. Klucze wymagają pełnego przekroju i zgodnych krawędzi. Sprawdź kolejność wsuwania, szczególnie przy kilku osiach podziału.
+- ZIP zawiera numerowane pliki STL i mapę montażu. Numeracja jest w nazwach plików i brył. Zawartość pola jest ustawiona na Z=0. Przed drukiem sprawdź podpory i pasowanie.
+- Wstaw kopie na scenę zachowuje oryginalną bryłę. Przy eksporcie całej sceny pamiętaj o oryginale. Najwygodniej pobrać części bezpośrednio z kreatora.
+
+# FIX07.26 · Podział modeli
+
+Wybierz bryłę, a następnie kategorię Podział modeli w lewym panelu. Możesz też wyszukać „podziel” przez Ctrl+K. Sprawdź wymiary stołu, margines XY i typ połączenia. Jeśli model mieści się na stole, wybierz podział ręczny. Kliknij Oblicz podział. Przeciągnij widok, by obracać, i przesuń suwak do zera, by zobaczyć złożenie.
+
+- Podział osiowy na maksymalnie 48 pól według bieżącej orientacji. Puste pola są pomijane. Kilka rozłącznych fragmentów w jednym polu pozostaje w jednym pliku.
+- Oddzielne kołki z gniazdami po obu stronach lub klucze motylkowe wsuwane w przelotowe gniazda. Luz dotyczy średnicy lub szerokości. Program szuka do dwóch miejsc na styk i pomija gniazda bez odpowiedniego zapasu materiału. Klucze wymagają pełnego przekroju i zgodnych krawędzi. Sprawdź kolejność wsuwania, szczególnie przy kilku osiach podziału.
+- ZIP zawiera numerowane pliki STL i mapę montażu. Numeracja jest w nazwach plików i brył. Zawartość pola jest ustawiona na Z=0. Przed drukiem sprawdź podpory i pasowanie.
+- Wstaw kopie na scenę zachowuje oryginalną bryłę. Przy eksporcie całej sceny pamiętaj o oryginale. Najwygodniej pobrać części bezpośrednio z kreatora.
+
+# FIX07.25 · Elementy złączne
+
+- Wybierz kategorię Elementy złączne w lewej bibliotece lub użyj Ctrl+K. Kliknij kafelek, dobierz parametry i przeciągnij podgląd, aby obejrzeć model. Wstaw do druku umieszcza części oddzielnie na scenie.
+- Śruba z łbem sześciokątnym lub walcowym z gniazdem sześciokątnym albo rowkiem. Nakrętka, podkładka, pręt i komplet trzech części. Rozmiary M3, M4, M5, M6, M8, M10, M12, M16 i M20. Skok i kierunek gwintu ustawiaj jednakowo dla obu części. Wspólny profil 60° z narzędziem Gwint w otworze. Luz jest dodawany na średnicy otworu, np. 0,35 mm oznacza 0,175 mm promieniowo.
+- Połączenie bagnetowe składa się z trzpienia i tulei. Ustaw wypusty w prowadnicach, wsuń do oporu i obróć o 60°. Brak dodatkowego zabezpieczenia przed odkręceniem.
+- Elementy są przeznaczone do prototypowania. Geometria nie stanowi gwarancji zgodności z normą wymiarową ani wytrzymałości. Sprawdź podpory i pasowanie na próbnym wydruku.
+
+# FIX07.24 · Mechanizmy
+
+W lewym panelu rozwiń kategorię kształtów i wybierz Mechanizmy. Możesz też wpisać „mechanizmy” po Ctrl+K. Kliknij kafelek, ustaw parametry, uruchom podgląd ruchu, następnie wybierz „Wstaw do druku”. Zaznaczone części można wyeksportować dotychczasowymi narzędziami programu.
+
+- Koło zębate, para kół prostych, para skośna, listwa z kołem oraz słońce, trzy satelity i wieniec. Przekładnia planetarna zakłada nieruchomy wieniec. Jarzmo i osie wykonaj osobno.
+- Podgląd 2D przedstawia ruch idealny w przekroju poprzecznym. Nie uwzględnia tarcia, obciążeń, odkształcenia ani dynamiki luzów. Dla pary skośnej stosowany jest moduł poprzeczny, a koła mają przeciwne skręty.
+- Kąt przyporu 20°. Boki zębów są przybliżone odcinkami ewolwenty. Poniżej koła zasadniczego zastosowano odcinki promieniowe. Luz obwodowy jest dzielony między obydwa elementy. Przed drukiem zestawu sprawdź pasowanie na próbce i dobierz luz do drukarki.
+
+# FIX07.23
+
+- W kreatorze futerału oblicz odcisk i kliknij „Pobierz 3MF”. Każda część jest osobnym obiektem w jednym pliku w milimetrach. Widok przekroju i kąt otwarcia nie zmieniają układu do druku.
+- Przy imporcie wybierz oddzielne obiekty i przypisz filamenty w slicerze. Plik zawiera geometrię bez profilu drukarki. Przy jednej głowicy i różnych materiałach drukuj wkład osobno.
+
+# FIX07.22
+
+Po obliczeniu odcisku kliknij „Pobierz paczkę ZIP”. Każda część trafia do osobnego pliku STL. Klamry mają kolejne numery. Druk.txt zawiera zestawienie materiałów, wymiary, opis montażu i wynik kontroli kolizji. Profil.json możesz wczytać przez „Moje ustawienia”. Modele źródłowe i ich położenia zachowaj osobno w projekcie.
+
 # FIX07.21
 
-- Nowy „Kreator klipsa do kabli”: klips na biurko na kable ładowarek i przewody. Podajesz grubość kabla i liczbę kabli; trzy gotowe ustawienia; mocowanie na taśmę dwustronną albo dwa wkręty Ø4. Leży na boku, drukuje się bez podpór, dwuklik otwiera edycję.
-- Otwiera się z wyszukiwarki (Ctrl+K): „uchwyt na kabel”, „klips na kabel”, „kable na biurko”. Wcześniej te hasła prowadziły do haczyka, który nie trzyma kabla. Ekran startowy bez zmian.
-- Nie sprawdzono na drukarce (siła trzymania kabla).
+- Futerał → Moje ustawienia → Pobierz bieżące ustawienia zapisuje parametry i logo jako JSON. Wczytaj z pliku przywraca ustawienia bez zmiany listy przedmiotów. Cofnij i Ponów działają dla pojedynczego profilu.
+- Pobierz wszystkie profile tworzy kopię profili zapisanych w tej przeglądarce. Import kopii dodaje wpisy, a powtarzającym się nazwom nadaje kolejne numery. Import biblioteki nie zmienia ustawień aktualnego futerału.
+- Dołączony stackChan_TPU.json wczytaj po wybraniu modelu. Plik nie zawiera siatki STL ani współrzędnych poszczególnych modeli.
+
+# FIX07.18R · zawiera FIX07.17R i wcześniejsze poprawki do FIX07.20
+
+- Pełny ekran w oknie programu. Powrót przez Esc. Cofnij i ponów w kreatorze, również dla ruchów przedmiotów.
+- Własne profile w pamięci przeglądarki. Zapisujesz parametry i logo, bez modeli i ich indywidualnych współrzędnych.
+- Automatyczny układ rzędów uwzględnia gabaryty, luzy i dostęp na palce. Zachowuje orientację przedmiotów. Powiększ pudełko lub wyczyść wymiary, jeśli wybrany układ nie pasuje.
+
+# FIX07.17R · wydanie rozszerzone na bazie FIX07.20
+
+- Wyjmowany wkład do druku z TPU, PLA lub PETG. Luz montażowy dotyczy każdej strony. Przy różnych materiałach pobierz i wydrukuj osobne pliki z odpowiednimi profilami w slicerze.
+- Po obliczeniu odcisku kreator podaje masę i koszt materiałów. Udział materiału uwzględnia też powłokę i dno, więc nie jest procentem wypełnienia z programu do cięcia. Wynik nie obejmuje podpór, strat ani energii.
 
 # FIX07.20
 
