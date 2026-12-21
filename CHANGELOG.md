@@ -1,3 +1,11 @@
+# FIX07.63
+
+Panel właściwości. Oznaczenia osi, proporcje i obrót o własny kąt.
+
+# FIX07.62
+
+Prawy panel. Przełącznik prowadnic ze stanem, ikony narzędzi, kontrola zaznaczenia i akcje pojedynczych brył w drzewie projektu.
+
 # FIX07.61
 
 Nowe logo amlet3D (nagłówek programu, ikona karty, strona) oraz ikony w menu Projekt i podpowiedzi przycisków Drzewo, Kontrola druku, Historia i CAD w prawym panelu.
