@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.59",
+  "version": "FIX07.60",
   "date": "2026-12-21",
-  "notes": "Wyciąganie ściany: wcięcie przez całą bryłę usuwa ją",
+  "notes": "Przegląd interfejsu: ikony i nazwy",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_59.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_60.zip"
 }

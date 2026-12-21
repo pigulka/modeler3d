@@ -1,3 +1,7 @@
+# FIX07.60
+
+Przegląd interfejsu: nowe ikony (Dosuń do bryły, Rzutuj na płaszczyznę, Stół 2, Na stół 1/2, Lista skrótów), jednoznaczne nazwy (Lista skrótów / Własne skróty, Zmierz / Pokaż wymiary) i pełna nazwa „Prostopadłościan” w bibliotece.
+
 # FIX07.59
 
 Wyciąganie ściany: wcięcie głębsze niż bryła nie jest już blokowane – bryła zostaje usunięta (Ctrl+Z przywraca).
