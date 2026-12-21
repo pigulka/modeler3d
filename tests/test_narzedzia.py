@@ -277,3 +277,21 @@ def test_wydraz_duzej_bryly_liczy_sie_raz_po_przycisku(app):
     m = app.stl()
     assert m.is_watertight
     assert m.volume < 0.75 * (4 / 3 * np.pi * 15 ** 3)
+
+
+def test_wyciagnij_sciane_na_wskros_usuwa_bryle(app):
+    """FIX07.59: wcięcie głębsze niż bryła nie jest blokowane – bryła znika, Cofnij ją przywraca."""
+    app.load(project(box([0, 0, 5], [20, 20, 10])))
+    p = app.page
+    p.evaluate("()=>window.__m3dPush.open()")
+    p.wait_for_timeout(500)
+    ok = p.evaluate("""()=>{const o=window.__m3dSelInfo().all[0]||window.__m3dSelInfo().objects?.[0], P=o.position;
+      const f=window.__m3dPush.findFace(o, new P.constructor(P.x, P.y, P.z+5));
+      if(!f) return false; window.__m3dPush.pick(f); window.__m3dPush.setDist(-50); return true;}""")
+    assert ok, "nie znaleziono ściany"
+    p.evaluate("()=>window.__m3dPush.apply()")
+    p.wait_for_timeout(2500)
+    assert len(app.objects()) == 0
+    p.keyboard.press("Control+z")
+    p.wait_for_timeout(800)
+    assert len(app.objects()) == 1

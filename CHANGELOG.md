@@ -1,3 +1,7 @@
+# FIX07.59
+
+Wyciąganie ściany: wcięcie głębsze niż bryła nie jest już blokowane – bryła zostaje usunięta (Ctrl+Z przywraca).
+
 # FIX07.58
 
 CAD → Parametry projektu → Warianty projektu. Nazwane zestawy zmiennych i przykładowe rozmiary M4, M6, M8 i M10. Zastosuj zapisuje zestawy w projekcie.
