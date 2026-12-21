@@ -1,3 +1,9 @@
+# FIX07.21
+
+- Nowy „Kreator klipsa do kabli”: klips na biurko na kable ładowarek i przewody. Podajesz grubość kabla i liczbę kabli; trzy gotowe ustawienia; mocowanie na taśmę dwustronną albo dwa wkręty Ø4. Leży na boku, drukuje się bez podpór, dwuklik otwiera edycję.
+- Otwiera się z wyszukiwarki (Ctrl+K): „uchwyt na kabel”, „klips na kabel”, „kable na biurko”. Wcześniej te hasła prowadziły do haczyka, który nie trzyma kabla. Ekran startowy bez zmian.
+- Nie sprawdzono na drukarce (siła trzymania kabla).
+
 # FIX07.20
 
 - Po obliczeniu odcisku w kreatorze futerału można pobrać korpus, pokrywę, osobne klamry lub cały komplet jako binarny STL. Każdy plik zachowuje położenie części na stole. Figurka jest pomijana.
