@@ -1,3 +1,7 @@
+# FIX07.97
+
+- Menu ☰: nowa pozycja „Kreatory ›” z listą wszystkich kreatorów (obudowa, skrzynka, futerał, organizer, panel, PCB, wyświetlacz, gałka, adapter, zaślepka, nóżki, haczyk, stojak, podstawka, pokrywka) oraz kreatorów z paska Wstaw (TFT, pokrywa, mocowania, kratka) i skrótem do galerii z wyszukiwaniem.
+
 # FIX07.96
 
 - „Wybierz element”: klik w łukową krawędź pokazuje promień łuku (R i ⌀). „Zapamiętaj promień” + „Zaokrąglij promieniem R…” pozwala dopasować zaokrąglenie innej krawędzi do istniejącego łuku.

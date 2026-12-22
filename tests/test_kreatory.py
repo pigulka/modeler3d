@@ -2125,3 +2125,16 @@ def test_zestaw_skrzynki_w_moje_wraca_do_kreatora(app):
     assert len({w["id"] for w in wz}) == 1
     assert p.evaluate("()=>window.__m3dHinge.edit()") is True
     p.wait_for_selector("#hbCreate", state="visible", timeout=5000)
+
+
+def test_menu_glowne_ma_liste_wszystkich_kreatorow(app):
+    """Menu ☰: „Kreatory” wypisuje wszystkie kreatory (z galerii i z paska Wstaw); wybór uruchamia kreator."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dWizards && document.getElementById('uxMenu')", timeout=10000)
+    p.click("#uxMenu")
+    p.locator("#uxPopup button", has_text="Kreatory").first.click()
+    t = p.inner_text("#uxPopup")
+    for nazwa in ["Obudowa", "Skrzynka z zawiasem", "Futerał na figurkę", "Organizer", "Panel czołowy", "Płytka PCB", "Wyświetlacz", "Gałka na oś", "Adapter / redukcja", "Haczyk", "Kreator TFT", "Wszystkie kreatory"]:
+        assert nazwa in t, nazwa
+    p.locator("#uxPopup button", has_text="Skrzynka z zawiasem").click()
+    p.wait_for_selector("#hbCreate", state="visible", timeout=8000)
