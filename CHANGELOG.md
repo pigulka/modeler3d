@@ -1,3 +1,7 @@
+# FIX07.91
+
+Moje kształty – zapis zestawu: kilka zaznaczonych brył trafia do jednego folderu pod wspólną nazwą (z kolorami i wzajemnym położeniem), a przycisk ⧉ na kafelku wstawia cały zestaw naraz.
+
 # FIX07.90
 
 Gwint w otworze – okno mówi, czy otwór ma już gwint („jest już gwint” albo „Brak gwintu”), pamięta to także po zapisie projektu; ostrzeżenie o zwężeniu otworu do rdzenia jest już tylko informacją.

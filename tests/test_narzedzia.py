@@ -335,3 +335,39 @@ def test_gwint_info_mowi_czy_otwor_ma_gwint(app):
     p.mouse.click(xy[0], xy[1])  # pierwszy klik wybiera bryłę, drugi otwór
     p.wait_for_timeout(1500)
     assert "jest już gwint" in _gwint_info(app, xy)
+
+
+def test_zapis_kilku_bryl_jako_zestaw_w_moje(app):
+    """Kilka zaznaczonych brył → osobne kształty w jednym folderze „Moje”; przycisk ⧉ wstawia całość w tym samym układzie."""
+    p = app.page
+    a = box([0, 0, 5], [40, 30, 10], color="#cc2222")
+    b = box([30, 0, 15], [10, 10, 10], color="#2244cc")
+    c = box([0, 40, 5], [20, 20, 10], color="#22aa44")
+    for o, n in ((a, "body"), (b, "lid"), (c, "pcb")):
+        o["name"] = n
+    app.load(project(a, b, c))
+    app.select(0, 1, 2)
+    app.click("#bSaveShape", 500)
+    p.wait_for_timeout(300)
+    p.keyboard.press("Control+a")
+    p.keyboard.type("tester TM5400")
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(800)
+    lib = p.evaluate("()=>JSON.parse(localStorage.getItem('modeler3d.lib.v1')||'[]').map(x=>({n:x.name,f:x.folder,c:x.color,s:x.set&&x.set.id}))")
+    assert sorted(x["n"] for x in lib) == ["body", "lid", "pcb"], lib
+    assert {x["f"] for x in lib} == {"tester TM5400"} and len({x["s"] for x in lib}) == 1
+    assert {x["c"] for x in lib} == {"#cc2222", "#2244cc", "#22aa44"}
+    # usuń oryginały i wstaw cały zestaw z biblioteki
+    app.select(0, 1, 2)
+    p.keyboard.press("Delete")
+    p.wait_for_timeout(500)
+    assert len(app.objects()) == 0
+    p.evaluate("()=>document.querySelector('#libTabMy').click()")
+    p.wait_for_timeout(300)
+    p.evaluate("()=>document.querySelector('#shapes3 .shape.mine .lbtn.setall').click()")
+    p.wait_for_timeout(1500)
+    obs = app.objects()
+    assert len(obs) == 3
+    pos = {o["name"] if "name" in o else i: o["p"] for i, o in enumerate(obs)}
+    xs = sorted(o["p"][0] for o in obs)
+    assert xs[2] - xs[0] == pytest.approx(30, abs=0.01)  # a(0) i b(30) zachowały odstęp
