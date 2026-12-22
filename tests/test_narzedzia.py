@@ -395,3 +395,61 @@ def test_zestaw_w_moje_zmiana_nazwy_i_przycisk_w_panelu(app):
     p.wait_for_timeout(800)
     f = p.evaluate("()=>JSON.parse(localStorage.getItem('modeler3d.lib.v1')||'[]').map(x=>x.folder)")
     assert f == ["nowy zestaw", "nowy zestaw"], f
+
+
+def test_wybierz_element_menu_dla_otworu_krawedzi_i_sciany(app):
+    """Tryb „Wybierz element”: klik w otwór/krawędź/ścianę pokazuje menu z opcjami tego elementu, a opcja uruchamia narzędzie na tym miejscu."""
+    p = app.page
+    app.load(project(box([0, 0, 10], [40, 40, 20]), box([0, 0, 10], [10, 10, 30], type="cylinder", hole=True)))
+    app.select(0, 1)
+    app.click("#bGroup", 1500)
+    app.click('[data-view="top"]', 600)
+    app.click('[data-view="fit"]', 600)
+    p.evaluate("()=>window.__m3dPick.open()")
+    assert p.evaluate("()=>window.__m3dPick.on")
+    xy = p.evaluate("()=>window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0])")
+    # otwór (środek bryły w widoku z góry)
+    p.mouse.click(xy[0], xy[1])
+    p.wait_for_selector("#pickMenu", timeout=15000)
+    t = p.inner_text("#pickMenu")
+    assert "Otwór" in t and "Gwint" in t and "Wymiary otworu" in t
+    # ściana płaska: róg bryły, ale nie krawędź
+    sc = p.evaluate("()=>{const s=window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0]);return window.__m3dPick.classify(s[0]+60,s[1]+60)&&window.__m3dPick.classify(s[0]+60,s[1]+60).type}")
+    assert sc in ("face", "edge", "body")
+    # opcja menu uruchamia narzędzie na otworze
+    p.locator("#pickMenu button", has_text="Wymiary otworu").click()
+    p.wait_for_function("()=>window.__hdOn", timeout=5000)
+    p.wait_for_function("()=>window.__m3dHole.sel.length===1", timeout=15000)
+    assert abs(p.evaluate("()=>window.__m3dHole.sel[0].d") - 10) < .2
+
+
+def test_wybierz_element_krawedz_i_sciana(app):
+    """„Wybierz element”: klik w krawędź daje opcje zaokrąglenia/fazy (krawędź zaznaczona), klik w ścianę – wyciągnięcie ściany."""
+    p = app.page
+    app.load(project(box([0, 0, 10], [40, 40, 20])))
+    app.click('[data-view="top"]', 600)
+    app.click('[data-view="fit"]', 600)
+    p.evaluate("()=>window.__m3dPick.open()")
+    pt = p.evaluate("""()=>{const s=window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0]);let e=null,f=null,best=99;
+      for(let dx=0;dx<600;dx+=1){const k=window.__m3dEdges.pickEdge(s[0]+dx,s[1]);if(k&&k.d<best){best=k.d;e=[s[0]+dx,s[1]]}
+        const c=window.__m3dPick.classify(s[0]+dx,s[1]);if(c&&c.type==='face'&&!f)f=[s[0]+dx*.3,s[1]];if(!c&&e)break}
+      return {e,f}}""")
+    assert pt["e"] and pt["f"], pt
+    p.mouse.click(*pt["e"])
+    p.wait_for_selector("#pickMenu", timeout=10000)
+    assert "Zaokrąglij krawędź" in p.inner_text("#pickMenu")
+    p.locator("#pickMenu button", has_text="Sfazuj").click()
+    p.wait_for_function("()=>window.__erOn", timeout=5000)
+    p.wait_for_function("()=>window.__m3dEdges.sel.length>=1", timeout=10000)
+    p.wait_for_function("()=>document.getElementById('erK').value==='chamfer'", timeout=5000)
+    p.keyboard.press("Escape")
+    p.wait_for_timeout(300)
+    if p.evaluate("()=>!!window.__erOn"):
+        app.click("#bEdgeR", 300)
+    p.evaluate("()=>window.__m3dPick.open()")
+    p.mouse.click(*pt["f"])
+    p.wait_for_selector("#pickMenu", timeout=10000)
+    assert "Wyciągnij" in p.inner_text("#pickMenu")
+    p.locator("#pickMenu button", has_text="Wyciągnij").click()
+    p.wait_for_function("()=>window.__puOn", timeout=5000)
+    p.wait_for_function("()=>!!window.__m3dPush.face", timeout=10000)

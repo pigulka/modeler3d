@@ -1,3 +1,7 @@
+# FIX07.94
+
+- Nowy tryb „◎ Wybierz element” (Modyfikuj): kliknij otwór, krawędź, brzeg otworu lub płaską ścianę, a pojawi się menu z opcjami tylko dla tego elementu (wymiary otworu, gwint, wkładka, zaokrąglenie, faza, wyciągnięcie ściany, szkic na ścianie). Wybrana opcja uruchamia zwykłe narzędzie od razu na klikniętym miejscu. Esc kończy tryb.
+
 # FIX07.93
 
 - Moje kształty: zestaw (i pojedyncza bryła) zrobiony kreatorem, np. skrzynka z zawiasem, pamięta ustawienia kreatora. Po wstawieniu z biblioteki dwuklik otwiera kreator, a nie tylko ogólne „Edytuj bryłę”.
