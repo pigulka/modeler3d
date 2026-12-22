@@ -1,3 +1,7 @@
+# FIX07.96
+
+- „Wybierz element”: klik w łukową krawędź pokazuje promień łuku (R i ⌀). „Zapamiętaj promień” + „Zaokrąglij promieniem R…” pozwala dopasować zaokrąglenie innej krawędzi do istniejącego łuku.
+
 # FIX07.95
 
 - „Wybierz element”: menu krawędzi i brzegu otworu ma też „Wyciągnij ścianę przy krawędzi” – uruchamia wyciąganie przylegającej, widocznej ściany płaskiej (np. słupka wokół otworu).

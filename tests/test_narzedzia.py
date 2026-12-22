@@ -470,3 +470,29 @@ def test_wybierz_element_wyciagnij_przy_krawedzi(app):
     p.locator("#pickMenu button", has_text="Wyciągnij ścianę przy krawędzi").first.click()
     p.wait_for_function("()=>window.__puOn", timeout=5000)
     p.wait_for_function("()=>!!window.__m3dPush.face", timeout=10000)
+
+
+def test_wybierz_element_mierzy_promien_luku_i_przenosi_go(app):
+    """Klik w okrągłą krawędź pokazuje promień łuku; „Zapamiętaj promień” wpisuje go potem do zaokrąglenia innej krawędzi."""
+    p = app.page
+    app.load(project(box([0, 0, 10], [20, 20, 20], type="cylinder"), box([40, 0, 10], [20, 20, 20])))
+    app.click('[data-view="top"]', 600)
+    app.click('[data-view="fit"]', 600)
+    p.evaluate("()=>window.__m3dPick.open()")
+    pts = p.evaluate("""()=>{const o=window.__m3dMagnet.objs(), s=window.__m3dMagnet.screen(o[0]), b=window.__m3dMagnet.screen(o[1]);let a=null,best=99,e=null,bb=99;
+      for(let dx=0;dx<300;dx++){const k=window.__m3dEdges.pickEdge(s[0]+dx,s[1]);if(k&&k.o===o[0]&&k.d<best){best=k.d;a=[s[0]+dx,s[1]]}
+        const k2=window.__m3dEdges.pickEdge(b[0]+dx,b[1]);if(k2&&k2.o===o[1]&&k2.d<bb){bb=k2.d;e=[b[0]+dx,b[1]]}}
+      return {a,e}}""")
+    assert pts["a"] and pts["e"], pts
+    r = p.evaluate("(q)=>{const c=window.__m3dPick.classify(q[0],q[1]);return c&&c.arc&&c.arc.r}", pts["a"])
+    assert r and abs(r - 10) < .6, r
+    p.mouse.click(*pts["a"])
+    p.wait_for_selector("#pickMenu", timeout=10000)
+    assert "łuk R 10" in p.inner_text("#pickMenu")
+    p.locator("#pickMenu button", has_text="Zapamiętaj promień").click()
+    assert abs(p.evaluate("()=>window.__pickR") - 10) < .6
+    p.mouse.click(*pts["e"])
+    p.wait_for_selector("#pickMenu", timeout=10000)
+    p.locator("#pickMenu button", has_text="Zaokrąglij promieniem R").click()
+    p.wait_for_function("()=>window.__erOn", timeout=5000)
+    p.wait_for_function("()=>Math.abs(parseFloat(document.getElementById('erR').value)-window.__pickR)<.01", timeout=5000)
