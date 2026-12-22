@@ -1,3 +1,11 @@
+# FIX07.68
+
+Podziel ramką. Opcjonalne ograniczenie głębokości w mm od najbliższego punktu każdej bryły w ramce.
+
+# FIX07.67
+
+Podziel ramką w narzędziu Obetnij ramką. Cięcie na wylot z zachowaniem obu części.
+
 # FIX07.66
 
 Moje kształty. Widok listy, zmiana nazwy, filtr bez folderu, import i eksport.
