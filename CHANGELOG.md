@@ -1,3 +1,7 @@
+# FIX07.93
+
+- Moje kształty: zestaw (i pojedyncza bryła) zrobiony kreatorem, np. skrzynka z zawiasem, pamięta ustawienia kreatora. Po wstawieniu z biblioteki dwuklik otwiera kreator, a nie tylko ogólne „Edytuj bryłę”.
+
 # FIX07.92
 
 - Moje kształty: przy wielu zaznaczonych bryłach panel po prawej ma przycisk „Zapisz zestaw (N) do ‘Moje’…”.

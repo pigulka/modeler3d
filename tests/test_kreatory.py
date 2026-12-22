@@ -2095,3 +2095,33 @@ def test_organizer_zapisany_w_moje_da_sie_edytowac(app):
     app.click("#orCreate", 2000)
     assert len(app.objects()) == 1
     assert app.stl().extents == pytest.approx([120, 100, 40], abs=0.1)
+
+
+def test_zestaw_skrzynki_w_moje_wraca_do_kreatora(app):
+    """Skrzynka z zawiasem zapisana w „Moje” jako zestaw: po wstawieniu ⧉ części wciąż mają ustawienia kreatora (dwuklik otwiera kreator)."""
+    p = app.page
+    otworz_skrzynke(app)
+    app.click("#hbCreate", 2500)
+    n = len(app.objects())
+    assert n >= 2
+    p.keyboard.press("Control+a")
+    p.wait_for_timeout(300)
+    app.click("#bSaveShape", 500)
+    p.wait_for_timeout(300)
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(1000)
+    p.evaluate("()=>document.querySelector('#libTabMy').click()")
+    p.wait_for_timeout(300)
+    p.keyboard.press("Control+a")
+    p.keyboard.press("Delete")
+    p.wait_for_timeout(400)
+    assert len(app.objects()) == 0
+    p.evaluate("()=>document.querySelector('#shapes3 .shape.mine .lbtn.setall').click()")
+    p.wait_for_timeout(1500)
+    objs = app.save()["objects"]
+    assert len(objs) == n
+    wz = [o.get("wz") for o in objs]
+    assert all(w and w["kind"] == "hbox" for w in wz), wz
+    assert len({w["id"] for w in wz}) == 1
+    assert p.evaluate("()=>window.__m3dHinge.edit()") is True
+    p.wait_for_selector("#hbCreate", state="visible", timeout=5000)
