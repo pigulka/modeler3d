@@ -1,3 +1,19 @@
+# FIX07.82
+
+Organizer – uchwyty rozmiaru, siatka i wyrównywanie osi oraz krawędzi.
+
+# FIX07.81
+
+Organizer – odstępy według obrysów, bieżący pomiar i obrót kieszeni o 90°.
+
+# FIX07.80
+
+Organizer – swobodne kieszenie i odciski modeli ze sceny.
+
+# FIX07.79
+
+Panel czołowy – wspólne ustawienia czterech otworów, średnice M2–M6, rozstaw osi.
+
 # FIX07.78
 
 Organizer – wymiary komory, osobne dno, przednia komora i podsumowanie.
