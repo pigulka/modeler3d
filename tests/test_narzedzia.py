@@ -491,6 +491,9 @@ def test_wybierz_element_mierzy_promien_luku_i_przenosi_go(app):
     assert "łuk R 10" in p.inner_text("#pickMenu")
     p.locator("#pickMenu button", has_text="Zapamiętaj promień").click()
     assert abs(p.evaluate("()=>window.__pickR") - 10) < .6
+    p.wait_for_timeout(500)
+    pts["e"] = p.evaluate("""()=>{const o=window.__m3dMagnet.objs(), b=window.__m3dMagnet.screen(o[1]);let e=null,bb=99;
+      for(let dx=0;dx<300;dx++){const k2=window.__m3dEdges.pickEdge(b[0]+dx,b[1]);if(k2&&k2.o===o[1]&&k2.d<bb){bb=k2.d;e=[b[0]+dx,b[1]]}}return e}""")
     p.mouse.click(*pts["e"])
     p.wait_for_selector("#pickMenu", timeout=10000)
     p.locator("#pickMenu button", has_text="Zaokrąglij promieniem R").click()
