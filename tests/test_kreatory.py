@@ -2138,3 +2138,17 @@ def test_menu_glowne_ma_liste_wszystkich_kreatorow(app):
         assert nazwa in t, nazwa
     p.locator("#uxPopup button", has_text="Skrzynka z zawiasem").click()
     p.wait_for_selector("#hbCreate", state="visible", timeout=8000)
+
+
+def test_lewy_panel_ma_kategorie_kreatory(app):
+    """Lista kategorii po lewej ma „Kreatory” z kafelkami wszystkich kreatorów; kafelek uruchamia kreator."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dWizards && document.querySelector('#wizardsList button')", timeout=10000)
+    assert "Kreatory" in p.inner_text("#libCat")
+    p.select_option("#libCat", "wizards")
+    p.wait_for_selector("#wizardsList", state="visible", timeout=5000)
+    t = p.inner_text("#wizardsList")
+    for nazwa in ["Obudowa", "Skrzynka z zawiasem", "Futerał na figurkę", "Organizer", "Płytka PCB", "Adapter / redukcja", "Kreator TFT"]:
+        assert nazwa in t, nazwa
+    p.locator('#wizardsList [data-wizard-tile="hinge"]').click()
+    p.wait_for_selector("#hbCreate", state="visible", timeout=8000)

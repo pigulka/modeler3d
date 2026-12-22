@@ -1,3 +1,7 @@
+# FIX07.98
+
+- Lewy panel: nowa kategoria „Kreatory” na liście kategorii kształtów (obok Podstawowe, Elektronika, Moje kształty…) z kafelkami wszystkich kreatorów i skrótem do galerii.
+
 # FIX07.97
 
 - Menu ☰: nowa pozycja „Kreatory ›” z listą wszystkich kreatorów (obudowa, skrzynka, futerał, organizer, panel, PCB, wyświetlacz, gałka, adapter, zaślepka, nóżki, haczyk, stojak, podstawka, pokrywka) oraz kreatorów z paska Wstaw (TFT, pokrywa, mocowania, kratka) i skrótem do galerii z wyszukiwaniem.
