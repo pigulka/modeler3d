@@ -1,3 +1,7 @@
+# FIX07.90
+
+Gwint w otworze – okno mówi, czy otwór ma już gwint („jest już gwint” albo „Brak gwintu”), pamięta to także po zapisie projektu; ostrzeżenie o zwężeniu otworu do rdzenia jest już tylko informacją.
+
 # FIX07.89
 
 Moje kształty – kształt zrobiony kreatorem (np. Organizer) pamięta ustawienia kreatora, więc po wstawieniu z biblioteki dwuklik znów otwiera kreator.

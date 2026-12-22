@@ -295,3 +295,43 @@ def test_wyciagnij_sciane_na_wskros_usuwa_bryle(app):
     p.keyboard.press("Control+z")
     p.wait_for_timeout(800)
     assert len(app.objects()) == 1
+
+
+def _gwint_info(app, xy):
+    p = app.page
+    p.mouse.click(xy[0], xy[1])
+    p.wait_for_timeout(1500)
+    p.wait_for_function("()=>!document.querySelector('#thOk').disabled", timeout=20000)
+    return p.evaluate("()=>document.querySelector('#thSt').innerText")
+
+
+def test_gwint_info_mowi_czy_otwor_ma_gwint(app):
+    """Okno „Gwint w otworze”: przed cięciem „Brak gwintu” (bez czerwonego ostrzeżenia o zwężeniu),
+    po cięciu – „jest już gwint”, także po zapisie i wczytaniu projektu."""
+    p = app.page
+    app.load(project(box([0, 0, 10], [40, 40, 20]), box([0, 0, 10], [10, 10, 30], type="cylinder", hole=True)))
+    app.select(0, 1)
+    app.click("#bGroup", 1500)
+    app.select(0)
+    app.click('[data-view="top"]', 600)
+    app.click("#bThread", 800)
+    xy = p.evaluate("()=>window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0])")
+    t = _gwint_info(app, xy)
+    assert "Brak gwintu" in t and "jest już gwint" not in t and "⚠" not in t
+    p.evaluate("()=>document.querySelector('#thOk').click()")
+    p.wait_for_timeout(800)
+    p.get_by_role("button", name="Kontynuuj").click()
+    p.wait_for_function("()=>window.__m3dThreadLast", timeout=90000)
+    p.wait_for_timeout(1000)
+    assert "jest już gwint" in _gwint_info(app, xy)
+    data = app.save()
+    assert data["objects"][0]["th"][0]["d"] == 9.6
+    app.load(data)
+    app.click('[data-view="top"]', 600)
+    if p.evaluate("()=>!!window.__thOn"):
+        app.click("#bThread", 400)
+    app.click("#bThread", 800)
+    xy = p.evaluate("()=>window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0])")
+    p.mouse.click(xy[0], xy[1])  # pierwszy klik wybiera bryłę, drugi otwór
+    p.wait_for_timeout(1500)
+    assert "jest już gwint" in _gwint_info(app, xy)
