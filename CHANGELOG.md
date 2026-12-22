@@ -1,3 +1,23 @@
+# FIX07.78
+
+Organizer – wymiary komory, osobne dno, przednia komora i podsumowanie.
+
+# FIX07.77
+
+Futerał na figurkę. Kompaktowa wysokość, zagłębienie w mm i podgląd podziału.
+
+# FIX07.76
+
+Skrzynka z zawiasem. Ręczny podział wysokości i niezależne pasowanie zamknięcia.
+
+# FIX07.75
+
+Generator obudów. Przeliczanie obrysu na wnętrze, ustawienia dna, pokrywy, pasowania i schemat w widoku prostym.
+
+# FIX07.74
+
+Wstaw → Kreatory. Katalog, wyszukiwanie ustawień i powiększanie kreatorów.
+
 # FIX07.73
 
 Podział modeli → Cięcie pod kątem. Nachylenie, obrót, przesunięcie i podgląd 3D.

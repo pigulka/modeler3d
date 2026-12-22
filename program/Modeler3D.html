@@ -359,8 +359,17 @@ body:has(#m3dStart:not([hidden])) #m3Help,body:has(#m3dStart:not([hidden])) #hin
 @media (max-height:720px),(max-width:480px){#m3dStart{padding:10px 12px 8px}#m3dStart h2{margin:0 0 8px;font-size:16px}#m3dTiles,#m3dModels .mg{gap:6px;margin-bottom:6px}#m3dStart button{padding:6px 3px 5px}#m3dStart button span{font-size:24px}#m3dStart button b{font-size:12.5px}#m3dStartHint{display:none}#m3dStart a{font-size:12px}}
 #encSimple{display:none}
 #encMode{width:100%;justify-content:center;margin:0 0 6px}
+#outer75{background:#e8f4fc;color:#163e61;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#outer75 summary{cursor:pointer;font-weight:650}
+#outer75 small{display:block;font-size:12px;margin:6px 0}
+#outer75 input{box-sizing:border-box;width:100%;min-width:0;padding:5px;border:1px solid #b6cadd;border-radius:5px}
+#outer75 .sgrid,#encSimple .thick75{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#outer75 i{font-style:normal;display:block;margin:4px 0}
+#inside75{margin:8px 0}
+#encBox.simple #encSchemaBox{display:block!important}
+#encBox.simple #encMode{margin-bottom:2px}
 #encBox.simple #encSimple{display:block}
-#encBox.simple>*:not(h2):not(#encMode):not(#encSimple):not(#encFoot){display:none!important}
+#encBox.simple>*:not(h2):not(#encMode):not(#encSimple):not(#encFoot):not(#outer75):not(#encSchemaBox):not(.bar74){display:none!important}
 #encSimple h4{margin:12px 0 6px}
 #encSimple .sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
 #encSimple .sgrid i{font-style:normal;display:block}
@@ -414,7 +423,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
   <button class="btn" id="bVent" title="Kratka wentylacyjna: szczeliny, otwory albo plaster miodu o podanych wymiarach – bryła-otwór do odjęcia od obudowy">▦ Kratka went.</button>
   <button class="btn" id="bDeco" title="Ozdobniki: ramki, linie, narożniki, fale, szrafura, kratka albo własny kształt z „Moje” – na powierzchni bryły lub jako osobna bryła">✦ Ozdobnik…</button>
   <button class="btn" id="bText" title="Tekst na dowolnej bryle: wypukły albo wgłębiony, na płaskiej i na owalnej powierzchni (z zewnątrz i od środka)">Aa Tekst…</button>
-  <button class="btn" id="bEnc" title="Generator kompletnej obudowy z pokrywą lub panelem">▭ Obudowa…</button>
+  <button class="btn" id="bWizards74" title="Kreatory modeli i elektroniki">Kreatory</button><button class="btn" id="bEnc" title="Generator kompletnej obudowy z pokrywą lub panelem">▭ Obudowa…</button>
   <button class="btn" id="bSk" title="Narysuj kontur 2D i wyciągnij go do bryły (lub otworu)">✏ Wyciągnij ze szkicu…</button>
   <button class="btn" id="bScr" title="Bazgroły: rysuj grubym pisakiem, a kreski po „Gotowe” same stają się bryłą 3D">〰 Bazgroły</button>
   <button class="btn" id="bPen" title="Rysuj odręcznie: otwiera edytor kształtów od razu z włączonym ołówkiem – obrysuj kształt myszą lub rysikiem, a potem wyciągnij go w bryłę lub otwór">✍ Rysuj odręcznie</button>
@@ -734,10 +743,15 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
 <div id="encModal"><div id="encBox">
   <h2 id="encTitle">Generator obudowy</h2>
   <button type="button" class="btn" id="encMode">Wszystkie ustawienia</button>
-  <div id="encSimple">
+  <details id="outer75"><summary>Ustaw wymiary zewnętrzne (mm)</summary>
+<small>Obrys korpusu bez wystających mocowań. Grubości ścianek, dna i pokrywy zostaną zachowane.</small>
+<div class="sgrid"><label><i>Szerokość</i><input id="outW75" inputmode="decimal"></label><label><i>Głębokość</i><input id="outD75" inputmode="decimal"></label><label><i>Wysokość</i><input id="outH75" inputmode="decimal"></label></div>
+<div id="inside75" role="status"></div>
+<button type="button" class="btn" id="use75">Zastosuj wymiary</button> <button type="button" class="btn" id="reset75">Przywróć</button></details>
+<div id="encSimple">
     <h4>1. Wymiary w środku (mm)</h4>
     <div class="sgrid"><label><i>Szerokość</i><input type="number" id="sW" min="20" step="1"></label><label><i>Głębokość</i><input type="number" id="sD" min="20" step="1"></label><label><i>Wysokość</i><input type="number" id="sH" min="12" step="1"></label></div>
-    <div class="erow"><label>Grubość ścianek (mm)</label><input type="number" id="sT" min="1" step="0.2"></div>
+    <div class="sgrid thick75"><label><i>Ścianki</i><input type="number" id="sT" min="1" step="0.2"></label><label><i>Dno</i><input type="number" id="sB75" min="2" step="0.1"></label><label><i>Pokrywa</i><input type="number" id="sL75" min="1.5" step="0.1" title="Grubość pokrywy i wysokość miejsca na jej osadzenie"></label></div>
     <div class="erow"><label>Płytka w środku</label><select id="sBoard"></select></div>
     <div class="erow"><label>Ekran na górze</label><select id="sDisp"></select></div>
     <div id="sNote"></div>
@@ -750,7 +764,8 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
     <div class="sbtns" id="sVent"><button type="button" class="btn" data-v="side">Z boku</button><button type="button" class="btn" data-v="top">Na górze</button><button type="button" class="btn" data-v="hex">Plaster miodu</button></div>
     <div id="sVList"></div>
     <h4>5. Mocowania</h4>
-    <div class="erow"><label>Zamknięcie: pokrywa na</label><select id="sLid"><option value="screw">śruby</option><option value="snap">zatrzask</option><option value="none">bez pokrywy</option></select></div>
+    <div class="erow"><label>Zamknięcie</label><select id="sLid"><option value="screw">Nakładka na śruby</option><option value="inset">Wpuszczana na śruby</option><option value="snap">zatrzask</option><option value="none">bez pokrywy</option></select></div>
+    <div class="erow"><label for="sC75">Luz na stronę (mm)</label><input id="sC75" type="number" min="0" step="0.05"></div>
     <label class="schk"><input type="checkbox" id="sEars">Uszy na śruby po bokach</label>
     <label class="schk"><input type="checkbox" id="sHang">Dwa otwory w spodzie (na ścianę)</label>
     <label class="schk"><input type="checkbox" id="sFeet">Gniazda na gumowe nóżki</label>
@@ -977,6 +992,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
       insert:'<path d="M7 4h10v16H7z"/><path d="M7 8h10M7 12h10M7 16h10" stroke-opacity=".5"/><circle cx="12" cy="12" r="2"/>',
       holeDim:'<circle cx="12" cy="12" r="7"/><path d="M4 20L20 4M20 4h-4.5M20 4v4.5M4 20h4.5M4 20v-4.5"/>',
       trim:'<path d="M3 8V3h5M12 3h4M20 3h1v5M21 12v4M21 20v1h-5M12 21H8M4 21H3v-5M3 12v0"/><circle cx="8" cy="15" r="2"/><circle cx="8" cy="9" r="2"/><path d="M9.7 10l7 6M9.7 14l7-6"/>',
+      wiz74:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17h7m-3.5-3.5v7"/>',
       faceSk:'<path d="M4 20V6l4-3h12v14l-4 3z"/><path d="M4 6h12v14M16 6l4-3"/><path d="M7 10h6v6H7z"/>',
       shell:'<path d="M3 5h18v15H3z"/><path d="M7 5v11h10V5"/>',
       edgeR:'<path d="M4 20V12a8 8 0 0 1 8-8h8"/><path d="M4 4h3M4 4v3"/>',
@@ -991,7 +1007,7 @@ body:has(#encModal.show) #m3Help,body:has(#encModal.show) #hint,body:has(#profMo
       ['Ułożenie', [['bAlign','align','Wyrównaj'],['bToPt','toPt','Do elementu'],['bExtTo','extTo','Wyciągnij do'],['bPutTo','putTo','Przesuń do'],['bDrop','drop','Opuść'],['bNear','putTo','Dosuń do bryły'],['bArrange','arrange','Ułóż do druku'],['bWP','wp','Płaszczyzna rob.'],['bFuse','fuse','Dociągnij']]],
       ['Przekształć', [['bMirX','mirx','Lustro X'],['bMirY','miry','Lustro Y'],['bMirZ','mirz','Lustro Z'],['bArray','array','Szyk'],['bRound','round','Zaokrąglij']]],
       ['Modyfikuj', [['bPush','push','Wyciągnij ścianę'],['bEdgeR','edgeR','Zaokrąglij krawędzie'],['bShell','shell','Wydrąż'],['bFaceSk','faceSk','Szkic na ścianie'],['bTrim','trim','Obetnij ramką'],['bHoleDim','holeDim','Wymiary otworu'],['bThread','thread','Gwint'],['bInsert','insert','Wkładki'],['bErase','erase','Wymaż'],['bFill','fill','Wypełnij'],['bMoveHole','moveHole','Przesuń otwór'],['bFixMesh','fix','Napraw siatkę'],['bProj','projPl','Rzutuj na płaszczyznę'],['bSweep','sweep','Po ścieżce'],['bSaveShape','star','Do „Moje”']]],
-      ['Wstaw', [['bText','text','Tekst'],['bDeco','deco','Ozdobnik'],['bVent','vent','Kratka went.'],['bMount','mount','Mocowania'],['bLid','lid','Pokrywa'],['bSnap','snap','Przyklej'],['bTft','tft','TFT'],['bEnc','enc','Obudowa'],['bProf','prof','Z profilu'],['bSk','sk','Ze szkicu'],['bSvgIn','drop','Import SVG'],['bStlIn','drop','Import STL/OBJ'],['bPen','pen','Rysuj odręcznie'],['bScr','scr','Bazgroły']]],
+      ['Wstaw', [['bWizards74','wiz74','Kreatory'],['bText','text','Tekst'],['bDeco','deco','Ozdobnik'],['bVent','vent','Kratka went.'],['bMount','mount','Mocowania'],['bLid','lid','Pokrywa'],['bSnap','snap','Przyklej'],['bTft','tft','TFT'],['bEnc','enc','Obudowa'],['bProf','prof','Z profilu'],['bSk','sk','Ze szkicu'],['bSvgIn','drop','Import SVG'],['bStlIn','drop','Import STL/OBJ'],['bPen','pen','Rysuj odręcznie'],['bScr','scr','Bazgroły']]],
       ['Rura', [['bPipe','pipe','Prosta'],['bElbow','elbow','Kolano'],['bTee','tee','Trójnik'],['bHelix','helix','Spirala']]],
       ['Widok', [['bSketch','sketch','Szkic'],['bSizeDim','dims','Pokaż wymiary'],['bSection','section','Przekrój'],['bMeas','meas','Zmierz'],['bNote','note','Notatka'],['bNoteVis','noteVis','Pokaż notatki'],['bTbl2','drop','Stół 2'],['bTbl2Go','drop','Na stół 1/2'],['bStlT1','drop','STL stół 1'],['bStlT2','drop','STL stół 2'],['bThreeT1','drop','3MF stół 1'],['bThreeT2','drop','3MF stół 2'],['bPerspective','proj','Ortogonalny'],['bChk','chk','Kontrola druku'],['bKeys','cheat','Lista skrótów']]],
       ['Plik', [['bSaveQ','save','Zapisz']]]
@@ -5508,7 +5524,7 @@ function m3dEncHints(o,errs){const box=D("#encInfo");let h="";const f=m3dFitSize
   const v=m3dOverlaps(o);v.length&&(h+='<div class="m3dOver" style="margin-top:5px;color:#c06a00">⚠ Nakładają się: '+v.slice(0,3).join("; ")+(v.length>3?" (i jeszcze "+(v.length-3)+")":"")+".</div>");
   if(!h)return;box.insertAdjacentHTML("beforeend",h);
   D("#m3dGrow")?.addEventListener("click",()=>{[["eW",f.W],["eD",f.D],["eH",f.H]].forEach(([id,val])=>{const e=D("#"+id);if(parseFloat(e.value)>=val)return;e.value=val,e.dispatchEvent(new Event("input",{bubbles:!0})),e.dispatchEvent(new Event("change",{bubbles:!0}))})})}
-function Xn(){let o=tp(),t=[...new Set(ep(o))],n=[o.W,o.D,o.H,o.t,o.tb,o.lt].every(isFinite)?"Wymiary zewn\u0119trzne korpusu: <b>"+ri(o.W+2*o.t)+" \xD7 "+ri(o.D+2*o.t)+" \xD7 "+ri(o.tb+o.H+o.lt)+" mm</b>":"";t.length&&(n+='<br><b style="color:var(--danger)">'+t.join("<br>")+"</b>"),D("#encInfo").innerHTML=n,m3dEncHints(o,t),document.querySelectorAll("#tfts .ccard").forEach((i,s)=>{let a=i.querySelector(".twarn");a||(a=document.createElement("div"),a.className="twarn",a.style.cssText="color:var(--danger);font-size:12px;font-weight:600;margin-top:6px",i.appendChild(a)),a.innerHTML=t.filter(r=>r.startsWith("TFT "+(s+1)+":")).map(r=>r.replace(/^TFT \d+: /,"\u26A0 ")+" Pokrywa nie zostanie zaktualizowana, dop\xF3ki to nie zniknie.").join("<br>")}),D("#encOk").disabled=t.length>0;try{qU(o)}catch(i){console.warn("schemat obudowy",i)}}var HE=null,mE=!1,Ad=!1,wl=!1;function Ol(o){Sn=o?o.userData.enc.id:null,o?Rd(o.userData.enc.ui):(Wi=[],Hr=[],Fr(),zl()),m3dDispSync(),wl=!1,D("#encTitle").textContent=o?"Edycja obudowy":"Generator obudowy",D("#encOk").textContent=o?"Zastosuj zmiany":"Utw\xF3rz",Ks.style.top=D("#top").offsetHeight+"px",Ks.classList.add("show"),Jl(),Xn(),m3dSimpleOpen(o)}function qE(){clearTimeout(HE),Ks.classList.remove("show"),Qa=null,Rr(),document.querySelectorAll("#encModal .hl").forEach(o=>o.classList.remove("hl"))}D("#eMode").addEventListener("change",()=>Fr());D("#bEnc").addEventListener("click",()=>Ol(null));var yi=(()=>{let o=(n,i,s,a,r,c,h,A)=>({n,wall:i,at:s,w:a,h:r,z0:c,dep:h,shape:A||"rect"}),t=[o("Ethernet RJ45","right",-17.75,16,13.5,6.75,21),o("USB 3.0 (2\xD7)","right",1,13.1,15.4,7.7,17),o("USB 2.0 (2\xD7)","right",19,13.1,15.4,7.7,17)],e=(n,i)=>Object.assign({name:n,group:"Raspberry Pi",L:85,W:56,holes:[[-39,-24.5,2.7],[19,-24.5,2.7],[-39,24.5,2.7],[19,24.5,2.7]],c:[o("USB-C (zasilanie)","front",-31.3,9,3.3,1.65,7.4,"pill"),o("micro-HDMI 0","front",-16.5,6.6,3,1.5,6),o("micro-HDMI 1","front",-3,6.6,3,1.5,6),o("Audio 3,5 mm","front",11,6,6,3,12.5,"round"),...t,o("Karta microSD","left",0,12,2.2,-1.4,11)],x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor",cx:-8.5,cy:2,sx:15,sy:15,z0:0,sz:2.4,col:10134445}],hot:[-8.5,2,26,18],lidCuts:[{n:"Dost\u0119p do GPIO",x:-10,y:24.5,w:53,h:7,shape:"rect"}]},i);let p3=Object.assign({},e("Raspberry Pi 3B+ / 3B"),{c:[o("micro-USB (zasilanie)","front",-31.9,8.5,3.2,1.6,6,"pill"),o("HDMI","front",-10.3,15,6.5,3.25,6),o("Audio 3,5 mm","front",11,6,6,3,12.5,"round"),o("Ethernet RJ45","right",-17.75,16,13.5,6.75,21),o("USB 2.0 (2\xD7)","right",1,13.3,16,8,17),o("USB 2.0 (2\xD7)","right",19,13.3,16,8,17),o("Karta microSD","left",0,12,2.2,-1.4,11)],x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor",cx:-15.4,cy:3.7,sx:14,sy:14,z0:0,sz:2.4,col:10134445}],hot:[-15.4,3.7,26,18]});return{pi4:e("Raspberry Pi 4B"),pi3:p3,pi5:e("Raspberry Pi 5",{x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor + radiator",cx:-8.5,cy:2,sx:20,sy:20,z0:0,sz:5,col:12107976}],hot:[-8.5,2,28,20]}),pizero:{name:"Raspberry Pi Zero 2 W",group:"Raspberry Pi",L:65,W:30,holes:[[-29,-11.5,2.75],[29,-11.5,2.75],[-29,11.5,2.75],[29,11.5,2.75]],c:[o("mini-HDMI","front",-20.1,11.2,3.2,1.6,7.5),o("micro-USB (dane)","front",8.9,7.6,2.7,1.4,5.6,"pill"),o("micro-USB (zasilanie)","front",21.5,7.6,2.7,1.4,5.6,"pill"),o("Karta microSD","left",0,11.5,1.8,.9,11)],x:[{n:"Procesor",cx:0,cy:0,sx:12,sy:12,z0:0,sz:1.6,col:10134445}],hot:[0,0,16,12],lidCuts:[{n:"Dost\u0119p do GPIO",x:0,y:11.5,w:53,h:7,shape:"rect"}]},pico:{name:"Raspberry Pi Pico",group:"Raspberry Pi",L:51,W:21,holes:[[-20.7,-8.5,2.1],[20.7,-8.5,2.1],[-20.7,8.5,2.1],[20.7,8.5,2.1]],pinsBelow:0,c:[o("micro-USB","left",0,7.6,2.8,1.55,5.6,"pill")],x:[{n:"Z\u0142\u0105cza 2\xD720",cx:0,cy:-9.9,sx:50.8,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza 2\xD720",cx:0,cy:9.9,sx:50.8,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[0,0,0,0]},esp32dk:{name:"ESP32 DevKitC V4 (WROOM-32, 38 pin)",group:"ESP32",L:54.4,W:27.9,holes:[],pinsBelow:6,c:[o("micro-USB","left",0,7.5,2.8,1.45,5.6,"pill")],x:[{n:"Modu\u0142 ESP32-WROOM-32",cx:14.5,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-1.5,cy:-12.7,sx:48.3,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-1.5,cy:12.7,sx:48.3,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[14.5,0,0,0]},esp32v1:{name:"ESP32 DevKit V1 (DOIT, 30 pin)",group:"ESP32",L:51.5,W:28.5,holes:[],pinsBelow:6,c:[o("micro-USB","left",0,7.5,2.8,1.45,5.6,"pill")],x:[{n:"Modu\u0142 ESP32-WROOM-32",cx:12.5,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-3,cy:-12.7,sx:38.1,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-3,cy:12.7,sx:38.1,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[12.5,0,0,0]},xiao:{name:"Seeed XIAO ESP32 (C3, C6, S3)",group:"ESP32",L:21,W:17.8,holes:[],pinsBelow:0,c:[o("USB-C","left",0,9,3.3,1.65,7.4,"pill")],x:[],hot:[0,0,0,0]},esp32s3:{name:"ESP32-S3-DevKitC-1",group:"ESP32",L:70,W:25.5,holes:[],pinsBelow:6,c:[o("USB-C (UART)","left",-8,9,3.3,1.65,7.4,"pill"),o("USB-C (USB)","left",8,9,3.3,1.65,7.4,"pill")],x:[{n:"Modu\u0142 ESP32-S3",cx:18,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-1,cy:-10.2,sx:55.9,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-1,cy:10.2,sx:55.9,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[18,0,0,0]},uno:{name:"Arduino Uno R3",group:"Arduino",L:68.6,W:53.3,holes:[[-20.3,-24.15,3.2],[-19,24.05,3.2],[31.8,-19.05,3.2],[31.8,8.85,3.2]],pinsBelow:0,c:[o("USB-B","left",11.45,12.2,10.9,5.45,16.5),o("Gniazdo DC","left",-19.15,9.2,10.9,5.45,14.5)],x:[{n:"Z\u0142\u0105cza",cx:0,cy:-24.5,sx:50,sy:2.54,z0:0,sz:8.5,col:2236962},{n:"Z\u0142\u0105cza",cx:2,cy:24.5,sx:50,sy:2.54,z0:0,sz:8.5,col:2236962}],hot:[0,0,0,0]},oled096:{name:'Modu\u0142 OLED 0,96" I\xB2C (SSD1306)',group:"Modu\u0142y i wy\u015Bwietlacze",L:27.3,W:27.8,holes:[[-11.65,-11.9,2],[11.65,-11.9,2],[-11.65,11.9,2],[11.65,11.9,2]],pinsBelow:0,c:[],x:[{n:"Wy\u015Bwietlacz",cx:0,cy:2.2,sx:26,sy:19,z0:0,sz:2.4,col:1118481}],hot:[0,0,0,0],lidCuts:[{n:"Okno wy\u015Bwietlacza",x:0,y:3.6,w:23,h:12.2,shape:"rect",always:!0}]}}})();(function(){let o=D("#eBoard"),t={};for(let[e,n]of Object.entries(yi))(t[n.group]=t[n.group]||[]).push([e,n]);for(let e of Object.keys(t)){let n=document.createElement("optgroup");n.label=e,t[e].forEach(([i,s])=>{let a=document.createElement("option");a.value=i,a.textContent=s.name+" \u2013 "+s.L+"\xD7"+s.W+" mm",n.appendChild(a)}),o.appendChild(n)}})();function Zw(o){let t=[{sx:o.L,sy:o.W,sz:1.6,cx:0,cy:0,z:0}];return(o.x||[]).forEach(e=>t.push({sx:e.sx,sy:e.sy,sz:e.sz,cx:e.cx,cy:e.cy,z:1.6+e.z0})),(o.c||[]).forEach(e=>{let n=e.dep,i,s,a,r;e.wall==="front"||e.wall==="back"?(i=e.w,s=n,a=e.at,r=(e.wall==="front"?-1:1)*(o.W/2-n/2+.8)):(i=n,s=e.w,r=e.at,a=(e.wall==="left"?-1:1)*(o.L/2-n/2+.8)),t.push({sx:i,sy:s,sz:e.h,cx:a,cy:r,z:1.6+e.z0-e.h/2})}),o.pinsBelow&&(o.x||[]).filter(e=>e.n==="Z\u0142\u0105cza").forEach(e=>t.push({sx:e.sx,sy:.7,sz:o.pinsBelow,cx:e.cx,cy:e.cy,z:-o.pinsBelow})),t}var op={pi4:"Pi 4B",pi5:"Pi 5",pizero:"Pi Zero 2W",pico:"Pico",esp32dk:"ESP32 DevKitC",esp32v1:"ESP32 V1",esp32s3:"ESP32-S3",uno:"Uno R3",oled096:'OLED 0,96"'},Nl=window.__BIB||{};setTimeout(()=>{try{for(let[o,t,e]of[["enc_lid","TM5400 obudowa \u2013 pokrywa (skos pod TFT)","#cfd6de"],["enc_base","TM5400 obudowa \u2013 baza","#5f8fc2"],["tm5400","PCB Tester TM5400 (moja p\u0142ytka)","#2fa05a"]]){if(localStorage.getItem("m3d_"+o+"_del")||Re.some(s=>s.builtin===o))continue;let n=Vw(o),i=jE(n,t,e,!1);i.builtin=o,Re.unshift(i),Ua(i)}Mr()}catch(o){console.warn("seed LIB",o)}},900);function Vw(o){let t=Nl[o],e=Uint8Array.from(atob(t.b),c=>c.charCodeAt(0)),n=e.buffer,i=new Uint16Array(n,0,t.nv*3),s=t.w===4?new Uint32Array(n.slice(t.nv*6,t.nv*6+t.nf*12)):new Uint16Array(n,t.nv*6,t.nf*3),a=new Float32Array(t.nf*9);for(let c=0;c<t.nf*3;c++){let h=s[c];for(let A=0;A<3;A++)a[c*3+A]=t.mn[A]+i[h*3+A]/65535*(t.mx[A]-t.mn[A])}let r=new ce;return r.setAttribute("position",new qe(a,3)),r.computeVertexNormals(),ho(r),r}for(let[o,t]of Object.entries(yi)){let e="board_"+o;ro[e]={name:t.name,cat:"board",color:"#2fa05a",make:()=>{if(Nl[o])return Vw(o);let c=[];for(let l of Zw(t)){let I=new to(l.sx,l.sy,l.sz).toNonIndexed();I.translate(l.cx,l.cy,l.z+l.sz/2);for(let g of I.attributes.position.array)c.push(g)}let h=new ce;h.setAttribute("position",new re(c,3)),h.computeVertexNormals(),ho(h);let A=h.boundingBox.getCenter(new u);return h.translate(-A.x,-A.y,-A.z),h.computeBoundingBox(),h}};let n=ro[e].make(),i=n.boundingBox.getSize(new u);n.dispose(),ro[e].size=[+i.x.toFixed(2),+i.y.toFixed(2),+i.z.toFixed(2)];let s=Math.min(34/t.L,24/t.W);fE[e]='<svg viewBox="0 0 44 44"><rect x="'+(22-t.L*s/2).toFixed(1)+'" y="'+(22-t.W*s/2).toFixed(1)+'" width="'+(t.L*s).toFixed(1)+'" height="'+(t.W*s).toFixed(1)+'" rx="2" fill="#2fa05a" stroke="#1d6b3a" stroke-width="1.5"/><rect x="'+(22-t.L*s/2+3).toFixed(1)+'" y="'+19 .toFixed(1)+'" width="7" height="6" fill="#c9d1da"/><rect x="'+26 .toFixed(1)+'" y="'+17 .toFixed(1)+'" width="8" height="8" fill="#9aa3ad"/></svg>';let a=document.createElement("div");a.className="shape",a.draggable=!0,a.dataset.k=e,a.title="Model p\u0142ytki do sprawdzenia dopasowania (nie trafia do eksportu STL)",a.innerHTML=fE[e]+"<span>"+(op[o]||t.name)+"</span>",a.title=t.name+" \u2013 model p\u0142ytki do sprawdzenia dopasowania (nie trafia do eksportu STL)";let r=[];a.addEventListener("click",()=>{let c=Date.now();r=r.filter(h=>c-h.t<700),r.push({t:c,m:fr(e,void 0,!0)})}),a.addEventListener("dblclick",()=>{let c=r.map(h=>h.m).filter(h=>Nt.includes(h));if(r=[],!!c.length){for(let h=1;h<c.length;h++)Rn(c[h]);Wn?.(),Xw(c[0])}}),a.addEventListener("dragstart",c=>{c.dataTransfer.setData("text/plain",e),c.dataTransfer.effectAllowed="copy",dc=e}),D("#shapes5").appendChild(a)}var Ar=(o,t,e)=>e===90?[-t,o]:e===180?[-o,-t]:e===270?[t,-o]:[o,t],UM=["front","right","back","left"];function vU(o,t){return UM[(UM.indexOf(o)+t/90)%4]}var _U=(o,t,e)=>o==="front"?t:o==="back"?-t:o==="left"?-e:e;function $U(o){let t=1.6;return(o.c||[]).forEach(e=>{t=Math.max(t,1.6+e.z0+e.h/2)}),(o.x||[]).forEach(e=>{t=Math.max(t,1.6+e.z0+e.sz)}),t}function m3dFit(add,objs){
+function Xn(){sync75();let o=tp(),t=[...new Set(ep(o))],n=[o.W,o.D,o.H,o.t,o.tb,o.lt].every(isFinite)?"Wymiary zewn\u0119trzne korpusu: <b>"+ri(o.W+2*o.t)+" \xD7 "+ri(o.D+2*o.t)+" \xD7 "+ri(o.tb+o.H+o.lt)+" mm</b>":"";t.length&&(n+='<br><b style="color:var(--danger)">'+t.join("<br>")+"</b>"),D("#encInfo").innerHTML=n,m3dEncHints(o,t),document.querySelectorAll("#tfts .ccard").forEach((i,s)=>{let a=i.querySelector(".twarn");a||(a=document.createElement("div"),a.className="twarn",a.style.cssText="color:var(--danger);font-size:12px;font-weight:600;margin-top:6px",i.appendChild(a)),a.innerHTML=t.filter(r=>r.startsWith("TFT "+(s+1)+":")).map(r=>r.replace(/^TFT \d+: /,"\u26A0 ")+" Pokrywa nie zostanie zaktualizowana, dop\xF3ki to nie zniknie.").join("<br>")}),D("#encOk").disabled=t.length>0;try{qU(o)}catch(i){console.warn("schemat obudowy",i)}}var HE=null,mE=!1,Ad=!1,wl=!1;function Ol(o){Sn=o?o.userData.enc.id:null,o?Rd(o.userData.enc.ui):(Wi=[],Hr=[],Fr(),zl()),m3dDispSync(),wl=!1,D("#encTitle").textContent=o?"Edycja obudowy":"Generator obudowy",D("#encOk").textContent=o?"Zastosuj zmiany":"Utw\xF3rz",Ks.style.top=D("#top").offsetHeight+"px",Ks.classList.add("show"),Jl(),Xn(),m3dSimpleOpen(o)}function qE(){clearTimeout(HE),Ks.classList.remove("show"),Qa=null,Rr(),document.querySelectorAll("#encModal .hl").forEach(o=>o.classList.remove("hl"))}D("#eMode").addEventListener("change",()=>Fr());D("#bEnc").addEventListener("click",()=>Ol(null));var yi=(()=>{let o=(n,i,s,a,r,c,h,A)=>({n,wall:i,at:s,w:a,h:r,z0:c,dep:h,shape:A||"rect"}),t=[o("Ethernet RJ45","right",-17.75,16,13.5,6.75,21),o("USB 3.0 (2\xD7)","right",1,13.1,15.4,7.7,17),o("USB 2.0 (2\xD7)","right",19,13.1,15.4,7.7,17)],e=(n,i)=>Object.assign({name:n,group:"Raspberry Pi",L:85,W:56,holes:[[-39,-24.5,2.7],[19,-24.5,2.7],[-39,24.5,2.7],[19,24.5,2.7]],c:[o("USB-C (zasilanie)","front",-31.3,9,3.3,1.65,7.4,"pill"),o("micro-HDMI 0","front",-16.5,6.6,3,1.5,6),o("micro-HDMI 1","front",-3,6.6,3,1.5,6),o("Audio 3,5 mm","front",11,6,6,3,12.5,"round"),...t,o("Karta microSD","left",0,12,2.2,-1.4,11)],x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor",cx:-8.5,cy:2,sx:15,sy:15,z0:0,sz:2.4,col:10134445}],hot:[-8.5,2,26,18],lidCuts:[{n:"Dost\u0119p do GPIO",x:-10,y:24.5,w:53,h:7,shape:"rect"}]},i);let p3=Object.assign({},e("Raspberry Pi 3B+ / 3B"),{c:[o("micro-USB (zasilanie)","front",-31.9,8.5,3.2,1.6,6,"pill"),o("HDMI","front",-10.3,15,6.5,3.25,6),o("Audio 3,5 mm","front",11,6,6,3,12.5,"round"),o("Ethernet RJ45","right",-17.75,16,13.5,6.75,21),o("USB 2.0 (2\xD7)","right",1,13.3,16,8,17),o("USB 2.0 (2\xD7)","right",19,13.3,16,8,17),o("Karta microSD","left",0,12,2.2,-1.4,11)],x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor",cx:-15.4,cy:3.7,sx:14,sy:14,z0:0,sz:2.4,col:10134445}],hot:[-15.4,3.7,26,18]});return{pi4:e("Raspberry Pi 4B"),pi3:p3,pi5:e("Raspberry Pi 5",{x:[{n:"Z\u0142\u0105cze GPIO 2\xD720",cx:-10,cy:24.5,sx:51,sy:5.1,z0:0,sz:8.5,col:2236962},{n:"Procesor + radiator",cx:-8.5,cy:2,sx:20,sy:20,z0:0,sz:5,col:12107976}],hot:[-8.5,2,28,20]}),pizero:{name:"Raspberry Pi Zero 2 W",group:"Raspberry Pi",L:65,W:30,holes:[[-29,-11.5,2.75],[29,-11.5,2.75],[-29,11.5,2.75],[29,11.5,2.75]],c:[o("mini-HDMI","front",-20.1,11.2,3.2,1.6,7.5),o("micro-USB (dane)","front",8.9,7.6,2.7,1.4,5.6,"pill"),o("micro-USB (zasilanie)","front",21.5,7.6,2.7,1.4,5.6,"pill"),o("Karta microSD","left",0,11.5,1.8,.9,11)],x:[{n:"Procesor",cx:0,cy:0,sx:12,sy:12,z0:0,sz:1.6,col:10134445}],hot:[0,0,16,12],lidCuts:[{n:"Dost\u0119p do GPIO",x:0,y:11.5,w:53,h:7,shape:"rect"}]},pico:{name:"Raspberry Pi Pico",group:"Raspberry Pi",L:51,W:21,holes:[[-20.7,-8.5,2.1],[20.7,-8.5,2.1],[-20.7,8.5,2.1],[20.7,8.5,2.1]],pinsBelow:0,c:[o("micro-USB","left",0,7.6,2.8,1.55,5.6,"pill")],x:[{n:"Z\u0142\u0105cza 2\xD720",cx:0,cy:-9.9,sx:50.8,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza 2\xD720",cx:0,cy:9.9,sx:50.8,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[0,0,0,0]},esp32dk:{name:"ESP32 DevKitC V4 (WROOM-32, 38 pin)",group:"ESP32",L:54.4,W:27.9,holes:[],pinsBelow:6,c:[o("micro-USB","left",0,7.5,2.8,1.45,5.6,"pill")],x:[{n:"Modu\u0142 ESP32-WROOM-32",cx:14.5,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-1.5,cy:-12.7,sx:48.3,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-1.5,cy:12.7,sx:48.3,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[14.5,0,0,0]},esp32v1:{name:"ESP32 DevKit V1 (DOIT, 30 pin)",group:"ESP32",L:51.5,W:28.5,holes:[],pinsBelow:6,c:[o("micro-USB","left",0,7.5,2.8,1.45,5.6,"pill")],x:[{n:"Modu\u0142 ESP32-WROOM-32",cx:12.5,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-3,cy:-12.7,sx:38.1,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-3,cy:12.7,sx:38.1,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[12.5,0,0,0]},xiao:{name:"Seeed XIAO ESP32 (C3, C6, S3)",group:"ESP32",L:21,W:17.8,holes:[],pinsBelow:0,c:[o("USB-C","left",0,9,3.3,1.65,7.4,"pill")],x:[],hot:[0,0,0,0]},esp32s3:{name:"ESP32-S3-DevKitC-1",group:"ESP32",L:70,W:25.5,holes:[],pinsBelow:6,c:[o("USB-C (UART)","left",-8,9,3.3,1.65,7.4,"pill"),o("USB-C (USB)","left",8,9,3.3,1.65,7.4,"pill")],x:[{n:"Modu\u0142 ESP32-S3",cx:18,cy:0,sx:25.5,sy:18,z0:0,sz:3.1,col:10134445},{n:"Z\u0142\u0105cza",cx:-1,cy:-10.2,sx:55.9,sy:2.54,z0:0,sz:2.5,col:2236962},{n:"Z\u0142\u0105cza",cx:-1,cy:10.2,sx:55.9,sy:2.54,z0:0,sz:2.5,col:2236962}],hot:[18,0,0,0]},uno:{name:"Arduino Uno R3",group:"Arduino",L:68.6,W:53.3,holes:[[-20.3,-24.15,3.2],[-19,24.05,3.2],[31.8,-19.05,3.2],[31.8,8.85,3.2]],pinsBelow:0,c:[o("USB-B","left",11.45,12.2,10.9,5.45,16.5),o("Gniazdo DC","left",-19.15,9.2,10.9,5.45,14.5)],x:[{n:"Z\u0142\u0105cza",cx:0,cy:-24.5,sx:50,sy:2.54,z0:0,sz:8.5,col:2236962},{n:"Z\u0142\u0105cza",cx:2,cy:24.5,sx:50,sy:2.54,z0:0,sz:8.5,col:2236962}],hot:[0,0,0,0]},oled096:{name:'Modu\u0142 OLED 0,96" I\xB2C (SSD1306)',group:"Modu\u0142y i wy\u015Bwietlacze",L:27.3,W:27.8,holes:[[-11.65,-11.9,2],[11.65,-11.9,2],[-11.65,11.9,2],[11.65,11.9,2]],pinsBelow:0,c:[],x:[{n:"Wy\u015Bwietlacz",cx:0,cy:2.2,sx:26,sy:19,z0:0,sz:2.4,col:1118481}],hot:[0,0,0,0],lidCuts:[{n:"Okno wy\u015Bwietlacza",x:0,y:3.6,w:23,h:12.2,shape:"rect",always:!0}]}}})();(function(){let o=D("#eBoard"),t={};for(let[e,n]of Object.entries(yi))(t[n.group]=t[n.group]||[]).push([e,n]);for(let e of Object.keys(t)){let n=document.createElement("optgroup");n.label=e,t[e].forEach(([i,s])=>{let a=document.createElement("option");a.value=i,a.textContent=s.name+" \u2013 "+s.L+"\xD7"+s.W+" mm",n.appendChild(a)}),o.appendChild(n)}})();function Zw(o){let t=[{sx:o.L,sy:o.W,sz:1.6,cx:0,cy:0,z:0}];return(o.x||[]).forEach(e=>t.push({sx:e.sx,sy:e.sy,sz:e.sz,cx:e.cx,cy:e.cy,z:1.6+e.z0})),(o.c||[]).forEach(e=>{let n=e.dep,i,s,a,r;e.wall==="front"||e.wall==="back"?(i=e.w,s=n,a=e.at,r=(e.wall==="front"?-1:1)*(o.W/2-n/2+.8)):(i=n,s=e.w,r=e.at,a=(e.wall==="left"?-1:1)*(o.L/2-n/2+.8)),t.push({sx:i,sy:s,sz:e.h,cx:a,cy:r,z:1.6+e.z0-e.h/2})}),o.pinsBelow&&(o.x||[]).filter(e=>e.n==="Z\u0142\u0105cza").forEach(e=>t.push({sx:e.sx,sy:.7,sz:o.pinsBelow,cx:e.cx,cy:e.cy,z:-o.pinsBelow})),t}var op={pi4:"Pi 4B",pi5:"Pi 5",pizero:"Pi Zero 2W",pico:"Pico",esp32dk:"ESP32 DevKitC",esp32v1:"ESP32 V1",esp32s3:"ESP32-S3",uno:"Uno R3",oled096:'OLED 0,96"'},Nl=window.__BIB||{};setTimeout(()=>{try{for(let[o,t,e]of[["enc_lid","TM5400 obudowa \u2013 pokrywa (skos pod TFT)","#cfd6de"],["enc_base","TM5400 obudowa \u2013 baza","#5f8fc2"],["tm5400","PCB Tester TM5400 (moja p\u0142ytka)","#2fa05a"]]){if(localStorage.getItem("m3d_"+o+"_del")||Re.some(s=>s.builtin===o))continue;let n=Vw(o),i=jE(n,t,e,!1);i.builtin=o,Re.unshift(i),Ua(i)}Mr()}catch(o){console.warn("seed LIB",o)}},900);function Vw(o){let t=Nl[o],e=Uint8Array.from(atob(t.b),c=>c.charCodeAt(0)),n=e.buffer,i=new Uint16Array(n,0,t.nv*3),s=t.w===4?new Uint32Array(n.slice(t.nv*6,t.nv*6+t.nf*12)):new Uint16Array(n,t.nv*6,t.nf*3),a=new Float32Array(t.nf*9);for(let c=0;c<t.nf*3;c++){let h=s[c];for(let A=0;A<3;A++)a[c*3+A]=t.mn[A]+i[h*3+A]/65535*(t.mx[A]-t.mn[A])}let r=new ce;return r.setAttribute("position",new qe(a,3)),r.computeVertexNormals(),ho(r),r}for(let[o,t]of Object.entries(yi)){let e="board_"+o;ro[e]={name:t.name,cat:"board",color:"#2fa05a",make:()=>{if(Nl[o])return Vw(o);let c=[];for(let l of Zw(t)){let I=new to(l.sx,l.sy,l.sz).toNonIndexed();I.translate(l.cx,l.cy,l.z+l.sz/2);for(let g of I.attributes.position.array)c.push(g)}let h=new ce;h.setAttribute("position",new re(c,3)),h.computeVertexNormals(),ho(h);let A=h.boundingBox.getCenter(new u);return h.translate(-A.x,-A.y,-A.z),h.computeBoundingBox(),h}};let n=ro[e].make(),i=n.boundingBox.getSize(new u);n.dispose(),ro[e].size=[+i.x.toFixed(2),+i.y.toFixed(2),+i.z.toFixed(2)];let s=Math.min(34/t.L,24/t.W);fE[e]='<svg viewBox="0 0 44 44"><rect x="'+(22-t.L*s/2).toFixed(1)+'" y="'+(22-t.W*s/2).toFixed(1)+'" width="'+(t.L*s).toFixed(1)+'" height="'+(t.W*s).toFixed(1)+'" rx="2" fill="#2fa05a" stroke="#1d6b3a" stroke-width="1.5"/><rect x="'+(22-t.L*s/2+3).toFixed(1)+'" y="'+19 .toFixed(1)+'" width="7" height="6" fill="#c9d1da"/><rect x="'+26 .toFixed(1)+'" y="'+17 .toFixed(1)+'" width="8" height="8" fill="#9aa3ad"/></svg>';let a=document.createElement("div");a.className="shape",a.draggable=!0,a.dataset.k=e,a.title="Model p\u0142ytki do sprawdzenia dopasowania (nie trafia do eksportu STL)",a.innerHTML=fE[e]+"<span>"+(op[o]||t.name)+"</span>",a.title=t.name+" \u2013 model p\u0142ytki do sprawdzenia dopasowania (nie trafia do eksportu STL)";let r=[];a.addEventListener("click",()=>{let c=Date.now();r=r.filter(h=>c-h.t<700),r.push({t:c,m:fr(e,void 0,!0)})}),a.addEventListener("dblclick",()=>{let c=r.map(h=>h.m).filter(h=>Nt.includes(h));if(r=[],!!c.length){for(let h=1;h<c.length;h++)Rn(c[h]);Wn?.(),Xw(c[0])}}),a.addEventListener("dragstart",c=>{c.dataTransfer.setData("text/plain",e),c.dataTransfer.effectAllowed="copy",dc=e}),D("#shapes5").appendChild(a)}var Ar=(o,t,e)=>e===90?[-t,o]:e===180?[-o,-t]:e===270?[t,-o]:[o,t],UM=["front","right","back","left"];function vU(o,t){return UM[(UM.indexOf(o)+t/90)%4]}var _U=(o,t,e)=>o==="front"?t:o==="back"?-t:o==="left"?-e:e;function $U(o){let t=1.6;return(o.c||[]).forEach(e=>{t=Math.max(t,1.6+e.z0+e.h/2)}),(o.x||[]).forEach(e=>{t=Math.max(t,1.6+e.z0+e.sz)}),t}function m3dFit(add,objs){
  const nr=v=>(Math.round(v*10)/10).toString().replace('.',',');
  let bodies=0,bad=0,unknown=0;
  for(const o of objs){const e=o.userData.enc;if(!e||e.role!=='body'||!e.ui)continue;bodies++;
@@ -5562,7 +5578,60 @@ function m3dVentSpot(cuts,W,D_,H){
  return null}
 function m3dSimpleSet(full){D("#encBox").classList.toggle("simple",!full);D("#encMode").textContent=full?"Prosty widok":"Wszystkie ustawienia";full||m3dSimpleSync()}
 function m3dSimpleFull(){try{return localStorage.getItem("m3d_enc_full")==="1"}catch(e){return!1}}
-function m3dSimpleOpen(o){const full=m3dSimpleFull();
+function read75(id){return D('#'+id).valueAsNumber}
+function measure75(){
+ const t=read75('eT'),b=read75('eB'),l=read75('eL');
+ return [2*t,2*t,b+l]
+}
+function calculate75(){
+ const pad=measure75(),dims=['W','D','H'].map((a,i)=>Math.round((Number(D('#out'+a+'75').value.trim().replace(',','.'))-pad[i])*1e6)/1e6);
+ const ok=dims.every((v,i)=>Number.isFinite(v)&&v>=[20,20,12][i]);
+ const msg=D('#inside75');msg.style.color=ok?'#155f45':'#a72816';
+ msg.textContent=ok?'Po zastosowaniu · wnętrze '+dims.map(ri).join(' × ')+' mm':'Sprawdź wartości. Minimalne wnętrze to 20 × 20 × 12 mm.';
+ D('#use75').disabled=!ok;return ok?dims:null
+}
+function reset75(){
+ const pad=measure75();
+ ['W','D','H'].forEach((a,i)=>{const v=read75('e'+a)+pad[i];D('#out'+a+'75').value=Number.isFinite(v)?String(+v.toFixed(6)):''});
+ calculate75()
+}
+function sync75(){
+ if(!D('#outer75'))return;
+ for(const k of ['B','L','C']){
+  const field=D('#s'+k+'75');if(document.activeElement!==field)field.value=D('#e'+k).value
+ }
+ D('#sC75').disabled=!D('#eLid').checked;
+ D('#sL75').previousElementSibling.textContent=D('#eLid').checked?'Pokrywa':'Rant';
+ const panel=D('#eMode').value==='panel';
+ D('#outer75').hidden=panel;
+ if(!panel&&D('#outer75').open)calculate75()
+}
+for(const k of ['B','L','C']){
+ const field=D('#s'+k+'75');
+ for(const ev of ['input','change'])field.addEventListener(ev,()=>{D('#e'+k).value=field.value})
+}
+const outer75=D('#outer75');
+D('#encOk').addEventListener('click',event=>{
+ if(!outer75.open||outer75.hidden)return;
+ const dims=calculate75();
+ if(dims&&dims.every((v,i)=>Math.abs(v-read75('e'+'WDH'[i]))<1e-6))return;
+ event.stopImmediatePropagation();event.preventDefault();
+ const msg=D('#inside75');
+ if(dims){msg.textContent='Kliknij „Zastosuj wymiary” lub „Przywróć” przed zakończeniem.';msg.style.color='#a72816'}
+ outer75.scrollIntoView({block:'center'});
+},true);
+
+outer75.ontoggle=()=>{if(outer75.open)reset75()};
+for(const ev of ['input','change'])outer75.addEventListener(ev,e=>{e.stopPropagation();calculate75()});
+outer75.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.stopPropagation();e.preventDefault();D('#use75').click()}};
+D('#reset75').onclick=reset75;
+D('#use75').onclick=()=>{
+ const values=calculate75();if(!values)return;
+ ['W','D','H'].forEach((a,i)=>D('#e'+a).value=values[i]);
+ outer75.open=false;m3dFeetFit();m3dRefit();Jl();m3dApply();
+ if(m3dDraft&&!Sn)m3dDraftMake();
+};
+function m3dSimpleOpen(o){outer75.open=false;D('#encSchemaBox').open=m3dSimpleFull();D('#encBox').scrollTop=0;const full=m3dSimpleFull();
  if(!o&&!full){D("#eBoard").value="",D("#wzDisp").value="";D("#eMode").value="lid",D("#eLid").checked=!0;for(const id of["ePcb","eGrip","eEars","eBat","eHold"])D("#"+id).checked=!1;D("#wzNote").textContent=""}
  m3dSimpleSet(full),full||Xn();m3dDraft=!o&&!full,m3dDraftUi(),m3dDraft&&setTimeout(m3dDraftMake,60)}
 const m3dWalls={front:"przód",back:"tył",left:"lewy bok",right:"prawy bok",lid:"góra",bottom:"spód"};
@@ -5613,7 +5682,7 @@ function m3dSimpleSync(){if(!D("#encBox").classList.contains("simple"))return;
  for(const[a,b]of[["sW","eW"],["sD","eD"],["sH","eH"],["sT","eT"]])document.activeElement!==D("#"+a)&&(D("#"+a).value=D("#"+b).value);
  const c=D("#eCs").value!=="round"?"sharp":D("#eRm").value==="std"?"round":"top";
  D("#sCorner").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
- D("#sLid").value=!D("#eLid").checked?"none":D("#eJoin").value==="snap"?"snap":"screw",D("#sEars").checked=D("#eEars").checked,D("#sFeet").checked=D("#eFeet").checked,D("#sBat").checked=D("#eBat").checked,D("#sHang").checked=Wi.some(q=>q.hang);
+ D("#sLid").value=!D("#eLid").checked?"none":D("#eJoin").value==="snap"?"snap":D("#eJoin").value==="inset"?"inset":"screw",D("#sEars").checked=D("#eEars").checked,D("#sFeet").checked=D("#eFeet").checked,D("#sBat").checked=D("#eBat").checked,D("#sHang").checked=Wi.some(q=>q.hang);
  const pn=D("#eMode").value==="panel";[["sW","Szerokość"],["sD",pn?"Wys. panelu":"Głębokość"],["sH",pn?"Głębokość":"Wysokość"]].forEach(([id,n])=>D("#"+id).previousElementSibling.textContent=n);
  D("#sNote").innerHTML=D("#wzNote").innerHTML;
  const num=(k,n,v)=>"<label>"+n+'<input type="number" data-s="'+k+'" min="1" step="0.5" value="'+v+'"></label>';
@@ -5644,7 +5713,7 @@ D("#"+id).addEventListener("change",e=>{const row=e.target.closest(".srow");if(!
  else{const v=+e.target.value,n={...q,[k]:v};n.shape==="round"&&(n.h=v);
   if(!(v>=1))et("Wpisz rozmiar większy od zera.");else if(m3dFits(n,others))Object.assign(q,n);else{const p=m3dSpot(n,[q.wall],others);p?Object.assign(q,n,p):et("Tak duży otwór się nie mieści – powiększ pudełko.")}}
  e.target.blur(),m3dApply()})}
-D("#sLid").addEventListener("change",()=>{const v=D("#sLid").value,snap=v==="snap";m3dSet("eLid",v!=="none"),m3dSet("eJoin",snap?"snap":"overlap"),snap||m3dSet("eP",v!=="none"),m3dSimpleSync()});
+D("#sLid").addEventListener("change",()=>{const v=D("#sLid").value,snap=v==="snap";m3dSet("eLid",v!=="none"),m3dSet("eJoin",snap?"snap":v==="inset"?"inset":"overlap"),snap||m3dSet("eP",v!=="none"),m3dSimpleSync()});
 for(const[a,b]of[["sEars","eEars"],["sFeet","eFeet"],["sBat","eBat"]])D("#"+a).addEventListener("change",()=>m3dSet(b,D("#"+a).checked));
 D("#sHang").addEventListener("change",()=>{m3dHang(D("#sHang").checked),m3dApply()});
 for(const[a,b]of[["sText","bText"],["sDeco","bDeco"]])D("#"+a).addEventListener("click",()=>{if(D("#encOk").disabled){et("Najpierw popraw wymiary (czerwony komunikat na dole).");return}Tl(!1);
@@ -5744,7 +5813,7 @@ function m3dRoom(b,rot,W,D_,bx,by){
 function np(){let o=yi[D("#eBoard").value];if(!o){D("#wzNote").textContent="Wybierz p\u0142ytk\u0119 z listy.";return}let t=+D("#eBRot").value,e=Math.max(.5,+D("#wzClr").value||1.5),n=.3,i=t===90||t===270,s=i?o.W:o.L,a=i?o.L:o.W,r=Math.max(5,(o.pinsBelow||0)+1),c=r+1.6,h=o.holes.map(([d,p,C])=>({x:d,y:p,d:C})),A=h.length>0&&D("#wzPegs").checked,l=Math.ceil((s+2*e)*2)/2,I=Math.ceil((a+2*e)*2)/2;A&&h.forEach(d=>{let p=Ar(d.x,d.y,t);l=Math.max(l,2*Math.abs(p[0])+8.5),I=Math.max(I,2*Math.abs(p[1])+8.5)});if(D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,sc=D("#eScrew").value,zz=({m2:3,m25:3.25,m3:3.5})[sc]||3.5;for(let k=0;k<3;k++){let pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:sc});l=Math.max(l,Math.ceil((s+2*(pq+zz+.6))*2)/2),D("#ePmid").checked&&l>=I&&(I=Math.max(I,Math.ceil((a+2*(pq+zz+.6))*2)/2))}}if(A&&D("#eP").checked){let tt=+D("#eT").value||2.4,rr=+D("#eR").value||0,cc=D("#eCs").value,ps=h.map(d=>Ar(d.x,d.y,t));for(let k=0;k<80;k++){let zz2=({m2:3,m25:3.25,m3:3.5})[D("#eScrew").value]||3.5,pq=pOff({W:l,D:I,t:tt,R:rr,cs:cc,scr:D("#eScrew").value});if(!ps.some(p=>[[1,1],[-1,1],[1,-1],[-1,-1]].some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)||D("#ePmid").checked&&(l>=I?[[0,1],[0,-1]]:[[1,0],[-1,0]]).some(([sx,sy])=>Math.hypot(p[0]-sx*(l/2-pq),p[1]-sy*(I/2-pq))<zz2+3.3)))break;k%2?I+=.5:l+=.5}}let g=Math.ceil(r+$U(o)+4);if(D("#eJoin").value==="snap"){l=Math.max(l,40),I=Math.max(I,30),g=Math.max(g,14)}[l,I]=m3dRoom(o,t,l,I,s,a);let disp=m3dDisp(o,l,I,g,r);[l,I,g]=disp;D("#eGrip").checked=o.holes.length===0,D("#eMode").value="lid",D("#eW").value=l,D("#eD").value=I,D("#eH").value=g,D("#ePh").value=r,Math.min(l,I)<50&&(D("#eFeet").checked=!1),D("#ePcb").checked=A,D("#ePGrp").checked=!1,D("#ePd").value=A?Math.max(1.6,Math.min(3,Math.round((h[0].d-.2)*10)/10)):2.5,Cs=A?h.map(d=>{let p=Ar(d.x,d.y,t);return{x:+p[0].toFixed(2),y:+p[1].toFixed(2)}}):[];let y=[],m={front:0,right:0,back:0,left:0},B=.6;if(D("#wzConn").checked&&(o.c||[]).forEach(d=>{let p=vU(d.wall,t);m[p]++;let C=d.wall==="front"?[d.at,-o.W/2]:d.wall==="back"?[d.at,o.W/2]:d.wall==="left"?[-o.L/2,d.at]:[o.L/2,d.at],f=Ar(C[0],C[1],t);y.push({name:d.n,wall:p,shape:d.shape,u:+_U(p,f[0],f[1]).toFixed(1),v:+(c+d.z0).toFixed(1),w:+(d.w+B).toFixed(1),h:+(d.shape==="round"?d.w+B:d.h+B).toFixed(1),rot:0})}),(o.lidCuts||[]).filter(d=>d.always||D("#wzLid").checked).forEach(d=>{let p=Ar(d.x,d.y,t),C=i&&!d.always||!1;y.push({name:d.n,wall:"lid",shape:d.shape,u:+p[0].toFixed(1),v:+p[1].toFixed(1),w:i?d.h:d.w,h:i?d.w:d.h,rot:0})}),D("#wzVent").checked&&!D("#wzDisp").value&&o.hot&&o.hot[2]>0){let d=Ar(o.hot[0],o.hot[1],t);y.push({name:"Kratka nad procesorem",wall:"lid",shape:"vslots",u:+d[0].toFixed(1),v:+d[1].toFixed(1),w:i?o.hot[3]:o.hot[2],h:i?o.hot[2]:o.hot[3],rot:0,s:2,gap:2.5})}if((D("#wzLeds").value||"").split(`
 `).forEach(d=>{let p=d.split(/[;,\s]+/).map(Number).filter(C=>isFinite(C));if(p.length>=2){let C=Ar(p[0],p[1],t),f=p[2]>0?p[2]:3;y.push({name:"\u015Awiat\u0142ow\xF3d LED",wall:"lid",shape:"round",u:+C[0].toFixed(1),v:+C[1].toFixed(1),w:f+.4,h:f+.4,rot:0})}}),D("#wzCable").checked){let d=["back","left","right","front"].reduce((p,C)=>m[C]<m[p]?C:p,"back");y.push({name:"Wyj\u015Bcie na przewody",wall:d,shape:"pill",u:0,v:+Math.max(3.5,Math.min(c+4,g-3.6)).toFixed(1),w:Math.min(14,(["left","right"].includes(d)?I:l)-8),h:6,rot:0})}let auto=m3dAuto(y,o,l,I,g,s,a);Wi=y,Fr(),zl(),Ph(),Jl(),Xn(),Yi(),D("#wzNote").innerHTML="Wn\u0119trze "+l+"\xD7"+I+"\xD7"+g+" mm, otwor\xF3w: "+y.length+(A?", ko\u0142k\xF3w: "+h.length:"")+auto+(D("#wzDisp").value?"<br>Ekran: wymiary są przykładowe, egzemplarze się różnią – zmierz swój i popraw w części „Wyświetlacze”.":"")+(o.holes.length===0?"<br>P\u0142ytka nie ma otwor\xF3w monta\u017Cowych \u2013 dodaj\u0119 podp\xF3rki, naro\u017Cniki i docisk w pokrywie.":"")+"<br>Wymiary i pozycje s\u0105 orientacyjne \u2013 sprawd\u017A je na podgl\u0105dzie p\u0142ytki (przezroczysta ziele\u0144) i skoryguj."}D("#wzApply").addEventListener("click",np);D("#eBoard").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eGrip").addEventListener("change",()=>{let g=D("#eGrip"),b=yi[D("#eBoard").value];if(g.checked&&(!b||b.holes.length)){g.checked=!1,et(b?"Ta p\u0142ytka ma otwory monta\u017Cowe \u2013 trzymaj\u0105 j\u0105 ko\u0142ki (\u201EKo\u0142ki pod p\u0142ytk\u0119\u201D).":"Najpierw wybierz p\u0142ytk\u0119 z listy."),g.dispatchEvent(new Event("input",{bubbles:!0}))}});D("#eBRot").addEventListener("change",()=>{D("#eBoard").value&&np()});D("#eBoard").addEventListener("change",m3dRot);D("#eJoin").addEventListener("change",()=>{if(D("#eJoin").value!=="snap")return;const bad=Wi.filter(c=>c.name==="Kratka na powietrze"&&(c.wall==="front"||c.wall==="back"));for(const c of bad){const q=m3dVentSpot(Wi.filter(x=>x!==c),+D("#eW").value,+D("#eD").value,+D("#eH").value);q&&Object.assign(c,q)}bad.length&&(Fr(),Xn(),Yi())});D("#wzDisp").addEventListener("change",()=>{if(D("#eBoard").value)np();else{m3dDispPick(),zl(),Xn(),Yi()}});D("#tfts").addEventListener("click",m3dDispSync);function bw(o,t){let e=yi[t.eBoard],n=new wn;n.name="boardGhost";let i=+t.eBRot||0,s=i===90||i===270,a=+t.ePh||5,r=+t.eB||3,c=(h,A,l,I,g,y,m,B)=>{let E=Ar(I,g,i),d=new Ot(new to(s?A:h,s?h:A,l),new Uo({color:m,transparent:!0,opacity:B,depthWrite:!1}));d.position.set(E[0],E[1],y+l/2),d.raycast=()=>{},d.renderOrder=30;let p=new On(new Ws(d.geometry),new Yo({color:671007,transparent:!0,opacity:.6}));p.raycast=()=>{},d.add(p),n.add(d)};return c(e.L,e.W,1.6,0,0,0,3121242,.5),(e.x||[]).forEach(h=>c(h.sx,h.sy,h.sz,h.cx,h.cy,1.6+h.z0,h.col||4473924,.7)),(e.c||[]).forEach(h=>{let A=h.dep,l=h.h,I=h.w,g,y,m,B;h.wall==="front"||h.wall==="back"?(m=I,B=A,g=h.at,y=(h.wall==="front"?-1:1)*(e.W/2-A/2+.8)):(m=A,B=I,y=h.at,g=(h.wall==="left"?-1:1)*(e.L/2-A/2+.8)),c(m,B,l,g,y,1.6+h.z0-l/2,13226458,.75)}),e.pinsBelow&&(e.x||[]).filter(h=>h.n==="Z\u0142\u0105cza").forEach(h=>c(h.sx,.7,e.pinsBelow,h.cx,h.cy,-e.pinsBelow,13938487,.8)),n.position.set(...(C=>[-C[0],-C[1],r+a-C[2]])(o.userData.enc&&o.userData.enc.c||[0,0,o.userData.base.z/2])),n.userData.ghost=!0,o.add(n),n}function Kw(){for(let o of Nt){let t=o.userData.enc,e=t&&t.role==="body"?t.ui:null,n=e&&e.eBoard&&yi[e.eBoard]&&e.eBGhost?[e.eBoard,e.eBRot,e.eB,e.ePh,t.c].join("|"):"";(o.userData.ghostKey||"")!==n&&(o.userData.ghostKey=n,o.children.filter(i=>i.name==="boardGhost").forEach(i=>{o.remove(i),i.traverse(s=>{s.geometry&&s.geometry.dispose(),s.material&&s.material.dispose()})}),n&&bw(o,e))}}D("#encCancel").addEventListener("click",qE);function Yi(){!Sn||!D("#eLive").checked||(clearTimeout(HE),HE=setTimeout(()=>Tl(!0),450))}Ks.addEventListener("input",()=>{Jl(),Xn(),Yi()});Ks.addEventListener("change",()=>{Jl(),Xn(),Yi()});function Xh(o,t){let e=pi(o),__ob=(o.userData.base&&o.userData.base.x!==void 0)?o.userData.base.clone():e.clone(),n=o.rotation.x===0&&o.rotation.y===0,i=o.position.z-e.z/2;t.computeBoundingBox();let s=t.boundingBox.getCenter(new u),a=t.boundingBox.getSize(new u);t.translate(-s.x,-s.y,-s.z),t.computeBoundingBox();let r="baked"+ ++Io;return xe.set(r,t),o.geometry=t,o.userData.type=r,o.userData.base=a,o.userData.edges.geometry.dispose(),o.userData.edges.geometry=new ce,o.scale.set(1,1,1),n&&(o.position.z=i+a.z/2),(window.__encRegen&&o.userData.enc&&o.userData.enc.role==="body"&&window.__encRegen(o,__ob,a),{sz:a,c:[s.x,s.y,s.z]})}function Cl(o,t,e,n){let __g=__gbox(o);let i=o.boundingBox.getCenter(new u),s=o.boundingBox.getSize(new u);o.translate(-i.x,-i.y,-i.z),o.computeBoundingBox();let a="baked"+ ++Io;xe.set(a,o);let r=Ao(a,o,t,!1);return r.position.set(e*(s.x/2+6),0,s.z/2),r.userData.enc={...n,c:[i.x,i.y,i.z],gb:__g},r}function ys(o){let t=Nt.filter(e=>e.userData.enc&&e.userData.enc.id===o);return{body:t.find(e=>e.userData.enc.role==="body"),lid:t.find(e=>e.userData.enc.role==="lid")}}function dE(o,t){let{body:e,lid:n}=ys(o);if(!e||!n)return!1;if(e.userData.enc.kind==="profile")return xE(o,t);if(Math.abs(e.rotation.x)+Math.abs(e.rotation.y)+Math.abs(e.rotation.z)>1e-6||Math.abs(e.scale.x-1)>1e-6)return et("Ustaw korpus bez obrotu i skalowania, aby z\u0142o\u017Cy\u0107 lub rozsun\u0105\u0107."),!1;let i=e.userData.enc.ui,s=parseFloat(i.eB),a=parseFloat(i.eH),r=e.userData.enc.c,c=n.userData.enc.c,h=pi(e),A=pi(n);if(t==="print"){n.rotation.set(0,0,0);let l=8,I=wo-6,g=e.position.z-h.z/2+A.z/2;if(h.x+A.x+l<=I||h.y+A.y+l>I){let y=h.x+l+A.x;e.position.x=-y/2+h.x/2,e.position.y=0,n.position.set(y/2-A.x/2,0,g)}else{let y=h.y+l+A.y;e.position.x=0,e.position.y=-y/2+h.y/2,n.position.set(0,y/2-A.y/2,g)}e.updateMatrixWorld(!0),(Math.max(h.x,A.x)>I||Math.max(h.y,A.y)>I||h.x+A.x+l>I&&h.y+A.y+l>I)&&et("Elementy nie mieszcz\u0105 si\u0119 w ca\u0142o\u015Bci na siatce 200\xD7200 mm.")}else{let l=t==="exploded"?25:0,I=e.position.x-r[0],g=e.position.y-r[1],y=e.position.z-r[2];n.rotation.set(Math.PI,0,0),n.position.set(I+c[0],g-c[1],y+s+a+l-c[2])}return n.updateMatrixWorld(!0),e.userData.enc.layout=n.userData.enc.layout=t,!0}function tx(){Di[mi]=vE(),mr(),Wn()}function ex(o){o&&wl?tx():(Pt(),wl=!0)}function Tl(o){let t=tp();if(ep(t).length)return;if(mE){Ad=!0;return}mE=!0;let e=D("#encInfo");e.dataset.busy="1",setTimeout(()=>{try{Rr();let n=ZU(t);n.body=qi(n.body),n.lid&&(n.lid=qi(n.lid));let i=bU();if(Sn){let{body:s,lid:a}=ys(Sn);if(!s){et("Nie znaleziono korpusu do edycji.");return}let r=a&&a.userData.enc.layout||s.userData.enc.layout||"print",c=s.userData.enc.extras||[],h=a?a.userData.enc.extras||[]:[];let k5=m3dBoxOf(a?[s,a]:[s]).getCenter(new u);let __gbB=__gbox(n.body),__gbL=n.lid?__gbox(n.lid):void 0;c=__exMove(c,__gbB),n.lid&&(h=__exMove(h,__gbL));c.length&&(n.body=Kh(n.body,c)),h.length&&n.lid&&(n.lid=Kh(n.lid,h));let A=Xh(s,n.body);s.userData.enc={id:Sn,role:"body",ui:i,c:A.c,layout:r,extras:c,gb:__gbB};let l=[s];if(n.lid)if(a){let I=Xh(a,n.lid);a.userData.enc={id:Sn,role:"lid",ui:i,c:I.c,layout:r,extras:h,gb:__gbL},l.push(a),dE(Sn,r)}else{let I=Cl(n.lid,"#1a7fd4",0,{id:Sn,role:"lid",ui:i,layout:"print"});l.push(I),dE(Sn,"print")}else a&&Rn(a);if(r==="print"&&n.lid){let q5=l.filter(I=>Nt.includes(I)),c5=m3dBoxOf(q5).getCenter(new u);m3dShiftXY(q5,k5.x-c5.x,k5.y-c5.y)}vt(l.filter(I=>Nt.includes(I))),ex(o),o||et("Zaktualizowano obudow\u0119."+(c.length+h.length?" Odtworzono r\u0119cznie dodane elementy: "+(c.length+h.length)+".":""))}else{let s="enc"+ ++Jw+"_"+Date.now().toString(36),a=[Cl(n.body,"#5b6b7c",n.lid?-1:0,{id:s,role:"body",ui:i,layout:"print"})];n.lid&&a.push(Cl(n.lid,"#1a7fd4",1,{id:s,role:"lid",ui:i,layout:"print"})),n.lid&&(a.forEach(r=>r.updateMatrixWorld(!0)),dE(s,"print"));let m5=m3dFreePlace(a);Sn=s,D("#encTitle").textContent="Edycja obudowy",D("#encOk").textContent="Zastosuj zmiany",vt(a),Pt(),wl=!0,Pn("fit"),et((m5?"Obudow\u0119 postawiono obok istniej\u0105cych bry\u0142. ":"")+"Utworzono obudow\u0119. Panel zostaje otwarty: zmiany wida\u0107 na \u017Cywo.")}}catch(n){console.error(n),et("Nie uda\u0142o si\u0119 wygenerowa\u0107 obudowy.")}finally{D("#encBox").classList.contains("simple")&&setTimeout(()=>Ks.classList.contains("show")&&m3dFrame(),30);if(mE=!1,delete e.dataset.busy,Qa&&Sn&&Ks.classList.contains("show"))try{Pw(Qa)}catch{}Ad&&(Ad=!1,Tl(o))}},20)}var Yd=[],ox=new Uo({color:16098596,transparent:!0,opacity:.55,depthTest:!1});function Rr(){Yd.forEach(o=>{Te.remove(o),o.geometry.dispose()}),Yd=[]}function Pw(o){if(Rr(),!Sn)return;let{body:t,lid:e}=ys(Sn);if(!t)return;let n=t.userData.enc.ui,i=p=>parseFloat(n[p]),s=p=>!!n[p],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eL"),I=3.5,g=(p,C,f,M,w)=>{let H=new ve(f,f,w,24);return H.rotateX(Math.PI/2),H.translate(p,C,M+w/2),H},y=[],m=[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]];if(o.f==="pcb"){let p=i("ePh");Ll(n.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,n.pegs).forEach(([C,f],M)=>{(o.i==null||o.i===M)&&y.push(g(C,f,3.4,A,p+3.2))})}else if(o.f==="posts")B.forEach(([p,C])=>y.push(g(p,C,I+.2,A,n.eScr==="bottom"?c-6:c)));else if(o.f==="feet"){let p=a/2+h-15,C=r/2+h-15,f=i("eFd"),M=i("eFh");[[p,C],[-p,C],[p,-C],[-p,-C]].forEach(([w,H])=>y.push(g(w,H,f/2+.2,0,M+.3)))}else if(o.f==="floor")y.push(new to(a,r,A).translate(0,0,A/2));else if(o.f==="cut"){let p=(n.cuts||[])[o.i];if(p){let C=yE(p,{W:a,D:r,t:h,tb:A,lt:l});(p.wall==="lid"?m:y).push(C)}}let E=(p,C,f)=>{C&&(C.updateMatrixWorld(!0),p.forEach(M=>{f(M);let w=new Ot(M,ox);w.raycast=()=>{},w.renderOrder=999,w.matrixAutoUpdate=!1,w.matrix.copy(C.matrixWorld),w.matrixWorldNeedsUpdate=!0,Te.add(w),Yd.push(w)}))},d=t.userData.enc.c;if(E(y,t,p=>p.translate(-d[0],-d[1],-d[2])),e){let p=e.userData.enc.c;E(m,e,C=>{C.scale(1,-1,-1),C.translate(-p[0],-p[1],-p[2])})}}function ip(o,t){if(o.userData.enc.kind==="profile")return EL(o);let e=o.userData.enc,n=e.ui,i={...n,cuts:(n.cuts||[]).map(I=>({...I})),tfts:(n.tfts||[]).map(I=>({...I}))},s=I=>parseFloat(n[I]),a=I=>String(Math.round(I*10)/10),r=s("eT"),c=s("eB"),h=s("eL"),A=s("eC");e.role==="body"?(i.eW=a(t.x-2*r),i.eD=a(t.y-2*r),i.eH=a(t.z-c-h)):n.eJoin==="inset"||n.eJoin==="snap"?(i.eW=a(t.x+2*A),i.eD=a(t.y+2*A),i.eL=a(t.z)):(i.eW=a(t.x-r+2*A),i.eD=a(t.y-r+2*A),i.eL=a(t.z)),Rd(i);let l=ep(tp());if(l.length){Rd(n),o.scale.set(1,1,1),et("Wymiar poza zakresem: "+l[0]),Wn();return}Sn=e.id,wl=!1,Tl(!1)}function nx(o,t,e,n){let i=H=>parseFloat(o[H]),s=H=>!!o[H],a=i("eW"),r=i("eD"),c=i("eH"),h=i("eT"),A=i("eB"),l=i("eR"),I=3.5,g=a+2*h,y=r+2*h,m=o.cuts||[],B=[[a/2-I,r/2-I],[-(a/2-I),r/2-I],[a/2-I,-(r/2-I)],[-(a/2-I),-(r/2-I)]],E=(H,F,Q,k)=>H.some(([S,O])=>Math.hypot(F-S,Q-O)<k),d=H=>Hd(H)[1],p=H=>Hd(H)[0];if(t==="lid"){let H=n.x+e[0],F=-(n.y+e[1]);for(let Q=0;Q<m.length;Q++){let k=m[Q];if(k.wall==="lid"&&Math.abs(H-k.u)<=p(k)/2+2&&Math.abs(F-k.v)<=d(k)/2+2)return{f:"cut",i:Q}}return s("eP")&&E(B,H,F,4.2)?{f:"posts"}:{f:"lid"}}let C=n.x+e[0],f=n.y+e[1],M=n.z+e[2];if(s("ePcb")){let H=i("ePh"),F=Ll(o.ePGrp!==!1,i("ePx"),i("ePy"),i("ePox")||0,i("ePoy")||0,o.pegs);if(E(F,C,f,3.4)&&M>A-.2&&M<=A+H+3.2){if(o.ePGrp===!1){let Q=0,k=1e9;return F.forEach(([S,O],U)=>{let z=Math.hypot(S-C,O-f);z<k&&(k=z,Q=U)}),{f:"pcb",i:Q}}return{f:"pcb"}}}if(s("eP")&&E(B,C,f,4)&&(M>A-.2||M<2.3))return{f:"posts"};if(s("eFeet")){let H=g/2-15,F=y/2-15;if(M<i("eFh")+.6&&E([[H,F],[-H,F],[H,-F],[-H,-F]],C,f,i("eFd")/2+1.2))return{f:"feet"}}for(let H=0;H<m.length;H++){let F=m[H];if(F.wall==="lid")continue;let Q,k,S,O=h;switch(F.wall){case"front":Q=C,k=M-A,S=-f-r/2;break;case"back":Q=-C,k=M-A,S=f-r/2;break;case"left":Q=-f,k=M-A,S=-C-a/2;break;case"right":Q=f,k=M-A,S=C-a/2;break;default:Q=-C,k=f,S=A-M,O=A}if(S>=-1&&S<=O+1&&Math.abs(Q-F.u)<=p(F)/2+2&&Math.abs(k-F.v)<=d(F)/2+2)return{f:"cut",i:H}}if(M>A+c-.15)return{f:"lid"};let w=i("eE");return o.eEs!=="none"&&M<w+.8&&(Math.abs(C)>g/2-w-1.2||Math.abs(f)>y/2-w-1.2)?{f:"edge"}:Math.abs(C)>g/2-l-.3&&Math.abs(f)>y/2-l-.3?{f:"corners"}:M<A+.15?{f:"floor"}:{f:"walls"}}var ix={pcb:["ePcb","ePGrp","ePx","ePy","ePox","ePoy","ePh","ePd"],posts:["eP","eScr"],feet:["eFeet","eFd","eFh"],corners:["eCs","eR"],edge:["eEs","eE"],walls:["eT"],floor:["eB"],lid:["eLid","eL","eC"]},sx={pcb:"Ko\u0142ki PCB",posts:"S\u0142upki pod \u015Bruby",feet:"Gumowe n\u00F3\u017Cki",corners:"Naro\u017Cniki pionowe",edge:"Dolna kraw\u0119d\u017A",walls:"Grubo\u015B\u0107 \u015Bcianek",floor:"Grubo\u015B\u0107 dna",lid:"Pokrywa / wr\u0119g",cut:"Otw\xF3r"};var Qa=null;function ax(o){document.querySelectorAll("#encModal .hl").forEach(i=>i.classList.remove("hl"));let e=null;if(o.f==="pcb"&&o.i!=null){let i=document.querySelectorAll("#pegs .ccard")[o.i];i&&(i.classList.add("hl"),e=i),["ePcb","ePGrp"].forEach(s=>{D("#"+s)?.closest(".erow")?.classList.add("hl")})}else if(o.f==="cut"){let i=document.querySelectorAll("#cuts .ccard")[o.i];i&&(i.classList.add("hl"),e=i)}else(ix[o.f]||[]).forEach(i=>{let s=D("#"+i)?.closest(".erow");s&&(s.classList.add("hl"),e||(e=s))});e?.scrollIntoView({block:"center",behavior:"smooth"}),Pw(o),Qa=o;let n=o.f==="pcb"&&o.i!=null?"Ko\u0142ek PCB #"+(o.i+1):o.f==="cut"?Wi[o.i]?.name||"Otw\xF3r "+(o.i+1):sx[o.f];et("Wskazano: "+n)}function jw(o,t){let e=o.userData.enc;if(e.kind==="profile"){bl(o);return}let n=nx(e.ui,e.role,e.c,o.worldToLocal(t.clone())),i=Ks.classList.contains("show")&&Sn===e.id;i||Ol(o),setTimeout(()=>ax(n),i?0:80)}function Xw(o){let t=String(o.userData.type||"").replace(/^board_/,""),e=yi[t];if(!e)return!1;let n=Nt.filter(p=>p.userData.enc&&p.userData.enc.role==="body"&&p.userData.enc.kind!=="profile");if(!n.length)return et(Nt.some(p=>p.userData.enc)?"Osadzanie dzia\u0142a dla obudowy prostok\u0105tnej z generatora (nie dla obudowy z profilu).":"Najpierw wygeneruj obudow\u0119 (zak\u0142adka Wstaw \u2192 Obudowa), potem kliknij dwukrotnie p\u0142ytk\u0119."),!0;let i=new Lt().setFromObject(o).getCenter(new u),s=n[0],a=1/0;for(let p of n){let C=new Lt().setFromObject(p).getCenter(new u).distanceTo(i);C<a&&(a=C,s=p)}let r=Object.assign({},s.userData.enc.ui||{},{eBoard:t}),c=+r.eBRot||0,h=bw(s,r);s.updateMatrixWorld(!0),h.updateMatrixWorld(!0);let A=h.matrixWorld.clone();s.remove(h),h.traverse(p=>{p.geometry&&p.geometry.dispose(),p.material&&p.material.dispose()});let l=new Lt;for(let p of Zw(e))l.expandByPoint(new u(p.cx-p.sx/2,p.cy-p.sy/2,p.z)).expandByPoint(new u(p.cx+p.sx/2,p.cy+p.sy/2,p.z+p.sz));let I=l.getCenter(new u),g=Ar(1,0,c),y=Math.atan2(g[1],g[0]),m=A.multiply(new ne().makeRotationZ(y)).multiply(new ne().makeTranslation(I.x,I.y,I.z)),B=new u,E=new Ve,d=new u;return m.decompose(B,E,d),o.quaternion.copy(E),o.position.copy(B),o.updateMatrixWorld(!0),vt([o]),Pt(),Wn?.(),et("P\u0142ytka osadzona w obudowie (na ko\u0142kach, wg ustawie\u0144 kreatora p\u0142ytek). Poprawisz po\u0142o\u017Cenie strza\u0142kami lub polami X/Y/Z."),!0}se.addEventListener("dblclick",o=>{if(Ci)return;let t=Hc(o);if(t&&String(t.object.userData.type||"").startsWith("board_")&&!t.object.userData.enc){Xw(t.object);return}t&&t.object.userData.enc&&(vt([t.object]),jw(t.object,t.point))});D("#encOk").addEventListener("click",()=>{clearTimeout(HE),Tl(!1)});var RE=D("#alignpop");RE.innerHTML='<div class="row"><span style="color:var(--muted);font-size:12px">Wzgl\u0119dem:</span><select id="alignRef"><option value="sel">zaznaczenia (razem)</option><option value="first">pierwszego zaznaczonego</option><option value="plate">p\u0142yty roboczej</option></select></div>'+["x","y","z"].map(o=>'<div class="row"><b>'+o.toUpperCase()+"</b>"+[["min","\u21E4 min"],["mid","\u21D4 \u015Brodek"],["max","max \u21E5"]].map(([t,e])=>'<button class="btn" data-a="'+o+'" data-w="'+t+'">'+e+"</button>").join("")+'<button class="btn" data-a="'+o+'" data-w="dist" title="Rozmie\u015B\u0107 r\xF3wnomiernie (min. 3 obiekty)">\u2194 r\xF3wno</button></div>').join("")+'<div class="row" style="color:var(--muted);font-size:11px;max-width:290px">Z wzgl\u0119dem p\u0142yty: tylko \u201Emin\u201D (opuszcza na p\u0142yt\u0119). \u201E\u2194 r\xF3wno\u201D = r\xF3wne odst\u0119py mi\u0119dzy bry\u0142ami.</div>';D("#bAlign").addEventListener("click",()=>{RE.style.display=RE.style.display==="flex"?"none":"flex"});RE.addEventListener("click",o=>{let t=o.target.closest("button");if(!t||!Mt.length)return;let e=t.dataset.a,n=t.dataset.w,i=Mt.map(a=>(a.updateMatrixWorld(!0),new Lt().setFromObject(a,!0))),s=D("#alignRef").value;if(Mt.length<2&&(s="plate"),n==="dist"){if(Mt.length<3){et("Rozmieszczenie r\xF3wno wymaga co najmniej 3 obiekt\xF3w.");return}let a=Mt.map((l,I)=>({m:l,bb:i[I]})).sort((l,I)=>l.bb.min[e]+l.bb.max[e]-(I.bb.min[e]+I.bb.max[e])),r=Math.min(...a.map(l=>l.bb.min[e])),h=(Math.max(...a.map(l=>l.bb.max[e]))-r-a.reduce((l,I)=>l+(I.bb.max[e]-I.bb.min[e]),0))/(a.length-1),A=r;a.forEach(l=>{l.m.position[e]+=A-l.bb.min[e],A+=l.bb.max[e]-l.bb.min[e]+h})}else{let a=new Lt;if(s==="plate"){if(a.min.set(-wo/2,-wo/2,0),a.max.set(wo/2,wo/2,0),e==="z"&&n!=="min"){et("Wzgl\u0119dem p\u0142yty dla osi Z dost\u0119pne jest tylko \u201Emin\u201D.");return}}else s==="first"?a=i[0].clone():i.forEach(r=>a.union(r));Mt.forEach((r,c)=>{if(s==="first"&&c===0)return;let h=i[c],A=n==="min"?a.min[e]:n==="max"?a.max[e]:(a.min[e]+a.max[e])/2,l=n==="min"?h.min[e]:n==="max"?h.max[e]:(h.min[e]+h.max[e])/2;r.position[e]+=A-l})}Mt.forEach(vs),Pt()});var cadState={},Di=[],mi=-1,kd=!1;function vE(){return Object.assign(Nt.filter(n=>!n.userData.txtPrev).map(o=>Object.defineProperty(qw(o),"uid38",{value:o.userData.uid38||o.uuid})),{cad:cadState})}function qw(o){return{fx:o.userData.fx,design:o.userData.design,folder:o.userData.folder||void 0,type:o.userData.type,color:o.userData.color,hole:o.userData.hole,p:o.position.toArray(),q:o.quaternion.toArray(),s:o.scale.toArray(),sel:Mt.includes(o),enc:o.userData.enc||null,hidden:!o.visible,locked:!!o.userData.locked,name:o.userData.name||void 0,sk:o.userData.sk||void 0,t3:o.userData.t3||void 0,gid:o.userData.gid||void 0,gname:o.userData.gname||void 0,src:o.userData.src||void 0,wz:o.userData.wz||void 0,sid:o.userData.sid||void 0,dock:o.userData.dock||void 0,plock:o.userData.plock||void 0,trial:o.userData.trial||void 0,anchor:o.userData.anchor||void 0,aj:o.userData.aj||void 0,fs:o.userData.fs&&o.userData.fs.res===o.userData.type?o.userData.fs:void 0}}function Ps(){return JSON.stringify(vE())}function Pt(){window.cadDetach?.();CU(),!kd&&(nB(),Di=Di.slice(0,mi+1),Di.push(vE()),mi=Di.length-1,Di.length>101&&(Di.shift(),mi--),Ai||(Ai=!0,bs()),mr(),Wn())}function _E(o){cadState=o.cad||{};kd=!0,nB(),Fo.detach(),Mt=[],[...Nt].forEach(Rn);let t=[];o.forEach(e=>{let n=Ao(e.type,ds(e.type),e.color,e.hole);e.fx&&(n.userData.fx=e.fx),e.design&&(n.userData.design=e.design),e.uid38&&(n.userData.uid38=e.uid38),n.position.fromArray(e.p),n.quaternion.fromArray(e.q),n.scale.fromArray(e.s),e.enc&&(n.userData.enc=e.enc),e.hidden&&(n.visible=!1),typeof e.folder==="string"&&(n.userData.folder=e.folder),e.locked&&(n.userData.locked=!0),e.name&&(n.userData.name=e.name),e.sk&&(n.userData.sk=e.sk),e.t3&&(n.userData.t3=e.t3),e.gid&&(n.userData.gid=e.gid,n.userData.gname=e.gname),e.src&&(n.userData.src=e.src),e.wz&&(n.userData.wz=e.wz),e.sid&&(n.userData.sid=e.sid),e.dock&&(n.userData.dock=e.dock),e.trial&&(n.userData.trial=!0),e.anchor&&(n.userData.anchor=!0),e.aj&&(n.userData.aj=e.aj),e.fs&&(n.userData.fs=e.fs),e.plock&&(n.userData.plock=e.plock),e.sel&&!e.hidden&&t.push(n)}),kd=!1,vt(t)}/* FIX01: zmiana historii jest zmianą projektu i musi trafić do autozapisu. */
 function vw(){if(mi>0){_E(Di[--mi]);Ai=!0;bs();mr();CU()}}
-function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.73"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,cad:cadState,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
+function Sd(){if(mi<Di.length-1){_E(Di[++mi]);Ai=!0;bs();mr();CU()}}var _w="modeler3d.project.v1"+m3dSuffix,Ri="",Ai=!1,Ni=null;function bs(){let o=D("#projName");o&&(o.textContent=(Ri?"\u{1F4C4} "+Ri:"Bez nazwy")+(Ai?" \u25CF":""),o.title="Nazwa projektu \u2013 kliknij, aby zmieni\u0107"+(Ai?" (s\u0105 niezapisane zmiany \u2013 Ctrl+S)":"")),document.title=(Ri?Ri+" \u2013 ":"")+"Modeler 3D FIX07.78"}function sp(){let o=new Set,t=(n,i,f)=>{o.add(n),f&&f.res===n&&t(f.prevType),i&&i.parts.forEach(s=>t(s.type,s.src,s.fs))};Nt.forEach(n=>n.userData.txtPrev||t(n.userData.type,n.userData.src,n.userData.fs));let e={};return o.forEach(n=>{if(xe.has(n)){let i=xe.get(n);e[n]={pos:Array.from(i.attributes.position.array,s=>Math.round(s*1e4)/1e4),nor:Array.from(i.attributes.normal.array,s=>Math.round(s*1e3)/1e3),idx:i.index?Array.from(i.index.array):null,pcbRef:i.userData.pcbRef===true||void 0}}}),JSON.stringify({v:1,name:Ri,cad:cadState,objects:vE().map(n=>({...n,sel:void 0})),geos:e,notes:Es.map(n=>({t:n.t,p:n.p,n:n.n,o:n.o,s:n.s})),table2:gs.visible,underlays:window.__m3dUnder?window.__m3dUnder.dump():void 0})}/* FIX01: walidacja formatu projektu przed zmianą sceny. */
 function validateProjectFIX01(t){
  const fail=(message)=>{throw new Error(message)};
  const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -5856,7 +5925,7 @@ function multiPackageFIX032(parts){
  }
  // Jeden element build zawiera wszystkie części, aby slicer nie rozstawiał ich niezależnie.
  const assembly=parts.length+2, d='<?xml version="1.0" encoding="UTF-8"?>\n', enc=new TextEncoder();
- const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.73</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
+ const model=d+`<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Modeler 3D FIX07.78</metadata><resources><basematerials id="1">${material}</basematerials>${objects.join('')}<object id="${assembly}" type="model" name="Modeler 3D - zespół"><components>${components.join('')}</components></object></resources><build><item objectid="${assembly}"/></build></model>`;
  return {bytes:px([{name:'[Content_Types].xml',data:enc.encode(d+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')},{name:'_rels/.rels',data:enc.encode(d+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')},{name:'3D/3dmodel.model',data:enc.encode(model)}]),parts:parts.length,colors:colors.length};
 }
 function multiGeometryFIX032(solids,holes,table){
@@ -7410,12 +7479,17 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if (!(o.d >= 25 && o.d <= 200)) throw Error('Głębokość wnętrza: wpisz od 25 do 200 mm.');
     if (!(o.h >= 16 && o.h <= 150)) throw Error('Wysokość wnętrza: wpisz od 16 do 150 mm.');
     if (!(o.t >= 1.6 && o.t <= 4)) throw Error('Grubość ścianki: wpisz od 1,6 do 4 mm.');
+    if(P.lidDepth!=null&&!o.test){
+      o.lidDepth=num(P.lidDepth);
+      if(!(o.lidDepth>=6&&o.lidDepth<=o.h-10))throw Error('Wnętrze pokrywy: od 6 do '+pl(o.h-10)+' mm. Korpus potrzebuje co najmniej 10 mm.');
+    }
+    if(Object.hasOwn(FITS,P.lockFit))o.lockFit=P.lockFit;
     if(o.hinge==='pair'&&!o.test&&geom(o).hinges[0][1]<8)throw Error('Za mało miejsca na dwa zawiasy. Zwiększ szerokość albo wybierz zawias środkowy.');
     return o;
   }
   /* wymiary pochodne; układ zamkniętej skrzynki: dno na z=0, przód = −Y, tył (zawias) = +Y */
   function geom(o){
-    const hl = o.snugLidHeight ?? Math.max(6, Math.round(o.h*2/7)), hb = o.h - hl, Wo = o.w + 2*o.t, Do = o.d + 2*o.t, Hb = FL + hb, Hl = FL + hl;
+    const hl = o.snugLidHeight ?? o.lidDepth ?? Math.max(6, Math.round(o.h*2/7)), hb = o.h - hl, Wo = o.w + 2*o.t, Do = o.d + 2*o.t, Hb = FL + hb, Hl = FL + hl;
     const flat = Wo - 2*(o.corner??RC), nL = flat >= 90 ? 2 : 1, wl = Math.min(14, flat - 4), xl = nL === 1 ? [0] : [-1,1].map(s=>s*(flat/2 - wl/2 - 8));
     const xa = -flat/2 + (o.cable ? CW + 3 : 0), xb = flat/2, A = xb - xa, Lh = Math.min(A, Math.max(30, Math.min(150, 0.75*A)));
     const pairLength=Math.min(24,Math.max(9,Math.floor(A*.32)),(A-5)/2);
@@ -7605,11 +7679,26 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
 <p>Pudełko z otwieraną pokrywą. Podaj, ile ma się zmieścić w środku – zawias, zapięcie i luzy dodamy sami.</p>
 <p class="hbtol" id="hbTol">${TOL}</p>
 <div class="hbg"><div>
- <b style="font-size:12px">Wymiary w środku (mm)</b>
+ <style>
+#hbox06 .hb76{background:#eaf4fe;color:#194768;border-radius:9px;padding:9px 10px;margin:9px 0;font-size:12px}
+#hbox06 .hb76 label{color:inherit;margin:0}
+#hbox06 .hb76 input[type=range]{padding:0;width:100%;margin:7px 0}
+#hbox06 #hbDims76{display:flex;justify-content:space-between;font-weight:600;gap:4px}
+#hbox06 #hbDims76 span:last-child{color:#176847}
+#hbox06 #hbInfo{line-height:1.55}
+#hbox06 .hbg>div:first-child{min-width:0}
+</style><b style="font-size:12px">Wnętrze zamkniętej skrzynki (mm)</b>
  <div class="hbr"><label>Szerokość<input id="hbWi" inputmode="decimal"></label><label>Głębokość<input id="hbDi" inputmode="decimal"></label><label>Wysokość<input id="hbHi" inputmode="decimal"></label></div>
+ <div class="hb76">
+ <label class="hbc"><input type="checkbox" id="hbAuto76" checked>Automatyczny podział wysokości</label>
+ <div id="hbManual76" hidden>
+ <label>Wysokość wnętrza pokrywy [mm]<input id="hbDepth76" inputmode="decimal"></label>
+ <input type="range" id="hbSlider76" aria-label="Wysokość wnętrza pokrywy" min="6" step="0.1"></div>
+ <div id="hbDims76"></div></div>
  <label>Zawiasy<select id="hbHinge"><option value="pair">Dwa krótkie przy narożnikach</option><option value="single">Jeden środkowy</option></select></label>
  <label>Jak ma się zamykać?<select id="hbLock">${Object.entries(LOCKS).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
- <div class="hbr2"><label>Pasowanie<select id="hbFit">${Object.entries(FITS).map(([v,f])=>`<option value="${v}">${f.t}</option>`).join('')}</select></label><label>Grubość ścianki [mm]<input id="hbT" inputmode="decimal"></label></div>
+ <div class="hbr2"><label>Pasowanie zawiasu<select id="hbFit">${Object.entries(FITS).map(([v,f])=>`<option value="${v}">${f.t}</option>`).join('')}</select></label><label>Grubość ścianki [mm]<input id="hbT" inputmode="decimal"></label></div>
+ <label>Pasowanie zamknięcia<select id="hbLockFit76"><option value="">Jak w zawiasie</option>${Object.entries(FITS).map(([v,f])=>`<option value="${v}">${f.t}</option>`).join('')}</select></label>
  <label class="hbc"><input type="checkbox" id="hbCable">Przejście na kable z tyłu (między korpusem a pokrywą)</label>
  <label class="hbc"><input type="checkbox" id="hbTest">Tylko próbny kawałek zawiasu (sprawdź pasowanie przed całością)</label>
  <label>Nazwa<input id="hbName" maxlength="60"></label>
@@ -7619,8 +7708,13 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const $ = s=>dlg.querySelector(s);
     const setSt = (t, bad)=>{ const s = $('#hbStatus'); s.textContent = t; s.style.color = bad ? '#b42318' : '#167347'; };
     const IDS = {w:'hbWi', d:'hbDi', h:'hbHi', hinge:'hbHinge',lock:'hbLock', fit:'hbFit', t:'hbT', name:'hbName'};
-    function fill(p){ for (const [k, id] of Object.entries(IDS)) $('#'+id).value = p[k]; $('#hbCable').checked = !!p.cable; $('#hbTest').checked = !!p.test; }
-    const read = ()=>{ const p = {cable:$('#hbCable').checked, test:$('#hbTest').checked}; for (const [k, id] of Object.entries(IDS)) p[k] = $('#'+id).value; return p; };
+    function fill(p){ for (const [k, id] of Object.entries(IDS)) $('#'+id).value = p[k]; $('#hbCable').checked = !!p.cable; $('#hbTest').checked = !!p.test;
+      $('#hbAuto76').checked=p.lidDepth==null;
+      $('#hbDepth76').value=p.lidDepth??Math.max(6,Math.round(p.h*2/7));
+      $('#hbLockFit76').value=p.lockFit||'';
+    }
+    const read = ()=>{ const p = {cable:$('#hbCable').checked, test:$('#hbTest').checked, lockFit:$('#hbLockFit76').value};
+      if(!$('#hbAuto76').checked)p.lidDepth=$('#hbDepth76').value; for (const [k, id] of Object.entries(IDS)) p[k] = $('#'+id).value; return p; };
     /* widok z boku zamkniętej skrzynki: gdzie jest zawias, gdzie zapięcie */
     function draw(){
       const svg = $('#hbSvg'); if (!valid){ svg.innerHTML = ''; $('#hbInfo').textContent = ''; return; }
@@ -7631,14 +7725,27 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       const tx = (x, z, t, a)=>`<text x="${x}" y="${Y(z)}" font-size="12" fill="#334155" text-anchor="${a}" dominant-baseline="middle">${t}</text>`;
       svg.innerHTML = rect(0, g.Hb, COL.body) + rect(g.Hb, H, COL.lid)
         + `<circle cx="${X(g.Do/2 + YA)}" cy="${Y(g.Hb)}" r="${(R*k).toFixed(1)}" fill="#94a3b8" stroke="#10243a"/>`
-        + (valid.lock === 'clips' ? poly(clipProfile(FITS[valid.fit].clip), COL.clip) : poly(tongueProfile(FITS[valid.fit].snap), COL.lid))
+        + (valid.lock === 'clips' ? poly(clipProfile(FITS[valid.lockFit||valid.fit].clip), COL.clip) : poly(tongueProfile(FITS[valid.lockFit||valid.fit].snap), COL.lid))
         + tx(X(-g.Do/2 - 6), g.Hb, valid.lock === 'clips' ? 'klamra' : 'zatrzask', 'end') + tx(X(g.Do/2 + YA + R + 3), g.Hb, 'zawias', 'start')
         + `<line x1="40" x2="360" y1="165" y2="165" stroke="#2f966a" stroke-width="2"/><text x="200" y="185" font-size="12" fill="#64748b" text-anchor="middle">widok z boku: z lewej przód, z prawej tył</text>`;
-      $('#hbInfo').textContent = 'Zamknięta z zewnątrz: '+pl(g.Wo)+' × '+pl(g.Do)+' × '+pl(H)+' mm (zawias i zapięcie wystają dodatkowo).';
+      const fit=FITS[valid.fit],lock=FITS[valid.lockFit||valid.fit],fmt=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:3});
+      const pin='Otwory osi Ø '+fmt(fit.dbody)+' mm (korpus) i Ø '+fmt(fit.dlid)+' mm (pokrywa). Luz osiowy '+fmt(fit.gap)+' mm.';
+      if(valid.test){svg.innerHTML='';svg.style.display='none';$('#hbInfo').textContent='Próbka zawiasu · '+pin;return}
+      svg.style.display='';
+      $('#hbInfo').textContent = 'Zamknięta z zewnątrz: '+pl(g.Wo)+' × '+pl(g.Do)+' × '+pl(H)+' mm (zawias i zapięcie wystają dodatkowo). '+pin+' '+(valid.lock==='clips'?'Klamry':'Zatrzaski')+' × '+g.nL+' · zaczep zachodzi na '+fmt(valid.lock==='clips'?lock.clip:lock.snap)+' mm.';
     }
     function refresh(){
       try{
+        const sample=$('#hbTest').checked,auto=$('#hbAuto76').checked,range=$('#hbSlider76'),depth=$('#hbDepth76');
+        $('#hbManual76').hidden=auto||sample;
+        $('#hbDims76').textContent='';
+        for(const id of ['#hbAuto76','#hbLockFit76','#hbLock','#hbHinge','#hbCable'])$(id).disabled=sample;
+        const h=Number($('#hbHi').value.replace(',','.'));
+        range.max=Number.isFinite(h)?Math.max(6,h-10):6;
+        if(auto&&Number.isFinite(h))depth.value=pl(Math.max(6,Math.round(h*2/7)));
+        range.value=depth.value.replace(',','.');
         valid = validate(read()); const g = geom(valid);
+        if(!sample)$('#hbDims76').innerHTML='<span>Korpus · '+pl(g.hb)+' mm</span><span>Pokrywa · '+pl(g.hl)+' mm</span>';
         setSt('Gotowe do utworzenia. Filament 1,75 mm na oś: '+(valid.test?'1 × 24':g.hinges.length+' × '+Math.floor(g.hinges[0][1]))+' mm. Drukuj tak jak leży na stole, bez podpór.'
           +(!valid.test && valid.lock === 'snap' ? ' Zatrzask najlepiej z PETG – z PLA może pęknąć.' : '')
           +(!valid.test && valid.lock === 'clips' ? ' Klamry: najlepiej z PETG.' : '')
@@ -7655,6 +7762,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     dlg.addEventListener('input', refresh); dlg.addEventListener('change', refresh);
     dlg.addEventListener('keydown', e=>e.stopPropagation());
     dlg.addEventListener('close', ()=>dlg.remove());
+    $('#hbSlider76').oninput=e=>{$('#hbDepth76').value=e.target.value.replace('.',',')};
     $('#hbCancel').onclick = ()=>dlg.close();
     $('#hbCreate').onclick = ()=>{
       if (!valid) return; const created = [];
@@ -7977,7 +8085,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
      },40);
    };
    function report(){
-     return ['Modeler3D FIX07.73 · '+names[mode],$('Size').textContent,'Siatka XYZ · '+result.counts.join(' × '),'Numeracja od najmniejszego X, następnie Y i Z. Wydrukuj każdy STL raz.',...result.output.map(q=>q.name+' · '+dim(q.dims)+(q.index?' · pole XYZ '+q.index.map(i=>i+1).join(', '):'')),...result.notes,mode===1?'Wsuń klucze wzdłuż Z. Dla cięć Z wsuń wzdłuż Y.':'','Sprawdź gniazda, podpory i tolerancje przed drukiem.'].join('\r\n')
+     return ['Modeler3D FIX07.78 · '+names[mode],$('Size').textContent,'Siatka XYZ · '+result.counts.join(' × '),'Numeracja od najmniejszego X, następnie Y i Z. Wydrukuj każdy STL raz.',...result.output.map(q=>q.name+' · '+dim(q.dims)+(q.index?' · pole XYZ '+q.index.map(i=>i+1).join(', '):'')),...result.notes,mode===1?'Wsuń klucze wzdłuż Z. Dla cięć Z wsuń wzdłuż Y.':'','Sprawdź gniazda, podpory i tolerancje przed drukiem.'].join('\r\n')
    }
    $('ZIP').onclick=()=>{
      try{
@@ -8351,10 +8459,10 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
 (function(){ try{
   const RC = 2, DEG = Math.PI/180, MAXTRI = 150000;
   const ROTS = {0:'bez obrotu', 90:'o 90°', 180:'o 180°', 270:'o 270°'};
-  const defaults = ()=>({name:'Futerał na figurkę',liner:'none',clearance:.35,price:80,padPrice:120,density:1.24,fraction:100,hinge:'pair',corner:5,bevel:.6,caption:'',markMode:'engrave',markDepth:.5,markWidth:70, gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
+  const defaults = ()=>({name:'Futerał na figurkę',heightMode:'classic',liner:'none',clearance:.35,price:80,padPrice:120,density:1.24,fraction:100,hinge:'pair',corner:5,bevel:.6,caption:'',markMode:'engrave',markDepth:.5,markWidth:70, gap:0.5,gapZ:0.5,quality:'standard',lidH:'', wall:6, bt:3, rot:'0', lock:'clips', fit:'normal', split:'none', pct:100, lidm:'imprint',grip:'none',diam:18,reach:12,posX:0,posY:0,boxW:'',boxD:'',boxH:''});
   const num = v=>{ const s = String(v).trim().replace(',','.'); return s === '' ? NaN : Number(s); };
   const pl = v=>String(Math.round(v*10)/10).replace('.', ',');
-  const IDS = {liner:'sgLiner',clearance:'sgClearance',price:'sgPrice',padPrice:'sgPadPrice',density:'sgDensity',fraction:'sgFraction',lockFit:'sgLockFit',hinge:'sgHinge',corner:'sgCorner',bevel:'sgBevel',caption:'sgCaption',markMode:'sgMarkMode',markDepth:'sgMarkDepth',markWidth:'sgMarkWidth',gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
+  const IDS = {heightMode:'sgHeight77',liner:'sgLiner',clearance:'sgClearance',price:'sgPrice',padPrice:'sgPadPrice',density:'sgDensity',fraction:'sgFraction',lockFit:'sgLockFit',hinge:'sgHinge',corner:'sgCorner',bevel:'sgBevel',caption:'sgCaption',markMode:'sgMarkMode',markDepth:'sgMarkDepth',markWidth:'sgMarkWidth',gap:'sgGap',gapZ:'sgGapZ',quality:'sgQuality',lidH:'sgLidH', wall:'sgWall', bt:'sgBt', rot:'sgRot', lock:'sgLock', fit:'sgFit', split:'sgSplit', pct:'sgPct', lidm:'sgLidMode', name:'sgName',grip:'sgGrip',diam:'sgDia',reach:'sgReach',posX:'sgX',posY:'sgY',boxW:'sgW',boxD:'sgD',boxH:'sgH'};
   function validate(P){
     const o = {name:String(P.name||'').trim().slice(0,60) || 'Futerał na figurkę', gap:num(P.gap), wall:num(P.wall), bt:num(P.bt), rot:String(P.rot) in ROTS ? String(P.rot) : '0', lock:P.lock==='tab'?'tab':P.lock === 'snap' ? 'snap' : 'clips', fit:['tight','normal','loose'].includes(P.fit) ? P.fit : 'normal', split:['auto','half','none','custom'].includes(P.split) ? P.split : 'auto', pct:num(P.pct), lidm:P.lidm === 'empty' ? 'empty' : 'imprint'};
     o.hinge=P.hinge==='pair'?'pair':'single';
@@ -8369,13 +8477,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     o.raised=P.markMode==='raised';o.markDepth=num(P.markDepth);o.markWidth=num(P.markWidth);
     o.gapZ=num(P.gapZ??P.gap);
     o.quality=['fast','high'].includes(P.quality)?P.quality:'standard';
-    o.lidH=String(P.lidH??'').trim()===''?null:num(P.lidH);
+    o.heightMode=P.heightMode==='compact'?'compact':'classic';
+    o.lidH=o.heightMode==='compact'||String(P.lidH??'').trim()===''?null:num(P.lidH);
     if(!(o.gapZ>=0 && o.gapZ<=5))throw Error('Luz pionowy Z musi wynosić od 0 do 5 mm.');
     if(o.lidH!==null && !(o.lidH>=8 && o.lidH<=142))throw Error('Wysokość pokrywy musi wynosić od 8 do 142 mm.');
     o.grip=P.grip||'none';o.diam=num(P.diam);o.reach=num(P.reach);
     if(o.grip!=='none' && !(o.diam>=6&&o.diam<=40&&o.reach>=1&&o.reach<=100))throw Error('Średnica wycięcia 6–40 mm, głębokość 1–100 mm.');
     for(const k of ['posX','posY','boxW','boxD','boxH']){
-      o[k]=String(P[k]??'').trim()===''?(k.startsWith('pos')?0:null):num(P[k]);
+      o[k]=(k==='boxH'&&o.heightMode==='compact')?null:String(P[k]??'').trim()===''?(k.startsWith('pos')?0:null):num(P[k]);
       if(o[k]!==null && (!Number.isFinite(o[k])||Math.abs(o[k])>500))throw Error('Sprawdź wymiary i przesunięcia w mm.');
     }
     if (!(o.gap >= 0.1 && o.gap <= 2)) throw Error('Luz wokół figurki: wpisz od 0,1 do 2 mm (zwykle 0,5).');
@@ -8527,9 +8636,10 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const gapZ=o.gapZ??o.gap, up=fh-sp;
     const needLid=up<=1e-7?0:(o.lidm==='empty'?up+gapZ+1:up+gapZ+o.bt-FL);
     const needBody=Math.max(10,o.bt+sp+gapZ);
-    const fixed=o.lidH==null?null:o.lidH-FL;
+    const compact=o.heightMode==='compact';
+    const fixed=compact?Math.ceil(Math.max(6,needLid)*100-1e-7)/100:o.lidH==null?null:o.lidH-FL;
     if(fixed!==null && fixed<needLid-1e-5)throw Error('Pokrywa za niska. Minimum '+pl(Math.ceil((needLid+FL)*10)/10)+' mm. Zwiększ zagłębienie lub wysokość pokrywy.');
-    const h=o.boxH!=null?o.boxH-4:fixed!==null?fixed+needBody:innerHeight(needBody,needLid);
+    const h=compact?fixed+Math.ceil(needBody*100-1e-7)/100:o.boxH!=null?o.boxH-4:fixed!==null?fixed+needBody:innerHeight(needBody,needLid);
     if (!Number.isFinite(h)) throw Error('Figurka jest za wysoka na futerał (wnętrze do 150 mm).');
     if (w > 250 || d > 200) throw Error('Figurka jest za duża: wnętrze futerału wyszłoby '+pl(w)+' × '+pl(d)+' mm (do 250 × 200).');
     const hl=fixed??Math.max(6,Math.round(h*2/7)),hb=h-hl;
@@ -8863,9 +8973,11 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <label>Szerokość [% pola]<input id="sgMarkWidth" inputmode="decimal"></label></div>
  <canvas id="sgStamp" width="360" height="90" style="width:100%;background:#eef2f6;border-radius:6px;margin-top:6px"></canvas>
  <small>Na pokrywie z wypukłym znakiem sprawdź podpory w slicerze.</small></details>
+ <label>Wysokość futerału<select id="sgHeight77"><option value="classic">Standardowa lub własna</option><option value="compact">Kompaktowa · dobierz korpus i pokrywę</option></select></label>
  <label>Podział figurki między korpus i pokrywę<select id="sgSplit"><option value="auto">W najszerszym miejscu</option><option value="half">W połowie wysokości</option><option value="none">Cała w korpusie (pełny odcisk)</option><option value="custom">Własne zagłębienie (suwak poniżej)</option></select></label>
  <label>Zagłębienie w korpusie [% wysokości figurki]<span style="display:flex;gap:8px;align-items:center"><input type="range" id="sgPctR" min="10" max="100" step="1" style="flex:1"><input id="sgPct" inputmode="decimal" style="width:64px"></span></label>
- <label>Pokrywa<select id="sgLidMode"><option value="full" disabled>Pełna, bez wnęki (100% w korpusie)</option><option value="imprint">Z odciskiem górnej części figurki</option><option value="empty">Wydrążona, bez odcisku</option></select></label>
+ <div class="adr"><label>Zagłębienie [mm]<input id="sgDepth77" inputmode="decimal" title="Od 10% do 100% wysokości modelu"></label>
+ <label>Pokrywa<select id="sgLidMode"><option value="full" disabled>Pełna, bez wnęki (100% w korpusie)</option><option value="imprint">Z odciskiem górnej części figurki</option><option value="empty">Wydrążona, bez odcisku</option></select></label></div>
  <label>Nazwa<input id="sgName" maxlength="60"></label>
  <div id="sgStatus" role="status"></div></div>
  <div style="min-width:0">
@@ -8877,7 +8989,11 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
  <div class="sgLine">Otwarcie pokrywy<input type="range" min="0" max="180" value="0" id="sgAngle" style="flex:1" disabled aria-label="Otwarcie pokrywy"><output id="sgDegrees">0°</output></div>
  <div class="sgLine">Przekrój od przodu<input type="range" min="0" max="100" value="0" id="sgCut" style="flex:1" aria-label="Przekrój od przodu"></div>
  </div>
- <div id="sgNote"></div><div id="sgInfo"></div>
+ <div id="sgNote"></div>
+ <div id="sgSummary77" hidden style="background:#edf5fc;color:#163f63;padding:10px;border-radius:8px;margin:6px 0;font-size:12px">
+ <div style="display:flex;justify-content:space-between"><b id="sgDown77"></b><b id="sgUp77" style="color:#136947"></b></div>
+ <div style="height:8px;border-radius:4px;overflow:hidden;background:#29976c;margin:7px 0"><div id="sgBar77" style="height:100%;background:#337db7"></div></div>
+ <div id="sgTotal77"></div></div><div id="sgInfo"></div>
  <div id="sgResolution" style="font-size:12px;color:#516378;margin:6px 0"></div>
  <div id="sgExports" hidden style="background:#edf5f2;padding:8px;border-radius:8px;color:#163d34">
  <div class="sgLine"><strong>Pobierz STL</strong>
@@ -9077,7 +9193,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         const archive=caseZip([
           ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
           ['_rels/.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" Target="/3D/3dmodel.model"/></Relationships>'],
-          ['3D/3dmodel.model',xml+'<model xmlns="'+core+'" unit="millimeter" xml:lang="pl-PL"><metadata name="Application">Modeler3D FIX07.73</metadata><resources>'+objects.join('')+'</resources><build>'+items.join('')+'</build></model>']
+          ['3D/3dmodel.model',xml+'<model xmlns="'+core+'" unit="millimeter" xml:lang="pl-PL"><metadata name="Application">Modeler3D FIX07.78</metadata><resources>'+objects.join('')+'</resources><build>'+items.join('')+'</build></model>']
         ]);
         const link=document.createElement('a');
         link.href=URL.createObjectURL(archive.slice(0,archive.size,'model/3mf'));
@@ -9101,7 +9217,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         files.push(['Profil.json',JSON.stringify({format:'Modeler3D.case',version:1,library:false,items:[profile]},null,2)]);
         estimate();
         const hinges=window.__m3dHinge.geom(lastPlan.hv).hinges;
-        const lines=[valid.name+' · Modeler3D FIX07.73', $('#sgInfo').textContent,
+        const lines=[valid.name+' · Modeler3D FIX07.78', $('#sgInfo').textContent,
           $('#sgCheck').hidden?'Kontrola kolizji niedostępna.':$('#sgCheck').textContent,
           '', 'Części do druku w mm',...files.slice(0,-1).map(([name])=>'• '+name),
           'Wydrukuj każdy plik STL raz. Zachowaj orientację i sprawdź warstwy w slicerze.',
@@ -9391,6 +9507,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       $('#sgSampleBox').hidden=$('#sgLock').value!=='tab';$('#sgSample').disabled=true;$('#sgPinSample').disabled=true;$('#sgPinInfo').textContent='';
       $('#sgClearance').disabled=$('#sgPadPrice').disabled=$('#sgLiner').value==='none';
       $('#sgZipStatus').textContent='Osobne STL, profil i zestawienie materiałów';$('#sgExports').hidden=true;result=null;lastPlan=null;$('#sgRender').disabled=true;$('#sgCut').disabled=true;$('#sgCut').value=0;
+      const compact77=$('#sgHeight77').value==='compact';
+      $('#sgSummary77').hidden=true;
+      for(const field of [$('#sgLidH'),$('#sgH')]){
+        field.disabled=compact77;
+        field.closest('label').style.display=compact77?'none':'';
+      }
+      $('#sgDepth77').disabled=!list.length;
+      if(document.activeElement!==$('#sgDepth77'))$('#sgDepth77').value='';
       const split=$('#sgSplit').value, lid=$('#sgLidMode');
       if(split==='none'||split==='half')$('#sgPctR').value=$('#sgPct').value=split==='none'?100:50;
       const full=split==='none'||(split==='custom'&&num($('#sgPct').value)===100);
@@ -9411,7 +9535,15 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         valid = validate(read());configure(valid,items);
         if(valid.split==='auto' && !cached){ $('#sgInfo').textContent='';launch(true);return; }
         const p = valid.split==='auto' ? figurePlan(valid,cached) : plan(valid,sz);
-        lastPlan=p;valid.mark=makeMark(valid,p);$('#sgSample').disabled=false;
+        lastPlan=p;valid.mark=makeMark(valid,p);
+        const fmt77=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:3});
+        if(document.activeElement!==$('#sgDepth77'))$('#sgDepth77').value=fmt77(p.s);
+        $('#sgSummary77').hidden=false;
+        $('#sgDown77').textContent='W korpusie · '+fmt77(p.s)+' mm';
+        $('#sgUp77').textContent=p.fh-p.s<1e-7?'Pełna pokrywa':'W pokrywie · '+fmt77(p.fh-p.s)+' mm';
+        $('#sgBar77').style.width=(100*p.s/p.fh)+'%';
+        $('#sgTotal77').textContent='Wysokość po zamknięciu · '+fmt77(p.h+4)+' mm'+(compact77?' · tryb kompaktowy':'');
+        $('#sgSample').disabled=false;
         $('#sgLidH').placeholder='Auto · '+txt(p.hl+2);
         const [minStep,cells,stepZ,cap]=precision(valid.quality);
         const xy=Math.max(minStep,sz[0]/cells,sz[1]/cells);
@@ -9423,7 +9555,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         const hinges=window.__m3dHinge.geom(p.hv).hinges;
         const fit=window.__m3dHinge.FITS[p.hv.fit],len=hinges[0][1];
         const mm=n=>Number(n.toFixed(3)).toLocaleString('pl-PL')+' mm';
-        $('#sgPinInfo').textContent='Jeden zawias · '+mm(len)+' · '+(hinges[0][2]===3?'3 segmenty':'5 segmentów')+'. Otwory Ø '+mm(fit.dbody)+' w korpusie i Ø '+mm(fit.dlid)+' w pokrywie. Odstęp '+mm(fit.gap)+'. Połącz obie części filamentem 1,75 mm.';
+        $('#sgPinInfo').textContent=(hinges.length===2?'Dwa zawiasy · po ':'Jeden zawias · ')+mm(len)+' · '+(hinges[0][2]===3?'3 segmenty':'5 segmentów')+'. Otwory Ø '+mm(fit.dbody)+' w korpusie i Ø '+mm(fit.dlid)+' w pokrywie. Odstęp '+mm(fit.gap)+'. Połącz obie części filamentem 1,75 mm.';
         $('#sgPinSample').disabled=false;
         if(valid.insert)$('#sgResolution').textContent+=' Wkład '+valid.insert+' · '+txt(p.w-2*valid.clearance)+' × '+txt(p.d-2*valid.clearance)+' × '+txt(p.hb)+' mm. Drukuj oddzielnie i wybierz profil materiału w slicerze.';
         $('#sgResolution').textContent+=' Zawiasy · '+hinges.length+' × '+Math.floor(hinges[0][1])+' mm filamentu 1,75 mm.';
@@ -9438,6 +9570,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     fill(P);rebuild();
     const syncR = ()=>{ const v = num($('#sgPct').value); if (v >= 10 && v <= 100) $('#sgPctR').value = String(v); };
     syncR();
+    $('#sgDepth77').addEventListener('input',()=>{
+      if(!list.length)return;
+      const fh=extent(layoutItems()).size[2],mm=num($('#sgDepth77').value);
+      const pct=Number.isFinite(mm)?(Math.abs(mm-fh)<1e-6?100:mm/fh*100):NaN;
+      $('#sgSplit').value='custom';
+      $('#sgPct').value=Number.isFinite(pct)?String(+pct.toFixed(7)).replace('.',','):'';
+      syncR();
+    });
     $('#sgPctR').addEventListener('input', ()=>{ $('#sgPct').value = $('#sgPctR').value; $('#sgSplit').value = 'custom'; });
     $('#sgPct').addEventListener('input', ()=>{ syncR(); $('#sgSplit').value = 'custom'; });
     const past=[],future=[];
@@ -9496,7 +9636,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
       if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>60||!p.cfg)throw Error('Sprawdź nazwę profilu.');
       const cfg={};
       for(const [key,id] of Object.entries(IDS)){
-        const value=p.cfg[key],field=$('#'+id);
+        const value=key==='heightMode'&&p.cfg[key]==null?'classic':p.cfg[key],field=$('#'+id);
         if(typeof value!=='string'||value.length>256||
           (field.tagName==='SELECT'&&![...field.options].some(o=>o.value===value)))throw Error('Nieprawidłowe pole '+key+'.');
         cfg[key]=value;
@@ -10205,7 +10345,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   const FIELDS = [['w','#orW'],['d','#orD'],['h','#orH'],['cols','#orCols'],['rows','#orRows'],['t','#orT'],['name','#orName']];
   /* wymiary przegródek; przód organizera = −Y */
   function geom(o){
-    const floor = Math.max(1.2, o.t), lf = o.long ? Math.max(20, Math.min(40, Math.round(o.d*0.25))) : 0;
+    const floor = o.bottom ?? Math.max(1.2, o.t), lf = o.long ? (o.front ?? Math.max(20, Math.min(40, Math.round(o.d*0.25)))) : 0;
     const cw = (o.w - o.t*(o.cols + 1))/o.cols, cd = (o.d - o.t*(o.rows + 1) - (lf ? lf + o.t : 0))/o.rows, cells = [];
     let y = -o.d/2 + o.t;
     if (lf){ cells.push({x:0, y:y + lf/2, w:o.w - 2*o.t, d:lf, long:true}); y += lf + o.t; }
@@ -10214,6 +10354,14 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
   }
   function validate(P){
     const o = {name:String(P.name||'').trim().slice(0,60) || 'Organizer', w:num(P.w), d:num(P.d), h:num(P.h), cols:num(P.cols), rows:num(P.rows), t:num(P.t), long:!!P.long};
+    if(String(P.bottom??'').trim()){
+      o.bottom=num(P.bottom);
+      if(!(o.bottom>=0.8 && o.bottom<=o.h-1)) throw Error('Dno musi mieć co najmniej 0,8 mm i zostawić 1 mm miejsca w komorze.');
+    }
+    if(o.long && String(P.front??'').trim()){
+      o.front=num(P.front);
+      if(!(o.front>=10 && o.front<=300)) throw Error('Wpisz głębokość przedniej komory od 10 do 300 mm.');
+    }
     if (!(o.w >= 30 && o.w <= 300)) throw Error('Szerokość: wpisz od 30 do 300 mm.');
     if (!(o.d >= 30 && o.d <= 300)) throw Error('Głębokość: wpisz od 30 do 300 mm.');
     if (!(o.h >= 10 && o.h <= 150)) throw Error('Wysokość: wpisz od 10 do 150 mm.');
@@ -10221,8 +10369,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if (!(Number.isInteger(o.rows) && o.rows >= 1 && o.rows <= 10)) throw Error('Liczba rzędów: wpisz liczbę od 1 do 10.');
     if (!(o.t >= 0.8 && o.t <= 4)) throw Error('Grubość ścianek: wpisz od 0,8 do 4 mm.');
     const g = geom(o);
-    if (o.long && g.cw >= MINC && g.cd < MINC) throw Error('Na długą przegródkę i rzędy brakuje głębokości. Powiększ głębokość, zmniejsz liczbę rzędów albo odznacz długą przegródkę.');
-    if (g.cw < MINC || g.cd < MINC) throw Error('Przegródki wyszłyby za ciasne (mniej niż '+MINC+' mm). Zmniejsz ich liczbę albo powiększ organizer.');
+    if (o.long && g.cw >= MINC && g.cd < MINC-1e-8) throw Error('Na długą przegródkę i rzędy brakuje głębokości. Powiększ głębokość, zmniejsz liczbę rzędów albo odznacz długą przegródkę.');
+    if (g.cw < MINC-1e-8 || g.cd < MINC-1e-8) throw Error('Przegródki wyszłyby za ciasne (mniej niż '+MINC+' mm). Zmniejsz ich liczbę albo powiększ organizer.');
     return o;
   }
   function rrect(x, y, w, d, r){
@@ -10253,24 +10401,30 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     const dlg = document.createElement('dialog'); dlg.id = 'org06';
     dlg.innerHTML = `<style>#org06 .adg{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}#org06 label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;justify-content:flex-end;margin-top:4px}#org06 input:not([type=checkbox]),#org06 select{width:100%;min-width:0}#org06 label.orc{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}#org06 .adr{display:grid;grid-template-columns:1fr 1fr;gap:6px}#org06 .adr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}@media(max-width:720px){#org06 .adg{grid-template-columns:1fr}}</style>
 <h2>Kreator organizera z przegródkami</h2>
-<p>Tacka z przegródkami na biurko albo do szuflady. Podaj, ile miejsca ma zająć – przegródki policzymy sami.</p>
+<p>Tacka z przegródkami na biurko albo do szuflady. Wybierz, czy stały ma być rozmiar tacki, czy pojedynczej komory.</p>
 <div class="adg"><div>
  <label>Gotowe zestawy<select id="orPreset"><option value="">Wybierz, jeśli pasuje…</option>${PRESETS.map((q,i)=>`<option value="${i}">${q[0]}</option>`).join('')}</select></label>
- <div class="adr3"><label>Szerokość [mm]<input id="orW" inputmode="decimal"></label><label>Głębokość [mm]<input id="orD" inputmode="decimal"></label><label>Wysokość [mm]<input id="orH" inputmode="decimal"></label></div>
+ <label>Wymiary, które ustawiasz<select id="orMode"><option value="box">Cała tacka · wymiary zewnętrzne</option><option value="cell">Jedna zwykła komora · wymiary wewnętrzne</option></select></label>
+ <div id="orCell" hidden><div class="adr3"><label>X [mm]<input id="orCX" inputmode="decimal"></label><label>Y [mm]<input id="orCY" inputmode="decimal"></label><label>Z [mm]<input id="orCZ" inputmode="decimal"></label></div></div>
+ <div id="orBox"><div class="adr3"><label>Szerokość [mm]<input id="orW" inputmode="decimal"></label><label>Głębokość [mm]<input id="orD" inputmode="decimal"></label><label>Wysokość [mm]<input id="orH" inputmode="decimal"></label></div></div>
  <div class="adr"><label>Przegródki w rzędzie<input id="orCols" inputmode="numeric"></label><label>Liczba rzędów<input id="orRows" inputmode="numeric"></label></div>
  <label class="orc"><input type="checkbox" id="orLong">Z przodu jedna długa przegródka (np. na długopisy)</label>
- <label>Grubość ścianek [mm]<input id="orT" inputmode="decimal"></label>
+ <label id="orFrontRow">Głębokość przedniej komory [mm]<input id="orFront" placeholder="Auto · 20–40 mm" inputmode="decimal"></label>
+ <div class="adr"><label>Ścianki [mm]<input id="orT" inputmode="decimal"></label><label>Dno [mm]<input id="orBottom" placeholder="Auto" inputmode="decimal"></label></div>
  <label>Nazwa<input id="orName" maxlength="60"></label>
  <div id="orStatus" role="status"></div></div>
- <div data-pv-host><svg id="orSvg" viewBox="0 0 400 260" width="100%" style="max-height:260px;background:#f5f8fb"></svg><div id="orInfo" style="font-size:12px;color:var(--muted);margin-top:4px"></div></div></div>
+ <div><div id="orSummary" role="status" style="padding:10px 12px;border-radius:9px;background:rgba(38,155,113,.12);font-size:13px;line-height:1.55;margin-bottom:8px;white-space:pre-line"></div><div data-pv-host><svg id="orSvg" viewBox="0 0 400 260" width="100%" style="max-height:260px;background:#f5f8fb"></svg><div id="orInfo" style="font-size:12px;color:var(--muted);margin-top:4px"></div></div></div></div>
 <div><button class="btn primary" type="button" id="orCreate">Utwórz</button><button class="btn" type="button" id="orCancel">Anuluj</button></div>`;
     const $ = s=>dlg.querySelector(s);
     const setSt = (t, bad)=>{ const s = $('#orStatus'); s.textContent = t; s.style.color = bad ? '#b42318' : '#167347'; };
     function fill(p){
       for (const [k, id] of FIELDS) $(id).value = typeof p[k] === 'number' ? String(p[k]).replace('.', ',') : p[k];
       $('#orLong').checked = !!p.long;
+      $('#orBottom').value=p.bottom??'';
+      $('#orFront').value=p.front??'';
+      $('#orMode').value='box';
     }
-    const read = ()=>Object.assign(Object.fromEntries(FIELDS.map(([k, id])=>[k, $(id).value])), {long:$('#orLong').checked});
+    const read = ()=>Object.assign(Object.fromEntries(FIELDS.map(([k, id])=>[k, $(id).value])), {long:$('#orLong').checked,bottom:$('#orBottom').value,front:$('#orFront').value});
     /* widok z góry: każda przegródka z rozmiarem w środku */
     function draw(){
       const svg = $('#orSvg'); if (!valid){ svg.innerHTML = ''; $('#orInfo').textContent = ''; return; }
@@ -10282,11 +10436,41 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
         const t = pl(c.w)+' × '+pl(c.d); if (c.w*k > t.length*6 && c.d*k > 14) html += text(X(c.x), Y(c.y) + 4, t);
       }
       svg.innerHTML = html + text(200, 252, 'widok z góry – przód na dole');
-      $('#orInfo').textContent = 'Każda przegródka w środku: '+pl(g.cw)+' × '+pl(g.cd)+' mm, głęboka na '+pl(o.h - g.floor)+' mm.'+(g.lf ? ' Długa z przodu: '+pl(o.w - 2*o.t)+' × '+pl(g.lf)+' mm.' : '');
+      $('#orInfo').textContent = '';
     }
+    const fmt78=v=>String(+v.toFixed(5)).replace('.',',');
+    const round78=v=>Math.round(v*1e8)/1e8;
+    let last78=null;
+    $('#orMode').onchange=()=>{
+      if($('#orMode').value==='cell'){
+        const o=last78||defaults(), g=geom(o);
+        [g.cw,g.cd,o.h-g.floor].forEach((v,i)=>$('#orC'+'XYZ'[i]).value=fmt78(v));
+      }
+      refresh();
+    };
     function refresh(){
+      const cell=$('#orMode').value==='cell', long=$('#orLong').checked;
+      $('#orBox').hidden=cell;
+      $('#orCell').hidden=!cell;
+      $('#orFrontRow').style.display=long?'':'none';
+      $('#orFront').placeholder=cell?'Auto · 30 mm':'Auto · 20–40 mm';
+      const summary=$('#orSummary');
+      summary.textContent='';
       try{
+        if(cell){
+          const p=read(),t=num(p.t),cols=num(p.cols),rows=num(p.rows);
+          const [x,y,z]=Array.from('XYZ',c=>num($('#orC'+c).value));
+          if(![x,y,z].every(Number.isFinite)||x<10||y<10||z<1)throw Error('Minimalna komora ma 10 × 10 × 1 mm.');
+          const floor=p.bottom.trim()?num(p.bottom):Math.max(1.2,t);
+          if(long&&!p.front.trim())$('#orFront').value=last78?.long?geom(last78).lf:30;
+          const dims=[cols*x+(cols+1)*t,rows*y+(rows+1)*t+(long?num($('#orFront').value)+t:0),z+floor];
+          dims.forEach((v,i)=>$('#or'+'WDH'[i]).value=Number.isFinite(v)?String(round78(v)).replace('.',','):'');
+        }
         valid = validate(read());
+        last78=valid;
+        const g=geom(valid),dim=a=>a.map(v=>pl(v)).join(' × ')+' mm';
+        summary.textContent='Tacka · '+dim([valid.w,valid.d,valid.h])+' · Komory razem · '+g.cells.length+'\nKomora · '+dim([g.cw,g.cd,valid.h-g.floor])+' · Dno · '+pl(g.floor)+' mm'+(g.lf?'\nPrzednia · '+dim([valid.w-2*valid.t,g.lf,valid.h-g.floor]):'');
+        $('#orBottom').placeholder='Auto · '+pl(Math.max(1.2,valid.t))+' mm';
         setSt('Gotowe do utworzenia. Organizer stoi dnem na stole – drukuj tak jak jest, bez podpór.'+(tooBig(valid) ? ' Uwaga: jest większy niż stół '+bed()[0]+' × '+bed()[1]+' mm – zmniejsz go albo wydrukuj dwa mniejsze.' : ''), false);
         $('#orCreate').disabled = false;
       }catch(e){ valid = null; setSt(e.message, true); $('#orCreate').disabled = true; }
@@ -10294,7 +10478,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     }
     fill(P);
     dlg.__pv = ()=>valid; dlg.__fill = p=>{ fill(p); refresh(); }; dlg.__cur = ()=>valid; dlg.__hist = EDIT ? EDIT.hist : null;
-    dlg.addEventListener('input', refresh); dlg.addEventListener('change', refresh);
+    dlg.addEventListener('input',e=>{if(e.target.id!=='orMode')refresh()}); dlg.addEventListener('change', refresh);
     dlg.addEventListener('keydown', e=>e.stopPropagation());
     dlg.addEventListener('close', ()=>dlg.remove());
     $('#orPreset').addEventListener('change', e=>{ const q = PRESETS[+e.target.value]; if (e.target.value === '' || !q) return; fill(Object.assign(read(), q[1])); e.target.value = ''; refresh(); });
@@ -11503,6 +11687,132 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
 ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#orStatus','#hkStatus'].map(s=>s+'.wzst[style*="b42318"],'+s+'.wzst[style*="rgb(180, 35, 24)"]').join(',')}{background:#fef3f2;border-left-color:#dc2626}
 @media(max-width:720px){${each(' .wzfoot .wzx')}{margin-left:0}}`;
   document.head.appendChild(css);
+  const norm74=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
+  const menu74=[
+    ['Obudowy i przechowywanie',[
+      ['box','Obudowa','Korpus, pokrywa i otwory','M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5M12 12v10'],
+      ['hinge','Skrzynka z zawiasem','Zamknięcie i zawiasy','M3 11h18v10H3zM4 9l2-6h12l2 6M10 11v4h4v-4'],
+      ['snug','Futerał na figurkę','Wnęka dopasowana do modelu','M2 4h20v16H2zM9 8h6v3h3v5H6v-5h3z'],
+      ['org','Organizer','Tacka z przegródkami','M2 4h20v16H2zM8 4v16M15 4v16M8 12h14']]],
+    ['Elektronika',[
+      ['panel','Panel czołowy','Płyta, otwory i napisy','M2 5h20v14H2zM5 9h8v6H5zM17 10h1m-1 4h1'],
+      ['pcb','Płytka PCB','Płytka do przymiarki','M4 3h16v18H4zM8 7h6v6H8zM11 13v4h5M14 10h3'],
+      ['display','Wyświetlacz','Ekran i panel montażowy','M2 3h20v14H2zM12 17v4M7 21h10M6 7h12v6H6z'],
+      ['knob','Gałka na oś','Pokrętło do regulatora','M12 2a10 10 0 1 0 .01 0M12 12l5-5M5 12h1m6 6v1m6-7h1M12 5v1']]],
+    ['Łączenie i montaż',[
+      ['adapter','Adapter / redukcja','Połączenie dwóch średnic','M2 4h6l9 4h5v8h-5l-9 4H2zM8 4v16M17 8v8'],
+      ['plug','Zaślepka','Wtyczka lub nasadka','M3 4h18v5H3zM7 9v11h10V9M7 14h10'],
+      ['feet','Nóżki do mebli','Na wkręt lub klej','M3 4h18v4H3zM6 8l2 12h8l2-12M12 4v9'],
+      ['hook','Haczyk / wieszak','Mocowanie na ścianę','M5 3h4v11a4 4 0 0 0 8 0v-3h4v3a8 8 0 0 1-16 0z']]],
+    ['Dom i biurko',[
+      ['stand','Stojak na telefon','Podparcie i miejsce na kabel','M3 21h18M6 21L13 3l5 2-6 15M4 15l9 4'],
+      ['coast','Podstawka pod kubek','Okrągła lub kwadratowa','M4 3h12v8a6 6 0 0 1-12 0zM16 5h2a3 3 0 0 1 0 6h-2M2 21h20'],
+      ['lid','Pokrywka na słoik','Nasadka na wymiar','M4 4h16v5H4zM6 9v3l-2 2v7h16v-7l-2-2V9M8 6v1m4-1v1m4-1v1']]]
+  ];
+  const style74=document.createElement('style');
+  style74.textContent=`
+  #gallery74{width:min(930px,95vw);padding:20px;box-sizing:border-box;max-height:92vh;background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:16px}
+  #gallery74::backdrop{background:#12233788}
+  #gallery74 section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:7px}
+  #gallery74 h3{margin:14px 0 6px;font-size:13px}
+  #gallery74 .card74{display:flex;align-items:center;text-align:left;gap:9px;padding:10px;white-space:normal;min-height:62px}
+  #gallery74 .card74 svg{width:24px;height:24px;flex:none;color:var(--accent,#197347)}
+  #gallery74 small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+  .bar74{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0;background:var(--panel,#fff);padding:5px 0}
+  .bar74 input[type=search]{min-width:100px;width:210px;max-width:100%;padding:7px;flex:1}
+  .bar74 .btn{padding:6px 9px;font-size:12px}
+  .bar74 output{font-size:12px;min-width:32px;text-align:center}
+  dialog.wide74[open]{width:98vw!important;height:96vh!important;max-width:98vw!important;max-height:96vh!important;box-sizing:border-box}
+  dialog.wide74 [data-pv-host] canvas{max-width:100%!important;width:100%!important;height:auto!important}
+  #encModal.show:has(.wide74){width:min(610px,95vw)!important}
+  body #encModal #encBox.simple>.bar74{display:flex!important}
+  #encBox .bar74 input[type=search]{width:120px}
+  .hit74{outline:2px solid #309d71!important;outline-offset:2px;scroll-margin-block:110px}
+  dialog:has(.wzhead){scroll-padding-bottom:72px;box-sizing:border-box}
+  dialog .wzfoot{flex-wrap:wrap}
+  dialog .wzst:not(:empty){font-size:12px;padding:7px;border-radius:6px;background:#eef5f9}
+  @media(max-width:850px){dialog[id]:has(.wzhead) :is(.adg,.dcgrid,.pg,.sggrid,.fpg,.hbg){grid-template-columns:minmax(0,1fr)!important}dialog:has(.wzhead) canvas{max-width:100%;height:auto}}
+  `;document.head.append(style74);
+  const gallery=document.createElement('dialog');gallery.id='gallery74';gallery.setAttribute('aria-label','Kreatory');
+  gallery.innerHTML='<div style="display:flex;align-items:center;gap:12px"><strong style="font-size:20px">Kreatory</strong><input type="search" aria-label="Szukaj kreatora" placeholder="Szukaj modelu lub zastosowania…" style="min-width:0;flex:1;padding:8px"><button class="btn">Zamknij</button></div><p hidden>Brak wyników. Wpisz krótszą nazwę.</p>';
+  const query=gallery.querySelector('input');gallery.querySelector('button').onclick=()=>gallery.close();
+  for(const [group,entries] of menu74){
+    const sec=document.createElement('section');sec.innerHTML='<h3>'+group+'</h3><div></div>';gallery.append(sec);
+    for(const [key,name,hint,path] of entries){
+      const b=document.createElement('button');b.className='btn card74';b.dataset.wizard=key;
+      const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+      b.innerHTML=icon+'<div><b>'+name+'</b><small>'+hint+'</small></div>';
+      const original=document.querySelector('#m3dStart [data-start="'+key+'"]');
+      b.title=original?.title||hint;
+      b.onclick=()=>{gallery.close();if(original)original.click();else if(key==='pcb')pcbDialogFIX044();else displayDialogFIX043()};
+      sec.lastChild.append(b)
+    }
+  }
+  query.oninput=()=>{
+    const terms=norm74(query.value.trim()).split(/\s+/);
+    for(const sec of gallery.querySelectorAll('section')){
+      for(const b of sec.querySelectorAll('button')){
+        const label=norm74(sec.firstChild.textContent+' '+b.textContent+' '+b.title);
+        b.style.display=terms.every(t=>label.includes(t))?'':'none'
+      }
+      sec.hidden=![...sec.querySelectorAll('button')].some(b=>!b.style.display)
+    }
+    gallery.querySelector('p').hidden=!!gallery.querySelector('section:not([hidden])')
+  };
+  gallery.onkeydown=e=>{e.stopPropagation();if(e.target===query&&e.key==='Enter'){e.preventDefault();[...gallery.querySelectorAll('.card74')].find(b=>!b.style.display)?.click()}};
+  document.body.append(gallery);
+  document.getElementById('bWizards74').onclick=()=>{query.value='';query.oninput();gallery.showModal();query.focus()};
+  function tools74(root,head,st){
+    if(!head||root.querySelector('.bar74'))return;
+    const bar=document.createElement('div');bar.className='bar74';
+    if(root.tagName==='DIALOG')root.setAttribute('aria-label',head.querySelector('h2')?.textContent||'Kreator');
+    bar.innerHTML='<input type="search" placeholder="Znajdź ustawienie…" aria-label="Znajdź ustawienie"><output aria-live="polite"></output><button type="button" class="btn" title="Poprzednie ustawienie">↑</button><button type="button" class="btn" title="Następne ustawienie">↓</button><button type="button" class="btn" aria-pressed="false">Powiększ</button>';
+    head.after(bar);
+    const input=bar.firstChild,out=bar.querySelector('output'),[prev,next,wide]=bar.querySelectorAll('button');
+    let idx=0,last;
+    function find(step,focus,retain=false){
+      last?.classList.remove('hit74');
+      const term=norm74(input.value.trim());
+      const matches=term?[...root.querySelectorAll('label,h4,summary')].filter(l=>{
+        if(!l.getClientRects().length||bar.contains(l))return false;
+        const clone=l.cloneNode(true);clone.querySelectorAll('select,button').forEach(e=>e.remove());
+        return norm74(clone.textContent).includes(term)
+      }):[];
+      idx=retain?Math.min(idx,Math.max(0,matches.length-1)):step?(idx+step+matches.length)%Math.max(1,matches.length):0;
+      prev.disabled=next.disabled=!matches.length;
+      out.textContent=!term?'':matches.length?(idx+1)+'/'+matches.length:'Brak';
+      last=matches[idx];if(!last)return;
+      last.classList.add('hit74');last.scrollIntoView({block:'nearest'});
+      if(focus)(last.control||last.querySelector('input,select,textarea')||last.parentElement.closest('.erow')?.querySelector('input,select,textarea')||last).focus()
+    }
+    bar.addEventListener('input',e=>{e.stopPropagation();find(0,false)});
+    bar.addEventListener('change',e=>e.stopPropagation());
+    input.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();find(0,true,true)}if(e.key==='Escape'){e.preventDefault();input.value='';find(0,false)}};
+    prev.onclick=()=>find(-1,false);next.onclick=()=>find(1,false);
+    input.title='Ctrl+F · wyszukaj widoczne ustawienie. Enter przechodzi do pola.';
+    input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();find(e.key==='ArrowDown'?1:-1,false)}});
+    if(root.id==='encBox'){
+      const reset=()=>{input.value='';find(0,false)};
+      head.addEventListener('click',reset);
+      document.getElementById('bEnc').addEventListener('click',reset)
+    }
+    wide.onclick=()=>{const active=root.classList.toggle('wide74');wide.textContent=active?'Przywróć':'Powiększ';wide.setAttribute('aria-pressed',String(active))};
+    root.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();e.stopPropagation();input.focus();input.select()}},true);
+    if(st){
+      st.setAttribute('aria-live','polite');
+      const go=root.querySelector('.wzgo'),foot=root.querySelector('.wzfoot');
+      if(go&&foot){
+        const why=document.createElement('button');why.type='button';why.className='btn';why.textContent='Sprawdź ustawienia';why.style.color='#b45309';
+        why.onclick=()=>{st.scrollIntoView({block:'center'});st.tabIndex=-1;st.focus({preventScroll:true})};
+        const sync=()=>{why.style.display=go.disabled&&st.textContent.trim()?'inline-flex':'none';why.title=st.textContent};
+        foot.insertBefore(why,go);
+        const watch=new MutationObserver(sync);watch.observe(go,{attributes:true,attributeFilter:['disabled']});watch.observe(st,{childList:true,subtree:true,characterData:true});sync();
+        root.addEventListener('close',()=>watch.disconnect(),{once:true})
+      }
+    }
+    find(0,false)
+  }
+  tools74(document.getElementById('encBox'),document.getElementById('encMode'));
   function unify(dlg){
     const sp = IDS[dlg.id]; if (!sp || dlg.__unif) return; dlg.__unif = true;
     const editing = dlg.__hist !== undefined && dlg.__hist !== null;
@@ -11511,7 +11821,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
       const b = document.createElement('span'); b.className = 'wzbadge'+(editing?' edit':''); b.textContent = editing ? 'Edycja istniejącego elementu' : 'Nowy element'; head.appendChild(b); }
     const go = dlg.querySelector('#'+sp.c), x = dlg.querySelector('#'+sp.x), st = dlg.querySelector('#'+sp.s);
     if (go){ go.classList.add('wzgo'); if (editing) go.textContent = 'Zaktualizuj'; else go.textContent = 'Utwórz'; const foot = go.parentElement; foot.classList.add('wzfoot'); if (x){ x.classList.add('wzx'); x.textContent = 'Anuluj'; } }
-    if (st) st.classList.add('wzst');
+    if (st) st.classList.add('wzst');tools74(dlg,dlg.querySelector('.wzhead')||h2,st);
     dlg.addEventListener('keydown', e=>{ if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && go && !go.disabled){ e.preventDefault(); go.click(); } });
     if (go) go.title = (editing ? 'Zastosuj zmiany w tym samym miejscu' : 'Dodaj do sceny') + ' (Ctrl+Enter)';
   }
@@ -15425,7 +15735,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
   }, true);
   document.addEventListener('click', e=>{ if (!on) return; const b = e.target.closest && e.target.closest('button'); if (!b) return; const id = b.dataset.for || b.id; if (/^(bHoleDim|bFaceSk|bPush|bShell|bEdgeR|bExtTo|bPutTo|bToPt|bErase|bFill|bMoveHole|bWP|bFuse|bSweep|bStretch|bEnc|bProf|bSk|bPen|bAlign|bSketch|bScr|bSnap|bText|bTft|bCut)$/.test(id)) close(); }, true);
   const btn = D('#bTrim'); btn.addEventListener('click', open);
-  // FIX07.73 — parallel cuts in world coordinates
+  // FIX07.78 — parallel cuts in world coordinates
   function series70(){
     const obj=Mt[0];
     if(Mt.length!==1||!candidates().includes(obj)){et('Zaznacz jedną widoczną, odblokowaną bryłę pełną.');return}
@@ -16808,7 +17118,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
     ['Modyfikuj', 'Kształtuj', 'blue', ['bPush','bEdgeR','bShell','bFaceSk','bStretch'], ['bRound','bSmooth','bSweep','bProj']],
     ['Modyfikuj', 'Otwory', 'red', ['bHoleDim','bThread','bInsert','bTrim'], ['bMoveHole','bErase','bFill']],
     ['Modyfikuj', 'Siatka', 'slate', ['bFixMesh'], []],
-    ['Wstaw', 'Obudowa', 'violet', ['bEnc','bLid','bTft','bMount','bVent'], ['bSnap']],
+    ['Wstaw', 'Obudowa', 'violet', ['bWizards74','bEnc','bLid','bTft','bMount','bVent'], ['bSnap']],
     ['Wstaw', 'Tekst i pliki', 'violet', ['bText','bStlIn','bSvgIn'], ['bDeco']],
     ['Wstaw', 'Rysuj', 'violet', ['bSk','bProf'], ['bPen','bScr']],
     ['Wstaw', 'Rura', 'violet', ['bPipe','bElbow'], ['bTee','bHelix']],
@@ -19029,7 +19339,7 @@ three/build/three.module.js:
 /* FIX05.75 — informacja o nowej wersji. Przy starcie pobiera mały plik version.json ze strony programu.
    Bez internetu albo przy błędzie nic się nie dzieje. Wyłączenie: localStorage m3d_update_check = '0'. */
 (function(){ try{
-  var CUR = 'FIX07.73', URL = 'https://pigulka.github.io/modeler3d/version.json';
+  var CUR = 'FIX07.78', URL = 'https://pigulka.github.io/modeler3d/version.json';
   /* FIX06.73: klik w logo otwiera stronę programu w nowej karcie */
   try{ var br = document.querySelector('#top .brand'); if (br){ var goHome = function(){ window.open('https://pigulka.github.io/modeler3d/', '_blank', 'noopener'); }; br.addEventListener('click', goHome); br.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } }); } }catch(e){}
   try{ var mv = document.getElementById('m3Ver'); if (mv) mv.textContent = CUR; }catch(e){}   /* numer wersji przy logo: z CUR, nie na sztywno */
@@ -19622,7 +19932,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(d=>{if(d.tagName==='
 }
 
 });
-/* FIX07.73: ikony w menu Projekt */
+/* FIX07.78: ikony w menu Projekt */
 (function(){
   const IC={bNew:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>',bLoad:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',bSave:'<path d="M5 3h12l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',bThreeMF:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',bBackups:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v5l3 2"/>',bMemory:'<rect x="4" y="7" width="16" height="10" rx="1.5"/><path d="M8 7V4M12 7V4M16 7V4M8 20v-3M12 20v-3M16 20v-3"/>',bCsgPerf:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',bPreCheck:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
   const add=()=>{ const pop=document.querySelector('.menuPop'); if(!pop) return; for(const b of pop.querySelectorAll('button')){ if(b.dataset.ic34||!IC[b.id]) continue; b.dataset.ic34=1; b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;flex:none">'+IC[b.id]+'</svg>'); } };

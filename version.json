@@ -1,7 +1,7 @@
 {
-  "version": "FIX07.73",
+  "version": "FIX07.78",
   "date": "2026-12-22",
-  "notes": "Podział modeli: cięcie pod kątem, krojenie, dzielenie bryłą",
+  "notes": "Kreatory: katalog, obudowy, skrzynka, futerał, organizer",
   "url": "https://pigulka.github.io/modeler3d/#co-nowego",
-  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_73.zip"
+  "zip": "https://pigulka.github.io/modeler3d/pobierz/Modeler3D_FIX07_78.zip"
 }
