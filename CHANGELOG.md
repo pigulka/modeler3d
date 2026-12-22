@@ -1,3 +1,8 @@
+# FIX07.92
+
+- Moje kształty: przy wielu zaznaczonych bryłach panel po prawej ma przycisk „Zapisz zestaw (N) do ‘Moje’…”.
+- Zestaw w „Moje” można przemianować: przycisk „Aa” na kafelku zmienia nazwę folderu wszystkich elementów zestawu.
+
 # FIX07.91
 
 Moje kształty – zapis zestawu: kilka zaznaczonych brył trafia do jednego folderu pod wspólną nazwą (z kolorami i wzajemnym położeniem), a przycisk ⧉ na kafelku wstawia cały zestaw naraz.

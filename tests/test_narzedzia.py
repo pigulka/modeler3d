@@ -371,3 +371,27 @@ def test_zapis_kilku_bryl_jako_zestaw_w_moje(app):
     pos = {o["name"] if "name" in o else i: o["p"] for i, o in enumerate(obs)}
     xs = sorted(o["p"][0] for o in obs)
     assert xs[2] - xs[0] == pytest.approx(30, abs=0.01)  # a(0) i b(30) zachowały odstęp
+
+
+def test_zestaw_w_moje_zmiana_nazwy_i_przycisk_w_panelu(app):
+    """Przy wielu zaznaczonych bryłach panel ma przycisk zapisu zestawu; nazwę zestawu można zmienić (folder wszystkich elementów)."""
+    p = app.page
+    app.load(project(box([0, 0, 5], [40, 30, 10]), box([30, 0, 15], [10, 10, 10])))
+    app.select(0, 1)
+    assert "Zapisz zestaw (2)" in p.inner_text("#bSaveInsp")
+    p.click("#bSaveInsp")
+    p.wait_for_timeout(300)
+    p.keyboard.press("Control+a")
+    p.keyboard.type("stary")
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(800)
+    p.evaluate("()=>document.querySelector('#libTabMy').click()")
+    p.wait_for_timeout(300)
+    p.evaluate("()=>document.querySelector('#shapes3 .shape.mine .lbtn.setname').click()")
+    p.wait_for_timeout(400)
+    p.keyboard.press("Control+a")
+    p.keyboard.type("nowy zestaw")
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(800)
+    f = p.evaluate("()=>JSON.parse(localStorage.getItem('modeler3d.lib.v1')||'[]').map(x=>x.folder)")
+    assert f == ["nowy zestaw", "nowy zestaw"], f
