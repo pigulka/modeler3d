@@ -6114,7 +6114,7 @@ function nA(o){let t=[];if(Ee){Xs();let l=ge.filter(I=>I.pts.length);if(!l.lengt
 for(let U of[k,S])if(t.empty(U))throw new Error("Pusta bry\u0142a \u2013 sprawd\u017A lini\u0119 ci\u0119cia.");if((o.tfts||[]).length){let U=t.geo(S),z=O?new u(O[0],0,O[1]):new u(e.inner.reduce((N,b)=>N+b[0],0)/e.inner.length,0,e.inner.reduce((N,b)=>N+b[1],0)/e.inner.length),V=fx(U,null,(N,b)=>N.dot(z.clone().sub(b))>0?N:N.negate());if(!V)throw new Error("Nie znaleziono p\u0142askiej \u015Bciany pokrywy dla wy\u015Bwietlacza TFT.");let G=new ne().makeBasis(V.ex,V.ey,V.ez).setPosition(V.O);o.tfts.forEach((N,b)=>{if(![N.u,N.v,N.w,N.h,N.sx,N.sy,N.hd,N.bd,N.bh].every(isFinite)||N.w<=0||N.h<=0||N.bd<=N.hd)throw new Error("TFT "+(b+1)+": uzupe\u0142nij wymiary (s\u0142upek wi\u0119kszy od otworu).");let _=Mx(N,V.thick,!0),K=(Z,P)=>{if(!Z.length)return null;let L=l(Z[0]);for(let ot=1;ot<Z.length;ot++)L=n(L,l(Z[ot]),0);let x=t.geo(L);return x.applyMatrix4(G),l(x)},X=K(_.adds),j=K(_.subs);X&&(S=n(S,X,0)),j&&(S=n(S,j,1))})}return{body:qi(t.geo(k)),lid:qi(t.geo(S)),n:[h.nx,h.nz]}}/* FIX05.96: nowa obudowa z profilu nie staje na istniejących bryłach (stół 200 × 200 mm) */
 function m3dBoxOf(list){const b=new Lt;list.forEach(o=>{o.updateMatrixWorld(!0),b.union(new Lt().setFromObject(o,!0))});return b}
 function m3dShiftXY(list,dx,dy){list.forEach(o=>{o.position.x+=dx,o.position.y+=dy,o.updateMatrixWorld(!0)})}
-function m3dFreePlace(parts){
+function m3dFreePlace(parts,keepOnBed){
   let bed;
   try{bed=localStorage.getItem('m3d_bed')?.split(',').map(Number);}catch{}
   const [w,d,h]=bed?.length===3 && bed.every(v=>Number.isFinite(v)&&v>0)?bed:[220,220,250];
@@ -6128,6 +6128,8 @@ function m3dFreePlace(parts){
   for(let x=-60;x<=60;x++)for(let y=-60;y<=60;y++)C.push([x*5,y*5,out(x*5,y*5),Math.hypot(x,y)]);
   C.sort((a,b)=>a[2]-b[2]||a[3]-b[3]);
   let pos=C.find(c=>free(c[0],c[1]));
+  /* FIX07.88: gdy stół jest zajęty, zestaw zostaje wyśrodkowany na stole (zamiast lądować poza nim) */
+  if(keepOnBed&&(!pos||pos[2]))pos=[cx,cy];
   if(!pos)pos=[Math.max(...obst.map(q=>q.max.x))+G-all.min.x,0];
   if(out(pos[0],pos[1])||all.max.z>h)warn();
   m3dShiftXY(parts,pos[0],pos[1]);return !!(pos[0]||pos[1]);}
@@ -9826,7 +9828,7 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
             b.updateMatrixWorld(true);
           }
           if (E) E.objs.forEach(o=>{ if (Nt.includes(o)) Rn(o); });
-          const moved = m3dFreePlace(created); vt([]); Pt(); made = true; dlg.close();
+          const moved = m3dFreePlace(created, !E); vt([]); Pt(); made = true; dlg.close();
           const fit = document.querySelector('[data-view="fit"]'); if (fit && !E) fit.click();
           setTimeout(()=>startAsm(id, true), 500);
           setTimeout(()=>et(E ? 'Zaktualizowano futerał. Dwuklik na nim (albo na figurce) znów otwiera ustawienia.' : (moved ? 'Futerał postawiono obok istniejących brył. ' : '')+'Futerał leży na stole, gotowy do druku. Pasowanie zawiasu zależy od drukarki – najpierw sprawdź zawias na próbce ze „Skrzynki z zawiasem”. Zmiany ustawień: dwuklik na futerale (albo na figurce). Na dole jest pasek „Pokaż złożone” (suwak zamykania). Zapisz plik („Eksport STL”).'), 300);
