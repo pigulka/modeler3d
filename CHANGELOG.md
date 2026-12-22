@@ -1,3 +1,7 @@
+# FIX07.82 HF1
+
+Organizer – przywrócono odczyt wymiarów w #orInfo. Adapter – komunikat nad formularzem.
+
 # FIX07.82
 
 Organizer – uchwyty rozmiaru, siatka i wyrównywanie osi oraz krawędzi.
