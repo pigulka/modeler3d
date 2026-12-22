@@ -1,3 +1,7 @@
+# FIX07.87
+
+Organizer – promienie narożników i wycięcie na wybranej krawędzi własnego konturu.
+
 # FIX07.86
 
 Organizer – własne kontury i edycja punktów. Zawiera poprawki 07.85 HF1.
