@@ -1,3 +1,11 @@
+# FIX07.84
+
+Organizer – wycięcia pod palce, wybór strony, średnicy i głębokości.
+
+# FIX07.83
+
+Organizer – szyk kieszeni z podglądem, odstępami X/Y, centrowaniem i cofaniem.
+
 # FIX07.82
 
 Organizer – uchwyty rozmiaru, siatka i wyrównywanie osi oraz krawędzi.
