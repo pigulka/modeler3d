@@ -1,3 +1,19 @@
+# FIX07.73
+
+Podział modeli → Cięcie pod kątem. Nachylenie, obrót, przesunięcie i podgląd 3D.
+
+# FIX07.72
+
+Podział modeli → Podziel inną bryłą. Zachowanie fragmentu, zamiana ról i opcjonalne ukrycie narzędzia. Baza FIX07.70.
+
+# FIX07.70
+
+Podział modeli → Krojenie seryjne. Od 2 do 100 plastrów, osie X/Y/Z, liczba lub grubość.
+
+# FIX07.69
+
+Podziel ramką. Początek cięcia i wydzielanie warstwy.
+
 # FIX07.68
 
 Podziel ramką. Opcjonalne ograniczenie głębokości w mm od najbliższego punktu każdej bryły w ramce.
