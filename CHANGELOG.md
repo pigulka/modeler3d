@@ -1,3 +1,7 @@
+# FIX07.88
+
+Futerał – gdy stół jest zajęty, zestaw zostaje wyśrodkowany na stole zamiast poza nim.
+
 # FIX07.87
 
 Organizer – promienie narożników i wycięcie na wybranej krawędzi własnego konturu.
