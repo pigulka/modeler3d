@@ -438,6 +438,7 @@ def test_wybierz_element_krawedz_i_sciana(app):
     p.mouse.click(*pt["e"])
     p.wait_for_selector("#pickMenu", timeout=10000)
     assert "Zaokrąglij krawędź" in p.inner_text("#pickMenu")
+    assert "Wyciągnij ścianę przy krawędzi" in p.inner_text("#pickMenu")
     p.locator("#pickMenu button", has_text="Sfazuj").click()
     p.wait_for_function("()=>window.__erOn", timeout=5000)
     p.wait_for_function("()=>window.__m3dEdges.sel.length>=1", timeout=10000)
@@ -451,5 +452,21 @@ def test_wybierz_element_krawedz_i_sciana(app):
     p.wait_for_selector("#pickMenu", timeout=10000)
     assert "Wyciągnij" in p.inner_text("#pickMenu")
     p.locator("#pickMenu button", has_text="Wyciągnij").click()
+    p.wait_for_function("()=>window.__puOn", timeout=5000)
+    p.wait_for_function("()=>!!window.__m3dPush.face", timeout=10000)
+
+
+def test_wybierz_element_wyciagnij_przy_krawedzi(app):
+    """Z menu krawędzi można wyciągnąć przylegającą ścianę: narzędzie „Wyciągnij ścianę” startuje z tą ścianą."""
+    p = app.page
+    app.load(project(box([0, 0, 10], [40, 40, 20])))
+    app.click('[data-view="top"]', 600)
+    app.click('[data-view="fit"]', 600)
+    p.evaluate("()=>window.__m3dPick.open()")
+    e = p.evaluate("""()=>{const s=window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0]);let e=null,best=99;
+      for(let dx=0;dx<600;dx+=1){const k=window.__m3dEdges.pickEdge(s[0]+dx,s[1]);if(k&&k.d<best){best=k.d;e=[s[0]+dx,s[1]]}if(!window.__m3dPick.classify(s[0]+dx,s[1])&&e)break}return e}""")
+    p.mouse.click(*e)
+    p.wait_for_selector("#pickMenu", timeout=10000)
+    p.locator("#pickMenu button", has_text="Wyciągnij ścianę przy krawędzi").first.click()
     p.wait_for_function("()=>window.__puOn", timeout=5000)
     p.wait_for_function("()=>!!window.__m3dPush.face", timeout=10000)

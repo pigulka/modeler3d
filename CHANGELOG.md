@@ -1,3 +1,7 @@
+# FIX07.95
+
+- „Wybierz element”: menu krawędzi i brzegu otworu ma też „Wyciągnij ścianę przy krawędzi” – uruchamia wyciąganie przylegającej, widocznej ściany płaskiej (np. słupka wokół otworu).
+
 # FIX07.94
 
 - Nowy tryb „◎ Wybierz element” (Modyfikuj): kliknij otwór, krawędź, brzeg otworu lub płaską ścianę, a pojawi się menu z opcjami tylko dla tego elementu (wymiary otworu, gwint, wkładka, zaokrąglenie, faza, wyciągnięcie ściany, szkic na ścianie). Wybrana opcja uruchamia zwykłe narzędzie od razu na klikniętym miejscu. Esc kończy tryb.
