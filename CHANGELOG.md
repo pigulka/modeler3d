@@ -1,3 +1,7 @@
+# FIX07.89
+
+Moje kształty – kształt zrobiony kreatorem (np. Organizer) pamięta ustawienia kreatora, więc po wstawieniu z biblioteki dwuklik znów otwiera kreator.
+
 # FIX07.88
 
 Futerał – gdy stół jest zajęty, zestaw zostaje wyśrodkowany na stole zamiast poza nim.

@@ -2064,3 +2064,34 @@ def test_futeral_otwarta_obudowa_stl_daje_odcisk(app, tmp_path):
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=120000)
     assert app.page.locator("span.onm").count() >= 4
+
+
+def test_organizer_zapisany_w_moje_da_sie_edytowac(app):
+    """Organizer zapisany w „Moje kształty” po wstawieniu z biblioteki wraca do edycji w kreatorze."""
+    p = app.page
+    otworz_organizer(app)
+    app.click("#orCreate", 2000)
+    app.select(0)
+    app.click("#bSaveShape", 500)
+    p.wait_for_timeout(300)
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(600)
+    p.evaluate("()=>document.querySelector('#libTabMy').click()")
+    p.wait_for_timeout(300)
+    app.select(0)
+    p.keyboard.press("Delete")
+    p.wait_for_timeout(400)
+    assert len(app.objects()) == 0
+    p.locator("#shapes3 .shape.mine").last.click()
+    p.wait_for_timeout(1200)
+    assert app.save()["objects"][0]["wz"]["kind"] == "org"
+    app.click('[data-view="top"]', 600)
+    app.click('[data-view="fit"]', 600)
+    xy = p.evaluate("()=>window.__m3dMagnet.screen(window.__m3dMagnet.objs()[0])")
+    p.mouse.dblclick(xy[0], xy[1])
+    p.wait_for_selector("#orCreate", state="visible", timeout=5000)
+    assert p.input_value("#orW") == "150"
+    p.fill("#orW", "120")
+    app.click("#orCreate", 2000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents == pytest.approx([120, 100, 40], abs=0.1)
