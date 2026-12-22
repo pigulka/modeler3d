@@ -1,3 +1,11 @@
+# FIX07.85 HF1
+
+Organizer – przywrócono odczyt wymiarów w #orInfo. Adapter – komunikat nad formularzem.
+
+# FIX07.85
+
+Organizer – łączenie kieszeni, wspólny ruch i osobne głębokości.
+
 # FIX07.84
 
 Organizer – wycięcia pod palce, wybór strony, średnicy i głębokości.
