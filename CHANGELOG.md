@@ -1,3 +1,7 @@
+# FIX07.66
+
+Moje kształty. Widok listy, zmiana nazwy, filtr bez folderu, import i eksport.
+
 # FIX07.65
 
 Biblioteka. Duże miniatury, filtr kategorii, licznik i nawigacja po wynikach.
