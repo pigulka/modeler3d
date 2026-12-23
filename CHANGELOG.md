@@ -1,3 +1,7 @@
+# FIX07.103
+
+- Poprawka zoomu rolką: jeden obrót rolki zmieniał powiększenie o kilka procent tylko przy standardowej myszy; przy większym kroku (ustawienia myszy, tryb liniowy) widok przeskakiwał od razu do skrajnych powiększeń. Teraz krok jest ograniczony (ok. 5% na obrót), zoom działa płynnie w rzucie perspektywicznym i ortogonalnym.
+
 # FIX07.102
 
 - Poprawka: zoom rolką myszy nie gubi już sceny. Kamera miała nieograniczone zbliżanie i oddalanie – po kilku obrotach rolką wchodziła w bryłę albo za daleką płaszczyznę rysowania i cała scena znikała (wracała po „domku” lub Ctrl+F5). Teraz zoom ma granice 3–3000 mm (rzut ortogonalny też).
