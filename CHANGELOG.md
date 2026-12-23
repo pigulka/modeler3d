@@ -1,3 +1,7 @@
+# FIX07.105
+
+- Futerał na figurkę: nowa opcja „Wydrążenie pokrywy” – „Od spodu” zostawia ramkę i wypustki ze ścianką X mm (lżejsza pokrywa, wnętrze otwarte od strony pudełka), „W środku” robi zamkniętą pustkę. Ścianka wokół odcisku figurki zostaje.
+
 # FIX07.104
 
 - Zoom rolką: szybszy (ok. 15% na obrót zamiast 5%) i bliższy: zbliżenie do 1 mm od środka widoku (w rzucie ortogonalnym do 400×). Krok pojedynczego obrotu nadal ograniczony, więc widok nie przeskakuje między skrajnościami. (FIX07.103 nie był publikowany – jego zmiany zawiera ta wersja.)

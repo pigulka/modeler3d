@@ -2224,3 +2224,25 @@ def test_futeral_kolizja_pokrywy_proponuje_automatyczne_wyciecie(app):
     assert app.page.locator("#sgAutoCut").count() == 1
     app.page.click("#sgAutoCut")
     assert app.page.input_value("#sgLidMode") == "empty"
+
+
+# ===== FIX07.105: wydrążona pokrywa futerału =====
+@pytest.mark.parametrize("tryb", ["none", "open", "on"])
+def test_futeral_wydrazona_pokrywa(app, tryb):
+    futeral_scena(app, (30, 20, 40))
+    otworz_futeral(app)
+    set_ctl(app, "sgSplit", "custom")
+    set_ctl(app, "sgPct", "70")
+    set_ctl(app, "sgLidHollow", tryb)
+    assert app.page.is_disabled("#sgLidWall") == (tryb == "none")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=60000)
+    m = app.stl()
+    czesci = [c for c in m.split(only_watertight=False) if c.volume > 0]
+    duze = sorted((c for c in czesci if c.volume > 500), key=lambda c: c.bounds[1][2] - c.bounds[0][2])
+    pokrywa = duze[0]
+    pytest.hollow_105 = getattr(pytest, "hollow_105", {})
+    pytest.hollow_105[tryb] = pokrywa.volume
+    assert pokrywa.is_watertight
+    if tryb != "none":
+        assert pokrywa.volume < pytest.hollow_105["none"] * 0.9
