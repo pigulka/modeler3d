@@ -1,3 +1,8 @@
+# FIX07.100
+
+- Futerał na figurkę: nowa opcja „Wypust pokrywy we wnęce” (brak / kontur / pełny) z wysokością i luzem – pokrywa „uszczelnia” wnękę wkładu. Przy pełnym korpusie wnęka sama się pogłębia o wysokość wypustu.
+- Kontrola zamykania: gdy pokrywa zahacza o figurkę lub wkład, pojawia się przycisk „Wytnij miejsce w pokrywie automatycznie” (przełącza na pokrywę wydrążoną).
+
 # FIX07.99
 
 - Wyszukiwarka: opis „wieszak na klucze”, „haczyk na torbę / plecak / słuchawki” otwiera kreator haczyka od razu z ustawieniami dla tego przedmiotu (wcześniej zawsze były słuchawki). Pomysł i poprawka z nocnego cyklu 23.12. Bez zmiany wyglądu; ręczny wybór „Co wieszasz?” działa jak dotąd.

@@ -2185,3 +2185,45 @@ def test_haczyk_bez_slowa_o_przedmiocie_zostaje_domyslny(app):
     p.keyboard.press("Enter")
     p.wait_for_selector("#hkCreate", state="visible")
     assert p.input_value("#hkG") == "35"
+
+
+# ===== FIX07.100: wypust pokrywy we wnęce wkładu =====
+@pytest.mark.parametrize("tryb,wyst", [("none", 0), ("rim", 4), ("full", 4)])
+def test_futeral_pokrywa_z_wypustem_we_wneke(app, tryb, wyst):
+    futeral_scena(app)
+    otworz_futeral(app)
+    set_ctl(app, "sgPlug", tryb)
+    set_ctl(app, "sgPlugH", "4")
+    assert app.page.is_disabled("#sgPlugH") == (tryb == "none")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#snug06", state="detached", timeout=30000)
+    m = app.stl()
+    czesci = [c for c in m.split(only_watertight=False) if c.volume > 0]
+    duze = sorted((c for c in czesci if c.volume > 500), key=lambda c: c.bounds[1][2] - c.bounds[0][2])
+    pokrywa = duze[0]            # najniższy z dużych elementów = pokrywa
+    wys = pokrywa.bounds[1][2] - pokrywa.bounds[0][2]
+    pytest.lid_h_100 = getattr(pytest, "lid_h_100", {})
+    pytest.lid_h_100[tryb] = (wys, pokrywa.volume)
+    if tryb != "none" and "none" in pytest.lid_h_100:
+        h0, v0 = pytest.lid_h_100["none"]
+        assert wys > h0 + 1          # wypust sterczy ponad dotychczasową wysokość pokrywy
+        assert pokrywa.volume > v0 + 30
+        assert pokrywa.is_watertight
+        if tryb == "full" and "rim" in pytest.lid_h_100:
+            assert pokrywa.volume > pytest.lid_h_100["rim"][1]
+
+
+def test_futeral_kolizja_pokrywy_proponuje_automatyczne_wyciecie(app):
+    futeral_scena(app, (30, 20, 40))
+    otworz_futeral(app)
+    set_ctl(app, "sgSplit", "custom")
+    set_ctl(app, "sgPct", "30")
+    app.click("#sgCreate", 6000)
+    app.page.wait_for_selector("#sgCheck", state="visible", timeout=60000)
+    app.page.wait_for_function("()=>document.getElementById('sgCheck').textContent.length>5", timeout=60000)
+    txt = app.page.inner_text("#sgCheck")
+
+    assert "Kolizja" in txt
+    assert app.page.locator("#sgAutoCut").count() == 1
+    app.page.click("#sgAutoCut")
+    assert app.page.input_value("#sgLidMode") == "empty"
