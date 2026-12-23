@@ -1,3 +1,7 @@
+# FIX07.109
+
+- Prosta obudowa: nowe zamknięcie „Magnesy w narożnikach” (też w ustawieniach zaawansowanych: średnica i grubość magnesu, domyślnie 6 × 2 mm). Korpus i pokrywa dostają słupki z gniazdami, a pokrywa trzyma się na magnesach bez śrub.
+
 # FIX07.108
 
 - Nowy kreator „Rączka” (galeria kreatorów, szukajka: rączka / uchwyt): pałąk na dwóch nóżkach do szuflady lub drzwiczek, z otworami na wkręty, drukowany na płasko bez podpór. Rozmiary 64, 96 i 160 mm, edycja dwuklikiem.

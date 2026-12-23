@@ -474,3 +474,15 @@ def test_otwory_na_sciane_omijaja_zaglebienia_nozek(prosta, w, d):
     u = ui(prosta)
     assert u["eFeet"] is True and len(u["cuts"]) == 2
     assert nozki_zawadzaja(u) == []
+
+
+def test_zamkniecie_na_magnesy_w_narozach(prosta):
+    """FIX07.109: korpus i pokrywa dostają słupki z gniazdami na magnesy (zamiast słupków na śruby)."""
+    p = prosta.page
+    p.select_option("#sLid", "magnet")
+    utworz(prosta)
+    u = ui(prosta)
+    assert u["eMag"] is True and u["eP"] is False and u["eJoin"] == "overlap"
+    mesh = stl(prosta)
+    assert_solid(mesh)
+    assert len(mesh.split(only_watertight=False)) == 2          # korpus i pokrywa
