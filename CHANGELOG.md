@@ -1,3 +1,7 @@
+# FIX07.101
+
+- Futerał, „Wypust pokrywy”: tryb „Dopasowana” – górne X mm wkładu leży w pokrywie, a wypusty pokrywy wchodzą w otwory wkładu (odcisk). Wcześniej „pełny” dawał tylko płaski wypust, nieodróżnialny od konturu. „Kontur” to teraz kontur zewnętrzny.
+
 # FIX07.100
 
 - Futerał na figurkę: nowa opcja „Wypust pokrywy we wnęce” (brak / kontur / pełny) z wysokością i luzem – pokrywa „uszczelnia” wnękę wkładu. Przy pełnym korpusie wnęka sama się pogłębia o wysokość wypustu.
