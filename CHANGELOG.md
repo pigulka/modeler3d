@@ -1,3 +1,7 @@
+# FIX07.106
+
+- Po „Utwórz” w kreatorach pojawia się małe okno „Gotowe”: nazwa, liczba części i wymiary oraz przyciski Zapisz do „Moje”, Eksport STL i Zamknij.
+
 # FIX07.105
 
 - Futerał na figurkę: nowa opcja „Wydrążenie pokrywy” – „Od spodu” zostawia ramkę i wypustki ze ścianką X mm (lżejsza pokrywa, wnętrze otwarte od strony pudełka), „W środku” robi zamkniętą pustkę. Ścianka wokół odcisku figurki zostaje.

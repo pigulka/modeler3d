@@ -2246,3 +2246,16 @@ def test_futeral_wydrazona_pokrywa(app, tryb):
     assert pokrywa.is_watertight
     if tryb != "none":
         assert pokrywa.volume < pytest.hollow_105["none"] * 0.9
+
+
+def test_okno_koncowe_po_utworzeniu_w_kreatorze(app):
+    """FIX07.106: po „Utwórz” w kreatorze pojawia się okno z podsumowaniem i przyciskami."""
+    p = app.page
+    otworz_haczyk(app)
+    app.click("#hkCreate", 2000)
+    p.wait_for_selector("#wzDone", state="visible", timeout=5000)
+    txt = p.inner_text("#wzDone")
+    assert "Gotowe" in txt and "mm" in txt
+    assert p.locator("#wzDone button").count() == 3
+    p.click("#wzDone button[data-a=x]")
+    assert p.locator("#wzDone").count() == 0
