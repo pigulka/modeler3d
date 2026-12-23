@@ -1,3 +1,7 @@
+# FIX07.107
+
+- Wytnij / Grupuj: gdy wycinak (otwór) tylko dotyka bryły albo w ogóle na nią nie zachodzi, pokazuje się ostrzeżenie zamiast cichego „nic się nie stało”.
+
 # FIX07.106
 
 - Po „Utwórz” w kreatorach pojawia się małe okno „Gotowe”: nazwa, liczba części i wymiary oraz przyciski Zapisz do „Moje”, Eksport STL i Zamknij.

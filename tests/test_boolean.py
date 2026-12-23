@@ -31,3 +31,17 @@ def test_wytnij_bryla(app):
     m = app.stl()
     assert_solid(m)
     assert m.volume in (pytest.approx(32000 - 4000, rel=1e-3), pytest.approx(8000 - 4000, rel=1e-3))
+
+
+def test_wytnij_ostrzega_gdy_wycinak_tylko_dotyka(app):
+    """FIX07.107: wycinak stykający się tylko ścianą (albo rozłączny) – ostrzeżenie zamiast cichego „nic”."""
+    app.load(project(box([0, 0, 10], [40, 40, 20]), box([30, 0, 10], [20, 20, 20])))  # krawędź x=20 vs x=20
+    app.select(0, 1)
+    app.page.evaluate("()=>{window.__t=[];const t=document.getElementById('toast');new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>window.__t.push(n.textContent)))).observe(t,{childList:true,characterData:true,subtree:true})}")
+    app.click("#bCut", 800)
+    assert any("tylko dotyka" in x for x in app.page.evaluate("()=>window.__t"))
+    app.load(project(box([0, 0, 10], [40, 40, 20]), box([100, 0, 10], [20, 20, 20])))
+    app.select(0, 1)
+    app.page.evaluate("()=>{window.__t=[];const t=document.getElementById('toast');new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>window.__t.push(n.textContent)))).observe(t,{childList:true,characterData:true,subtree:true})}")
+    app.click("#bCut", 800)
+    assert any("nie zachodzi" in x for x in app.page.evaluate("()=>window.__t"))
