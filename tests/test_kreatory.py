@@ -2152,3 +2152,36 @@ def test_lewy_panel_ma_kategorie_kreatory(app):
         assert nazwa in t, nazwa
     p.locator('#wizardsList [data-wizard-tile="hinge"]').click()
     p.wait_for_selector("#hbCreate", state="visible", timeout=8000)
+
+
+import pytest as _pytest_w99
+
+_PRESETY_W99 = {  # opis → (miejsce na pałąk/kółko, szerokość haka)
+    "wieszak na klucze do ściany": ("15", "20"),
+    "haczyk na kluczyki": ("15", "20"),
+    "wieszak na torbę": ("30", "40"),
+    "uchwyt na plecak": ("30", "40"),
+    "haczyk na słuchawki": ("35", "30"),
+}
+
+
+@_pytest_w99.mark.parametrize("opis,oczekiwane", list(_PRESETY_W99.items()))
+def test_opis_przedmiotu_z_wyszukiwarki_wybiera_ustawienia_haczyka(app, opis, oczekiwane):
+    """FIX07.99: wyszukiwarka z opisem „wieszak na klucze” otwiera kreator haczyka z ustawieniami na ten przedmiot."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", opis)
+    p.wait_for_timeout(300)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hkCreate", state="visible")
+    assert (p.input_value("#hkG"), p.input_value("#hkW")) == oczekiwane
+
+
+def test_haczyk_bez_slowa_o_przedmiocie_zostaje_domyslny(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "haczyk")
+    p.wait_for_timeout(300)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hkCreate", state="visible")
+    assert p.input_value("#hkG") == "35"

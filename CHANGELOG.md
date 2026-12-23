@@ -1,3 +1,7 @@
+# FIX07.99
+
+- Wyszukiwarka: opis „wieszak na klucze”, „haczyk na torbę / plecak / słuchawki” otwiera kreator haczyka od razu z ustawieniami dla tego przedmiotu (wcześniej zawsze były słuchawki). Pomysł i poprawka z nocnego cyklu 23.12. Bez zmiany wyglądu; ręczny wybór „Co wieszasz?” działa jak dotąd.
+
 # FIX07.98
 
 - Lewy panel: nowa kategoria „Kreatory” na liście kategorii kształtów (obok Podstawowe, Elektronika, Moje kształty…) z kafelkami wszystkich kreatorów i skrótem do galerii.
