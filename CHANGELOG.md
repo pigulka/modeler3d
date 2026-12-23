@@ -1,3 +1,7 @@
+# FIX07.108
+
+- Nowy kreator „Rączka” (galeria kreatorów, szukajka: rączka / uchwyt): pałąk na dwóch nóżkach do szuflady lub drzwiczek, z otworami na wkręty, drukowany na płasko bez podpór. Rozmiary 64, 96 i 160 mm, edycja dwuklikiem.
+
 # FIX07.107
 
 - Wytnij / Grupuj: gdy wycinak (otwór) tylko dotyka bryły albo w ogóle na nią nie zachodzi, pokazuje się ostrzeżenie zamiast cichego „nic się nie stało”.

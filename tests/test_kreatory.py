@@ -2259,3 +2259,40 @@ def test_okno_koncowe_po_utworzeniu_w_kreatorze(app):
     assert p.locator("#wzDone button").count() == 3
     p.click("#wzDone button[data-a=x]")
     assert p.locator("#wzDone").count() == 0
+
+
+# ===== FIX07.108: kreator „Rączka” =====
+def otworz_raczke(app, fraza="rączka"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#rcCreate", state="visible", timeout=5000)
+
+
+def test_raczka_domyslna_pelna_bryla_z_otworami(app):
+    otworz_raczke(app)
+    app.click("#rcCreate", 2000)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert sorted(round(x, 1) for x in m.extents) == [14.0, 40.0, 110.0]
+    pelna = m.volume
+    app.page.evaluate("()=>window.__m3dHandle.edit()")
+    app.page.wait_for_selector("#rcCreate", state="visible")
+    app.page.select_option("#rcMode", "glue")
+    app.click("#rcCreate", 2000)
+    m2 = app.stl()
+    assert_solid(m2, 1)
+    assert m2.volume > pelna + 2 * 3.14159 * 1.7 ** 2 * 14 * 0.9
+
+
+def test_raczka_zle_wartosci_i_karta_startowa(app):
+    app.page.click("[data-start=models]")
+    app.page.click("[data-start=handle]")
+    app.page.wait_for_selector("#rcCreate", state="visible", timeout=5000)
+    for pole, wart, tekst, dom in [("rcSpan", "10", "Rozstaw", "96"), ("rcH", "5", "Wysokość", "28"), ("rcHole", "12", "Otwór", "3,4"), ("rcHd", "40", "Głębokość", "14"), ("rcR", "20", "Zaokrąglenie", "5")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#rcCreate"), (pole, wart)
+        assert tekst in app.page.inner_text("#rcStatus"), (pole, app.page.inner_text("#rcStatus"))
+        set_ctl(app, pole, dom)
+    assert not app.page.is_disabled("#rcCreate")
