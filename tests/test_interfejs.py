@@ -525,14 +525,14 @@ def test_zoom_rolka_ma_granice_i_scena_nie_znika(app):
     for _ in range(150):
         app.page.mouse.wheel(0, -400)
     app.page.wait_for_timeout(800)
-    assert dystans() >= 2.9
+    assert dystans() >= 0.9
     for _ in range(250):
         app.page.mouse.wheel(0, 400)
     app.page.wait_for_timeout(800)
     assert dystans() <= 3001
 
 
-def test_jeden_obrot_rolki_zmienia_zoom_o_kilka_procent(app):
+def test_jeden_obrot_rolki_zmienia_zoom_o_kilkanascie_procent(app):
     app.load(project(box([0, 0, 10], [20, 20, 20])))
     app.page.wait_for_timeout(500)
     b = app.page.locator("canvas").first.bounding_box()
@@ -546,4 +546,4 @@ def test_jeden_obrot_rolki_zmienia_zoom_o_kilka_procent(app):
     app.page.mouse.wheel(0, -5000)       # ogromny krok rolki
     app.page.wait_for_timeout(600)
     d1 = dystans()
-    assert 0.9 * d0 <= d1 < d0
+    assert 0.8 * d0 <= d1 < 0.9 * d0

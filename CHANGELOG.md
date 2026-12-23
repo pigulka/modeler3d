@@ -1,3 +1,7 @@
+# FIX07.104
+
+- Zoom rolką: szybszy (ok. 15% na obrót zamiast 5%) i bliższy: zbliżenie do 1 mm od środka widoku (w rzucie ortogonalnym do 400×). Krok pojedynczego obrotu nadal ograniczony, więc widok nie przeskakuje między skrajnościami. (FIX07.103 nie był publikowany – jego zmiany zawiera ta wersja.)
+
 # FIX07.103
 
 - Poprawka zoomu rolką: jeden obrót rolki zmieniał powiększenie o kilka procent tylko przy standardowej myszy; przy większym kroku (ustawienia myszy, tryb liniowy) widok przeskakiwał od razu do skrajnych powiększeń. Teraz krok jest ograniczony (ok. 5% na obrót), zoom działa płynnie w rzucie perspektywicznym i ortogonalnym.
