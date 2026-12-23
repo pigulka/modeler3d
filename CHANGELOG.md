@@ -1,3 +1,7 @@
+# FIX07.102
+
+- Poprawka: zoom rolką myszy nie gubi już sceny. Kamera miała nieograniczone zbliżanie i oddalanie – po kilku obrotach rolką wchodziła w bryłę albo za daleką płaszczyznę rysowania i cała scena znikała (wracała po „domku” lub Ctrl+F5). Teraz zoom ma granice 3–3000 mm (rzut ortogonalny też).
+
 # FIX07.101
 
 - Futerał, „Wypust pokrywy”: tryb „Dopasowana” – górne X mm wkładu leży w pokrywie, a wypusty pokrywy wchodzą w otwory wkładu (odcisk). Wcześniej „pełny” dawał tylko płaski wypust, nieodróżnialny od konturu. „Kontur” to teraz kontur zewnętrzny.

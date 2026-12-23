@@ -509,3 +509,24 @@ def test_otwor_poziomy_po_zmianie_wymiaru_w_panelu_nie_zmienia_osi(app):
     app.set_field("s", "x", 8)
     app.set_field("s", "y", 8)
     assert app.objects()[0]["p"][2] == pytest.approx(10, abs=0.01)
+
+
+# ===== FIX07.102: zoom rolką nie może zgubić sceny =====
+def test_zoom_rolka_ma_granice_i_scena_nie_znika(app):
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.wait_for_timeout(500)
+    box_ = app.page.locator("canvas").first.bounding_box()
+    app.page.mouse.move(box_["x"] + box_["width"] / 2, box_["y"] + box_["height"] / 2)
+
+    def dystans():
+        v = app.page.evaluate("()=>window.__m3dView()")
+        return sum((v[i] - v[i + 3]) ** 2 for i in range(3)) ** .5
+
+    for _ in range(150):
+        app.page.mouse.wheel(0, -400)
+    app.page.wait_for_timeout(800)
+    assert dystans() >= 2.9
+    for _ in range(250):
+        app.page.mouse.wheel(0, 400)
+    app.page.wait_for_timeout(800)
+    assert dystans() <= 3001
