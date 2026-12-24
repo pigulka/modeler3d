@@ -1,3 +1,7 @@
+# FIX07.112
+
+- Ikony widoku (przezroczystość/szkic, przekrój, wymiary, perspektywa) przeniesione z głównego paska do prawego dolnego rogu sceny. Działają tak samo, a ich stan (włączone/wyłączone) widać na ikonie. W panelu po prawej zniknęły przyciski „Ukryj korpus” i „Ukryj pokrywę” – to samo robią ikony oka na liście. Usunięte też długie opisy pod przyciskami „Edytuj parametry obudowy” i „Do druku / Rozsuń / Złóż”.
+
 # FIX07.110
 
 - Prosta obudowa z magnesami: po „Utwórz” komunikat podpowiada, ile magnesów kupić (8 szt., rozmiar jak w ustawieniach) i jak je wkleić (bieguny tak, by się przyciągały). Słupki na śruby i magnesy wykluczają się: włączenie jednego automatycznie wyłącza drugie i pokazuje o tym komunikat – dłużej widoczny niż zwykłe „Gotowe”.

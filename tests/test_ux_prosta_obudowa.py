@@ -508,3 +508,12 @@ def test_magnesy_i_slupki_wykluczaja_sie(prosta):
     p.evaluate("""()=>{const s=document.querySelector('#eP'); s.checked=true; s.dispatchEvent(new Event('change',{bubbles:true}))}""")
     assert p.evaluate("document.querySelector('#eMag').checked") is False
     assert "wyłączyłem magnesy" in p.text_content("#toast")
+
+
+def test_brak_przyciskow_ukryj_korpus_i_pokrywe(prosta):
+    """FIX07.112: ukrywanie korpusu i pokrywy robią ikony oka na liście, przycisków w panelu już nie ma."""
+    p = prosta.page
+    p.click("#encOk")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Gotowe')", timeout=15000)
+    assert p.locator("#insp [data-vis]").count() == 0
+    assert p.locator("#outl .oeye").count() >= 2

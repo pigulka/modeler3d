@@ -320,3 +320,16 @@ def test_przycisk_nowy_znow_pokazuje_ekran_startowy(start):
         p.click("#dlgOk")
     p.wait_for_selector("#m3dStart", state="visible", timeout=3000)
     assert start.objects() == []
+
+
+def test_ikony_widoku_w_prawym_dolnym_rogu(start):
+    """FIX07.112: przezroczystość, przekrój, wymiary i perspektywa są w prawym dolnym rogu sceny."""
+    p = start.page
+    ids = p.evaluate("[...document.querySelectorAll('#viewDock button')].map(b=>b.dataset.for)")
+    assert ids == ["bSketch", "bSection", "bSizeDim", "bPerspective"]
+    before = p.evaluate("document.querySelector('#bSketch').classList.contains('on')")
+    p.click("#viewDock [data-for=bSketch]")
+    assert p.evaluate("document.querySelector('#bSketch').classList.contains('on')") != before
+    assert p.evaluate("document.querySelector('#viewDock [data-for=bSketch]').classList.contains('on')") == (not before)
+    p.click("#viewDock [data-for=bSketch]")
+    assert p.evaluate("[...document.querySelectorAll('#ribbon .rb[data-for=bSection]')].every(e=>getComputedStyle(e).display==='none')")
