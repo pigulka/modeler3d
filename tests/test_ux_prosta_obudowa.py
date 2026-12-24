@@ -486,3 +486,13 @@ def test_zamkniecie_na_magnesy_w_narozach(prosta):
     mesh = stl(prosta)
     assert_solid(mesh)
     assert len(mesh.split(only_watertight=False)) == 2          # korpus i pokrywa
+
+
+def test_magnesy_podpowiedz_po_utworzeniu(prosta):
+    """FIX07.110: po „Utwórz” z magnesami komunikat mówi, ile magnesów kupić i jak je wkleić."""
+    p = prosta.page
+    p.select_option("#sLid", "magnet")
+    p.click("#encOk")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Gotowe')", timeout=15000)
+    t = p.text_content("#toast")
+    assert "8" in t and "Ø6×2" in t and "biegun" in t

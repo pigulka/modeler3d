@@ -1,3 +1,7 @@
+# FIX07.110
+
+- Prosta obudowa z magnesami: po „Utwórz” komunikat podpowiada, ile magnesów kupić (8 szt., rozmiar jak w ustawieniach) i jak je wkleić (bieguny tak, by się przyciągały) – dłużej widoczny niż zwykłe „Gotowe”.
+
 # FIX07.109
 
 - Prosta obudowa: nowe zamknięcie „Magnesy w narożnikach” (też w ustawieniach zaawansowanych: średnica i grubość magnesu, domyślnie 6 × 2 mm). Korpus i pokrywa dostają słupki z gniazdami, a pokrywa trzyma się na magnesach bez śrub.
