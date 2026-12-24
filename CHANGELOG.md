@@ -1,6 +1,6 @@
 # FIX07.110
 
-- Prosta obudowa z magnesami: po „Utwórz” komunikat podpowiada, ile magnesów kupić (8 szt., rozmiar jak w ustawieniach) i jak je wkleić (bieguny tak, by się przyciągały) – dłużej widoczny niż zwykłe „Gotowe”.
+- Prosta obudowa z magnesami: po „Utwórz” komunikat podpowiada, ile magnesów kupić (8 szt., rozmiar jak w ustawieniach) i jak je wkleić (bieguny tak, by się przyciągały). Słupki na śruby i magnesy wykluczają się: włączenie jednego automatycznie wyłącza drugie i pokazuje o tym komunikat – dłużej widoczny niż zwykłe „Gotowe”.
 
 # FIX07.109
 

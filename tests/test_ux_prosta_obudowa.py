@@ -496,3 +496,15 @@ def test_magnesy_podpowiedz_po_utworzeniu(prosta):
     p.wait_for_function("document.querySelector('#toast').textContent.includes('Gotowe')", timeout=15000)
     t = p.text_content("#toast")
     assert "8" in t and "Ø6×2" in t and "biegun" in t
+
+
+def test_magnesy_i_slupki_wykluczaja_sie(prosta):
+    """FIX07.110: włączenie magnesów wyłącza słupki na śruby (i odwrotnie), z komunikatem."""
+    p = prosta.page
+    p.evaluate("""()=>{const s=document.querySelector('#eP'); s.checked=true;
+      const m=document.querySelector('#eMag'); m.checked=true; m.dispatchEvent(new Event('change',{bubbles:true}))}""")
+    assert p.evaluate("document.querySelector('#eP').checked") is False
+    assert "wyłączyłem słupki" in p.text_content("#toast")
+    p.evaluate("""()=>{const s=document.querySelector('#eP'); s.checked=true; s.dispatchEvent(new Event('change',{bubbles:true}))}""")
+    assert p.evaluate("document.querySelector('#eMag').checked") is False
+    assert "wyłączyłem magnesy" in p.text_content("#toast")
