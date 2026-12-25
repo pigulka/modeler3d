@@ -1,3 +1,7 @@
+# FIX07.114
+
+- Wyszukiwarka (Ctrl+K): opis „hak / półka / pilot / wieszak na ścianę” prowadzi do mocowania i haczyka, a nie do „Wyciągnij ścianę”. Potoczne opisy nie dają już pustej listy: „zaokrąglić rogi (pudełka)” → Zaokrąglij, „skopiować” / „kilka kopii” → Duplikuj / Szyk, „dodać napis” → Tekst, „obrócić” → Obróć o kąt. Nazwy narzędzi („wyciągnij ścianę”, „szkic na ścianie”) działają jak dotąd. Wygląd bez zmian.
+
 # FIX07.112
 
 - Ikony widoku (przezroczystość/szkic, przekrój, wymiary, perspektywa) przeniesione z głównego paska do prawego dolnego rogu sceny. Działają tak samo, a ich stan (włączone/wyłączone) widać na ikonie. W panelu po prawej zniknęły przyciski „Ukryj korpus” i „Ukryj pokrywę” – to samo robią ikony oka na liście. Usunięte też długie opisy pod przyciskami „Edytuj parametry obudowy” i „Do druku / Rozsuń / Złóż”.

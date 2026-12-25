@@ -67,3 +67,34 @@ def test_drukuj_i_wklad_do_szuflady(app, zapytanie, narzedzie):
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", zapytanie)
     assert wynik[:1] == [narzedzie], f"„{zapytanie}” → {wynik[:5]}"
 
+
+
+@pytest.mark.parametrize("opis", ["hak na ścianę", "półka na ścianę", "pilot do telewizora na ścianę", "powiesić na ścianie", "na ścianę"])
+def test_montaz_na_scianie_nie_prowadzi_do_wyciagania_sciany(app, opis):
+    """FIX07.113: „na ścianę” znaczy zawiesić przedmiot, nie „Wyciągnij ścianę” ani „Szkic na ścianie”."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert wynik, f"„{opis}” – brak wyników"
+    assert wynik[0] in ("bMount", "wzHook"), f"„{opis}” → {wynik[:4]}"
+    assert not {"bPush", "bFaceSk", "bWP"} & set(wynik[:3]), f"„{opis}” → {wynik[:4]}"
+
+
+@pytest.mark.parametrize("opis,oczekiwane", [("wyciągnij ścianę", "bPush"), ("pogrubić ścianę", "bPush"), ("szkic na ścianie", "bFaceSk")])
+def test_narzedzia_sciany_nadal_sa_znajdowane(app, opis, oczekiwane):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", opis)[0] == oczekiwane
+
+
+@pytest.mark.parametrize("opis,oczekiwane", [
+    ("zaokrąglić rogi", ("bEdgeR", "bRound")),
+    ("zaokrąglić rogi pudełka", ("bEdgeR", "bRound")),
+    ("skopiować", ("bDup", "bArray")),
+    ("kilka kopii", ("bDup", "bArray")),
+    ("dodać napis", ("bText",)),
+    ("obrócić", ("bRotBy",)),
+])
+def test_potoczne_opisy_poczatkujacego_znajduja_narzedzie(app, opis, oczekiwane):
+    """FIX07.114: potoczne słowa nie mogą dawać pustej listy ani przypadkowego narzędzia."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert wynik and wynik[0] in oczekiwane, f"„{opis}” → {wynik[:4]}"
