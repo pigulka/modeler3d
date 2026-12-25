@@ -1990,7 +1990,8 @@ def test_futeral_powrot_do_edycji_i_zapis_projektu(app):
     app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
-    assert app.page.locator("span.onm").count() == n    # części podmienione, a nie dodane obok
+    nazwy = app.page.locator("span.onm").all_inner_texts()
+    assert len(nazwy) == n, f"{len(nazwy)} zamiast {n}: {nazwy}"    # części podmienione, a nie dodane obok
 
 
 def test_futeral_pokaz_zlozone_podglad(app):
