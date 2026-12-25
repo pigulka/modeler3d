@@ -1,3 +1,7 @@
+# FIX07.115
+
+- Futerał na figurkę: wynik obliczeń jest przyjmowany tylko raz. Przy wolniejszym komputerze zdarzało się, że „Zaktualizuj futerał” dodawał drugi komplet części zamiast podmienić pierwszy. Wygląd bez zmian.
+
 # FIX07.114
 
 - Wyszukiwarka (Ctrl+K): opis „hak / półka / pilot / wieszak na ścianę” prowadzi do mocowania i haczyka, a nie do „Wyciągnij ścianę”. Potoczne opisy nie dają już pustej listy: „zaokrąglić rogi (pudełka)” → Zaokrąglij, „skopiować” / „kilka kopii” → Duplikuj / Szyk, „dodać napis” → Tekst, „obrócić” → Obróć o kąt. Nazwy narzędzi („wyciągnij ścianę”, „szkic na ścianie”) działają jak dotąd. Wygląd bez zmian.
