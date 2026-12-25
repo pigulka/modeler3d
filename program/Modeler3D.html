@@ -9887,6 +9887,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
     if ($('#sgAsm')) $('#sgAsm').onclick = ()=>{ dlg.close(); setTimeout(()=>startAsm(E.id), 50); };
     $('#sgCreate').onclick = ()=>{if(result && valid&&!job)commit(result);else launch(false);};
     function commit(res){
+        /* FIX07.115: zatwierdzenie tylko przy otwartym oknie – drugie wywołanie po zamknięciu dokładałoby kolejny komplet części */
+        if(!dlg.open)return;
         const created = [];
         try{
           const parts = res.parts;
@@ -9905,7 +9907,8 @@ se.addEventListener('dblclick', e=>{ try{ const h = Hc(e); if (h && h.object.use
             if (old) Object.assign(b.userData, old.keep);
             b.updateMatrixWorld(true);
           }
-          if (E) E.objs.forEach(o=>{ if (Nt.includes(o)) Rn(o); });
+          /* FIX07.115: po ponownym wczytaniu sceny stare obiekty mają nowe instancje (to samo uid38) – też je podmieniamy */
+          if (E) E.objs.forEach(o=>{ const cur = Nt.includes(o) ? o : Nt.find(x=>x!==o && x.userData.wz && x.userData.wz.kind==='snug' && x.userData.wz.id===E.id && x.userData.wz.role===o.userData.wz.role && (x.userData.uid38===o.uuid || (o.userData.uid38 && x.userData.uid38===o.userData.uid38)) && !created.includes(x)); if (cur) Rn(cur); });
           const moved = m3dFreePlace(created, !E); vt([]); Pt(); made = true; dlg.close();
           const fit = document.querySelector('[data-view="fit"]'); if (fit && !E) fit.click();
           setTimeout(()=>startAsm(id, true), 500);

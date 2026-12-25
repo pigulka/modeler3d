@@ -1,6 +1,6 @@
 # FIX07.115
 
-- Futerał na figurkę: wynik obliczeń jest przyjmowany tylko raz. Przy wolniejszym komputerze zdarzało się, że „Zaktualizuj futerał” dodawał drugi komplet części zamiast podmienić pierwszy. Wygląd bez zmian.
+- Futerał na figurkę: wynik obliczeń jest przyjmowany tylko raz. Przy wolniejszym komputerze zdarzało się, że „Zaktualizuj futerał” dodawał drugi komplet części zamiast podmienić pierwszy. Teraz aktualizacja zatwierdza się tylko raz i podmienia także części, które po ponownym wczytaniu sceny są nowymi egzemplarzami. Wygląd bez zmian.
 
 # FIX07.114
 
