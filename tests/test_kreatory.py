@@ -1988,9 +1988,15 @@ def test_futeral_powrot_do_edycji_i_zapis_projektu(app):
     assert "Zaktualizuj" in app.page.inner_text("#sgCreate")
     app.page.fill("#sgPct", "70")
     app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    DIAG = """()=>{const all=window.__m3dSelInfo().all;return {dlgs:document.querySelectorAll('#snug06').length,btns:document.querySelectorAll('#sgCreate').length,objs:all.map(o=>[o.userData.wz&&o.userData.wz.kind,o.userData.wz&&o.userData.wz.role,o.userData.wz&&o.userData.wz.id,o.uuid.slice(0,6),String(o.userData.uid38||'').slice(0,6)])}}"""
+    przed = app.page.evaluate(DIAG)
+    logi = []
+    app.page.on("console", lambda m: logi.append(m.text[:160]))
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
-    assert app.page.locator("span.onm").count() == n    # części podmienione, a nie dodane obok
+    po = app.page.evaluate(DIAG)
+    nazwy = app.page.locator("span.onm").all_inner_texts()
+    assert len(nazwy) == n, f"{len(nazwy)} zamiast {n}: przed={przed} po={po} konsola={logi[-8:]}"    # części podmienione, a nie dodane obok
 
 
 def test_futeral_pokaz_zlozone_podglad(app):
