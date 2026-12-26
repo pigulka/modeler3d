@@ -1988,6 +1988,9 @@ def test_futeral_powrot_do_edycji_i_zapis_projektu(app):
     assert "Zaktualizuj" in app.page.inner_text("#sgCreate")
     app.page.fill("#sgPct", "70")
     app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
+    app.page.wait_for_function("()=>document.getElementById('sgPct').value==='70'", timeout=5000)
+    app.page.wait_for_timeout(1200)   # formularz po fill ma się ustabilizować, zanim klikniemy „Zaktualizuj”
+    app.page.wait_for_function("()=>!document.getElementById('sgCreate').disabled", timeout=5000)
     app.click("#sgCreate", 6000)
     app.page.wait_for_selector("#snug06", state="detached", timeout=90000)
     assert app.page.locator("span.onm").count() == n    # części podmienione, a nie dodane obok
