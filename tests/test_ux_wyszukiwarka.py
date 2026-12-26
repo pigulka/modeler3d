@@ -98,3 +98,17 @@ def test_potoczne_opisy_poczatkujacego_znajduja_narzedzie(app, opis, oczekiwane)
     app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
     assert wynik and wynik[0] in oczekiwane, f"„{opis}” → {wynik[:4]}"
+
+
+# ---------- FIX07.115: „powiększyć / zmniejszyć”, wazon, klips, osłona ----------
+@pytest.mark.parametrize("opis,oczekiwane", [
+    ("powiększyć", "bStretch"), ("zmniejszyć", "bStretch"), ("chcę powiększyć model", "bStretch"),
+    ("wazon", "bProf"), ("chcę zrobić wazon", "bProf"),
+    ("klips na kabel", "wzHook"), ("klips", "wzHook"), ("osłona", "bLid"),
+    ("powiększyć otwór", "bHoleDim"),
+])
+def test_potoczne_slowa_prowadza_do_wlasciwego_narzedzia(app, opis, oczekiwane):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    app.page.wait_for_function("()=>window.__m3dHook")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert wynik and wynik[0] == oczekiwane, f"„{opis}” → {wynik[:4]}"

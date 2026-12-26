@@ -517,3 +517,44 @@ def test_brak_przyciskow_ukryj_korpus_i_pokrywe(prosta):
     p.wait_for_function("document.querySelector('#toast').textContent.includes('Gotowe')", timeout=15000)
     assert p.locator("#insp [data-vis]").count() == 0
     assert p.locator("#outl .oeye").count() >= 2
+
+
+# ---------- FIX07.115 (błędy z audytu): jedno „Cofnij” po „Zastosuj zmiany” ----------
+def test_jedno_cofnij_cofa_zastosowanie_zmian_obudowy(prosta):
+    pole(prosta, "#sW", 40)
+    utworz(prosta)
+    prosta.page.click("#bEncEdit")
+    prosta.page.wait_for_selector("#encOk", state="visible")
+    prosta.page.wait_for_timeout(1500)
+    pole(prosta, "#sW", 50)
+    prosta.page.wait_for_timeout(1200)
+    prosta.page.click("#encOk")
+    prosta.page.wait_for_timeout(2500)
+    szer = lambda: {o["enc"]["ui"]["eW"] for o in prosta.objects() if o.get("enc")}
+    assert szer() == {"50"}
+    prosta.click("#bUndo", 900)
+    assert szer() == {"40"}, "jedno kliknięcie Cofnij nie cofnęło zmiany szerokości"
+
+
+def test_napis_na_pokrywie_nie_zostawia_pokrywy_na_pudelku(prosta):
+    """Po dodaniu napisu pokrywa ma dalej leżeć obok pudełka („Do druku”), jak przed napisem."""
+    pg = prosta.page
+    for k, v in (("#sW", 40), ("#sD", 32), ("#sH", 8)):
+        pole(prosta, k, v)
+    pg.wait_for_timeout(1500)
+    pg.click("#sText")
+    pg.wait_for_selector("#txt.show", timeout=15000)
+    pg.wait_for_timeout(1500)
+    pg.keyboard.type("SD 32GB")
+    pg.click("text=Wskaż powierzchnię")
+    pg.wait_for_timeout(1000)
+    pg.mouse.click(660, 470)
+    pg.wait_for_timeout(2500)
+    pg.click("text=Zatwierdź i połącz")
+    pg.wait_for_timeout(2500)
+    czesc = czesci(prosta)
+    assert {o["enc"].get("layout") for o in czesc.values()} == {"print"}, {o["enc"].get("layout") for o in czesc.values()}
+    ciala = stl(prosta).split(only_watertight=False)
+    assert len(ciala) == 2
+    a0, a1 = sorted(ciala, key=lambda m: m.bounds[0][0])
+    assert a1.bounds[0][0] - a0.bounds[1][0] > 0, "pokrywa nie leży obok pudełka"

@@ -1,3 +1,9 @@
+# FIX07.115
+
+- Obudowa, „Napis na pokrywie” / „Ozdobnik”: po zatwierdzeniu pokrywa wraca na dotychczasowy układ („Do druku”, obok pudełka) zamiast zostawać ułożona na pudełku.
+- Obudowa, „Zastosuj zmiany”: jedno „Cofnij” cofa teraz zmianę wymiarów (wcześniej pierwsze kliknięcie nic nie robiło).
+- Wyszukiwarka (Ctrl+K): „powiększyć / zmniejszyć” prowadzi do „Rozciągnij”, „wazon / waza / butelka” do „Obudowa z profilu”, „klips / zaczep na kabel” do haczyka, „osłona” do pokrywy. „Powiększyć otwór” nadal wskazuje „Wymiary otworu”. Wygląd bez zmian.
+
 # FIX07.114
 
 - Wyszukiwarka (Ctrl+K): opis „hak / półka / pilot / wieszak na ścianę” prowadzi do mocowania i haczyka, a nie do „Wyciągnij ścianę”. Potoczne opisy nie dają już pustej listy: „zaokrąglić rogi (pudełka)” → Zaokrąglij, „skopiować” / „kilka kopii” → Duplikuj / Szyk, „dodać napis” → Tekst, „obrócić” → Obróć o kąt. Nazwy narzędzi („wyciągnij ścianę”, „szkic na ścianie”) działają jak dotąd. Wygląd bez zmian.
