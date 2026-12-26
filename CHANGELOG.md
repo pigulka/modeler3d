@@ -1,3 +1,9 @@
+# FIX07.116
+
+- Obudowa: gdy wnętrze jest za małe na słupki (poniżej 22 mm), komunikat podpowiada, co zrobić: pokrywa z magnesami, „bez pokrywy” albo większe wnętrze.
+- Wczytywanie projektu: jeśli jakaś bryła ma ponad 1000 mm, program ostrzega, żeby sprawdzić jednostki i rozmiar.
+- Test futerału (stabilność), bez zmian w programie.
+
 # FIX07.115
 
 - Obudowa, „Napis na pokrywie” / „Ozdobnik”: po zatwierdzeniu pokrywa wraca na dotychczasowy układ („Do druku”, obok pudełka) zamiast zostawać ułożona na pudełku.

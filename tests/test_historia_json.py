@@ -40,3 +40,9 @@ def test_starsze_projekty(app, path):
     new = app.save()
     assert shape(new["objects"]) == shape(old["objects"])
     assert_solid(app.stl())
+
+
+def test_wczytanie_ogromnej_bryly_ostrzega(app):
+    from helpers import box, project
+    app.load(project(box([0, 0, 10], [1e6, 20, 20])))
+    assert "ponad 1000 mm" in app.page.inner_text("#toast")

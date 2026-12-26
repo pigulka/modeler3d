@@ -558,3 +558,12 @@ def test_napis_na_pokrywie_nie_zostawia_pokrywy_na_pudelku(prosta):
     assert len(ciala) == 2
     a0, a1 = sorted(ciala, key=lambda m: m.bounds[0][0])
     assert a1.bounds[0][0] - a0.bounds[1][0] > 0, "pokrywa nie leży obok pudełka"
+
+
+# ---------- FIX07.116: komunikaty ----------
+def test_za_male_wnetrze_podpowiada_co_zrobic(prosta):
+    for k, v in (("#sW", 20), ("#sD", 20), ("#sH", 10)):
+        pole(prosta, k, v)
+    prosta.page.wait_for_timeout(700)
+    t = prosta.page.inner_text("#encInfo")
+    assert "Wnętrze za małe na słupki" in t and "magnesami" in t and "bez pokrywy" in t, t
