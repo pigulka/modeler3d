@@ -1,3 +1,7 @@
+# FIX07.118
+
+- Obudowa: po „Utwórz” program ostrzega, gdy ścianka jest cieńsza niż 1,2 mm (kruchy wydruk) albo obudowa ma ponad 400 mm (nie zmieści się na typowym stole drukarki). Wcześniej dostawałeś samo „Gotowe!”.
+
 # FIX07.117
 
 - Kontrola druku: naprawiony fałszywy czerwony X „Cienkie ścianki … najcieńsza 0 mm”. Program liczył kierunki pomiaru, a potem przestawiał kolejność trójkątów, więc pomiary trafiały w złe ścianki. Dotyczyło każdego modelu z gładkimi zaokrągleniami; stojak na telefon pokazywał 16–19% „cienkich” próbek, teraz 0.

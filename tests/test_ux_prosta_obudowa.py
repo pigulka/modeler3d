@@ -567,3 +567,23 @@ def test_za_male_wnetrze_podpowiada_co_zrobic(prosta):
     prosta.page.wait_for_timeout(700)
     t = prosta.page.inner_text("#encInfo")
     assert "Wnętrze za małe na słupki" in t and "magnesami" in t and "bez pokrywy" in t, t
+
+
+# ===== FIX07.118: ostrzeżenia po „Utwórz” – za cienka ścianka i za duża obudowa =====
+@pytest.mark.parametrize("w,d,h,t,ma,nie", [
+    (60, 40, 25, 0.2, "za cienka", "ponad 400"),
+    (1000, 1000, 25, 2, "ponad 400 mm", "za cienka"),
+    (60, 40, 25, 2, None, "Uwaga"),
+])
+def test_utworz_ostrzega_o_cienkiej_scianie_i_ogromnej_obudowie(prosta, w, d, h, t, ma, nie):
+    p = prosta.page
+    pole(prosta, "#sW", w)
+    pole(prosta, "#sD", d)
+    pole(prosta, "#sH", h)
+    pole(prosta, "#sT", t)
+    p.click("#encOk")
+    p.wait_for_function("document.body.innerText.includes('Gotowe!')", timeout=60000)
+    tekst = p.inner_text("body")
+    if ma:
+        assert ma in tekst, tekst[tekst.find("Gotowe!"):tekst.find("Gotowe!") + 300]
+    assert nie not in tekst[tekst.find("Gotowe!"):tekst.find("Gotowe!") + 400]
