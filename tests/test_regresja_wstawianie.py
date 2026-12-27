@@ -121,3 +121,17 @@ def test_niesmiertelnik_zle_dane_blokuja_utworzenie(app):
     app.page.fill("#tgText2", "")
     app.page.wait_for_function("document.querySelector('#tgCreate').disabled")
     assert "Wpisz napis" in app.page.inner_text("#tgStatus")
+
+
+# ===== FIX07.120: gotowe zestawy organizera na karty SD i microSD, znajdowane po słowie „karta SD” =====
+@pytest.mark.parametrize("fraza", ["karta sd", "microsd"])
+def test_organizer_na_karty_sd_przez_wyszukiwarke(app, fraza):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#orCreate", state="visible", timeout=5000)
+    p.select_option("#orPreset", label="Karty SD (6 leżących)")
+    p.wait_for_timeout(600)
+    assert p.input_value("#orW") == "85" and p.input_value("#orCols") == "3"
+    assert not p.is_disabled("#orCreate"), p.inner_text("#orStatus")

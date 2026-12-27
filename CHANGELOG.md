@@ -1,3 +1,7 @@
+# FIX07.120
+
+- Organizer z przegródkami: dwa nowe gotowe zestawy – „Karty SD (6 leżących)” i „Karty microSD (12 sztuk)” – z przegródkami o wymiarach pasujących do kart. Kreator organizera znajdziesz też, wpisując w wyszukiwarce „karta SD” albo „microSD”.
+
 # FIX07.119
 
 - Nowy kreator „Nieśmiertelnik / zawieszka” (menu startowe → Dom i biurko, albo szukaj: nieśmiertelnik): płytka (prostokąt lub kapsuła) z uszkiem i otworem na kółko, wypukły napis w 1–2 liniach, opcjonalna ramka. Płytka i napis to dwie bryły w różnych kolorach, więc nadają się do druku wielokolorowego. Dwuklik na płytce otwiera edycję.
