@@ -1,3 +1,7 @@
+# FIX07.119
+
+- Nowy kreator „Nieśmiertelnik / zawieszka” (menu startowe → Dom i biurko, albo szukaj: nieśmiertelnik): płytka (prostokąt lub kapsuła) z uszkiem i otworem na kółko, wypukły napis w 1–2 liniach, opcjonalna ramka. Płytka i napis to dwie bryły w różnych kolorach, więc nadają się do druku wielokolorowego. Dwuklik na płytce otwiera edycję.
+
 # FIX07.118
 
 - Obudowa: po „Utwórz” program ostrzega, gdy ścianka jest cieńsza niż 1,2 mm (kruchy wydruk) albo obudowa ma ponad 400 mm (nie zmieści się na typowym stole drukarki). Wcześniej dostawałeś samo „Gotowe!”.
