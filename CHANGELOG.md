@@ -1,3 +1,9 @@
+# FIX07.117
+
+- Kontrola druku: naprawiony fałszywy czerwony X „Cienkie ścianki … najcieńsza 0 mm”. Program liczył kierunki pomiaru, a potem przestawiał kolejność trójkątów, więc pomiary trafiały w złe ścianki. Dotyczyło każdego modelu z gładkimi zaokrągleniami; stojak na telefon pokazywał 16–19% „cienkich” próbek, teraz 0.
+- Stojak na telefon: wycięcie na kabel usuwa też zaokrąglenie przy listewce, żeby nie został cienki klin.
+- Kreatory: klik w pole liczbowe zaznacza jego wartość, więc wpisana liczba ją zastępuje (wcześniej cyfra dopisywała się: 11 → 115).
+
 # FIX07.116
 
 - Obudowa: gdy wnętrze jest za małe na słupki (poniżej 22 mm), komunikat podpowiada, co zrobić: pokrywa z magnesami, „bez pokrywy” albo większe wnętrze.

@@ -2299,3 +2299,24 @@ def test_raczka_zle_wartosci_i_karta_startowa(app):
         assert tekst in app.page.inner_text("#rcStatus"), (pole, app.page.inner_text("#rcStatus"))
         set_ctl(app, pole, dom)
     assert not app.page.is_disabled("#rcCreate")
+
+
+# ===== FIX07.117: wycięcie na kabel w stojaku nie zostawia cienkiego klina (fałszywy czerwony X w Kontroli druku) =====
+def test_stojak_z_kablem_przechodzi_kontrole_cienkich_scianek(app):
+    otworz_stojak(app)
+    app.click("#stCreate", 2500)
+    app.click("#bChk", 1000)
+    app.page.get_by_role("button", name="Sprawdź", exact=True).click()
+    app.page.wait_for_function("document.body.innerText.includes('Cienkie ścianki')", timeout=90000)
+    tekst = app.page.inner_text("body")
+    assert "Cienkie ścianki (< 1,2 mm)\nNie znaleziono" in tekst.replace("\r", ""), tekst[tekst.find("Cienkie"):tekst.find("Cienkie") + 160]
+
+
+# ===== FIX07.117: klik w pole liczbowe kreatora zaznacza jego zawartość (wpisana cyfra zastępuje, nie dokleja się) =====
+@pytest.mark.parametrize("pole", ["#stPh", "#stW"])
+def test_pole_liczbowe_kreatora_po_kliku_jest_zaznaczone(app, pole):
+    otworz_stojak(app)
+    stare = app.page.input_value(pole)
+    app.page.click(pole)
+    app.page.keyboard.type("5")
+    assert app.page.input_value(pole) == "5", (pole, stare, app.page.input_value(pole))
