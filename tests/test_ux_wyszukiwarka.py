@@ -112,3 +112,31 @@ def test_potoczne_slowa_prowadza_do_wlasciwego_narzedzia(app, opis, oczekiwane):
     app.page.wait_for_function("()=>window.__m3dHook")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
     assert wynik and wynik[0] == oczekiwane, f"„{opis}” → {wynik[:4]}"
+
+
+# ---------- FIX07.121: schowek / koszyk na drobiazgi (karty pamięci, baterie, kredki) i naczynia obrotowe ----------
+@pytest.mark.parametrize("opis", ["schowek na karty pamięci", "schowek na kredki", "koszyk na drobiazgi", "pojemnik na karty microSD"])
+def test_schowek_i_koszyk_na_drobiazgi_prowadza_do_organizera(app, opis):
+    """Początkujący, który szuka „schowka / koszyka” na drobiazgi, nie może dostać pustej listy."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert wynik and "wzOrg" in wynik[:3], f"„{opis}” → {wynik[:5]}"
+
+
+def test_pudelko_na_baterie_nadal_prowadzi_do_obudowy(app):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    assert app.page.evaluate("s=>window.__m3dFind.search(s)", "pudełko na baterie")[0] == "bEnc"
+
+
+def test_koszyk_na_baterie_nie_daje_pustej_listy(app):
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", "koszyk na baterie AA")
+    assert set(wynik[:3]) & {"wzOrg", "bEnc"}, f"→ {wynik[:5]}"
+
+
+@pytest.mark.parametrize("opis", ["doniczka", "kwietnik", "miseczka", "miska na owoce"])
+def test_doniczka_i_miska_prowadza_do_profilu_obrotowego(app, opis):
+    """Naczynia obrotowe (doniczka, miska) to bryła obrotowa z profilu – nie może być pustej listy."""
+    app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
+    assert wynik and "bProf" in wynik[:3], f"„{opis}” → {wynik[:5]}"

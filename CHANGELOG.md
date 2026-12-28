@@ -1,3 +1,8 @@
+# FIX07.121
+
+- Wyszukiwarka (Ctrl+K): „schowek na karty pamięci”, „schowek na kredki”, „pojemnik na karty microSD” i „koszyk na baterie AA” prowadzą do kreatora organizera (wcześniej pusta lista). „Pudełko na baterie” nadal prowadzi do obudowy.
+- Wyszukiwarka (Ctrl+K): „doniczka”, „kwietnik”, „miska / miseczka” prowadzą do bryły obrotowej z profilu.
+
 # FIX07.120
 
 - Organizer z przegródkami: dwa nowe gotowe zestawy – „Karty SD (6 leżących)” i „Karty microSD (12 sztuk)” – z przegródkami o wymiarach pasujących do kart. Kreator organizera znajdziesz też, wpisując w wyszukiwarce „karta SD” albo „microSD”.
