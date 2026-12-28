@@ -1,3 +1,7 @@
+# FIX07.123
+
+- Kreator haczyka, wersja „Nasuwany na blat”: opis pod podglądem i podpis rysunku wyjaśniają, jak hak się zakłada (od góry na krawędź blatu, trzyma się na docisk, bez wiercenia). Podobnie opisany jest wariant „Pod blatem”.
+
 # FIX07.122
 
 - Ekran startowy: nowy kafelek „Kreatory” otwiera galerię wszystkich kreatorów z wyszukiwarką.

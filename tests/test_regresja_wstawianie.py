@@ -135,3 +135,15 @@ def test_organizer_na_karty_sd_przez_wyszukiwarke(app, fraza):
     p.wait_for_timeout(600)
     assert p.input_value("#orW") == "85" and p.input_value("#orCols") == "3"
     assert not p.is_disabled("#orCreate"), p.inner_text("#orStatus")
+
+
+# ===== FIX07.123: podgląd haczyka wyjaśnia, jak działa wersja „Nasuwany na blat” =====
+def test_haczyk_nasuwany_opisuje_jak_sie_zaklada(app):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dHook")
+    p.evaluate("window.__m3dHook.open()")
+    p.wait_for_selector("#hkCreate", state="visible", timeout=5000)
+    p.select_option("#hkMount", "clamp")
+    p.wait_for_timeout(500)
+    assert "od góry na krawędź blatu" in p.inner_text("#hkInfo")
+    assert "zakładasz na jego krawędź od góry" in p.text_content("#hkSvg")
