@@ -1,3 +1,8 @@
+# FIX07.122
+
+- Ekran startowy: nowy kafelek „Kreatory” otwiera galerię wszystkich kreatorów z wyszukiwarką.
+- Kafelek „Nieśmiertelnik” wśród gotowych modeli. Naprawiono kartę „Nieśmiertelnik” w galerii kreatorów, która otwierała zły kreator (wyświetlacza).
+
 # FIX07.121
 
 - Wyszukiwarka (Ctrl+K): „schowek na karty pamięci”, „schowek na kredki”, „pojemnik na karty microSD” i „koszyk na baterie AA” prowadzą do kreatora organizera (wcześniej pusta lista). „Pudełko na baterie” nadal prowadzi do obudowy.

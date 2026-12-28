@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "models", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "lid", "plug", "feet", "handle", "snug", "back", "open"]
+    assert kart == ["own", "box", "panel", "models", "wizards", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "lid", "plug", "feet", "handle", "snug", "tag", "back", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -333,3 +333,11 @@ def test_ikony_widoku_w_prawym_dolnym_rogu(start):
     assert p.evaluate("document.querySelector('#viewDock [data-for=bSketch]').classList.contains('on')") == (not before)
     p.click("#viewDock [data-for=bSketch]")
     assert p.evaluate("[...document.querySelectorAll('#ribbon .rb[data-for=bSection]')].every(e=>getComputedStyle(e).display==='none')")
+
+
+def test_kafelek_kreatory_otwiera_galerie_i_niesmiertelnik(start):
+    p = start.page
+    p.click("[data-start=wizards]")
+    p.wait_for_selector("#gallery74[open]")
+    p.click("#gallery74 [data-wizard=tag]")
+    p.wait_for_selector("#tgCreate", state="visible", timeout=5000)
