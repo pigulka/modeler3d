@@ -8,6 +8,19 @@ from playwright.sync_api import sync_playwright
 from helpers import App, INIT, ROOT, box, project
 
 LIMIT = 0.005
+# Zgoda właściciela na ZAMIERZONĄ zmianę wyglądu: plik tools/wyglad_zgoda.json = {"wersja": "FIX07.NNN", "widoki": {"start": 0.08}}.
+# Działa tylko dla wskazanej wersji kandydata i tylko dla wymienionych widoków (z własnym, wyższym limitem); każda następna wersja wraca do 0,5%.
+def zgoda():
+    import json, re
+    try:
+        z = json.loads((pathlib.Path(__file__).resolve().parent / "wyglad_zgoda.json").read_text(encoding="utf-8"))
+        wersja = re.search(r"var CUR = '(FIX07\.\d+)'", pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")).group(1)
+        return z["widoki"] if z.get("wersja") == wersja else {}
+    except Exception:
+        return {}
+
+
+ZGODA = zgoda()
 SCENE = project(box([-25, 0, 10], [40, 30, 20]), box([25, 0, 15], [24, 24, 30], type="cylinder"))
 
 
@@ -74,7 +87,9 @@ with sync_playwright() as p:
             ratio, where = best
             if ratio > LIMIT:
                 ImageChops.difference(base[-1], cand[-1]).save(out / f"roznica-{view}-{w}.png")
-            print(f"{view} {w}x{h}: różne piksele {ratio:.3%} {'FAIL' if ratio > LIMIT else 'PASS'} (próba {attempt + 1}){where}")
-            bad += ratio > LIMIT
+            limit = max(LIMIT, ZGODA.get(view, 0))
+            note = " (ZGODA WŁAŚCICIELA, limit %.1f%%)" % (limit * 100) if limit > LIMIT else ""
+            print(f"{view} {w}x{h}: różne piksele {ratio:.3%} {'FAIL' if ratio > limit else 'PASS'} (próba {attempt + 1}){where}{note}")
+            bad += ratio > limit
     b.close()
 sys.exit(1 if bad else 0)
