@@ -158,6 +158,11 @@ def otworz_toczenie(app, fraza="toczenie"):
     p.wait_for_selector("#ltCreate", state="visible", timeout=5000)
 
 
+def ekran_svg(app, x, y):
+    """Współrzędne ekranu punktu (x, y) z układu rysunku kreatora toczenia (480 × 400, oś w x = 240)."""
+    return app.page.evaluate("""([x,y])=>{const s=document.getElementById('ltSvg'); const m=s.getScreenCTM(); const q=new DOMPoint(x,y).matrixTransform(m); return [q.x,q.y]}""", [x, y])
+
+
 @pytest.mark.parametrize("slowo", ["toczenie", "szachy", "pionek", "bryła obrotowa"])
 def test_wyszukiwarka_zna_kreator_toczenia(app, slowo):
     otworz_toczenie(app, slowo)
@@ -229,7 +234,7 @@ def test_toczenie_edytor_przeciaganie_i_dodawanie_punktow(app):
     app.page.mouse.move(k[0], k[1]); app.page.mouse.down(); app.page.mouse.move(k[0] + 40, k[1] - 20, steps=4); app.page.mouse.up()
     wart = app.page.input_value("#ltPts")
     assert wart != "10; 0\n10; 20" and len(wart.splitlines()) == 2, wart
-    n = app.page.evaluate("""()=>{const s=document.getElementById('ltSvg'); const b=s.getBoundingClientRect(); return [b.x+b.width*0.7, b.y+b.height*0.5]}""")
+    n = ekran_svg(app, 330, 200)
     app.page.mouse.click(n[0], n[1])
     assert len(app.page.input_value("#ltPts").splitlines()) == 3
     c = app.page.evaluate("""()=>{const c=document.querySelectorAll('#ltSvg circle'); const b=c[1].getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]}""")
@@ -242,14 +247,14 @@ def test_toczenie_rysowanie_odreczne_zamienia_pociagniecie_na_profil(app):
     otworz_toczenie(app)
     app.page.click("#ltClear")
     assert app.page.input_value("#ltPts") == ""
-    b = app.page.evaluate("""()=>{const r=document.getElementById('ltSvg').getBoundingClientRect(); return [r.x,r.y,r.width,r.height]}""")
-    x0, y0, w, h = b
     import math
-    app.page.mouse.move(x0 + w*0.55, y0 + h*0.88)
+    p0 = ekran_svg(app, 270, 340)
+    app.page.mouse.move(p0[0], p0[1])
     app.page.mouse.down()
     for i in range(1, 41):          # od dołu do góry, brzuszek jak w wazonie
-        t = i/40
-        app.page.mouse.move(x0 + w*(0.55 + 0.12*math.sin(math.pi*t)), y0 + h*(0.88 - 0.7*t))
+        tt = i/40
+        q = ekran_svg(app, 270 + 60*math.sin(math.pi*tt), 340 - 280*tt)
+        app.page.mouse.move(q[0], q[1])
     app.page.mouse.up()
     linie = app.page.input_value("#ltPts").splitlines()
     assert 3 <= len(linie) <= 40, linie
@@ -299,3 +304,20 @@ def test_toczenie_zoom_kolkiem_i_dopasuj(app):
     app.page.click("#ltZoomOut")
     app.page.click("#ltFit")
     assert cx() == pytest.approx(przed, abs=0.01)
+
+
+def test_toczenie_punkt_laduje_dokladnie_pod_kursorem_takze_na_szerokim_oknie(app):
+    """FIX07.128: rysunek ma proporcje 480×400 i jest wyśrodkowany – kliknięty punkt ma wylądować pod kursorem, bez przesunięcia."""
+    otworz_toczenie(app)
+    app.page.set_viewport_size({"width": 1700, "height": 950})
+    app.page.click("#ltClear")
+    app.page.click("#ltModePts")
+    for xs, ys in [(300, 340), (340, 250), (300, 120)]:
+        c = ekran_svg(app, xs, ys)
+        app.page.mouse.click(c[0], c[1])
+    app.page.wait_for_timeout(200)
+    kola = app.page.evaluate("""()=>[...document.querySelectorAll('#ltSvg circle')].map(c=>{const b=c.getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]})""")
+    assert len(kola) == 3, kola
+    for (xs, ys), k in zip([(300, 340), (340, 250), (300, 120)], kola):
+        c = ekran_svg(app, xs, ys)
+        assert abs(c[0] - k[0]) < 8 and abs(c[1] - k[1]) < 8, (c, k)

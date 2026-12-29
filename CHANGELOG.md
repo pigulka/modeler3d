@@ -1,3 +1,7 @@
+# FIX07.128
+
+- Kreator „Toczenie”: naprawiony rysunek profilu – wcześniej na szerokim oknie punkty i rysowana linia lądowały obok kursora (przesunięcie w bok); teraz trafiają dokładnie pod kursor. Pole rysunku jest większe i szersze, widok nie zmienia skali w trakcie rysowania (dopasowuje się tylko przy przykładach, „Dopasuj” i wpisaniu punktów), początek i koniec pociągnięcia blisko osi przyciągają się do osi, a domyślne uproszczenie daje gładszy profil.
+
 # FIX07.127
 
 - Kreator „Toczenie”: nowe figury szachowe – Król, Hetman i podstawa Skoczka (obok pionka, wieży i gońca). Edytor profilu ma zoom: kółko myszy przybliża i oddala w miejscu kursora, przyciski ＋ − i „Dopasuj”, przesuwanie widoku przez Shift+przeciąganie lub środkowy przycisk myszy; przy większym zbliżeniu punkty przyciągają się do drobniejszej siatki (0,25 i 0,1 mm), a siatka z opisem osi dopasowuje gęstość.
