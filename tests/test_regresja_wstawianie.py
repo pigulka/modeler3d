@@ -147,3 +147,91 @@ def test_haczyk_nasuwany_opisuje_jak_sie_zaklada(app):
     p.wait_for_timeout(500)
     assert "od góry na krawędź blatu" in p.inner_text("#hkInfo")
     assert "zakładasz na jego krawędź od góry" in p.text_content("#hkSvg")
+
+
+# ===== FIX07.125: kreator toczenia (bryła obrotowa) =====
+def otworz_toczenie(app, fraza="toczenie"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("slowo", ["toczenie", "szachy", "pionek", "bryła obrotowa"])
+def test_wyszukiwarka_zna_kreator_toczenia(app, slowo):
+    otworz_toczenie(app, slowo)
+
+
+def test_toczenie_pionek_pelna_bryla_i_edycja(app):
+    otworz_toczenie(app)
+    app.page.click('#ltPre [data-pre="0"]')
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    assert "Wymiary" in app.page.inner_text("#ltStatus")
+    app.click("#ltCreate", 2500)
+    m = app.stl()
+    assert m.is_watertight and m.euler_number == 2
+    assert m.extents[2] == pytest.approx(31.8, abs=0.1) and m.extents[0] == pytest.approx(28, abs=0.2)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    ob = [o for o in app.objects() if o.get("wz", {}).get("kind") == "lathe"]
+    assert len(ob) == 1 and ob[0]["wz"]["params"]["name"] == "Pionek", ob
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    app.page.fill("#ltScale", "50")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 2500)
+    assert app.stl().extents[2] == pytest.approx(15.9, abs=0.1)
+    assert len([o for o in app.objects() if o.get("wz", {}).get("kind") == "lathe"]) == 1
+
+
+def test_toczenie_wazon_jest_pusty_i_otwarty_u_gory(app):
+    otworz_toczenie(app)
+    app.page.click('#ltPre [data-pre="3"]')
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    wazon = app.stl()
+    assert wazon.is_watertight and wazon.extents[2] == pytest.approx(80, abs=0.1)
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    app.page.fill("#ltWall", "0")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    pelny = app.stl()
+    assert wazon.volume < 0.5*pelny.volume, (wazon.volume, pelny.volume)   # ścianka 2,4 mm to mała część pełnej bryły
+    # otwarty u góry: w osi nad dnem nie ma materiału (promień w górę przecina tylko dno)
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    app.page.fill("#ltWall", "2,4")
+    app.page.uncheck("#ltTop")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    zamkniety = app.stl()
+    assert zamkniety.volume > wazon.volume + 300, (zamkniety.volume, wazon.volume)   # wieczko dodaje objętość
+
+
+def test_toczenie_przeciete_profil_blokuje_utworzenie(app):
+    otworz_toczenie(app)
+    app.page.fill("#ltPts", "10; 0\n10; 20\n4; 10\n14; 12")
+    app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
+    assert "przecina" in app.page.inner_text("#ltStatus")
+    app.page.fill("#ltPts", "10; 0\n10; 20\n4; 25")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.page.fill("#ltDeg", "5")
+    app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
+    assert "Kąt obrotu" in app.page.inner_text("#ltStatus")
+
+
+def test_toczenie_edytor_przeciaganie_i_dodawanie_punktow(app):
+    otworz_toczenie(app)
+    app.page.fill("#ltPts", "10; 0\n10; 20")
+    app.page.wait_for_function("document.querySelectorAll('#ltSvg circle').length === 2")
+    k = app.page.evaluate("""()=>{const c=document.querySelectorAll('#ltSvg circle'); const b=c[1].getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]}""")
+    app.page.mouse.move(k[0], k[1]); app.page.mouse.down(); app.page.mouse.move(k[0] + 40, k[1] - 20, steps=4); app.page.mouse.up()
+    wart = app.page.input_value("#ltPts")
+    assert wart != "10; 0\n10; 20" and len(wart.splitlines()) == 2, wart
+    n = app.page.evaluate("""()=>{const s=document.getElementById('ltSvg'); const b=s.getBoundingClientRect(); return [b.x+b.width*0.7, b.y+b.height*0.5]}""")
+    app.page.mouse.click(n[0], n[1])
+    assert len(app.page.input_value("#ltPts").splitlines()) == 3
+    c = app.page.evaluate("""()=>{const c=document.querySelectorAll('#ltSvg circle'); const b=c[1].getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]}""")
+    app.page.mouse.dblclick(c[0], c[1])
+    assert len(app.page.input_value("#ltPts").splitlines()) == 2

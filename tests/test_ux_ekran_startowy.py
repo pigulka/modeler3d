@@ -45,7 +45,7 @@ def test_obudowa_z_panelem_czolowym_nadal_dziala(start):
 
 def test_kolejnosc_kart_nowy_na_gorze(start):
     kart = start.page.eval_on_selector_all("#m3dStart [data-start]", "els=>els.map(e=>e.dataset.start)")
-    assert kart == ["own", "box", "panel", "models", "wizards", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "lid", "plug", "feet", "handle", "snug", "tag", "back", "open"]
+    assert kart == ["own", "box", "panel", "models", "wizards", "adapter", "hinge", "knob", "org", "hook", "stand", "coast", "lid", "plug", "feet", "handle", "snug", "tag", "lathe", "back", "open"]
     assert start.page.inner_text("[data-start=own] b") == "Nowy"
     assert start.page.inner_text("[data-start=panel] b") == "Panel czołowy"
 
@@ -341,3 +341,16 @@ def test_kafelek_kreatory_otwiera_galerie_i_niesmiertelnik(start):
     p.wait_for_selector("#gallery74[open]")
     p.click("#gallery74 [data-wizard=tag]")
     p.wait_for_selector("#tgCreate", state="visible", timeout=5000)
+
+
+def test_toczenie_w_kafelku_galerii_i_lewym_panelu(start):
+    """FIX07.125: kreator toczenia jest kafelkiem na starcie, kartą w galerii Kreatory i pozycją w lewym panelu."""
+    p = start.page
+    p.evaluate("document.querySelector('[data-start=lathe]').click()")
+    p.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    p.click("#ltCancel")
+    assert p.locator('#wizardsList [data-wizard-tile=lathe]').count() == 1
+    p.evaluate("window.__m3dWizards.gallery()")
+    p.wait_for_selector("#gallery74[open]")
+    p.click("#gallery74 [data-wizard=lathe]")
+    p.wait_for_selector("#ltCreate", state="visible", timeout=5000)

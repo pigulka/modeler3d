@@ -1,3 +1,7 @@
+# FIX07.125
+
+- Nowy kreator „Toczenie (bryła obrotowa)”: rysujesz profil (połowę przekroju) – klikasz, żeby dodać punkt, przeciągasz punkty, dwuklik usuwa – a program obraca go wokół osi o 360° lub mniej. Opcjonalna ścianka z otwarciem u góry i u dołu (wazony, lejki, dysze, kubki). Gotowe przykłady: pionek, wieża, goniec, wazon, lejek, kubek, dysza schodkowa, kula na stopce. Okno ma podgląd 3D na żywo z wymiarami i skalę w procentach. Kreator jest kafelkiem w „Kreatorach”, w lewym panelu i w wyszukiwarce Ctrl+K.
+
 # FIX07.124
 
 - Kreator haczyka, wersja „Na ścianę”: nowe pole „Liczba haczyków (listwa)” (1–6) – wieszak na klucze to jedna listwa z kilkoma haczykami (odstęp 15 mm), przykręcana wkrętami przy każdym haczyku. Wpisanie w wyszukiwarce „wieszak na klucze” od razu ustawia ścianę i 4 haczyki. Rozciąganie listwy zachowuje jej całkowitą długość; stare projekty wczytują się jako pojedynczy haczyk.
