@@ -235,3 +235,30 @@ def test_toczenie_edytor_przeciaganie_i_dodawanie_punktow(app):
     c = app.page.evaluate("""()=>{const c=document.querySelectorAll('#ltSvg circle'); const b=c[1].getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]}""")
     app.page.mouse.dblclick(c[0], c[1])
     assert len(app.page.input_value("#ltPts").splitlines()) == 2
+
+
+def test_toczenie_rysowanie_odreczne_zamienia_pociagniecie_na_profil(app):
+    """FIX07.126: tryb „Rysuj odręcznie” – jedno pociągnięcie myszą staje się profilem (kilka–kilkadziesiąt punktów), z którego powstaje bryła."""
+    otworz_toczenie(app)
+    app.page.click("#ltClear")
+    assert app.page.input_value("#ltPts") == ""
+    b = app.page.evaluate("""()=>{const r=document.getElementById('ltSvg').getBoundingClientRect(); return [r.x,r.y,r.width,r.height]}""")
+    x0, y0, w, h = b
+    import math
+    app.page.mouse.move(x0 + w*0.55, y0 + h*0.88)
+    app.page.mouse.down()
+    for i in range(1, 41):          # od dołu do góry, brzuszek jak w wazonie
+        t = i/40
+        app.page.mouse.move(x0 + w*(0.55 + 0.12*math.sin(math.pi*t)), y0 + h*(0.88 - 0.7*t))
+    app.page.mouse.up()
+    linie = app.page.input_value("#ltPts").splitlines()
+    assert 3 <= len(linie) <= 40, linie
+    app.page.fill("#ltWall", "2")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] > 20 and m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.is_visible("#ltModeDraw") and app.page.is_visible("#ltSmooth")

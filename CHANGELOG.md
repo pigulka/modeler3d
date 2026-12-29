@@ -1,3 +1,7 @@
+# FIX07.126
+
+- Kreator „Toczenie”: nowy tryb „Rysuj odręcznie” w oknie kreatora – jednym pociągnięciem myszy lub palca rysujesz cały profil, a program upraszcza go do punktów (suwak „Uproszczenie”), które potem możesz dalej przeciągać. Przycisk „Wyczyść” zaczyna rysunek od nowa. Można rysować po obu stronach osi.
+
 # FIX07.125
 
 - Nowy kreator „Toczenie (bryła obrotowa)”: rysujesz profil (połowę przekroju) – klikasz, żeby dodać punkt, przeciągasz punkty, dwuklik usuwa – a program obraca go wokół osi o 360° lub mniej. Opcjonalna ścianka z otwarciem u góry i u dołu (wazony, lejki, dysze, kubki). Gotowe przykłady: pionek, wieża, goniec, wazon, lejek, kubek, dysza schodkowa, kula na stopce. Okno ma podgląd 3D na żywo z wymiarami i skalę w procentach. Kreator jest kafelkiem w „Kreatorach”, w lewym panelu i w wyszukiwarce Ctrl+K.
