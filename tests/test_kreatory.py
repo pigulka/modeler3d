@@ -1111,6 +1111,87 @@ def test_haczyk_na_wkrety(app, mount, rozmiar):
     assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
 
 
+def test_haczyk_listwa_z_kilkoma_haczykami_na_scianie(app):
+    """FIX07.124: wieszak na klucze to kilka haczyków na jednej listwie (na ścianie), jedna bryła, otwory przy każdym haczyku."""
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "wall")
+    assert app.page.is_visible("#hkN")
+    app.page.click("#hkPre [data-pre=\"1\"]")
+    set_ctl(app, "hkN", "4")
+    assert "Gotowe" in app.page.inner_text("#hkStatus")
+    app.click("#hkCreate", 2500)
+    m = app.stl()
+    assert_solid(m, 1)
+    assert m.extents[2] == pytest.approx(4 * 20 + 3 * 15, abs=0.1)   # 4 haczyki po 20 mm i 3 odstępy po 15 mm
+    assert m.euler_number == 2 - 2 * 8   # osiem otworów na wkręty
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01)
+    # zapis i ponowna edycja zachowuje liczbę haczyków
+    data = app.save()
+    assert data["objects"][0]["wz"]["params"]["n"] == 4
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHook.edit()")
+    app.page.wait_for_selector("#hkCreate", state="visible")
+    assert app.page.input_value("#hkN") == "4"
+
+
+def test_haczyk_listwa_rozciagnieta_wraca_do_calkowitej_dlugosci(app):
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "wall")
+    set_ctl(app, "hkN", "3")
+    app.click("#hkCreate", 2500)
+    data = app.save()
+    data["objects"][0]["s"] = [1, 1, 1.5]
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHook.edit()")
+    app.page.wait_for_selector("#hkCreate", state="visible")
+    app.click("#hkCreate", 2500)
+    # długość listwy 3*30+2*15=120 → po rozciągnięciu 1,5x = 180
+    assert app.stl().extents[2] == pytest.approx(180, abs=0.2)
+
+
+def test_haczyk_liczba_haczykow_poza_zakresem_i_poza_sciana(app):
+    otworz_haczyk(app)
+    assert not app.page.is_visible("#hkN")      # na blat / pod blat zawsze jeden haczyk
+    app.page.select_option("#hkMount", "wall")
+    set_ctl(app, "hkN", "9")
+    assert app.page.is_disabled("#hkCreate")
+    assert "haczyków" in app.page.inner_text("#hkStatus")
+
+
+def test_haczyk_stary_projekt_bez_liczby_haczykow(app):
+    """Projekt sprzed FIX07.124 nie ma pola n – ma się wczytać jako pojedynczy haczyk."""
+    otworz_haczyk(app)
+    app.page.select_option("#hkMount", "wall")
+    app.click("#hkCreate", 2000)
+    data = app.save()
+    data["objects"][0]["wz"]["params"].pop("n", None)
+    app.load(data)
+    app.page.evaluate("()=>window.__m3dHook.edit()")
+    app.page.wait_for_selector("#hkCreate", state="visible")
+    assert app.page.input_value("#hkN") == "1"
+    app.click("#hkCreate", 2000)
+    assert app.stl().extents[2] == pytest.approx(30, abs=0.1)
+
+
+def test_wyszukiwarka_wieszak_na_klucze_od_razu_listwa_na_sciane(app):
+    """„wieszak na klucze” = listwa na ścianę z kilkoma haczykami; „haczyk na klucze” zostaje pojedynczym haczykiem."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "wieszak na klucze")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hkCreate", state="visible", timeout=5000)
+    assert p.input_value("#hkMount") == "wall"
+    assert int(p.input_value("#hkN")) >= 3
+    assert p.input_value("#hkG") == "15"
+    p.click("#hkCancel")
+    app.open()
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", "haczyk na klucze")
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#hkCreate", state="visible", timeout=5000)
+    assert p.input_value("#hkMount") == "clamp"
+
+
 def test_haczyk_zle_wartosci(app):
     otworz_haczyk(app)
     for ident, value, tekst in [("hkB", "3", "Grubość blatu"), ("hkG", "abc", "pałąk"), ("hkW", "5", "Szerokość"),

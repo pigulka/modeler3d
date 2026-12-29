@@ -1,3 +1,7 @@
+# FIX07.124
+
+- Kreator haczyka, wersja „Na ścianę”: nowe pole „Liczba haczyków (listwa)” (1–6) – wieszak na klucze to jedna listwa z kilkoma haczykami (odstęp 15 mm), przykręcana wkrętami przy każdym haczyku. Wpisanie w wyszukiwarce „wieszak na klucze” od razu ustawia ścianę i 4 haczyki. Rozciąganie listwy zachowuje jej całkowitą długość; stare projekty wczytują się jako pojedynczy haczyk.
+
 # FIX07.123
 
 - Kreator haczyka, wersja „Nasuwany na blat”: opis pod podglądem i podpis rysunku wyjaśniają, jak hak się zakłada (od góry na krawędź blatu, trzyma się na docisk, bez wiercenia). Podobnie opisany jest wariant „Pod blatem”.
