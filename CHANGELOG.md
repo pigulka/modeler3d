@@ -1,3 +1,7 @@
+# FIX07.127
+
+- Kreator „Toczenie”: nowe figury szachowe – Król, Hetman i podstawa Skoczka (obok pionka, wieży i gońca). Edytor profilu ma zoom: kółko myszy przybliża i oddala w miejscu kursora, przyciski ＋ − i „Dopasuj”, przesuwanie widoku przez Shift+przeciąganie lub środkowy przycisk myszy; przy większym zbliżeniu punkty przyciągają się do drobniejszej siatki (0,25 i 0,1 mm), a siatka z opisem osi dopasowuje gęstość.
+
 # FIX07.126
 
 - Kreator „Toczenie”: nowy tryb „Rysuj odręcznie” w oknie kreatora – jednym pociągnięciem myszy lub palca rysujesz cały profil, a program upraszcza go do punktów (suwak „Uproszczenie”), które potem możesz dalej przeciągać. Przycisk „Wyczyść” zaczyna rysunek od nowa. Można rysować po obu stronach osi.

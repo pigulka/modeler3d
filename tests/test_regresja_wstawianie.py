@@ -262,3 +262,40 @@ def test_toczenie_rysowanie_odreczne_zamienia_pociagniecie_na_profil(app):
     app.page.evaluate("window.__m3dLathe.edit()")
     app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
     assert app.page.is_visible("#ltModeDraw") and app.page.is_visible("#ltSmooth")
+
+
+def test_toczenie_wszystkie_przyklady_sa_poprawne_a_szachy_maja_krola_i_hetmana(app):
+    """FIX07.127: każdy gotowy przykład przechodzi walidację; są cztery figury szachowe oprócz pionka."""
+    otworz_toczenie(app)
+    nazwy = app.page.evaluate("window.__m3dLathe.PRESETS.map(p=>p[0])")
+    for n in ["Pionek", "Wieża", "Goniec", "Król", "Hetman", "Skoczek"]:
+        assert n in nazwy, nazwy
+    for i, n in enumerate(nazwy):
+        app.page.click(f'#ltPre [data-pre="{i}"]')
+        app.page.wait_for_timeout(150)
+        assert not app.page.is_disabled("#ltCreate"), (n, app.page.inner_text("#ltStatus"))
+    k = nazwy.index("Król")
+    app.page.click(f'#ltPre [data-pre="{k}"]')
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(57, abs=0.2)
+
+
+def test_toczenie_zoom_kolkiem_i_dopasuj(app):
+    otworz_toczenie(app)
+    cx = lambda: app.page.evaluate("()=>+document.querySelectorAll('#ltSvg circle')[1].getAttribute('cy')")
+    przed = cx()
+    b = app.page.evaluate("""()=>{const r=document.getElementById('ltSvg').getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]}""")
+    app.page.mouse.move(b[0], b[1])
+    for _ in range(4):
+        app.page.mouse.wheel(0, -120)
+    app.page.wait_for_timeout(200)
+    assert cx() != przed
+    app.page.click("#ltFit")
+    assert cx() == pytest.approx(przed, abs=0.01)
+    app.page.click("#ltZoomIn")
+    assert cx() != przed
+    app.page.click("#ltZoomOut")
+    app.page.click("#ltFit")
+    assert cx() == pytest.approx(przed, abs=0.01)
