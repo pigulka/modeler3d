@@ -495,3 +495,41 @@ def test_toczenie_pole_rysunku_zmienia_rozmiar_i_przesuwa_sie_prawym_przyciskiem
     po = p.evaluate("[...document.querySelectorAll('#ltSvg circle')].map(c=>c.getAttribute('cx')).join()")
     assert po != przed
     assert "początek profilu" in p.inner_text("#ltLegend") and "oś obrotu" in p.inner_text("#ltLegend")
+
+
+def _build_seal(app, **kw):
+    cfg = dict(w=100, d=70, h=40, lidH=14, t=2.4, corner=6, gasket=True, cord=2, ribs=True, latches=2, pin="3")
+    cfg.update(kw)
+    return app.page.evaluate("""c=>{const o=window.__m3dSeal.validate(c); return window.__m3dSeal.build(o).map(x=>{x.geo.computeBoundingBox(); const b=x.geo.boundingBox; return {n:x.name, min:b.min.toArray(), max:b.max.toArray(), tris:x.geo.index?x.geo.index.count/3:x.geo.attributes.position.count/3}})}""", cfg)
+
+
+def test_obudowa_szczelna_czesci_i_walidacja(app):
+    app.page.wait_for_function("()=>window.__m3dSeal")
+    c = _build_seal(app)
+    assert [x["n"].split(" – ")[1] for x in c] == ["dół", "pokrywa", "sworzeń zawiasu", "sworzeń zaczepu 1", "sworzeń zaczepu 2"]
+    assert all(x["tris"] > 20 for x in c)
+    dol, pokr = c[0], c[1]
+    assert dol["min"][2] == pytest.approx(0, abs=0.01) and pokr["min"][2] == pytest.approx(0, abs=0.01)
+    assert pokr["min"][1] > dol["max"][1]              # pokrywa leży obok, nie na dole
+    assert dol["max"][0] - dol["min"][0] >= 104.8      # wnętrze 100 + 2 × 2,4
+    assert len(_build_seal(app, latches=0, ribs=False, gasket=False)) == 3
+    with pytest.raises(Exception, match="Szerokość"):
+        _build_seal(app, w=10)
+    with pytest.raises(Exception, match="Wnętrze pokrywy"):
+        _build_seal(app, lidH=40)
+
+
+def test_obudowa_szczelna_tworzenie_z_kreatora(app):
+    app.page.evaluate("window.__m3dSeal.open()")
+    app.page.wait_for_selector("#slCreate", state="visible", timeout=5000)
+    assert not app.page.is_disabled("#slCreate")
+    app.click("#slCreate", 4000)
+    m = app.stl()
+    assert m.is_watertight and m.volume > 10000
+    assert len(app.objects()) == 5
+
+
+def test_obudowa_szczelna_wyszukiwarka(app):
+    for fraza in ["obudowa szczelna", "wodoodporna skrzynka z uszczelką"]:
+        app.page.wait_for_function("()=>window.__m3dFind")
+        assert "wzSeal" in app.page.evaluate("s=>window.__m3dFind.search(s).slice(0,4)", fraza), fraza
