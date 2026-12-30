@@ -1,3 +1,7 @@
+# FIX07.129
+
+- Kreator „Toczenie”: przycisk „Cofnij” i „Ponów” (także Ctrl+Z / Ctrl+Y) – cofa przesunięcia punktów, rysowanie, przykłady i zmiany pól. Nowa sekcja „Wycięcie z bryły”: zęby u góry (krenelaż, np. wieża szachowa), otwór poprzeczny i płaskie ścięcie z boku – wycina się z gotowej bryły obrotowej, profil zostaje bez zmian. Skoczek ma teraz głowę konia (grzywa, pysk, uszy) na toczonej podstawie; kierunek głowy ustawia pole „Kierunek głowy”.
+
 # FIX07.128
 
 - Kreator „Toczenie”: naprawiony rysunek profilu – wcześniej na szerokim oknie punkty i rysowana linia lądowały obok kursora (przesunięcie w bok); teraz trafiają dokładnie pod kursor. Pole rysunku jest większe i szersze, widok nie zmienia skali w trakcie rysowania (dopasowuje się tylko przy przykładach, „Dopasuj” i wpisaniu punktów), początek i koniec pociągnięcia blisko osi przyciągają się do osi, a domyślne uproszczenie daje gładszy profil.
