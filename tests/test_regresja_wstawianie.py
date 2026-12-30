@@ -461,3 +461,17 @@ def test_polka_zapis_i_wczytanie_projektu(app):
     app.page.evaluate("()=>window.__m3dShelf.edit()")
     app.page.wait_for_selector("#shCreate", state="visible")
     assert app.page.input_value("#shW") == "120"
+
+
+def test_toczenie_wyczysc_zdejmuje_glowe_konia_i_kursor_olowka(app):
+    """FIX07.131: po „Wyczyść” znika głowa konia i wycięcie; w trybie rysowania kursor to ołówek."""
+    otworz_toczenie(app)
+    _preset(app, "Skoczek")
+    assert app.page.is_checked("#ltHorse")
+    assert "crosshair" == app.page.evaluate("getComputedStyle(document.querySelector('#ltSvg')).cursor")
+    app.page.click("#ltClear")
+    assert not app.page.is_checked("#ltHorse") and app.page.input_value("#ltCut") == ""
+    assert "data:image/svg+xml" in app.page.evaluate("document.querySelector('#ltSvg').style.cursor")
+    app.page.click("#ltModePts")
+    assert app.page.evaluate("document.querySelector('#ltSvg').style.cursor") == "crosshair"
+    assert app.page.evaluate("document.querySelector('#lat07 [data-pv-host] canvas').clientHeight") > 250

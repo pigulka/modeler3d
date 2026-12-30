@@ -1,3 +1,7 @@
+# FIX07.131
+
+- Kreator „Toczenie”: „Wyczyść” zdejmuje teraz głowę konia i wycięcie (wcześniej po narysowaniu własnego profilu zostawał konik). W trybie „Rysuj odręcznie” kursor jest ołówkiem. Okno kreatora większe: szersza lewa kolumna, wyższy rysunek profilu i podgląd 3D, wyższe pole punktów.
+
 # FIX07.130
 
 - Nowy „Kreator półki ściennej”: płytka z dwoma otworami na wkręty (ze stożkiem pod łeb) i półka. Podajesz szerokość, jak daleko wystaje od ściany i grubość; trzy gotowe ustawienia (na drobiazgi, na książki, na klucze); opcjonalnie ukośna podpora. Drukuje się leżąc na boku, bez podpór. Dwuklik na półce otwiera edycję. Jest kafelkiem „Półka ścienna” na ekranie startowym, w „Kreatorach”, w lewym panelu i w wyszukiwarce (Ctrl+K: „półka”, „półka na ścianę”, „półeczka na klucze”).
