@@ -321,3 +321,89 @@ def test_toczenie_punkt_laduje_dokladnie_pod_kursorem_takze_na_szerokim_oknie(ap
     for (xs, ys), k in zip([(300, 340), (340, 250), (300, 120)], kola):
         c = ekran_svg(app, xs, ys)
         assert abs(c[0] - k[0]) < 8 and abs(c[1] - k[1]) < 8, (c, k)
+
+
+def _preset(app, nazwa):
+    i = app.page.evaluate("n=>window.__m3dLathe.PRESETS.findIndex(p=>p[0]===n)", nazwa)
+    app.page.click(f'#ltPre [data-pre="{i}"]')
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+
+
+def test_toczenie_cofnij_i_ponow(app):
+    """FIX07.129: kreator toczenia ma cofnij/ponów (przyciski i Ctrl+Z / Ctrl+Y) dla punktów, pól i przykładów."""
+    otworz_toczenie(app)
+    assert app.page.is_disabled("#ltUndo") and app.page.is_disabled("#ltRedo")
+    pionek = app.page.input_value("#ltPts")
+    _preset(app, "Wieża")
+    wieza = app.page.input_value("#ltPts")
+    assert wieza != pionek and not app.page.is_disabled("#ltUndo")
+    app.page.click("#ltUndo")
+    assert app.page.input_value("#ltPts") == pionek and not app.page.is_disabled("#ltRedo")
+    app.page.click("#ltRedo")
+    assert app.page.input_value("#ltPts") == wieza
+    # zmiana pola i cofnięcie klawiszem
+    app.page.fill("#ltScale", "60"); app.page.press("#ltScale", "Tab")
+    app.page.focus("#ltModePts")
+    app.page.keyboard.press("Control+z")
+    assert app.page.input_value("#ltScale") == "100"
+    app.page.keyboard.press("Control+y")
+    assert app.page.input_value("#ltScale") == "60"
+    # przeciągnięcie punktu to jeden krok cofania
+    przed = app.page.input_value("#ltPts")
+    k = app.page.evaluate("""()=>{const c=document.querySelectorAll('#ltSvg circle'); const b=c[3].getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]}""")
+    app.page.mouse.move(k[0], k[1]); app.page.mouse.down(); app.page.mouse.move(k[0] + 25, k[1] - 15, steps=5); app.page.mouse.up()
+    assert app.page.input_value("#ltPts") != przed
+    app.page.click("#ltUndo")
+    assert app.page.input_value("#ltPts") == przed
+
+
+def test_toczenie_wiezy_zeby_i_wyciecia_nie_ruszaja_profilu(app):
+    """FIX07.129: wycięcia (zęby, otwór, ścięcie) odejmują się od gotowej bryły – punkty profilu zostają bez zmian."""
+    otworz_toczenie(app)
+    _preset(app, "Wieża")
+    assert app.page.input_value("#ltCut") == "teeth"
+    pts = app.page.input_value("#ltPts")
+    app.click("#ltCreate", 3000)
+    z_zebami = app.stl()
+    assert z_zebami.is_watertight and z_zebami.extents[2] == pytest.approx(31, abs=0.1)
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.input_value("#ltPts") == pts and app.page.input_value("#ltCut") == "teeth"
+    app.page.select_option("#ltCut", "")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    bez = app.stl()
+    assert bez.volume > z_zebami.volume + 100, (bez.volume, z_zebami.volume)
+    # otwór poprzeczny w kubku
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    _preset(app, "Kubek")
+    app.page.select_option("#ltCut", "hole")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    kubek_z_otworem = app.stl()
+    assert kubek_z_otworem.extents[2] == pytest.approx(40, abs=0.1) and kubek_z_otworem.is_watertight
+    # płaskie ścięcie skraca bryłę w poziomie
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    app.page.select_option("#ltCut", "flat")
+    app.page.fill("#ltCa", "10"); app.page.press("#ltCa", "Tab")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    assert app.stl().extents[0] == pytest.approx(28, abs=0.3)   # 10 mm w prawo od osi + 18 mm w lewo
+
+
+def test_toczenie_skoczek_ma_glowe_konia(app):
+    otworz_toczenie(app)
+    _preset(app, "Skoczek")
+    assert app.page.is_checked("#ltHorse")
+    app.click("#ltCreate", 3500)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(57.9, abs=1.0)
+    assert m.bounds[0][0] < -12   # pysk wystaje przed podstawę
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    app.page.uncheck("#ltHorse")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    assert app.stl().extents[2] == pytest.approx(29.5, abs=0.1)
