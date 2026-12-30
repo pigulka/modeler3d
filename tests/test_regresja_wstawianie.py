@@ -214,11 +214,19 @@ def test_toczenie_wazon_jest_pusty_i_otwarty_u_gory(app):
     assert zamkniety.volume > wazon.volume + 300, (zamkniety.volume, wazon.volume)   # wieczko dodaje objętość
 
 
-def test_toczenie_przeciete_profil_blokuje_utworzenie(app):
+def test_toczenie_przeciety_profil_jest_naprawiany_a_punkty_zostaja(app):
+    """FIX07.132: drobne przecięcia profilu nie blokują – program naprawia je przy tworzeniu, punkty zostają do poprawy."""
     otworz_toczenie(app)
     app.page.fill("#ltPts", "10; 0\n10; 20\n4; 10\n14; 12")
-    app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
-    assert "przecina" in app.page.inner_text("#ltStatus")
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    assert "drobne przecięcia" in app.page.inner_text("#ltStatus")
+    pts = app.page.input_value("#ltPts")
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.volume > 100
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.input_value("#ltPts") == pts
     app.page.fill("#ltPts", "10; 0\n10; 20\n4; 25")
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
     app.page.fill("#ltDeg", "5")
@@ -475,3 +483,15 @@ def test_toczenie_wyczysc_zdejmuje_glowe_konia_i_kursor_olowka(app):
     app.page.click("#ltModePts")
     assert app.page.evaluate("document.querySelector('#ltSvg').style.cursor") == "crosshair"
     assert app.page.evaluate("document.querySelector('#lat07 [data-pv-host] canvas').clientHeight") > 250
+
+
+def test_toczenie_pole_rysunku_zmienia_rozmiar_i_przesuwa_sie_prawym_przyciskiem(app):
+    otworz_toczenie(app)
+    p = app.page
+    assert p.evaluate("getComputedStyle(document.querySelector('#ltSvgBox')).resize") == "vertical"
+    przed = p.evaluate("[...document.querySelectorAll('#ltSvg circle')].map(c=>c.getAttribute('cx')).join()")
+    b = p.evaluate("(()=>{const r=document.querySelector('#ltSvg').getBoundingClientRect();return [r.x+r.width/2, r.y+30]})()")
+    p.mouse.move(b[0], b[1]); p.mouse.down(button="right"); p.mouse.move(b[0] + 60, b[1] + 20, steps=4); p.mouse.up(button="right")
+    po = p.evaluate("[...document.querySelectorAll('#ltSvg circle')].map(c=>c.getAttribute('cx')).join()")
+    assert po != przed
+    assert "początek profilu" in p.inner_text("#ltLegend") and "oś obrotu" in p.inner_text("#ltLegend")
