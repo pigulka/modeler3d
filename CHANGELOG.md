@@ -1,3 +1,7 @@
+# FIX07.133
+
+- Kreator „Toczenie”: pole rysunku profilu jest znacznie większe (domyślnie ok. 2/3 wysokości okna), nadal można je zmieniać uchwytem w rogu.
+
 # FIX07.132
 
 - Kreator „Toczenie”: drobne błędy profilu (przecięcia linii, styki, lekko ujemny promień) nie blokują już „Utwórz” – program poprawia je przy tworzeniu, a punkty zostają do dalszej poprawy. Pole rysunku zmienia wysokość (uchwyt w rogu) i przesuwa się prawym przyciskiem myszy lub Shift. Pod rysunkiem jest legenda: zielona kropka – początek profilu (dół), pomarańczowa – koniec (góra), biała – punkt do przeciągania, linia przerywana – oś obrotu, jasny cień – lustrzana druga połowa bryły.
