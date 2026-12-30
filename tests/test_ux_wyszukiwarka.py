@@ -75,7 +75,7 @@ def test_montaz_na_scianie_nie_prowadzi_do_wyciagania_sciany(app, opis):
     app.page.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
     wynik = app.page.evaluate("s=>window.__m3dFind.search(s)", opis)
     assert wynik, f"„{opis}” – brak wyników"
-    assert wynik[0] in ("bMount", "wzHook"), f"„{opis}” → {wynik[:4]}"
+    assert wynik[0] in ("bMount", "wzHook", "wzShelf"), f"„{opis}” → {wynik[:4]}"   # FIX07.130: „półka na ścianę” prowadzi do kreatora półki
     assert not {"bPush", "bFaceSk", "bWP"} & set(wynik[:3]), f"„{opis}” → {wynik[:4]}"
 
 

@@ -1,3 +1,8 @@
+# FIX07.130
+
+- Nowy „Kreator półki ściennej”: płytka z dwoma otworami na wkręty (ze stożkiem pod łeb) i półka. Podajesz szerokość, jak daleko wystaje od ściany i grubość; trzy gotowe ustawienia (na drobiazgi, na książki, na klucze); opcjonalnie ukośna podpora. Drukuje się leżąc na boku, bez podpór. Dwuklik na półce otwiera edycję. Jest kafelkiem „Półka ścienna” na ekranie startowym, w „Kreatorach”, w lewym panelu i w wyszukiwarce (Ctrl+K: „półka”, „półka na ścianę”, „półeczka na klucze”).
+- Nie sprawdzono na drukarce (wytrzymałość; półka jest na lekkie przedmioty). Pomysł z nocnego cyklu 30.12.
+
 # FIX07.129
 
 - Kreator „Toczenie”: przycisk „Cofnij” i „Ponów” (także Ctrl+Z / Ctrl+Y) – cofa przesunięcia punktów, rysowanie, przykłady i zmiany pól. Nowa sekcja „Wycięcie z bryły”: zęby u góry (krenelaż, np. wieża szachowa), otwór poprzeczny i płaskie ścięcie z boku – wycina się z gotowej bryły obrotowej, profil zostaje bez zmian. Skoczek ma teraz głowę konia (grzywa, pysk, uszy) na toczonej podstawie; kierunek głowy ustawia pole „Kierunek głowy”.

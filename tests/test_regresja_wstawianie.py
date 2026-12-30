@@ -407,3 +407,57 @@ def test_toczenie_skoczek_ma_glowe_konia(app):
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
     app.click("#ltCreate", 3000)
     assert app.stl().extents[2] == pytest.approx(29.5, abs=0.1)
+
+
+def _polka(app, fraza="półka na ścianę"):
+    p = app.page
+    p.wait_for_function("()=>window.__m3dFind && document.getElementById('m3FindIn')")
+    p.fill("#m3FindIn", fraza)
+    p.keyboard.press("Enter")
+    p.wait_for_selector("#shCreate", state="visible", timeout=5000)
+
+
+@pytest.mark.parametrize("fraza", ["półka", "półka na ścianę", "polka na ksiazki", "wisząca półeczka na klucze"])
+def test_polka_wyszukiwarka(app, fraza):
+    _polka(app, fraza)
+
+
+def test_polka_domyslna_i_podpora(app):
+    from test_kreatory import set_ctl
+    _polka(app)
+    app.click("#shCreate", 2500)
+    m = app.stl()
+    assert m.is_watertight and len(m.split(only_watertight=False)) == 1
+    assert sorted(round(float(x), 1) for x in m.extents) == [24.0, 60.0, 100.0], m.extents
+    assert abs(m.volume - 32000) < 400, m.volume
+    v0 = m.volume
+    app.page.evaluate("()=>window.__m3dShelf.edit()")
+    app.page.wait_for_selector("#shCreate", state="visible")
+    set_ctl(app, "shBrace", "strut"); set_ctl(app, "shD", "100")
+    app.click("#shCreate", 2500)
+    m = app.stl()
+    assert m.is_watertight and len(m.split(only_watertight=False)) == 1 and m.volume > v0
+
+
+def test_polka_zle_wartosci(app):
+    from test_kreatory import set_ctl
+    _polka(app)
+    for pole, wart, tekst, dom in [("shW", "10", "Szerokość", "100"), ("shD", "500", "Głębokość", "60"), ("shTh", "1", "Grubość", "4"),
+                                    ("shUp", "5", "Płytka nad półką", "20"), ("shHd", "10", "wkrętu", "4")]:
+        set_ctl(app, pole, wart)
+        assert app.page.is_disabled("#shCreate"), (pole, wart)
+        assert tekst in app.page.inner_text("#shStatus")
+        set_ctl(app, pole, dom)
+    set_ctl(app, "shBrace", "strut"); set_ctl(app, "shD", "30")
+    assert app.page.is_disabled("#shCreate") and "wystawać" in app.page.inner_text("#shStatus")
+
+
+def test_polka_zapis_i_wczytanie_projektu(app):
+    from test_kreatory import set_ctl
+    _polka(app)
+    set_ctl(app, "shW", "120")
+    app.click("#shCreate", 2500)
+    app.load(app.save())
+    app.page.evaluate("()=>window.__m3dShelf.edit()")
+    app.page.wait_for_selector("#shCreate", state="visible")
+    assert app.page.input_value("#shW") == "120"
