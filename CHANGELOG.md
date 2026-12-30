@@ -1,3 +1,7 @@
+# FIX07.136
+
+- „Toczenie”: w powiększonym oknie podgląd 3D gotowego modelu stoi teraz obok pola rysunku (po prawej, zawsze widoczny), a nie pod nim poza ekranem.
+
 # FIX07.135
 
 - Okna kreatorów „Toczenie”, „Półka ścienna” i „Obudowa szczelna” otwierają się teraz na prawie cały ekran (wcześniej reguła z szerokością 1120 px ignorowała „Powiększ”). Przycisk „Przywróć” wraca do zwykłego rozmiaru.

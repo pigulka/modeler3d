@@ -543,3 +543,13 @@ def test_kreatory_toczenie_polka_obudowa_otwieraja_sie_duze(app):
         w, h = app.page.evaluate(f"(()=>{{const r=document.getElementById('{dlg}').getBoundingClientRect();return [r.width/innerWidth,r.height/innerHeight]}})()")
         assert w > 0.9 and h > 0.9, (dlg, w, h)
         app.page.keyboard.press("Escape")
+
+
+def test_toczenie_powiekszone_pokazuje_podglad_3d_obok_rysunku(app):
+    """FIX07.136: w powiększonym oknie Toczenia podgląd 3D jest obok pola rysunku i widoczny bez przewijania."""
+    app.page.evaluate("window.__m3dLathe.open()")
+    app.page.wait_for_selector("#lat07[open]", timeout=5000)
+    app.page.wait_for_timeout(800)
+    r = app.page.evaluate("""(()=>{const c=document.querySelector('#lat07 details canvas').getBoundingClientRect(),s=document.getElementById('ltSvgBox').getBoundingClientRect();return {cl:c.left,sr:s.right,ct:c.top,cb:c.bottom,h:innerHeight}})()""")
+    assert r["cl"] >= r["sr"] - 2, r
+    assert r["ct"] >= 0 and r["cb"] <= r["h"], r
