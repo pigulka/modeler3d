@@ -1,3 +1,7 @@
+# FIX07.135
+
+- Okna kreatorów „Toczenie”, „Półka ścienna” i „Obudowa szczelna” otwierają się teraz na prawie cały ekran (wcześniej reguła z szerokością 1120 px ignorowała „Powiększ”). Przycisk „Przywróć” wraca do zwykłego rozmiaru.
+
 # FIX07.134
 
 - Nowy „Kreator obudowy szczelnej” (na wzór zdjęcia): skrzynka z pokrywą na zawiasie ze sworzniem Ø3 lub Ø1,75, rowek na uszczelkę (sznur albo o-ring) z kołnierzem przy styku, 0–4 zaczepy z przodu zamykane sworzniami, żebra na ściankach bocznych i trzy gotowe rozmiary (100×70, 150×100, 200×140). Części do druku leżą obok siebie: dół, pokrywa (obrócona wierzchem do stołu) i sworznie. Jest kafelkiem „Obudowa szczelna” na ekranie startowym, w „Kreatorach”, w lewym panelu i w wyszukiwarce (Ctrl+K: „obudowa szczelna”, „wodoodporna skrzynka”). Pierwsza wersja: bez późniejszej edycji dwuklikiem – zmiany wymiarów przez ponowne utworzenie. Nie sprawdzono na drukarce (tolerancje zawiasu i zaczepów).

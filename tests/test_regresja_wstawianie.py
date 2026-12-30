@@ -533,3 +533,13 @@ def test_obudowa_szczelna_wyszukiwarka(app):
     for fraza in ["obudowa szczelna", "wodoodporna skrzynka z uszczelką"]:
         app.page.wait_for_function("()=>window.__m3dFind")
         assert "wzSeal" in app.page.evaluate("s=>window.__m3dFind.search(s).slice(0,4)", fraza), fraza
+
+
+def test_kreatory_toczenie_polka_obudowa_otwieraja_sie_duze(app):
+    """FIX07.135: okna Toczenia, Półki i Obudowy szczelnej zajmują prawie cały ekran od razu."""
+    for api, dlg in [("__m3dLathe", "lat07"), ("__m3dShelf", "shf07"), ("__m3dSeal", "sel07")]:
+        app.page.evaluate(f"window.{api}.open()")
+        app.page.wait_for_selector(f"#{dlg}[open]", timeout=5000)
+        w, h = app.page.evaluate(f"(()=>{{const r=document.getElementById('{dlg}').getBoundingClientRect();return [r.width/innerWidth,r.height/innerHeight]}})()")
+        assert w > 0.9 and h > 0.9, (dlg, w, h)
+        app.page.keyboard.press("Escape")
