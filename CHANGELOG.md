@@ -1,3 +1,7 @@
+# FIX07.137
+
+- „Obudowa szczelna” bliżej wzoru ze zdjęcia: szeroki rant w miejscu styku, mocniejsze zaokrąglenie narożników (9 mm), grubsze żebra na bokach i osobne klamry (płaskowniki) przypinane sworzniami do uszu korpusu i pokrywy – zamiast jednego sworznia przez oba uszy. Klamry i sworznie leżą w zestawie do druku przed obudową.
+
 # FIX07.136
 
 - „Toczenie”: w powiększonym oknie podgląd 3D gotowego modelu stoi teraz obok pola rysunku (po prawej, zawsze widoczny), a nie pod nim poza ekranem.

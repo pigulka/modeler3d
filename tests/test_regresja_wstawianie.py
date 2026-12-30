@@ -506,13 +506,14 @@ def _build_seal(app, **kw):
 def test_obudowa_szczelna_czesci_i_walidacja(app):
     app.page.wait_for_function("()=>window.__m3dSeal")
     c = _build_seal(app)
-    assert [x["n"].split(" – ")[1] for x in c] == ["dół", "pokrywa", "sworzeń zawiasu", "sworzeń zaczepu 1", "sworzeń zaczepu 2"]
+    assert [x["n"].split(" – ")[1] for x in c] == ["dół", "pokrywa", "sworzeń zawiasu", "klamra 1", "sworzeń klamry 1a", "sworzeń klamry 1b", "klamra 2", "sworzeń klamry 2a", "sworzeń klamry 2b"]
     assert all(x["tris"] > 20 for x in c)
     dol, pokr = c[0], c[1]
     assert dol["min"][2] == pytest.approx(0, abs=0.01) and pokr["min"][2] == pytest.approx(0, abs=0.01)
     assert pokr["min"][1] > dol["max"][1]              # pokrywa leży obok, nie na dole
     assert dol["max"][0] - dol["min"][0] >= 104.8      # wnętrze 100 + 2 × 2,4
     assert len(_build_seal(app, latches=0, ribs=False, gasket=False)) == 3
+    assert all(x["max"][2] > x["min"][2] for x in c)   # żadna część nie jest pusta (klamry też)
     with pytest.raises(Exception, match="Szerokość"):
         _build_seal(app, w=10)
     with pytest.raises(Exception, match="Wnętrze pokrywy"):
@@ -526,7 +527,7 @@ def test_obudowa_szczelna_tworzenie_z_kreatora(app):
     app.click("#slCreate", 4000)
     m = app.stl()
     assert m.is_watertight and m.volume > 10000
-    assert len(app.objects()) == 5
+    assert len(app.objects()) == 9
 
 
 def test_obudowa_szczelna_wyszukiwarka(app):
