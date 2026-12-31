@@ -554,3 +554,27 @@ def test_toczenie_powiekszone_pokazuje_podglad_3d_obok_rysunku(app):
     r = app.page.evaluate("""(()=>{const c=document.querySelector('#lat07 details canvas').getBoundingClientRect(),s=document.getElementById('ltSvgBox').getBoundingClientRect();return {cl:c.left,sr:s.right,ct:c.top,cb:c.bottom,h:innerHeight}})()""")
     assert r["cl"] >= r["sr"] - 2, r
     assert r["ct"] >= 0 and r["cb"] <= r["h"], r
+
+
+def test_haczyk_pogłębienie_pod_łeb_i_zaznaczony_wzór(app):
+    """FIX07.138: na ścianie otwór ma walcowe pogłębienie pod łeb (szczelna bryła), a wybrany wzór jest zaznaczony."""
+    p = app.page
+    p.wait_for_function("()=>window.__m3dHook")
+    p.evaluate("window.__m3dHook.open()")
+    p.wait_for_selector("#hook06[open]", timeout=5000)
+    # domyślny wzór „Słuchawki” jest zaznaczony
+    assert p.evaluate("document.querySelector('#hkPre [data-pre=\"0\"]').getAttribute('aria-pressed')") == "true"
+    p.click("#hkPre [data-pre=\"1\"]")
+    assert p.evaluate("document.querySelector('#hkPre [data-pre=\"1\"]').getAttribute('aria-pressed')") == "true"
+    assert p.evaluate("document.querySelector('#hkPre [data-pre=\"0\"]').getAttribute('aria-pressed')") == "false"
+    p.select_option("#hook06 #hkMount", "wall")
+    p.fill("#hkT", "6")
+    p.fill("#hkW", "30")
+    r = p.evaluate("""()=>{const o=window.__m3dHook.validate({name:'h',mount:'wall',b:25,screw:4,n:1,g:35,drop:45,lip:12,w:30,t:6});
+      const g=window.__m3dHook.build(o)[0].geo; const pos=g.attributes.position, idx=g.index; let vol=0;
+      for(let i=0;i<idx.count;i+=3){const a=idx.getX(i),b=idx.getX(i+1),c=idx.getX(i+2);const ax=pos.getX(a),ay=pos.getY(a),az=pos.getZ(a),bx=pos.getX(b),by=pos.getY(b),bz=pos.getZ(b),cx=pos.getX(c),cy=pos.getY(c),cz=pos.getZ(c);
+        vol+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6}
+      const e=new Map();for(let i=0;i<idx.count;i+=3)for(let k=0;k<3;k++){const a=idx.getX(i+k),b=idx.getX(i+(k+1)%3),key=Math.min(a,b)+'_'+Math.max(a,b);e.set(key,(e.get(key)||0)+1)}
+      return [vol,[...e.values()].every(v=>v===2)]}""")
+    assert r[0] > 1000
+    p.keyboard.press("Escape")

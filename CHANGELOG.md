@@ -1,3 +1,7 @@
+# FIX07.138
+
+- „Haczyk / wieszak”: otwory na wkręty (na ścianie i pod blatem) mają teraz walcowe pogłębienie pod łeb plus stożek, więc łeb nie wystaje w kieszeń haka; wybrany wzór („Słuchawki”, „Klucze i drobiazgi”, „Torba albo plecak”) jest wyraźnie zaznaczony, dopóki wymiary się z nim zgadzają.
+
 # FIX07.137
 
 - „Obudowa szczelna” bliżej wzoru ze zdjęcia: szeroki rant w miejscu styku, mocniejsze zaokrąglenie narożników (9 mm), grubsze żebra na bokach i osobne klamry (płaskowniki) przypinane sworzniami do uszu korpusu i pokrywy – zamiast jednego sworznia przez oba uszy. Klamry i sworznie leżą w zestawie do druku przed obudową.
