@@ -828,3 +828,34 @@ def test_toczenie_korona_z_zebami_na_szczycie_i_jako_osobna_czesc(app):
     ob = app.objects()
     assert len(ob) == 2 and any("korona" in o["name"] for o in ob), [o["name"] for o in ob]
     assert app.stl().is_watertight
+
+
+def test_toczenie_odciecie_gory_od_podstawy_przy_profilu_z_bryly(app):
+    """FIX07.145: „Odetnij górę od wysokości” – podstawa dostaje profil do obrotu, a górna część oryginalnej bryły powstaje jako osobny obiekt."""
+    otworz_toczenie(app)
+    _preset(app, "Król")
+    app.click("#ltCreate", 3000)
+    assert len(app.objects()) == 1
+    otworz_toczenie(app)
+    app.page.click("#ltClear")
+    app.page.fill("#ltCutZ", "40")
+    app.page.click("#ltFromSolid")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0", timeout=5000)
+    pts = [tuple(float(v.replace(",", ".")) for v in l.split(";")) for l in app.page.input_value("#ltPts").strip().splitlines()]
+    assert max(p[1] for p in pts) == pytest.approx(40, abs=0.6), pts
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 4000)
+    ob = app.objects()
+    assert len(ob) == 3 and any("góra" in o["name"] for o in ob), [o["name"] for o in ob]
+    assert app.stl().is_watertight
+
+
+def test_toczenie_odciecie_poza_bryla_jest_odrzucone(app):
+    otworz_toczenie(app)
+    _preset(app, "Wieża")
+    app.click("#ltCreate", 3000)
+    otworz_toczenie(app)
+    app.page.fill("#ltCutZ", "500")
+    app.page.click("#ltFromSolid")
+    app.page.wait_for_timeout(300)
+    assert "Wysokość cięcia" in app.page.evaluate("document.body.innerText")

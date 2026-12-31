@@ -1,3 +1,7 @@
+# FIX07.145
+
+- Toczenie: „Odetnij górę zaznaczonej bryły od wysokości” – razem z „Profil z zaznaczonej bryły” dół figury (trzon i podstawa) dostaje profil do obrotu, a górna część oryginalnej bryły (korona, krzyż) powstaje jako osobny obiekt „… – góra”, leżący płasko do wydruku.
+
 # FIX07.144
 
 - Toczenie: „Korona z zębami na szczycie” (wysokość, liczba zębów, promień z profilu lub własny) – doklejona do bryły albo jako osobna część do wydruku; krzyż stawia się na koronie.
