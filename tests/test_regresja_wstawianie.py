@@ -666,7 +666,7 @@ def test_toczenie_podklad_ze_zdjecia_i_automatyczny_obrys(app):
     assert pts[0][1] == pytest.approx(0, abs=0.6) and max(p[1] for p in pts) == pytest.approx(45, abs=0.8)
     assert max(p[0] for p in pts) == pytest.approx(45*90/372, abs=1.2)    # podstawa: 180 px szerokości na 372 px wysokości sylwetki
     n1 = len(pts)
-    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='3';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='0.05';s.dispatchEvent(new Event('input',{bubbles:true}))}")
     n2 = len(app.page.input_value("#ltPts").strip().splitlines())
     assert n2 <= n1 and n2 >= 4
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
@@ -704,3 +704,57 @@ def test_toczenie_podklad_usun_tlo_i_obrys_kolorowej_figury_na_szarym_tle(app):
     app.page.wait_for_function("document.querySelector('#ltPts').value.trim().split('\\n').length >= 6", timeout=5000)
     pts = [tuple(float(v.replace(",", ".")) for v in l.split(";")) for l in app.page.input_value("#ltPts").strip().splitlines()]
     assert max(p[1] for p in pts) == pytest.approx(55, abs=1) and max(p[0] for p in pts) == pytest.approx(55*130/740, abs=1.5), pts
+
+
+# ===== FIX07.142: toczenie – profil z gotowej bryły, więcej punktów, krzyż na szczycie =====
+def test_toczenie_profil_z_zaznaczonej_bryly_i_podzial_segmentow(app):
+    """FIX07.142: zaznaczona bryła → „Profil z zaznaczonej bryły” wycina przekrój przez oś; „Podziel segmenty” dodaje punkty."""
+    otworz_toczenie(app)
+    _preset(app, "Król")
+    app.click("#ltCreate", 3000)
+    otworz_toczenie(app)
+    app.page.click("#ltClear")
+    assert app.page.input_value("#ltPts") == ""
+    app.page.click("#ltFromSolid")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0", timeout=5000)
+    pts = [tuple(float(v.replace(",", ".")) for v in l.split(";")) for l in app.page.input_value("#ltPts").strip().splitlines()]
+    assert max(p[1] for p in pts) == pytest.approx(57, abs=0.8) and max(p[0] for p in pts) == pytest.approx(14, abs=0.9), pts
+    assert "toczona" in app.page.input_value("#ltName")
+    n = len(pts)
+    app.page.click("#ltSplit")
+    assert len(app.page.input_value("#ltPts").strip().splitlines()) == 2*n - 1
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+
+
+def test_toczenie_krzyz_na_szczycie_wydluza_bryle(app):
+    """FIX07.142: opcja „Krzyż na szczycie” dokłada krzyż o zadanej wysokości (stoi na szczycie bryły)."""
+    import re
+    otworz_toczenie(app)
+    _preset(app, "Pionek")
+    wys = lambda: float(re.search(r"wys\. ([\d,]+) mm", app.page.inner_text("#ltStatus")).group(1).replace(",", "."))
+    h0 = wys()
+    app.page.check("#ltCross")
+    app.page.fill("#ltCrH", "12")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    assert wys() == pytest.approx(h0 + 12, abs=0.2)
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(h0 + 12, abs=0.3)
+
+
+def test_toczenie_obrys_automatyczny_daje_wiecej_szczegolow_przy_malym_uproszczeniu(app):
+    """FIX07.142: suwak „Dokładność” startuje wysoko po obrysie; większa dokładność daje więcej punktów niż mała."""
+    otworz_toczenie(app)
+    assert app.page.get_attribute("#ltSmooth", "min") == "0.05"
+    app.page.set_input_files("#ltUnderFile", _zdjecie_pionka(app))
+    app.page.wait_for_selector("#ltTrace", state="visible", timeout=5000)
+    app.page.click("#ltTrace")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0", timeout=5000)
+    assert app.page.input_value("#ltSmooth") == "2.8"
+    ile = lambda: len(app.page.input_value("#ltPts").strip().splitlines())
+    n_gesto = ile()
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='1.05';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert ile() <= n_gesto
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='3';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert ile() >= n_gesto
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")

@@ -1,3 +1,7 @@
+# FIX07.142
+
+- Toczenie: „Profil z zaznaczonej bryły” (przekrój przez oś gotowej figury → profil do obrotu), „Podziel segmenty” i limit 200 punktów na detale, opcja „Krzyż na szczycie” (np. król), suwak „Dokładność” (zamiast Uproszczenia; więcej = więcej punktów) – obrys automatyczny startuje z dużą dokładnością.
+
 # FIX07.141
 
 - Toczenie, podkład: przycisk „Usuń tło” (zamalowuje na biało tło, siatkę i cień, zostaje sama figura; „Przywróć tło” cofa) oraz odporniejszy „Obrysuj automatycznie” – kolorową figurę na szarym zdjęciu z wizualizacji rozpoznaje po barwie, dziury w środku sylwetki są wypełniane.
