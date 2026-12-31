@@ -1,3 +1,7 @@
+# FIX07.146
+
+- Toczenie nie tylko do szachów: nowe pole „Otwór osiowy” (podkładki, uszczelki, tuleje), nowe gotowe kształty (Podkładka, Uszczelka, Redukcja, Końcówka węża, Tuleja z kołnierzem), a dodatki do figur szachowych (głowa konia, korona, krzyż) są w zwiniętej sekcji, która otwiera się sama, gdy któryś jest włączony.
+
 # FIX07.145
 
 - Toczenie: „Odetnij górę zaznaczonej bryły od wysokości” – razem z „Profil z zaznaczonej bryły” dół figury (trzon i podstawa) dostaje profil do obrotu, a górna część oryginalnej bryły (korona, krzyż) powstaje jako osobny obiekt „… – góra”, leżący płasko do wydruku.

@@ -733,6 +733,7 @@ def test_toczenie_krzyz_na_szczycie_wydluza_bryle(app):
     _preset(app, "Pionek")
     wys = lambda: float(re.search(r"wys\. ([\d,]+) mm", app.page.inner_text("#ltStatus")).group(1).replace(",", "."))
     h0 = wys()
+    app.page.click("#ltChess > summary")
     app.page.check("#ltCross")
     app.page.fill("#ltCrH", "12")
     app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
@@ -764,6 +765,7 @@ def test_toczenie_krzyz_jako_osobna_czesc_z_kolkiem_i_edycja(app):
     """FIX07.143: „Krzyż jako osobna część” – krzyż powstaje obok jako osobna bryła z kołkiem, w bryle jest otwór na kołek; edycja zastępuje obie części."""
     otworz_toczenie(app)
     _preset(app, "Król")
+    app.page.click("#ltChess > summary")
     app.page.check("#ltCross")
     app.page.fill("#ltCrH", "12")
     app.page.check("#ltCrSep")
@@ -806,6 +808,7 @@ def test_toczenie_korona_z_zebami_na_szczycie_i_jako_osobna_czesc(app):
     """FIX07.144: „Korona z zębami” – doklejona podnosi bryłę o swoją wysokość; jako osobna część powstaje obok (korona jest osobnym obiektem)."""
     otworz_toczenie(app)
     _preset(app, "Hetman")
+    app.page.click("#ltChess > summary")
     app.page.check("#ltCrown")
     app.page.fill("#ltCwH", "6"); app.page.fill("#ltCwN", "6")
     app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
@@ -859,3 +862,32 @@ def test_toczenie_odciecie_poza_bryla_jest_odrzucone(app):
     app.page.click("#ltFromSolid")
     app.page.wait_for_timeout(300)
     assert "Wysokość cięcia" in app.page.evaluate("document.body.innerText")
+
+
+
+def test_toczenie_podkladka_uszczelka_i_otwor_osiowy_oraz_dodatki_figur_zwiniete(app):
+    """FIX07.146: do podkładek i uszczelek służy „Otwór osiowy”; dodatki szachowe są w zwiniętej sekcji, która otwiera się sama, gdy któryś jest włączony."""
+    otworz_toczenie(app)
+    assert not app.page.evaluate("document.getElementById('ltChess').open")
+    nazwy = app.page.evaluate("window.__m3dLathe.PRESETS.map(p=>p[0])")
+    for n in ["Podkładka", "Uszczelka", "Redukcja", "Końcówka węża", "Tuleja z kołnierzem"]:
+        assert n in nazwy, nazwy
+        _preset(app, n)
+        assert not app.page.evaluate("document.getElementById('ltChess').open")
+    _preset(app, "Podkładka")
+    assert app.page.input_value("#ltBore") == "10"
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(2, abs=0.05) and m.extents[0] == pytest.approx(20, abs=0.3)
+    assert m.volume == pytest.approx(3.14159*(100 - 25)*2, rel=0.03)
+    otworz_toczenie(app)
+    _preset(app, "Skoczek")
+    assert app.page.evaluate("document.getElementById('ltChess').open")
+
+
+def test_toczenie_otwor_osiowy_zbyt_duzy_jest_odrzucony(app):
+    otworz_toczenie(app)
+    _preset(app, "Podkładka")
+    app.page.fill("#ltBore", "25")
+    app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
+    assert "Otwór osiowy" in app.page.inner_text("#ltStatus")
