@@ -1,3 +1,7 @@
+# FIX07.144
+
+- Toczenie: „Korona z zębami na szczycie” (wysokość, liczba zębów, promień z profilu lub własny) – doklejona do bryły albo jako osobna część do wydruku; krzyż stawia się na koronie.
+
 # FIX07.143
 
 - Toczenie: krzyż jako osobna część do wydruku (z kołkiem, a w bryle powstaje otwór na kołek; edycja dwuklikiem zastępuje obie części) oraz suwak „Dokładność” sterowany liczbą punktów (6–190, skala logarytmiczna, etykieta pokazuje ich liczbę) – równomierna zmiana szczegółów.

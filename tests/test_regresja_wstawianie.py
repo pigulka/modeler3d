@@ -800,3 +800,31 @@ def test_toczenie_suwak_dokladnosci_sterowany_liczba_punktow(app):
         assert app.page.inner_text("#ltSmoothN").startswith(str(ile()))
     assert liczby == sorted(liczby) and liczby[0] <= 8 and liczby[-1] >= 30, liczby
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+
+
+def test_toczenie_korona_z_zebami_na_szczycie_i_jako_osobna_czesc(app):
+    """FIX07.144: „Korona z zębami” – doklejona podnosi bryłę o swoją wysokość; jako osobna część powstaje obok (korona jest osobnym obiektem)."""
+    otworz_toczenie(app)
+    _preset(app, "Hetman")
+    app.page.check("#ltCrown")
+    app.page.fill("#ltCwH", "6"); app.page.fill("#ltCwN", "6")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    import re
+    wys = float(re.search(r"wys\. ([\d,]+) mm", app.page.inner_text("#ltStatus")).group(1).replace(",", "."))
+    app.page.uncheck("#ltCrown")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    h0 = float(re.search(r"wys\. ([\d,]+) mm", app.page.inner_text("#ltStatus")).group(1).replace(",", "."))
+    assert wys == pytest.approx(h0 + 6, abs=0.15)
+    app.page.check("#ltCrown")
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(h0 + 6, abs=0.3) and len(app.objects()) == 1
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.is_checked("#ltCrown")
+    app.page.check("#ltCwSep")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    app.click("#ltCreate", 3000)
+    ob = app.objects()
+    assert len(ob) == 2 and any("korona" in o["name"] for o in ob), [o["name"] for o in ob]
+    assert app.stl().is_watertight
