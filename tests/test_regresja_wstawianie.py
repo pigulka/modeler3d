@@ -891,3 +891,23 @@ def test_toczenie_otwor_osiowy_zbyt_duzy_jest_odrzucony(app):
     app.page.fill("#ltBore", "25")
     app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
     assert "Otwór osiowy" in app.page.inner_text("#ltStatus")
+
+
+def test_toczenie_nowy_ksztalt_pyta_czy_wyczyscic_podklad(app):
+    """FIX07.147: przy wyborze nowego kształtu lub „Wyczyść” z wgranym podkładem program pyta, czy go wyczyścić."""
+    otworz_toczenie(app)
+    app.page.set_input_files("#ltUnderFile", _zdjecie_pionka(app))
+    app.page.wait_for_selector("#ltTrace", state="visible", timeout=5000)
+    assert not app.page.is_visible("#ltUnderAsk")
+    _preset(app, "Podkładka")
+    assert app.page.is_visible("#ltUnderAsk")
+    app.page.click("#ltUnderAskNo")
+    assert not app.page.is_visible("#ltUnderAsk")
+    assert app.page.evaluate("document.querySelectorAll('#ltSvg image').length") == 1
+    app.page.click("#ltClear")
+    assert app.page.is_visible("#ltUnderAsk")
+    app.page.click("#ltUnderAskYes")
+    assert not app.page.is_visible("#ltUnderAsk")
+    assert app.page.evaluate("document.querySelectorAll('#ltSvg image').length") == 0
+    _preset(app, "Uszczelka")
+    assert not app.page.is_visible("#ltUnderAsk")
