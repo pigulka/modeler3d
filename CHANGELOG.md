@@ -1,3 +1,7 @@
+# FIX07.141
+
+- Toczenie, podkład: przycisk „Usuń tło” (zamalowuje na biało tło, siatkę i cień, zostaje sama figura; „Przywróć tło” cofa) oraz odporniejszy „Obrysuj automatycznie” – kolorową figurę na szarym zdjęciu z wizualizacji rozpoznaje po barwie, dziury w środku sylwetki są wypełniane.
+
 # FIX07.140
 
 - Toczenie (szachy i inne figury): rysowanie bez trzymania myszy (klik – ruch – klik, Enter kończy, Esc anuluje), po wyborze przykładu i po rysunku od razu tryb edycji punktów, nowy rysunek zdejmuje głowę konia i wycięcie; podkład ze zdjęcia figury do obrysowania (przezroczystość, wysokość, położenie) oraz „Obrysuj automatycznie” – program sam wyznacza sylwetkę na jednolitym tle, a suwak Uproszczenie zmienia liczbę punktów.

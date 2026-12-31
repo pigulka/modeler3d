@@ -676,3 +676,31 @@ def test_toczenie_podklad_ze_zdjecia_i_automatyczny_obrys(app):
     app.page.evaluate("window.__m3dLathe.edit()")
     app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
     assert app.page.evaluate("document.querySelector('#ltModePts').getAttribute('aria-pressed')") == "true"
+
+
+def test_toczenie_podklad_usun_tlo_i_obrys_kolorowej_figury_na_szarym_tle(app):
+    """FIX07.141: zdjęcie jak z wizualizacji (gradient, siatka podłogi, cień) – „Usuń tło” bieli tło, obrys łapie samą figurę."""
+    import base64
+    url = app.page.evaluate("""()=>{const c=document.createElement('canvas');c.width=340;c.height=820;const x=c.getContext('2d');
+      const g=x.createLinearGradient(0,0,0,820);g.addColorStop(0,'#d8d8d8');g.addColorStop(1,'#9a9a9a');x.fillStyle=g;x.fillRect(0,0,340,820);
+      x.strokeStyle='#f2f2f2';x.lineWidth=3;for(let i=0;i<8;i++){x.beginPath();x.moveTo(0,560+i*35);x.lineTo(340,540+i*40);x.stroke();x.beginPath();x.moveTo(i*50,520);x.lineTo(i*70-60,820);x.stroke();}
+      x.fillStyle='#5f5f5f';x.beginPath();x.ellipse(250,700,90,25,0,0,7);x.fill();
+      x.fillStyle='#2f6fd0';x.beginPath();x.moveTo(40,760);x.lineTo(300,760);x.lineTo(300,700);x.lineTo(230,640);x.lineTo(210,360);x.lineTo(270,330);x.lineTo(270,270);x.lineTo(70,270);x.lineTo(70,330);x.lineTo(130,360);x.lineTo(110,640);x.lineTo(40,700);x.closePath();x.fill();
+      x.fillRect(150,20,40,120);x.fillRect(125,50,90,35);x.beginPath();x.moveTo(80,120);x.lineTo(260,120);x.lineTo(230,270);x.lineTo(110,270);x.closePath();x.fill();
+      return c.toDataURL('image/png')}""")
+    app.page.evaluate("()=>{}")
+    otworz_toczenie(app)
+    app.page.set_input_files("#ltUnderFile", {"name": "krol.png", "mimeType": "image/png", "buffer": base64.b64decode(url.split(",", 1)[1])})
+    app.page.wait_for_selector("#ltUnderCut", state="visible", timeout=5000)
+    app.page.click("#ltUnderCut")
+    app.page.wait_for_function("document.querySelector('#ltUnderCut').textContent === 'Przywróć tło'", timeout=5000)
+    rog = app.page.evaluate("""async ()=>{const im=document.querySelector('#ltSvg image'); const i=new Image(); i.src=im.getAttribute('href'); await i.decode();
+      const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);
+      const px=(u,v)=>[...x.getImageData(Math.round(u*(i.width-1)),Math.round(v*(i.height-1)),1,1).data].slice(0,3);
+      return {rog:px(0.03,0.03), cien:px(0.94,0.854), fig:px(0.5,0.6)}}""")
+    assert min(rog["rog"]) > 235 and min(rog["cien"]) > 235 and rog["fig"][2] > rog["fig"][0] + 60, rog
+    app.page.fill("#ltTraceH", "55")
+    app.page.click("#ltTrace")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().split('\\n').length >= 6", timeout=5000)
+    pts = [tuple(float(v.replace(",", ".")) for v in l.split(";")) for l in app.page.input_value("#ltPts").strip().splitlines()]
+    assert max(p[1] for p in pts) == pytest.approx(55, abs=1) and max(p[0] for p in pts) == pytest.approx(55*130/740, abs=1.5), pts
