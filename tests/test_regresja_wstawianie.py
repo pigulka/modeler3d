@@ -598,3 +598,81 @@ def test_obudowa_szczelna_edycja_zastepuje_czesci_w_tym_samym_miejscu(app):
     po = app.objects()[0]["p"]
     # dół jest 20 mm szerszy, jego lewa krawędź stoi w tym samym miejscu, więc środek przesuwa się o 10 mm
     assert abs(po[0] - przed[0] - 10) < 0.05 and abs(po[1] - przed[1]) < 0.05 and abs(po[2] - przed[2]) < 0.05, (przed, po)
+
+
+# ===== FIX07.140: toczenie – rysowanie bez trzymania myszy, podkład ze zdjęcia, automatyczny obrys =====
+def test_toczenie_rysowanie_bez_trzymania_myszy_klik_ruch_klik(app):
+    """FIX07.140: w trybie „Rysuj odręcznie” klik zaczyna kreskę, ruch myszą rysuje, kolejny klik ją kończy (bez trzymania przycisku)."""
+    import math
+    otworz_toczenie(app)
+    _preset(app, "Skoczek")
+    app.page.click("#ltClear")
+    p0 = ekran_svg(app, 270, 340)
+    app.page.mouse.move(p0[0], p0[1])
+    app.page.mouse.down(); app.page.mouse.up()           # sam klik – kreska zostaje otwarta
+    assert app.page.evaluate("!!document.querySelector('#ltInk')")
+    for i in range(1, 41):
+        tt = i/40
+        q = ekran_svg(app, 270 + 60*math.sin(math.pi*tt), 340 - 280*tt)
+        app.page.mouse.move(q[0], q[1])                    # przycisk puszczony
+    assert app.page.input_value("#ltPts") == ""
+    app.page.mouse.down(); app.page.mouse.up()           # drugi klik kończy
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0")
+    linie = app.page.input_value("#ltPts").strip().splitlines()
+    assert 3 <= len(linie) <= 40, linie
+    assert app.page.evaluate("document.querySelector('#ltModePts').getAttribute('aria-pressed')") == "true"
+    assert not app.page.is_checked("#ltHorse")
+
+
+def test_toczenie_rysowanie_klik_konczy_enterem_i_esc_anuluje(app):
+    otworz_toczenie(app)
+    app.page.click("#ltClear")
+    p0 = ekran_svg(app, 250, 340)
+    app.page.mouse.move(p0[0], p0[1]); app.page.mouse.down(); app.page.mouse.up()
+    for i in range(1, 12):
+        q = ekran_svg(app, 250 + 3*i, 340 - 20*i); app.page.mouse.move(q[0], q[1])
+    app.page.keyboard.press("Escape")
+    assert app.page.is_visible("#ltCreate") and app.page.input_value("#ltPts") == ""
+    app.page.mouse.move(p0[0], p0[1]); app.page.mouse.down(); app.page.mouse.up()
+    for i in range(1, 12):
+        q = ekran_svg(app, 250 + 3*i, 340 - 20*i); app.page.mouse.move(q[0], q[1])
+    app.page.keyboard.press("Enter")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0")
+
+
+def _zdjecie_pionka(app):
+    """Syntetyczne „zdjęcie” sylwetki na jednolitym tle (PNG): podstawa, szyjka, kula."""
+    import base64
+    url = app.page.evaluate("""()=>{const c=document.createElement('canvas');c.width=300;c.height=500;const x=c.getContext('2d');
+      x.fillStyle='#e8e2d4';x.fillRect(0,0,300,500);x.fillStyle='#2a3b55';
+      x.beginPath();x.moveTo(60,470);x.lineTo(240,470);x.lineTo(240,440);x.lineTo(190,400);x.lineTo(175,260);x.lineTo(205,245);x.lineTo(205,225);x.lineTo(95,225);x.lineTo(95,245);x.lineTo(125,260);x.lineTo(110,400);x.lineTo(60,440);x.closePath();x.fill();
+      x.beginPath();x.arc(150,160,62,0,Math.PI*2);x.fill();return c.toDataURL('image/png')}""")
+    return {"name": "pionek.png", "mimeType": "image/png", "buffer": base64.b64decode(url.split(",", 1)[1])}
+
+
+def test_toczenie_podklad_ze_zdjecia_i_automatyczny_obrys(app):
+    """FIX07.140: zdjęcie figury jako podkład; „Obrysuj automatycznie” zamienia sylwetkę na profil o zadanej wysokości."""
+    otworz_toczenie(app)
+    _preset(app, "Skoczek")
+    assert not app.page.is_visible("#ltTrace")
+    app.page.set_input_files("#ltUnderFile", _zdjecie_pionka(app))
+    app.page.wait_for_selector("#ltTrace", state="visible", timeout=5000)
+    assert app.page.evaluate("document.querySelectorAll('#ltSvg image').length") == 1
+    app.page.fill("#ltTraceH", "45")
+    app.page.click("#ltTrace")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().split('\\n').length >= 8", timeout=5000)
+    assert not app.page.is_checked("#ltHorse")
+    pts = [tuple(float(v.replace(",", ".")) for v in l.split(";")) for l in app.page.input_value("#ltPts").strip().splitlines()]
+    assert pts[0][1] == pytest.approx(0, abs=0.6) and max(p[1] for p in pts) == pytest.approx(45, abs=0.8)
+    assert max(p[0] for p in pts) == pytest.approx(45*90/372, abs=1.2)    # podstawa: 180 px szerokości na 372 px wysokości sylwetki
+    n1 = len(pts)
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='3';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    n2 = len(app.page.input_value("#ltPts").strip().splitlines())
+    assert n2 <= n1 and n2 >= 4
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(45, abs=0.8)
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.evaluate("document.querySelector('#ltModePts').getAttribute('aria-pressed')") == "true"
