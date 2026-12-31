@@ -578,3 +578,23 @@ def test_haczyk_pogłębienie_pod_łeb_i_zaznaczony_wzór(app):
       return [vol,[...e.values()].every(v=>v===2)]}""")
     assert r[0] > 1000
     p.keyboard.press("Escape")
+
+
+def test_obudowa_szczelna_edycja_zastepuje_czesci_w_tym_samym_miejscu(app):
+    """FIX07.139: dwuklik (edycja) obudowy szczelnej zmienia wymiary i zostawia zestaw w tym samym miejscu."""
+    p = app.page
+    p.evaluate("window.__m3dSeal.open()")
+    p.wait_for_selector("#slCreate", state="visible", timeout=5000)
+    app.click("#slCreate", 4000)
+    przed = app.objects()[0]["p"]
+    n = len(app.objects())
+    assert p.evaluate("window.__m3dSeal.edit()") is True
+    p.wait_for_selector("#sel07[open]", timeout=5000)
+    assert p.input_value("#slW") in ("100", "100,0")
+    p.fill("#slW", "120")
+    p.dispatch_event("#slW", "input")
+    app.click("#slCreate", 4000)
+    assert len(app.objects()) == n
+    po = app.objects()[0]["p"]
+    # dół jest 20 mm szerszy, jego lewa krawędź stoi w tym samym miejscu, więc środek przesuwa się o 10 mm
+    assert abs(po[0] - przed[0] - 10) < 0.05 and abs(po[1] - przed[1]) < 0.05 and abs(po[2] - przed[2]) < 0.05, (przed, po)

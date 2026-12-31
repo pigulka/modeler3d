@@ -1,3 +1,7 @@
+# FIX07.139
+
+- „Obudowa szczelna”: dwuklik na dowolnej jej części otwiera kreator z zapisanymi wymiarami; „Zaktualizuj” zastępuje wszystkie części nowymi, a dół zostaje w tym samym miejscu.
+
 # FIX07.138
 
 - „Haczyk / wieszak”: otwory na wkręty (na ścianie i pod blatem) mają teraz walcowe pogłębienie pod łeb plus stożek, więc łeb nie wystaje w kieszeń haka; wybrany wzór („Słuchawki”, „Klucze i drobiazgi”, „Torba albo plecak”) jest wyraźnie zaznaczony, dopóki wymiary się z nim zgadzają.
