@@ -1,3 +1,7 @@
+# FIX07.143
+
+- Toczenie: krzyż jako osobna część do wydruku (z kołkiem, a w bryle powstaje otwór na kołek; edycja dwuklikiem zastępuje obie części) oraz suwak „Dokładność” sterowany liczbą punktów (6–190, skala logarytmiczna, etykieta pokazuje ich liczbę) – równomierna zmiana szczegółów.
+
 # FIX07.142
 
 - Toczenie: „Profil z zaznaczonej bryły” (przekrój przez oś gotowej figury → profil do obrotu), „Podziel segmenty” i limit 200 punktów na detale, opcja „Krzyż na szczycie” (np. król), suwak „Dokładność” (zamiast Uproszczenia; więcej = więcej punktów) – obrys automatyczny startuje z dużą dokładnością.

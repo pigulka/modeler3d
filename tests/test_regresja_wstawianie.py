@@ -666,7 +666,7 @@ def test_toczenie_podklad_ze_zdjecia_i_automatyczny_obrys(app):
     assert pts[0][1] == pytest.approx(0, abs=0.6) and max(p[1] for p in pts) == pytest.approx(45, abs=0.8)
     assert max(p[0] for p in pts) == pytest.approx(45*90/372, abs=1.2)    # podstawa: 180 px szerokości na 372 px wysokości sylwetki
     n1 = len(pts)
-    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='0.05';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='0';s.dispatchEvent(new Event('input',{bubbles:true}))}")
     n2 = len(app.page.input_value("#ltPts").strip().splitlines())
     assert n2 <= n1 and n2 >= 4
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
@@ -745,16 +745,58 @@ def test_toczenie_krzyz_na_szczycie_wydluza_bryle(app):
 def test_toczenie_obrys_automatyczny_daje_wiecej_szczegolow_przy_malym_uproszczeniu(app):
     """FIX07.142: suwak „Dokładność” startuje wysoko po obrysie; większa dokładność daje więcej punktów niż mała."""
     otworz_toczenie(app)
-    assert app.page.get_attribute("#ltSmooth", "min") == "0.05"
+    assert app.page.get_attribute("#ltSmooth", "min") == "0" and app.page.get_attribute("#ltSmooth", "max") == "100"
     app.page.set_input_files("#ltUnderFile", _zdjecie_pionka(app))
     app.page.wait_for_selector("#ltTrace", state="visible", timeout=5000)
     app.page.click("#ltTrace")
     app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0", timeout=5000)
-    assert app.page.input_value("#ltSmooth") == "2.8"
+    assert app.page.input_value("#ltSmooth") == "70"
     ile = lambda: len(app.page.input_value("#ltPts").strip().splitlines())
     n_gesto = ile()
-    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='1.05';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='40';s.dispatchEvent(new Event('input',{bubbles:true}))}")
     assert ile() <= n_gesto
-    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='3';s.dispatchEvent(new Event('input',{bubbles:true}))}")
+    app.page.evaluate("()=>{const s=document.getElementById('ltSmooth');s.value='100';s.dispatchEvent(new Event('input',{bubbles:true}))}")
     assert ile() >= n_gesto
+    app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
+
+
+def test_toczenie_krzyz_jako_osobna_czesc_z_kolkiem_i_edycja(app):
+    """FIX07.143: „Krzyż jako osobna część” – krzyż powstaje obok jako osobna bryła z kołkiem, w bryle jest otwór na kołek; edycja zastępuje obie części."""
+    otworz_toczenie(app)
+    _preset(app, "Król")
+    app.page.check("#ltCross")
+    app.page.fill("#ltCrH", "12")
+    app.page.check("#ltCrSep")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    app.click("#ltCreate", 3000)
+    ob = app.objects()
+    assert len(ob) == 2, [o["name"] for o in ob]
+    assert any("krzyż" in o["name"] for o in ob)
+    m = app.stl()
+    assert m.is_watertight
+    app.page.evaluate("window.__m3dLathe.edit()")
+    app.page.wait_for_selector("#ltCreate", state="visible", timeout=5000)
+    assert app.page.is_checked("#ltCrSep")
+    app.page.uncheck("#ltCrSep")
+    app.page.wait_for_function("document.querySelector('#ltStatus').innerText.includes('Gotowe')")
+    app.click("#ltCreate", 3000)
+    assert len(app.objects()) == 1
+    assert app.stl().extents[2] == pytest.approx(57 + 12, abs=0.3)
+
+
+def test_toczenie_suwak_dokladnosci_sterowany_liczba_punktow(app):
+    """FIX07.143: suwak „Dokładność” jest liniowy względem liczby punktów (skala 6 … 190): rośnie monotonicznie, a etykieta pokazuje ich liczbę."""
+    otworz_toczenie(app)
+    _preset(app, "Król")
+    app.page.click("#ltCreate"); app.page.wait_for_timeout(500)
+    otworz_toczenie(app)
+    app.page.click("#ltFromSolid")
+    app.page.wait_for_function("document.querySelector('#ltPts').value.trim().length > 0", timeout=5000)
+    ile = lambda: len(app.page.input_value("#ltPts").strip().splitlines())
+    liczby = []
+    for v in (0, 25, 50, 75, 100):
+        app.page.evaluate("v=>{const s=document.getElementById('ltSmooth');s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))}", str(v))
+        liczby.append(ile())
+        assert app.page.inner_text("#ltSmoothN").startswith(str(ile()))
+    assert liczby == sorted(liczby) and liczby[0] <= 8 and liczby[-1] >= 30, liczby
     app.page.wait_for_function("!document.querySelector('#ltCreate').disabled")
