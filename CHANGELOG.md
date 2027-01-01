@@ -1,3 +1,7 @@
+# FIX07.156
+
+- Parametry projektu: zaznaczona bryła ma tę samą nazwę i numer co w drzewie elementów (wcześniej numeracja różniła się, więc łatwo było zmienić wymiar nie tej bryły).
+
 # FIX07.155
 
 - Kula: ptaszek „Zachowaj proporcje” włączony domyślnie (odznacz, by zrobić elipsoidę). Po „Cofnij” nie wraca stare zaznaczenie (Delete usuwał inną bryłę). Obudowa szczelna: części leżą obok siebie jak w podglądzie (wcześniej nakładały się). „Tekst 3D” staje na stole. Komunikat kolizji pisze „Bryła złożona” zamiast „baked8”. Nieśmiertelnik: ramka 1,4 mm (wcześniej cienka, 53 czerwone obszary). Karty „Rączka” i „Haczyk” znajdują się po słowie „uchwyt”.

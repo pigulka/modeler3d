@@ -547,3 +547,19 @@ def test_jeden_obrot_rolki_zmienia_zoom_o_kilkanascie_procent(app):
     app.page.wait_for_timeout(600)
     d1 = dystans()
     assert 0.8 * d0 <= d1 < 0.9 * d0
+
+
+def test_parametry_projektu_numeruja_bryly_jak_drzewo(app):
+    """FIX07.156: zaznaczona bryła ma w „Parametrach projektu" tę samą nazwę i numer co w drzewie elementów."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 5], [10, 10, 10]), box([30, 0, 5], [10, 10, 10], type="sphere"), box([60, 0, 5], [10, 10, 10])))
+    app.select(2)
+    app.page.wait_for_timeout(500)
+    app.page.evaluate("()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='CAD').click()")
+    app.page.wait_for_timeout(300)
+    app.page.evaluate("()=>[...document.querySelectorAll('dialog button')].find(b=>b.textContent.trim()==='Parametry projektu').click()")
+    app.page.wait_for_timeout(500)
+    wiersz = app.page.evaluate("()=>{const d=document.querySelector('dialog[open]');return [...d.querySelectorAll('div > div')].map(x=>x.textContent).filter(t=>t.startsWith('● '))[0]}")
+    drzewo = app.page.evaluate("()=>[...document.querySelectorAll('.onm')].map(e=>e.textContent)")
+    assert drzewo == ["Prostopadłościan 1", "Kula 1", "Prostopadłościan 2"], drzewo
+    assert wiersz.startswith("● Prostopadłościan 2"), wiersz
