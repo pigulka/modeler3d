@@ -265,3 +265,20 @@ def test_pole_polozenia_stoi_w_tym_samym_miejscu_dla_bryly_i_otworu(app):
         ys.append(app.page.evaluate(
             "Math.round(document.querySelector('input[data-g=\"p\"][data-a=\"x\"]').getBoundingClientRect().top)"))
     assert len(set(ys)) == 1, ys
+
+
+def test_kula_ma_domyslnie_wlaczone_proporcje(app):
+    """FIX07.155: przy kuli ptaszek „Zachowaj proporcje” jest włączony – jeden wymiar zmienia całą kulę."""
+    app.load(project(box([0, 0, 20], [40, 40, 40], "sphere"), box([60, 0, 20], [40, 40, 40], "box")))
+    app.select(0)
+    assert app.page.is_checked("#prop63")
+    app.set_field("s", "x", 20)
+    assert [round(v) for v in app.objects()[0]["s"]] == [20, 20, 20]
+    app.select(1)
+    assert not app.page.is_checked("#prop63")
+    app.set_field("s", "x", 20)
+    assert [round(v) for v in app.objects()[1]["s"]] == [20, 40, 40]
+    app.select(0)
+    app.page.uncheck("#prop63")
+    app.set_field("s", "y", 10)
+    assert [round(v) for v in app.objects()[0]["s"]] == [20, 10, 20]

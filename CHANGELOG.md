@@ -1,3 +1,7 @@
+# FIX07.155
+
+- Kula ma domyślnie włączony ptaszek „Zachowaj proporcje” – zmiana jednego wymiaru skaluje całą kulę (odznacz ptaszek, żeby zrobić elipsoidę). Pozostałe bryły bez zmian.
+
 # FIX07.154
 
 - Panel właściwości: pola Położenie i Wymiary stoją zawsze w tym samym miejscu – blok Kolor i materiał przeniesiony pod Wymiary, więc przełączanie między bryłą a otworem nie przesuwa pól.
