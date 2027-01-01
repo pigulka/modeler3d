@@ -1,6 +1,6 @@
 # FIX07.155
 
-- Kula ma domyślnie włączony ptaszek „Zachowaj proporcje” – zmiana jednego wymiaru skaluje całą kulę (odznacz ptaszek, żeby zrobić elipsoidę). Pozostałe bryły bez zmian.
+- Kula: ptaszek „Zachowaj proporcje” włączony domyślnie (odznacz, by zrobić elipsoidę). Po „Cofnij” nie wraca stare zaznaczenie (Delete usuwał inną bryłę). Obudowa szczelna: części leżą obok siebie jak w podglądzie (wcześniej nakładały się). „Tekst 3D” staje na stole. Komunikat kolizji pisze „Bryła złożona” zamiast „baked8”. Nieśmiertelnik: ramka 1,4 mm (wcześniej cienka, 53 czerwone obszary). Karty „Rączka” i „Haczyk” znajdują się po słowie „uchwyt”.
 
 # FIX07.154
 

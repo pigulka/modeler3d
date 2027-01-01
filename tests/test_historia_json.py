@@ -46,3 +46,19 @@ def test_wczytanie_ogromnej_bryly_ostrzega(app):
     from helpers import box, project
     app.load(project(box([0, 0, 10], [1e6, 20, 20])))
     assert "ponad 1000 mm" in app.page.inner_text("#toast")
+
+
+def test_po_cofnij_zaznaczenie_nie_wraca_do_starej_bryly(app):
+    """FIX07.155: Delete po „Cofnij” usuwa to, co jest zaznaczone – nie bryłę ze starszego zapisu historii."""
+    app.load(project(box([0, 0, 10], [40, 40, 20]), box([0, 0, 30], [40, 40, 20], "cone"),
+                     box([0, 60, 20], [30, 30, 30], "sphere")))
+    app.select(1)
+    app.set_field("p", "x", 5)              # zapis historii z zaznaczonym stożkiem
+    app.page.locator("span.onm").nth(2).click()  # zaznaczenie kuli bez nowego zapisu
+    app.page.keyboard.press("Control+d")
+    app.page.keyboard.press("Control+z")
+    sel = app.page.evaluate("window.__m3dSelInfo().sel.map(o=>o.userData.type)")
+    assert "cone" not in sel, sel
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(400)
+    assert sorted(o["type"] for o in app.objects()).count("cone") == 1

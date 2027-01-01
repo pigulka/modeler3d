@@ -995,3 +995,37 @@ def test_ciecie_poziome_od_dolu_odrzuca_dol_i_stawia_reszte_na_stole(app):
     assert m.is_watertight and m.extents[2] == pytest.approx(15, abs=0.05)
     assert m.bounds[0][2] == pytest.approx(0, abs=0.05)
     assert m.volume == pytest.approx(20*20*15, rel=0.01)
+
+
+def test_obudowa_szczelna_czesci_po_utworzeniu_leza_obok_siebie(app):
+    """FIX07.155: części ze sceny mają układ jak w podglądzie kreatora (dół, pokrywa, klamry obok siebie) – nie jedna na drugiej."""
+    app.page.evaluate("window.__m3dSeal.open()")
+    app.page.wait_for_selector("#slCreate", state="visible", timeout=5000)
+    app.click("#slCreate", 4000)
+    m = app.stl()
+    assert m.extents[1] > 200, m.extents      # podgląd: 109,6 × 246,2 (wcześniej całość ~94 mm w Y)
+    assert len(m.split(only_watertight=False)) >= 9
+
+
+def test_niesmiertelnik_domyslna_ramka_przechodzi_kontrole_cienkich_scianek(app):
+    """FIX07.155: domyślna ramka ma ≥ 1,2 mm, więc kreator nie oddaje modelu z czerwonymi cienkimi ściankami."""
+    otworz_tag(app)
+    app.page.wait_for_function("!document.querySelector('#tgCreate').disabled")
+    app.click("#tgCreate", 2500)
+    app.click("#bChk", 1000)
+    app.page.get_by_role("button", name="Sprawdź", exact=True).click()
+    app.page.wait_for_function("document.body.innerText.includes('Cienkie ścianki')", timeout=90000)
+    tekst = app.page.inner_text("body").replace("\r", "")
+    import re
+    m = re.search(r"Cienkie ścianki \(< 1,2 mm\)\s*Obszarów: \d+ \(([\d,]+)% próbek\)", tekst)
+    # ramka 1,0 mm dawała 10,1% próbek; z ramką ≥ 1,2 mm zostają tylko ostre rogi liter (< 1%)
+    assert m is None or float(m.group(1).replace(",", ".")) < 1.0, tekst[tekst.find("Cienkie"):tekst.find("Cienkie") + 200]
+
+
+def test_tekst_3d_ze_stolu_ma_spod_na_stole(app):
+    """FIX07.155: „Tekst 3D” wstawiony z biblioteki ma spód na Z = 0."""
+    app.load(project())
+    app.page.locator(".shape").filter(has_text="Tekst 3D").first.click()
+    app.page.wait_for_timeout(1500)
+    m = app.stl()
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.01), m.bounds

@@ -2402,3 +2402,11 @@ def test_pole_liczbowe_kreatora_po_kliku_jest_zaznaczone(app, pole):
     app.page.keyboard.type("5")
     assert app.page.input_value(pole) == "5", (pole, stare, app.page.input_value(pole))
 
+
+
+def test_szukanie_uchwyt_w_kreatorach_znajduje_raczke_i_haczyk(app):
+    """FIX07.155: opisy kart Rączka i Haczyk zawierają słowo „uchwyt” – wyszukiwarka kreatorów je znajdzie."""
+    app.page.wait_for_function("()=>window.__m3dWizards", timeout=10000)
+    opisy = app.page.evaluate(
+        "()=>Object.fromEntries(window.__m3dWizards.menu.flatMap(g=>g[1]).map(e=>[e[0],(e[1]+' '+e[2]).toLowerCase()]))")
+    assert "uchwyt" in opisy["handle"] and "uchwyt" in opisy["hook"], opisy
