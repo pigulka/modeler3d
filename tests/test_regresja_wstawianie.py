@@ -911,3 +911,17 @@ def test_toczenie_nowy_ksztalt_pyta_czy_wyczyscic_podklad(app):
     assert app.page.evaluate("document.querySelectorAll('#ltSvg image').length") == 0
     _preset(app, "Uszczelka")
     assert not app.page.is_visible("#ltUnderAsk")
+
+
+def test_toczenie_pasek_pytania_o_podklad_nie_psuje_ukladu_okna(app):
+    """FIX07.148: pokazany pasek „Wyczyścić podkład?” leży w kolumnie rysunku i nie przesuwa rysunku do wąskiej kolumny."""
+    app.page.set_viewport_size({"width": 1600, "height": 900})
+    otworz_toczenie(app)
+    app.page.set_input_files("#ltUnderFile", _zdjecie_pionka(app))
+    app.page.wait_for_selector("#ltTrace", state="visible", timeout=5000)
+    przed = app.page.evaluate("document.getElementById('ltSvgBox').getBoundingClientRect().width")
+    _preset(app, "Podkładka")
+    assert app.page.is_visible("#ltUnderAsk")
+    po = app.page.evaluate("document.getElementById('ltSvgBox').getBoundingClientRect().width")
+    assert po == pytest.approx(przed, abs=2) and po > 400
+    assert app.page.evaluate("document.getElementById('ltUnderAsk').parentElement.hasAttribute('data-pv-host')")

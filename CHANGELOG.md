@@ -1,3 +1,7 @@
+# FIX07.148
+
+- Naprawa: pasek „Wyczyścić podkład?” w kreatorze Toczenia po pokazaniu rozpychał okno (rysunek lądował w wąskiej kolumnie). Teraz leży w kolumnie rysunku i układ się nie zmienia.
+
 # FIX07.147
 
 - Toczenie: przy wyborze nowego kształtu lub „Wyczyść”, gdy wgrany jest podkład (zdjęcie), pojawia się pytanie „Wyczyścić podkład?” z przyciskami „Wyczyść podkład” i „Zostaw”.
