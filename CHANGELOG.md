@@ -1,3 +1,7 @@
+# FIX07.152
+
+- Odcinanie od podstawy: w „Cięciu pod kątem” nowe pole „Poziomo, od dołu bryły [mm]” (wpisujesz np. 5 i „Tnij tu”) oraz wybór, co zostaje po cięciu – obie części, tylko górna albo tylko dolna; pozostała część staje płasko na stole. W Toczeniu nowe pole „Odetnij dół profilu od wysokości [mm]”.
+
 # FIX07.151
 
 - Kreatory (m.in. podstawka pod kubek, organizer, haczyk, półka, nieśmiertelnik): wartość wpisana z jednostką, np. „90 mm”, jest przyjmowana – wcześniej pojawiał się mylący komunikat „wpisz od 50 do 200 mm”. (Poprawka z nocnego cyklu.)

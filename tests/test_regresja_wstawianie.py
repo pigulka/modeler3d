@@ -954,3 +954,44 @@ def test_kreator_przyjmuje_liczbe_z_jednostka_mm(app):
     assert app.page.is_disabled("#coCreate")
     r = app.page.evaluate("()=>window.__m3dCoast.validate({d:'80 mm',th:'5 mm',rim:'2 mm',shape:'round',name:'x'})")
     assert (r["d"], r["th"], r["rim"]) == (80, 5, 2), r
+
+
+def test_toczenie_odcinanie_dolu_profilu_od_wysokosci(app):
+    """FIX07.152: „Odetnij dół profilu od wysokości” usuwa podstawę, a reszta staje płasko na stole."""
+    otworz_toczenie(app)
+    _preset(app, "Pionek")
+    app.page.wait_for_function("document.querySelector('#ltStatus').textContent.includes('Wymiary')", timeout=8000)
+    wys = app.page.evaluate("Math.max(...window.__m3dLathe.PRESETS.find(p=>p[0]==='Pionek')[1].pts.map(p=>p[1]))")
+    app.page.fill("#ltCutB", "8")
+    app.page.wait_for_function("document.querySelector('#ltStatus').textContent.includes('Wymiary')", timeout=8000)
+    tekst = app.page.inner_text("#ltStatus")
+    import re as _re
+    w = float(_re.search(r"wys\. ([\d,]+) mm", tekst).group(1).replace(",", "."))
+    assert w == pytest.approx(wys - 8, abs=0.2), (w, wys, tekst)
+    app.click("#ltCreate", 3000)
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(wys - 8, abs=0.3)
+    otworz_toczenie(app)
+    _preset(app, "Pionek")
+    app.page.fill("#ltCutB", str(wys + 5))
+    app.page.wait_for_function("document.querySelector('#ltCreate').disabled")
+    assert "Odcięcie dołu" in app.page.inner_text("#ltStatus")
+
+
+def test_ciecie_poziome_od_dolu_odrzuca_dol_i_stawia_reszte_na_stole(app):
+    """FIX07.152: w „Cięciu pod kątem” wpisujesz wysokość od dołu (np. 5 mm), odrzucasz dolną część, reszta staje na stole."""
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    app.click("#bAngle73", 1500)
+    app.page.wait_for_selector("#angle73", state="visible", timeout=5000)
+    app.page.fill("#fromb73", "5")
+    app.page.click("#setb73")
+    app.page.select_option("#keep73", "top")
+    app.page.wait_for_function("!document.querySelector('#apply73').disabled", timeout=8000)
+    app.page.click("#apply73")
+    app.page.wait_for_timeout(800)
+    assert len(app.objects()) == 1
+    m = app.stl()
+    assert m.is_watertight and m.extents[2] == pytest.approx(15, abs=0.05)
+    assert m.bounds[0][2] == pytest.approx(0, abs=0.05)
+    assert m.volume == pytest.approx(20*20*15, rel=0.01)
