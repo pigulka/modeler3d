@@ -1,3 +1,7 @@
+# FIX07.147
+
+- Toczenie: przy wyborze nowego kształtu lub „Wyczyść”, gdy wgrany jest podkład (zdjęcie), pojawia się pytanie „Wyczyścić podkład?” z przyciskami „Wyczyść podkład” i „Zostaw”.
+
 # FIX07.146
 
 - Toczenie nie tylko do szachów: nowe pole „Otwór osiowy” (podkładki, uszczelki, tuleje), nowe gotowe kształty (Podkładka, Uszczelka, Redukcja, Końcówka węża, Tuleja z kołnierzem), a dodatki do figur szachowych (głowa konia, korona, krzyż) są w zwiniętej sekcji, która otwiera się sama, gdy któryś jest włączony.
