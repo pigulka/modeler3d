@@ -198,6 +198,39 @@ def test_wstawianie_z_widoku_z_boku_nie_wyrzuca_bryly_daleko(app):
     app.page.wait_for_timeout(800)
     p = app.objects()[0]["p"]
     assert abs(p[0]) <= 600 and abs(p[1]) <= 600, p
+    assert abs(p[1]) <= 100, p   # FIX07.153: głębokość z płaszczyzny przez środek stołu, nie przypadkowe Y=-200
+
+
+def test_tab_w_panelu_przechodzi_do_nastepnego_pola_po_zmianie_wartosci(app):
+    """FIX07.153: po zatwierdzeniu wymiaru panel się przebudowuje, a Tab nie może gubić fokusu."""
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    app.page.click('input[data-g="s"][data-a="x"]')
+    app.page.keyboard.type("30")
+    app.page.keyboard.press("Tab")
+    app.page.wait_for_timeout(400)
+    akt = app.page.evaluate("()=>{const a=document.activeElement;return a.dataset?a.dataset.g+a.dataset.a:''}")
+    assert akt == "sy", akt
+    app.page.keyboard.type("25")
+    app.page.keyboard.press("Tab")
+    app.page.wait_for_timeout(400)
+    akt = app.page.evaluate("()=>{const a=document.activeElement;return a.dataset?a.dataset.g+a.dataset.a:''}")
+    assert akt == "sz", akt
+    ext = app.stl().extents
+    assert ext[0] == pytest.approx(30, abs=0.1) and ext[1] == pytest.approx(25, abs=0.1), ext
+
+
+def test_klik_w_pole_wymiaru_zaznacza_cala_liczbe(app):
+    """FIX07.153: klik (i potrójny klik) w pole zaznacza całą wartość, więc wpis jej nie dokleja."""
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    app.page.click('input[data-g="s"][data-a="x"]')
+    sel = app.page.evaluate("()=>{const a=document.activeElement;return [a.selectionStart,a.selectionEnd,a.value.length]}")
+    assert sel[0] in (0, None) or sel[1] - sel[0] == sel[2], sel
+    app.page.keyboard.type("40")
+    app.page.keyboard.press("Enter")
+    app.page.wait_for_timeout(300)
+    assert float(app.page.input_value('input[data-g="s"][data-a="x"]')) == pytest.approx(40, abs=0.01)
 
 
 def test_pochyl_o_kat_do_przodu_i_do_tylu(app):

@@ -1,3 +1,7 @@
+# FIX07.153
+
+- Panel właściwości: po wpisaniu wymiaru Tab przechodzi do następnego pola (wcześniej fokus uciekał), klik w pole zaznacza całą liczbę, panel nie skacze po zmianie wartości. Stawianie kształtu w widoku z boku (np. Przód) ląduje przy środku stołu zamiast daleko od niego.
+
 # FIX07.152
 
 - Odcinanie od podstawy: w „Cięciu pod kątem” nowe pole „Poziomo, od dołu bryły [mm]” (wpisujesz np. 5 i „Tnij tu”) oraz wybór, co zostaje po cięciu – obie części, tylko górna albo tylko dolna; pozostała część staje płasko na stole. W Toczeniu nowe pole „Odetnij dół profilu od wysokości [mm]”.
