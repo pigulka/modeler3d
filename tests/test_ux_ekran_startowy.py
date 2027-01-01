@@ -404,7 +404,18 @@ def test_nowy_projekt_pozwala_zachowac_obecny_model(start):
     p.select_option("#dlgSels select", "keep")
     p.click("#dlgOk")
     p.wait_for_timeout(500)
+    p.wait_for_selector("#m3dStart", state="visible", timeout=3000)   # znów ekran startowy z kreatorami
     assert len(start.objects()) == n
+    p.click("[data-start=own]")
+    p.wait_for_timeout(300)
+    assert not p.is_visible("#m3dStart") and len(start.objects()) == n
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_selector("#dlgSels select", state="visible", timeout=3000)
+    p.select_option("#dlgSels select", "keep")
+    p.click("#dlgOk")
+    p.wait_for_selector("#m3dStart", state="visible", timeout=3000)
+    p.click("[data-start=own]")
+    p.wait_for_timeout(300)
     p.evaluate("document.querySelector('#bNew').click()")
     p.wait_for_selector("#dlgSels select", state="visible", timeout=3000)
     p.click("#dlgOk")

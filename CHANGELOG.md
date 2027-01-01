@@ -1,3 +1,7 @@
+# FIX07.150
+
+- „Nowy” → „Zachowaj obecny model na stole”: po zatwierdzeniu znów otwiera się okno startowe z kreatorami i gotowymi kształtami (model zostaje na stole, okno znika po wybraniu kafelka).
+
 # FIX07.149
 
 - „Nowy” w menu Projekt: okno ma teraz wybór „Co z obecnym modelem?” – wyczyść wszystko (domyślnie) albo zachowaj obecny model na stole (projekt dostaje nową nazwę). Kreator Toczenia: „Wyczyść” czyści też podgląd 3D na żywo.
