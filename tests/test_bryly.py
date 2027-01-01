@@ -252,3 +252,16 @@ def test_pochyl_o_kat_do_przodu_i_do_tylu(app):
     app.page.click("#bTiltF")
     assert float(app.page.input_value('input[data-g="r"][data-a="x"]')) == pytest.approx(-30, abs=0.1)   # zły kąt nic nie zmienia
     assert_solid(app.stl(), 1)
+
+
+def test_pole_polozenia_stoi_w_tym_samym_miejscu_dla_bryly_i_otworu(app):
+    """FIX07.154: po zmianie zaznaczenia (bryła <-> otwór) panel nie przesuwa pól Położenie."""
+    app.load(project(box([0, 0, 20], [40, 40, 40], "sphere"),
+                     box([0, 0, 51], [30, 30, 30], "cylinder"),
+                     box([0, 0, 90], [10, 10, 10], hole=True)))
+    ys = []
+    for i in (0, 1, 2, 0):
+        app.select(i)
+        ys.append(app.page.evaluate(
+            "Math.round(document.querySelector('input[data-g=\"p\"][data-a=\"x\"]').getBoundingClientRect().top)"))
+    assert len(set(ys)) == 1, ys

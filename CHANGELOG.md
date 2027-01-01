@@ -1,3 +1,7 @@
+# FIX07.154
+
+- Panel właściwości: pola Położenie i Wymiary stoją zawsze w tym samym miejscu – blok Kolor i materiał przeniesiony pod Wymiary, więc przełączanie między bryłą a otworem nie przesuwa pól.
+
 # FIX07.153
 
 - Panel właściwości: po wpisaniu wymiaru Tab przechodzi do następnego pola (wcześniej fokus uciekał), klik w pole zaznacza całą liczbę, panel nie skacze po zmianie wartości. Stawianie kształtu w widoku z boku (np. Przód) ląduje przy środku stołu zamiast daleko od niego.
