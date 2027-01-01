@@ -380,3 +380,33 @@ def test_obudowa_szczelna_w_kafelku_galerii_i_lewym_panelu(start):
     p.wait_for_selector("#gallery74[open]")
     p.click("#gallery74 [data-wizard=seal]")
     p.wait_for_selector("#slCreate", state="visible", timeout=5000)
+
+
+def test_nowy_projekt_pozwala_zachowac_obecny_model(start):
+    """FIX07.149: okno „Nowy projekt” ma wybór: wyczyść wszystko (domyślnie) albo zachowaj obecny model na stole."""
+    p = start.page
+    p.click("[data-start=own]")
+    p.wait_for_timeout(500)
+    p.click("[data-start=box]") if p.is_visible("[data-start=box]") else None
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_timeout(300)
+    assert not p.is_visible("#dlgSels select")      # pusty stół: bez pytania
+    p.wait_for_selector("#m3dStart", state="visible", timeout=3000)
+    p.click("[data-start=box]")
+    p.wait_for_selector("#sW", state="visible")
+    p.click("#encOk")
+    p.wait_for_timeout(2000)
+    n = len(start.objects())
+    assert n >= 1
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_selector("#dlgSels select", state="visible", timeout=3000)
+    assert p.input_value("#dlgSels select") == "clear"
+    p.select_option("#dlgSels select", "keep")
+    p.click("#dlgOk")
+    p.wait_for_timeout(500)
+    assert len(start.objects()) == n
+    p.evaluate("document.querySelector('#bNew').click()")
+    p.wait_for_selector("#dlgSels select", state="visible", timeout=3000)
+    p.click("#dlgOk")
+    p.wait_for_timeout(500)
+    assert start.objects() == []

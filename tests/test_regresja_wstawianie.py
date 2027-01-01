@@ -925,3 +925,15 @@ def test_toczenie_pasek_pytania_o_podklad_nie_psuje_ukladu_okna(app):
     po = app.page.evaluate("document.getElementById('ltSvgBox').getBoundingClientRect().width")
     assert po == pytest.approx(przed, abs=2) and po > 400
     assert app.page.evaluate("document.getElementById('ltUnderAsk').parentElement.hasAttribute('data-pv-host')")
+
+
+def test_toczenie_wyczysc_czysci_tez_podglad_3d(app):
+    """FIX07.149: po „Wyczyść” podgląd 3D na żywo nie pokazuje starej bryły."""
+    otworz_toczenie(app)
+    _preset(app, "Pionek")
+    app.page.wait_for_function("document.querySelector('#pvMsg').textContent.includes('×')", timeout=8000)
+    app.page.click("#ltClear")
+    app.page.wait_for_function("document.querySelector('#pvMsg').textContent.includes('pusty profil')", timeout=8000)
+    assert app.page.evaluate("getComputedStyle(document.querySelector('#lat07 [data-pv-host] canvas')).opacity") == "1"
+    _preset(app, "Wieża")
+    app.page.wait_for_function("document.querySelector('#pvMsg').textContent.includes('×')", timeout=8000)

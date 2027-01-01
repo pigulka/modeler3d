@@ -1,3 +1,7 @@
+# FIX07.149
+
+- „Nowy” w menu Projekt: okno ma teraz wybór „Co z obecnym modelem?” – wyczyść wszystko (domyślnie) albo zachowaj obecny model na stole (projekt dostaje nową nazwę). Kreator Toczenia: „Wyczyść” czyści też podgląd 3D na żywo.
+
 # FIX07.148
 
 - Naprawa: pasek „Wyczyścić podkład?” w kreatorze Toczenia po pokazaniu rozpychał okno (rysunek lądował w wąskiej kolumnie). Teraz leży w kolumnie rysunku i układ się nie zmienia.
