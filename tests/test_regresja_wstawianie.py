@@ -937,3 +937,20 @@ def test_toczenie_wyczysc_czysci_tez_podglad_3d(app):
     assert app.page.evaluate("getComputedStyle(document.querySelector('#lat07 [data-pv-host] canvas')).opacity") == "1"
     _preset(app, "Wieża")
     app.page.wait_for_function("document.querySelector('#pvMsg').textContent.includes('×')", timeout=8000)
+
+
+def test_kreator_przyjmuje_liczbe_z_jednostka_mm(app):
+    """Początkujący wpisuje „90 mm” – nie może dostać komunikatu „wpisz od 50 do 200 mm”."""
+    from test_kreatory import set_ctl
+    app.page.evaluate("()=>window.__m3dCoast.open()")
+    app.page.wait_for_selector("#coD", state="visible")
+    for wpis in ["90 mm", "90mm", "90,5 MM", " 90 mm "]:
+        set_ctl(app, "coD", wpis)
+        assert not app.page.is_disabled("#coCreate"), wpis
+        assert "wpisz od" not in app.page.inner_text("#coStatus"), wpis
+    set_ctl(app, "coD", "500 mm")
+    assert app.page.is_disabled("#coCreate") and "od 50 do 200" in app.page.inner_text("#coStatus")
+    set_ctl(app, "coD", "abc mm")
+    assert app.page.is_disabled("#coCreate")
+    r = app.page.evaluate("()=>window.__m3dCoast.validate({d:'80 mm',th:'5 mm',rim:'2 mm',shape:'round',name:'x'})")
+    assert (r["d"], r["th"], r["rim"]) == (80, 5, 2), r

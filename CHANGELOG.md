@@ -1,3 +1,7 @@
+# FIX07.151
+
+- Kreatory (m.in. podstawka pod kubek, organizer, haczyk, półka, nieśmiertelnik): wartość wpisana z jednostką, np. „90 mm”, jest przyjmowana – wcześniej pojawiał się mylący komunikat „wpisz od 50 do 200 mm”. (Poprawka z nocnego cyklu.)
+
 # FIX07.150
 
 - „Nowy” → „Zachowaj obecny model na stole”: po zatwierdzeniu znów otwiera się okno startowe z kreatorami i gotowymi kształtami (model zostaje na stole, okno znika po wybraniu kafelka).
