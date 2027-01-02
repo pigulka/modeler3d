@@ -333,3 +333,28 @@ def test_delete_pomija_zablokowane_bryly(app):
     tost = app.page.inner_text("#toast")
     assert len(app.objects()) == 2
     assert "zablokowana" in tost, tost
+
+
+def test_duplikat_staje_obok_oryginalu_bez_nachodzenia(app):
+    """FIX07.160: Ctrl+D ustawia kopię obok oryginału (odstęp co najmniej 5 mm), a nie przesuniętą o 5 mm na oryginale."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    app.page.keyboard.press("Control+d")
+    app.page.wait_for_timeout(600)
+    ob = app.objects()
+    assert len(ob) == 2
+    dx = abs(ob[0]["p"][0] - ob[1]["p"][0]); dy = abs(ob[0]["p"][1] - ob[1]["p"][1])
+    assert dx >= 24.9 or dy >= 24.9, (dx, dy)
+
+
+def test_wymiar_ponizej_minimum_pokazuje_komunikat(app):
+    """FIX07.160: wymiar poniżej 0,1 mm jest poprawiany z komunikatem (wcześniej po cichu)."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    el = app.page.locator('input[data-g="s"][data-a="x"]')
+    el.fill("0.01")
+    el.press("Enter")
+    app.page.wait_for_timeout(100)
+    assert "0,1 mm" in app.page.inner_text("#toast")
