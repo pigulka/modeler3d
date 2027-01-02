@@ -502,7 +502,7 @@ def test_wybierz_element_mierzy_promien_luku_i_przenosi_go(app):
 
 
 def test_wydraz_bardzo_gestej_bryly_nie_zawiesza_programu(app):
-    """FIX07.161: bryła z ponad 6000 trójkątów nie jest liczona (wcześniej karta wisiała kilka minut) – komunikat każe rozgrupować."""
+    """FIX07.161: bryła z ponad 2000 trójkątów nie jest liczona (wcześniej karta wisiała kilka minut) – komunikat każe rozgrupować."""
     import trimesh
     s = trimesh.creation.icosphere(subdivisions=5, radius=15)  # 20 480 trójkątów
     key = "baked82"
