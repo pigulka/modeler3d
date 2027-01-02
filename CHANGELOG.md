@@ -1,3 +1,8 @@
+# FIX07.162
+
+- Przycisk pełnego ekranu ma ikonę jak w oknach Windows (☐ / ❐) i stoi przy przyciskach widoków na dole, więc nie ściska logo na górnym pasku. Gdy napis logo jest ukryty, numer wersji nie wychodzi poza okno.
+- „Wydrąż” od razu po wybraniu zbyt gęstej bryły (ponad 2000 trójkątów) pokazuje komunikat o rozgrupowaniu i ma wyłączony przycisk.
+
 # FIX07.161
 
 - Historia projektu pokazuje „Bryła złożona” zamiast wewnętrznej nazwy „bakedNN”.

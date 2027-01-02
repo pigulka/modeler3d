@@ -519,7 +519,10 @@ def test_wydraz_bardzo_gestej_bryly_nie_zawiesza_programu(app):
     p.evaluate("()=>window.__m3dShell.choose(window.__m3dSelInfo().all[0])")
     p.evaluate("()=>window.__m3dShell.setThickness(2)")
     p.wait_for_timeout(800)
+    # FIX07.162: komunikat i wyłączony przycisk od razu po wybraniu bryły, bez klikania „Wydrąż”
+    assert "Rozgrupuj" in p.inner_text("#shSt")
+    assert p.evaluate("()=>document.getElementById('shOk').disabled") is True
     p.evaluate("()=>window.__m3dShell.apply()")
-    p.wait_for_timeout(5000)
+    p.wait_for_timeout(3000)
     assert "Rozgrupuj" in p.inner_text("#shSt")
     assert p.evaluate("()=>window.__m3dShell.working") is False

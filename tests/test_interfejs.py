@@ -595,3 +595,13 @@ def test_panel_przekroju_jest_na_dole_przy_ikonach_nie_na_srodku_gory(app):
     r = app.page.evaluate("()=>{const p=document.getElementById('secPanel').getBoundingClientRect(),c=document.getElementById('cv').getBoundingClientRect();return {pt:p.top,pb:p.bottom,ch:c.height,pr:p.right,cr:c.right}}")
     assert r["pt"] > r["ch"] * 0.5, r          # w dolnej połowie sceny
     assert r["cr"] - r["pr"] < 30, r           # przy prawej krawędzi
+
+
+def test_logo_ma_caly_numer_wersji_i_pelny_ekran_nie_stoi_na_gornym_pasku(app):
+    """FIX07.162: przy 1280 px numer wersji nie wychodzi poza okno, a przycisk „Pełny ekran” jest przy widokach, nie na górnym pasku."""
+    app.page.set_viewport_size({"width": 1280, "height": 800})
+    app.page.wait_for_timeout(900)
+    r = app.page.evaluate("""()=>{const v=document.querySelector('#top .brand .m3ver').getBoundingClientRect();
+      return {vl:v.left,in_top:!!document.querySelector('#top #bFull'),in_views:!!document.querySelector('#views #bFull')}}""")
+    assert r["vl"] >= 0, r
+    assert r["in_views"] and not r["in_top"], r
