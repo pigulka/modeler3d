@@ -499,3 +499,27 @@ def test_wybierz_element_mierzy_promien_luku_i_przenosi_go(app):
     p.locator("#pickMenu button", has_text="Zaokrąglij promieniem R").click()
     p.wait_for_function("()=>window.__erOn", timeout=5000)
     p.wait_for_function("()=>Math.abs(parseFloat(document.getElementById('erR').value)-window.__pickR)<.01", timeout=5000)
+
+
+def test_wydraz_bardzo_gestej_bryly_nie_zawiesza_programu(app):
+    """FIX07.161: bryła z ponad 6000 trójkątów nie jest liczona (wcześniej karta wisiała kilka minut) – komunikat każe rozgrupować."""
+    import trimesh
+    s = trimesh.creation.icosphere(subdivisions=5, radius=15)  # 20 480 trójkątów
+    key = "baked82"
+    v = s.vertices[s.faces].reshape(-1, 3)
+    n = np.repeat(s.face_normals, 3, axis=0)
+    sc = project(box([0, 0, 15], [1, 1, 1], type=key))
+    sc["geos"] = {key: {"pos": [round(float(x), 4) for x in v.ravel()], "nor": [round(float(x), 3) for x in n.ravel()], "idx": None}}
+    app.load(sc)
+    app.page.wait_for_timeout(1500)
+    app.select(0)
+    p = app.page
+    p.evaluate("()=>window.__m3dShell.open()")
+    p.wait_for_timeout(600)
+    p.evaluate("()=>window.__m3dShell.choose(window.__m3dSelInfo().all[0])")
+    p.evaluate("()=>window.__m3dShell.setThickness(2)")
+    p.wait_for_timeout(800)
+    p.evaluate("()=>window.__m3dShell.apply()")
+    p.wait_for_timeout(5000)
+    assert "Rozgrupuj" in p.inner_text("#shSt")
+    assert p.evaluate("()=>window.__m3dShell.working") is False

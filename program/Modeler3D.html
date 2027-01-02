@@ -16750,7 +16750,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
   function computeOnce(o, t, faces){
     if (!(t >= .2)) throw new Error('Grubość ścianki musi wynosić co najmniej 0,2 mm.');
     const M = window.__m3dEdges.mesh(o);
-    if (M.T.length > 60000) throw new Error('Siatka tej bryły jest zbyt gęsta ('+M.T.length+' trójkątów) – najpierw ją uprość.');
+    if (M.T.length > 6000) throw new Error('Siatka tej bryły jest zbyt gęsta ('+M.T.length+' trójkątów) – liczenie zawiesiłoby program. Rozgrupuj (Ctrl+Shift+G) i wydrąż samą część, potem zgrupuj ponownie.');
     const R = Rc();
     try{
       const wg = worldGeo(o), A = R.from(wg); wg.dispose();
@@ -16781,7 +16781,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
     if (!panel) return; const st = panel.querySelector('#shSt'), ok = panel.querySelector('#shOk'); ok.disabled = (!res && !(heavy() && !errMsg)) || busy || working; panel.querySelector('#shClr').disabled = !opens.length;
     if (!body){ st.innerHTML = 'Kliknij bryłę do wydrążenia. Klik w ścianę oznaczy ją jako <b>otwartą</b>.'; return; }
     let h = 'Otwarte ściany: <b>'+(opens.length || 'brak – zamknięta pustka w środku')+'</b>';
-    if (working) h += '<br>Liczę…'+(heavy() ? ' (duża bryła – to potrwa kilka sekund)' : ''); else if (!res && !errMsg && heavy()) h += '<br><span style="color:#c27a00">Duża bryła ('+triCount(body)+' trójkątów): podglądu nie liczę, żeby program nie zwalniał. Ustaw otwarte ściany i grubość, potem kliknij „Wydrąż” – liczenie potrwa kilka sekund.</span>'; else if (errMsg) h += '<br><span style="color:#d93025">⚠ '+errMsg+'</span>';
+    if (working) h += '<br>Liczę…'+(heavy() ? ' (duża bryła – to potrwa kilka sekund)' : ''); else if (!res && !errMsg && heavy()) h += '<br><span style="color:#c27a00">Duża bryła ('+triCount(body)+' trójkątów): podglądu nie liczę, żeby program nie zwalniał. Ustaw otwarte ściany i grubość, potem kliknij „Wydrąż” – liczenie potrwa kilka sekund. Powyżej 6000 trójkątów program nie liczy (rozgrupuj bryłę i wydrąż samą część).</span>'; else if (errMsg) h += '<br><span style="color:#d93025">⚠ '+errMsg+'</span>';
     else if (res){ h += '<br><span style="color:#1a7fd4">Niebieskie = puste miejsce.</span> Materiał: '+r2(res.volumeBefore/1000)+' → <b>'+r2(res.volume/1000)+' cm³</b>';
       if (res.cavities > 1) h += '<br><span style="color:#c27a00">⚠ Puste miejsce ma '+res.cavities+' osobne części (w wąskich miejscach bryła zostaje pełna).</span>';
       if (res.openAreas.some(a=>!a)) h += '<br><span style="color:#c27a00">⚠ Przy jednej z otwartych ścian nie powstał otwór (za wąska na tę grubość).</span>';
