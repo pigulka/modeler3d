@@ -1,3 +1,7 @@
+# FIX07.157
+
+- Grupuj / Ctrl+G: gdy otwór nie przecina bryły (tylko ją dotyka), komunikat po grupowaniu mówi o tym zamiast samego „Zgrupowano”. Delete nie usuwa brył z kłódką (komunikat; reszta zaznaczenia jest usuwana).
+
 # FIX07.156
 
 - Parametry projektu: zaznaczona bryła ma tę samą nazwę i numer co w drzewie elementów (wcześniej numeracja różniła się, więc łatwo było zmienić wymiar nie tej bryły).

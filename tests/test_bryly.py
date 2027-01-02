@@ -282,3 +282,27 @@ def test_kula_ma_domyslnie_wlaczone_proporcje(app):
     app.page.uncheck("#prop63")
     app.set_field("s", "y", 10)
     assert [round(v) for v in app.objects()[0]["s"]] == [20, 10, 20]
+
+
+def test_grupowanie_otworu_ktory_nic_nie_przecina_ostrzega(app):
+    """FIX07.157: po Grupuj / Ctrl+G komunikat mówi, że wycinak tylko dotyka bryły (wcześniej „Zgrupowano” zasłaniało ostrzeżenie)."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 5], [10, 10, 10]), box([0, 0, 15], [10, 10, 10], hole=True)))
+    app.select(0, 1)
+    app.page.keyboard.press("Control+g")
+    app.page.wait_for_timeout(1500)
+    txt = app.page.inner_text("#toast")
+    assert "Zgrupowano, ale" in txt and "dotyka" in txt, txt
+
+
+def test_delete_pomija_zablokowane_bryly(app):
+    """FIX07.157: klawisz Delete nie usuwa bryły z kłódką."""
+    from helpers import box, project
+    b = box([0, 0, 5], [10, 10, 10]); b["locked"] = True
+    app.load(project(b, box([30, 0, 5], [10, 10, 10])))
+    app.select(0)
+    app.page.keyboard.press("Delete")
+    app.page.wait_for_timeout(100)
+    tost = app.page.inner_text("#toast")
+    assert len(app.objects()) == 2
+    assert "zablokowana" in tost, tost
