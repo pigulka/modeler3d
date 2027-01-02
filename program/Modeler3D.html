@@ -19986,7 +19986,7 @@ const fmt=x=>Array.isArray(x)?x.map(n=>+n.toFixed(3)).join(', '):typeof x==='boo
 function compare(a,b,short=false){
  const before=new Map(a.map(x=>[x.uid38,x])),changes=[];
  if(JSON.stringify(a.cad)!==JSON.stringify(b.cad))changes.push('Parametry projektu');
- const label=x=>x.name||ro[x.type]?.name||x.type;
+ const label=x=>x.name||ro[x.type]?.name||(/^baked\d+$/.test(x.type)?'Bry\u0142a z\u0142o\u017Cona':x.type);
  for(const x of b){
  const y=before.get(x.uid38);before.delete(x.uid38);
  if(!y){changes.push('Dodano · '+label(x));continue}if(JSON.stringify(x.fx)!==JSON.stringify(y.fx))changes.push('Wzór · '+label(x));

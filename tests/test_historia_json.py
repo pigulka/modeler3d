@@ -62,3 +62,17 @@ def test_po_cofnij_zaznaczenie_nie_wraca_do_starej_bryly(app):
     app.page.keyboard.press("Delete")
     app.page.wait_for_timeout(400)
     assert sorted(o["type"] for o in app.objects()).count("cone") == 1
+
+
+def test_historia_projektu_nie_pokazuje_wewnetrznej_nazwy_baked(app):
+    """FIX07.161: w historii projektu bryła złożona nazywa się „Bryła złożona”, nie „bakedN”."""
+    app.load(project(box([0, 0, 10], [20, 20, 20]), box([10, 0, 10], [20, 20, 20])))
+    app.select(0, 1)
+    app.page.keyboard.press("Control+g")
+    app.page.wait_for_timeout(1500)
+    app.page.evaluate("()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Historia').click()")
+    app.page.wait_for_timeout(800)
+    txt = app.page.evaluate("()=>[...document.querySelectorAll('dialog[open]')].map(d=>d.innerText).join('|')")
+    assert "Historia" in txt, txt[:200]
+    assert "baked" not in txt, txt
+    assert "Bryła złożona" in txt, txt
