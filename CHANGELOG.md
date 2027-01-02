@@ -1,6 +1,7 @@
 # FIX07.164
 
 - Pływający „Mój pasek” nie zmienia liczby ani pozycji przycisków po zaznaczeniu bryły: niedostępne przyciski są wyszarzone, a nie ukryte.
+- Strona: przycisk „Pobierz ZIP” działa (wskazywał usunięty plik wersji 91, teraz prowadzi do aktualnego ZIP-a).
 
 # FIX07.163
 

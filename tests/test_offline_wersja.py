@@ -49,3 +49,13 @@ def test_spojnosc_wydania():
         assert f in names, f"brak {f} w ZIP"
         if PUBLIC["version"] == CUR:
             assert z.read(names[f]) == (ROOT / "program" / f).read_bytes(), f"{f}: ZIP różni się od program/"
+
+
+def test_przyciski_pobierania_na_stronie_wskazuja_istniejacy_zip():
+    """FIX07.164: przyciski „Pobierz ZIP” na stronie prowadzą do pliku, który istnieje w pobierz/ (wcześniej wskazywały usuniętą wersję 91)."""
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    links = re.findall(r'href="(pobierz/Modeler3D_[^"]+\.zip)"', html)
+    assert links, "brak przycisku pobierania na stronie"
+    for l in links:
+        assert (ROOT / l).is_file(), f"{l} nie istnieje"
+        assert l.endswith(PUBLIC["zip"].rsplit("/", 1)[1]), f"{l} nie jest aktualnym ZIP-em z version.json"
