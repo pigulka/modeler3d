@@ -1,4 +1,5 @@
 import math
+from helpers import bodies
 import numpy as np
 import pytest
 from helpers import assert_solid, box, project
@@ -358,3 +359,19 @@ def test_wymiar_ponizej_minimum_pokazuje_komunikat(app):
     el.press("Enter")
     app.page.wait_for_timeout(100)
     assert "0,1 mm" in app.page.inner_text("#toast")
+
+
+def test_grupowanie_przesun_otwor_wydluza_nizszy_otwor_na_wylot(app):
+    """FIX07.160: otwór niższy niż bryła po „Przesuń otwór na wylot” jest też wydłużony, więc nie powstaje zamknięta pustka ani Fragment."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 20], [40, 20, 40]), box([0, 0, 50], [6, 6, 20], type="cylinder", hole=True)))
+    app.select(0, 1)
+    app.page.keyboard.press("Control+g")
+    app.page.wait_for_selector("#m3HoleAsk", timeout=5000)
+    app.page.click("#m3HoleMove")
+    app.page.wait_for_timeout(2000)
+    ob = app.objects()
+    assert len(ob) == 1, [o.get("name") for o in ob]
+    m = app.stl()
+    assert len(bodies(m)) == 1
+    assert m.volume < 40 * 20 * 40 - 1000, m.volume

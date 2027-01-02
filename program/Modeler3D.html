@@ -21591,7 +21591,10 @@ three/build/three.module.js:
     mk('Przesuń otwór na wylot', ()=>{
       const tb = new Lt(); solids.forEach(x=>{ x.updateMatrixWorld(true); tb.union(new Lt().setFromObject(x)); });
       const tz = (tb.min.z+tb.max.z)/2;
-      holes.forEach(h=>{ h.updateMatrixWorld(true); const hb = new Lt().setFromObject(h); h.position.z += tz-(hb.min.z+hb.max.z)/2; h.updateMatrixWorld(true); });
+      holes.forEach(h=>{ h.updateMatrixWorld(true); let hb = new Lt().setFromObject(h);
+        const hh = hb.max.z-hb.min.z, need = tb.max.z-tb.min.z+2, straight = Math.abs(h.quaternion.x)+Math.abs(h.quaternion.y)+Math.abs(h.quaternion.z) < 1e-6;
+        if (hh>1e-6 && hh<need && straight){ h.scale.z *= need/hh; h.updateMatrixWorld(true); hb = new Lt().setFromObject(h); }
+        h.position.z += tz-(hb.min.z+hb.max.z)/2; h.updateMatrixWorld(true); });
       go(); }, 'm3HoleMove');
     mk('Zgrupuj mimo to', go, 'm3HoleGo');
     mk('Anuluj', ()=>{}, 'm3HoleNo');
