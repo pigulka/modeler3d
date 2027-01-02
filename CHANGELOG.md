@@ -1,3 +1,7 @@
+# FIX07.159
+
+- Ctrl+D ustawia kopię obok oryginału na wolnym miejscu (wcześniej +5 mm na oryginale). Rura i kolano trafiają na wolne miejsce stołu. Komunikaty przy cichych korektach: wymiar poniżej 0,1 mm, promień kolana zwiększony do minimum, szyk z 0 kopii („Podaj co najmniej 1 kopię”). Odpięty „Mój pasek” bez zapisanej pozycji stoi pod wstążką na środku (nie na prawym panelu), a poniżej 768 px szerokości zawsze jest zadokowany.
+
 # FIX07.158
 
 - Grupuj / Ctrl+G z otworem, który nic nie przecina: okno z wyborem „Przesuń otwór na wylot” (ustawia otwór w połowie wysokości bryły), „Zgrupuj mimo to” albo „Anuluj”. Przycisk Wytnij działa jak dotąd.
