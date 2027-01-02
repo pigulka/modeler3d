@@ -1,3 +1,7 @@
+# FIX07.158
+
+- Grupuj / Ctrl+G z otworem, który nic nie przecina: okno z wyborem „Przesuń otwór na wylot” (ustawia otwór w połowie wysokości bryły), „Zgrupuj mimo to” albo „Anuluj”. Przycisk Wytnij działa jak dotąd.
+
 # FIX07.157
 
 - Grupuj / Ctrl+G: gdy otwór nie przecina bryły (tylko ją dotyka), komunikat po grupowaniu mówi o tym zamiast samego „Zgrupowano”. Delete nie usuwa brył z kłódką (komunikat; reszta zaznaczenia jest usuwana).
