@@ -1,3 +1,11 @@
+# FIX07.161
+
+- Historia projektu pokazuje „Bryła złożona” zamiast wewnętrznej nazwy „bakedNN”.
+- Po wpisaniu wymiaru, przez który bryła wykracza poza stół, pojawia się ostrzeżenie z rozmiarem stołu.
+- Nowy przycisk „Pełny ekran” na górnym pasku (jak F11).
+- Pasek przekroju przeniesiony na dół, w prawy dolny róg nad ikonami widoku.
+- „Wydrąż” nie liczy brył o ponad 2000 trójkątów (zawieszało kartę na kilka minut) – pokazuje komunikat, by rozgrupować i wydrążyć samą część.
+
 # FIX07.160
 
 - „Przesuń otwór na wylot” wydłuża też otwór niższy niż bryła (o 1 mm z każdej strony), więc nie powstaje zamknięta pustka ani dodatkowy fragment.
