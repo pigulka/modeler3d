@@ -21603,6 +21603,23 @@ three/build/three.module.js:
   };
 }catch(e){ console.warn('touch', e); } })();
 
+/* FIX07.161: ostrzeżenie, gdy po wpisaniu wymiaru lub położenia w panelu bryła wykracza poza stół */
+(function(){ try{
+  const orig = uU;
+  uU = function(inp){
+    const r = orig.apply(this, arguments);
+    setTimeout(()=>{ try{
+      const t = Mt[0]; if (!t || t.userData.hole) return;
+      let bed; try{ bed = localStorage.getItem('m3d_bed')?.split(',').map(Number); }catch(e){}
+      const [w,d,h] = bed?.length===3 && bed.every(v=>Number.isFinite(v)&&v>0) ? bed : [220,220,250];
+      t.updateMatrixWorld(true); const b = new Lt().setFromObject(t);
+      if (b.min.x<-w/2-.01||b.max.x>w/2+.01||b.min.y<-d/2-.01||b.max.y>d/2+.01||b.max.z>h+.01)
+        et('Bryła wykracza poza stół '+w+' × '+d+' × '+h+' mm – nie zmieści się na wydruku.');
+    }catch(e){} }, 60);
+    return r;
+  };
+}catch(e){ console.warn('bed warn', e); } })();
+
 /* FIX07.160: wspólne okno końcowe po „Utwórz” w kreatorach – co powstało, wymiary, Zapisz do Moje, Eksport STL */
 (function(){ try{
   const idsNow = ()=>new Set(Nt.filter(o=>o.userData&&o.userData.wz).map(o=>o.userData.wz.id));

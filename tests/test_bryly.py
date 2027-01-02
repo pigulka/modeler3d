@@ -375,3 +375,21 @@ def test_grupowanie_przesun_otwor_wydluza_nizszy_otwor_na_wylot(app):
     m = app.stl()
     assert len(bodies(m)) == 1
     assert m.volume < 40 * 20 * 40 - 1000, m.volume
+
+
+def test_bryla_poza_stolem_po_wpisaniu_wymiaru_ostrzega(app):
+    """FIX07.161: wpisanie wymiaru większego niż stół pokazuje ostrzeżenie."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.select(0)
+    el = app.page.locator('input[data-g="s"][data-a="x"]')
+    el.fill("5000")
+    el.press("Enter")
+    app.page.wait_for_timeout(300)
+    assert "poza stół" in app.page.inner_text("#toast")
+    app.page.wait_for_timeout(3200)
+    el = app.page.locator('input[data-g="s"][data-a="x"]')
+    el.fill("30")
+    el.press("Enter")
+    app.page.wait_for_timeout(300)
+    assert not app.page.evaluate("()=>document.getElementById('toast').classList.contains('show')")
