@@ -14613,7 +14613,7 @@ ${['#dcStatus','#p44status','#fpStatus','#adStatus','#hbStatus','#knStatus','#or
   const row = document.createElement('div'); row.className = 'rgb'; const lab = document.createElement('div'); lab.className = 'rgl'; lab.textContent = '★ Mój pasek';
   g.append(row, lab); rib.insertBefore(g, rib.firstChild);
   let dragId = null, fl = null;
-  const clampPos = ()=>{ if (!fl) return; const w = fl.offsetWidth, h = fl.offsetHeight; let x = Math.min(Math.max(0, cfg.fx ?? (innerWidth-w-24)), Math.max(0, innerWidth-w)), y = Math.min(Math.max(0, cfg.fy ?? 150), Math.max(0, innerHeight-h)); fl.style.left = x+'px'; fl.style.top = y+'px'; return [x, y]; };
+  const clampPos = ()=>{ if (!fl) return; const w = fl.offsetWidth, h = fl.offsetHeight; let x = Math.min(Math.max(0, cfg.fx ?? ((innerWidth-w)/2)), Math.max(0, innerWidth-w)), y = Math.min(Math.max(0, cfg.fy ?? (rib.getBoundingClientRect().bottom+8)), Math.max(0, innerHeight-h)); fl.style.left = x+'px'; fl.style.top = y+'px'; return [x, y]; };
   function applyMode(){
     if (cfg.float){
       if (!fl){

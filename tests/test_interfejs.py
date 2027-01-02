@@ -563,3 +563,16 @@ def test_parametry_projektu_numeruja_bryly_jak_drzewo(app):
     drzewo = app.page.evaluate("()=>[...document.querySelectorAll('.onm')].map(e=>e.textContent)")
     assert drzewo == ["Prostopadłościan 1", "Kula 1", "Prostopadłościan 2"], drzewo
     assert wiersz.startswith("● Prostopadłościan 2"), wiersz
+
+
+def test_moj_pasek_odpiety_nie_zaslania_prawego_panelu(app):
+    """FIX07.159: odpięty „Mój pasek” bez zapisanej pozycji stoi pod wstążką na środku, nie na prawym panelu właściwości."""
+    app.page.evaluate("()=>localStorage.setItem('m3d_mytools', JSON.stringify({ids:['bStl'],icons:false,float:true}))")
+    app.page.reload()
+    app.page.wait_for_function("document.title.includes('FIX')")
+    app.page.wait_for_selector('#myFloat', state='attached', timeout=10000)
+    app.page.locator('.shape[data-k="box"]').first.click()
+    app.page.wait_for_timeout(500)
+    r = app.page.evaluate("""()=>{const f=document.getElementById('myFloat').getBoundingClientRect(),p=document.getElementById('insp').getBoundingClientRect();
+      return {fr:f.right,pl:p.left,fb:f.bottom,ft:f.top,pt:p.top,pb:p.bottom}}""")
+    assert r["fr"] <= r["pl"] + 1 or r["fb"] <= r["pt"] or r["ft"] >= r["pb"], r
