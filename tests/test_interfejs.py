@@ -576,3 +576,14 @@ def test_moj_pasek_odpiety_nie_zaslania_prawego_panelu(app):
     r = app.page.evaluate("""()=>{const f=document.getElementById('myFloat').getBoundingClientRect(),p=document.getElementById('insp').getBoundingClientRect();
       return {fr:f.right,pl:p.left,fb:f.bottom,ft:f.top,pt:p.top,pb:p.bottom}}""")
     assert r["fr"] <= r["pl"] + 1 or r["fb"] <= r["pt"] or r["ft"] >= r["pb"], r
+
+
+def test_przycisk_pelny_ekran_przelacza_tryb(app):
+    """FIX07.161: przycisk „Pełny ekran” na górnym pasku włącza i wyłącza pełny ekran."""
+    assert app.page.is_visible("#bFull")
+    app.page.click("#bFull")
+    app.page.wait_for_timeout(800)
+    assert app.page.evaluate("()=>!!document.fullscreenElement")
+    app.page.click("#bFull")
+    app.page.wait_for_timeout(800)
+    assert not app.page.evaluate("()=>!!document.fullscreenElement")

@@ -21620,6 +21620,17 @@ three/build/three.module.js:
   };
 }catch(e){ console.warn('bed warn', e); } })();
 
+/* FIX07.161: przycisk „Pełny ekran” na górnym pasku (jak F11 – nie każdy o tym wie) */
+(function(){ try{
+  if (document.getElementById('bFull') || !document.documentElement.requestFullscreen) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'bFull';
+  const sync = ()=>{ const on = !!document.fullscreenElement; b.textContent = on ? '🗗' : '⛶'; b.title = on ? 'Wyjdź z pełnego ekranu (Esc lub F11)' : 'Pełny ekran – ukrywa pasek przeglądarki, więcej miejsca na model (to samo co F11)'; b.classList.toggle('on', on); };
+  b.addEventListener('click', ()=>{ try{ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>et('Przeglądarka nie pozwoliła na pełny ekran – użyj klawisza F11.')); }catch(e){ et('Użyj klawisza F11.'); } });
+  document.addEventListener('fullscreenchange', sync); sync();
+  const exp = [...document.querySelectorAll('#top button')].find(x=>/Eksport STL/.test(x.textContent));
+  if (exp) exp.parentNode.insertBefore(b, exp); else (document.getElementById('top') || document.body).appendChild(b);
+}catch(e){ console.warn('fullscreen', e); } })();
+
 /* FIX07.160: wspólne okno końcowe po „Utwórz” w kreatorach – co powstało, wymiary, Zapisz do Moje, Eksport STL */
 (function(){ try{
   const idsNow = ()=>new Set(Nt.filter(o=>o.userData&&o.userData.wz).map(o=>o.userData.wz.id));
