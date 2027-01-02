@@ -587,3 +587,11 @@ def test_przycisk_pelny_ekran_przelacza_tryb(app):
     app.page.click("#bFull")
     app.page.wait_for_timeout(800)
     assert not app.page.evaluate("()=>!!document.fullscreenElement")
+
+
+def test_panel_przekroju_jest_na_dole_przy_ikonach_nie_na_srodku_gory(app):
+    """FIX07.161: pasek przekroju stoi na dole po prawej (nad paskiem widoków), a nie na górze pośrodku sceny."""
+    app.page.evaluate("()=>document.getElementById('secPanel').classList.add('show')")
+    r = app.page.evaluate("()=>{const p=document.getElementById('secPanel').getBoundingClientRect(),c=document.getElementById('cv').getBoundingClientRect();return {pt:p.top,pb:p.bottom,ch:c.height,pr:p.right,cr:c.right}}")
+    assert r["pt"] > r["ch"] * 0.5, r          # w dolnej połowie sceny
+    assert r["cr"] - r["pr"] < 30, r           # przy prawej krawędzi
