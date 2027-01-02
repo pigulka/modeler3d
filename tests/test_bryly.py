@@ -284,15 +284,42 @@ def test_kula_ma_domyslnie_wlaczone_proporcje(app):
     assert [round(v) for v in app.objects()[0]["s"]] == [20, 10, 20]
 
 
-def test_grupowanie_otworu_ktory_nic_nie_przecina_ostrzega(app):
-    """FIX07.157: po Grupuj / Ctrl+G komunikat mówi, że wycinak tylko dotyka bryły (wcześniej „Zgrupowano” zasłaniało ostrzeżenie)."""
+def test_grupowanie_otworu_ktory_nic_nie_przecina_pyta_co_zrobic(app):
+    """FIX07.158: Ctrl+G z otworem, który tylko dotyka bryły, pokazuje okno z wyborem; „Zgrupuj mimo to” zostawia ostrzeżenie w komunikacie."""
     from helpers import box, project
     app.load(project(box([0, 0, 5], [10, 10, 10]), box([0, 0, 15], [10, 10, 10], hole=True)))
     app.select(0, 1)
     app.page.keyboard.press("Control+g")
+    app.page.wait_for_selector("#m3HoleAsk", timeout=5000)
+    app.page.click("#m3HoleGo")
     app.page.wait_for_timeout(1500)
     txt = app.page.inner_text("#toast")
     assert "Zgrupowano, ale" in txt and "dotyka" in txt, txt
+
+
+def test_grupowanie_przesun_otwor_na_wylot_wycina_bryle(app):
+    """FIX07.158: „Przesuń otwór na wylot” ustawia otwór w połowie wysokości bryły i grupowanie go wycina."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 1.5], [40, 20, 3]), box([0, 0, 13], [6, 6, 20], type="cylinder", hole=True)))
+    app.select(0, 1)
+    app.page.keyboard.press("Control+g")
+    app.page.wait_for_selector("#m3HoleAsk", timeout=5000)
+    app.page.click("#m3HoleMove")
+    app.page.wait_for_timeout(2000)
+    assert len(app.objects()) == 1
+    m = app.stl()
+    assert m.volume < 40 * 20 * 3 - 80, m.volume  # walec 6 mm wycina ok. 85 mm3
+
+
+def test_grupowanie_otworu_ktory_przecina_bryle_nie_pyta(app):
+    """FIX07.158: normalny otwór przecinający bryłę grupuje się bez okna."""
+    from helpers import box, project
+    app.load(project(box([0, 0, 1.5], [40, 20, 3]), box([0, 0, 1.5], [6, 6, 20], type="cylinder", hole=True)))
+    app.select(0, 1)
+    app.page.keyboard.press("Control+g")
+    app.page.wait_for_timeout(1500)
+    assert not app.page.query_selector("#m3HoleAsk")
+    assert len(app.objects()) == 1
 
 
 def test_delete_pomija_zablokowane_bryly(app):
