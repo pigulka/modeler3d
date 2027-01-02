@@ -38,8 +38,10 @@ jobs:
             pliki: "tests/test_ux_prosta_obudowa.py tests/test_ux_ekran_startowy.py tests/test_ux_widok_po_wstawieniu.py tests/test_ux_zapis_do_druku.py tests/test_ux_wersja_przy_logo.py"
           - grupa: C
             pliki: "tests/test_ux_zlacza_usb_kratka.py tests/test_interfejs.py tests/test_geometria.py tests/test_offline_wersja.py tests/test_autozapis_kopia.py"
-          - grupa: D
-            pliki: "tests/test_bryly.py tests/test_kreatory.py tests/test_boolean.py"
+          - grupa: D1
+            pliki: "tests/test_kreatory.py"
+          - grupa: D2
+            pliki: "tests/test_bryly.py tests/test_boolean.py"
           - grupa: E
             pliki: "tests/test_ux_ekran_i_start.py tests/test_narzedzia.py tests/test_eksport_druk.py tests/test_regresja_podglad_plytki.py"
           - grupa: F
