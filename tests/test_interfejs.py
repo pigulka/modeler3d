@@ -658,3 +658,18 @@ def test_pole_teraz_ma_stala_szerokosc_i_logo_jedna_linia(app):
     b = app.page.evaluate(js)
     assert a["tw"] == b["tw"], (a, b)
     assert a["wh"] < 25 and b["wh"] < 25, (a, b)
+
+
+def test_moj_pasek_plywajacy_nie_zmienia_przyciskow_po_zaznaczeniu(app):
+    """FIX07.164: pływający „Mój pasek” ma te same widoczne przyciski w tych samych miejscach bez zaznaczenia i z bryłą."""
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.evaluate("""()=>{const m=window.__m3dMyTools;m.cfg.ids=['bDup','bCut','bStretch','bFixMesh','bLid','bDel','bHide'];m.cfg.float=true;m.cfg.fx=300;m.cfg.fy=120;m.save();m.render();window.dispatchEvent(new Event('resize'))}""")
+    app.page.wait_for_selector('#myFloat', state='attached', timeout=10000)
+    app.page.wait_for_timeout(1200)
+    js = """()=>[...document.querySelectorAll('#myFloat .rb')].filter(b=>b.getBoundingClientRect().width>0).map(b=>(b.dataset.for||b.id)+':'+Math.round(b.getBoundingClientRect().left)+','+Math.round(b.getBoundingClientRect().top))"""
+    a = app.page.evaluate(js)
+    app.select(0)
+    app.page.wait_for_timeout(1200)
+    b = app.page.evaluate(js)
+    assert len(a) >= 7, a
+    assert a == b, (a, b)

@@ -1,3 +1,7 @@
+# FIX07.164
+
+- Pływający „Mój pasek” nie zmienia liczby ani pozycji przycisków po zaznaczeniu bryły: niedostępne przyciski są wyszarzone, a nie ukryte.
+
 # FIX07.163
 
 - Wstążka nie przebudowuje się po zaznaczeniu bryły: przyciski niedostępne dla zaznaczenia są wyszarzone zamiast ukryte, więc wysokość paska i pozycje przycisków są takie same bez zaznaczenia, z 1 i z 2 bryłami. „Mój pasek” zawsze ma te same przyciski w tej samej kolejności.
