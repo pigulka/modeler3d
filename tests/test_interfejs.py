@@ -605,3 +605,56 @@ def test_logo_ma_caly_numer_wersji_i_pelny_ekran_nie_stoi_na_gornym_pasku(app):
       return {vl:v.left,in_top:!!document.querySelector('#top #bFull'),in_views:!!document.querySelector('#views #bFull')}}""")
     assert r["vl"] >= 0, r
     assert r["in_views"] and not r["in_top"], r
+
+
+def _uklad_paska(page):
+    return page.evaluate("""()=>{const rib=document.getElementById('ribbon'),r=rib.getBoundingClientRect(),c=document.getElementById('cv').getBoundingClientRect();
+      const pos={};document.querySelectorAll('#ribbon .rb').forEach((b,i)=>{const q=b.getBoundingClientRect();if(q.width>0){pos[(b.id||b.dataset.for||'x')+'#'+i]=[Math.round(q.left),Math.round(q.top),Math.round(q.width)]}});
+      const top=document.getElementById('top'),tb=top.getBoundingClientRect();
+      return {h:Math.round(r.height),cmp:rib.classList.contains('cmp'),cvTop:Math.round(c.top),topH:Math.round(tb.height),pos,
+              over:[...document.querySelectorAll('#ribbon .rb')].filter(b=>{const q=b.getBoundingClientRect();return q.width>0&&q.right>innerWidth+1}).length}}""")
+
+
+
+
+@pytest.mark.parametrize("szer", [1280, 1440, 1707, 1920])
+@pytest.mark.parametrize("ciemny", [False, True])
+def test_wstazka_nie_przebudowuje_sie_po_zaznaczeniu(app, szer, ciemny):
+    """FIX07.163: wysokość paska i pozycje przycisków są takie same bez zaznaczenia, z 1 bryłą i z 2 bryłami."""
+    app.page.set_viewport_size({"width": szer, "height": 800})
+    app.load(project(box([0, 0, 10], [20, 20, 20]), box([40, 0, 10], [20, 20, 20])))
+    app.page.evaluate("(d)=>document.documentElement.classList.toggle('dark',d)", ciemny)
+    app.page.evaluate("()=>{const r=[...document.querySelectorAll('.rt')].find(x=>/Edycja/.test(x.textContent)); r&&r.click()}")
+    app.page.wait_for_timeout(1500)
+    stany = []
+    app.page.evaluate("()=>window.__m3dSelInfo&&0")
+    stany.append(_uklad_paska(app.page))
+    app.select(0)
+    app.page.wait_for_timeout(1500)
+    stany.append(_uklad_paska(app.page))
+    app.select(0, 1)
+    app.page.wait_for_timeout(1500)
+    stany.append(_uklad_paska(app.page))
+    a = stany[0]
+    for s in stany[1:]:
+        assert s["h"] == a["h"], (szer, ciemny, "wysokość paska", a["h"], s["h"])
+        assert s["cmp"] == a["cmp"], (szer, ciemny, "tryb ikon")
+        assert s["cvTop"] == a["cvTop"], (szer, ciemny, "widok 3D się przesunął")
+        assert s["pos"] == a["pos"], (szer, ciemny, [k for k in set(a["pos"]) | set(s["pos"]) if a["pos"].get(k) != s["pos"].get(k)][:6])
+    for s in stany:
+        assert s["over"] == 0, (szer, ciemny, "przyciski poza oknem")
+
+
+def test_pole_teraz_ma_stala_szerokosc_i_logo_jedna_linia(app):
+    """FIX07.163: zakładka „Teraz…” ma tę samą szerokość bez zaznaczenia i z bryłą; logo nie łamie się na dwie linie."""
+    app.page.set_viewport_size({"width": 1920, "height": 800})
+    app.load(project(box([0, 0, 10], [20, 20, 20])))
+    app.page.wait_for_timeout(1200)
+    js = """()=>{const t=document.querySelector('#rtabs .rt[data-t="Teraz"]').getBoundingClientRect(),w=document.querySelector('#top .brand .m3word');
+      return {tw:Math.round(t.width),wh:w?Math.round(w.getBoundingClientRect().height):0}}"""
+    a = app.page.evaluate(js)
+    app.select(0)
+    app.page.wait_for_timeout(1200)
+    b = app.page.evaluate(js)
+    assert a["tw"] == b["tw"], (a, b)
+    assert a["wh"] < 25 and b["wh"] < 25, (a, b)

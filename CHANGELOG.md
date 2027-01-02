@@ -1,3 +1,9 @@
+# FIX07.163
+
+- Wstążka nie przebudowuje się po zaznaczeniu bryły: przyciski niedostępne dla zaznaczenia są wyszarzone zamiast ukryte, więc wysokość paska i pozycje przycisków są takie same bez zaznaczenia, z 1 i z 2 bryłami. „Mój pasek” zawsze ma te same przyciski w tej samej kolejności.
+- Zakładka „Teraz…” ma stałą szerokość.
+- Włączone przyciski mają czytelne podpisy w ciemnym motywie.
+
 # FIX07.162
 
 - Przycisk pełnego ekranu ma ikonę jak w oknach Windows (☐ / ❐) i stoi przy przyciskach widoków na dole, więc nie ściska logo na górnym pasku. Gdy napis logo jest ukryty, numer wersji nie wychodzi poza okno.
